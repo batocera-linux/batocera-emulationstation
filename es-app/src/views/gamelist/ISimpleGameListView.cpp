@@ -386,6 +386,13 @@ void ISimpleGameListView::showSelectedGameSaveSnapshots()
 	if (cursor == nullptr || cursor->getType() != GAME)
 		return;
 
+	if (!cursor->getSourceFileData()->getChildGames().empty())
+	{
+		Sound::getFromTheme(mTheme, getName(), "menuOpen")->play();
+		ViewController::get()->launch(cursor, LaunchGameOptions());
+		return;
+	}
+
 	if (SaveStateRepository::isEnabled(cursor))
 	{
 		// RomM: sync first
@@ -432,11 +439,13 @@ void ISimpleGameListView::launchSelectedGame()
 	{
 		if (cursor->getType() == GAME)
 		{
+			bool hasChildren = !cursor->getSourceFileData()->getChildGames().empty();
+
 			// RomM: sync first
-			if (GuiRommSaves::syncBeforeChoice(mWindow, cursor, [this] { launchSelectedGame(); }))
+			if (!hasChildren && GuiRommSaves::syncBeforeChoice(mWindow, cursor, [this] { launchSelectedGame(); }))
 				return;
 
-			if (SaveStateRepository::isEnabled(cursor) && !Romm::RommSaves::isHardcoreSession(cursor) &&
+			if (!hasChildren && SaveStateRepository::isEnabled(cursor) && !Romm::RommSaves::isHardcoreSession(cursor) &&
 				(cursor->getCurrentGameSetting("savestates") == "1" || (cursor->getCurrentGameSetting("savestates") == "2" && cursor->getSourceFileData()->getSystem()->getSaveStateRepository()->hasSaveStates(cursor))))
 			{
 				mWindow->pushGui(new GuiSaveState(mWindow, cursor, [this, cursor](SaveState* state)
