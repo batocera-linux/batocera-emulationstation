@@ -10,6 +10,7 @@
 #include "Settings.h"
 #include "Sound.h"
 #include <algorithm>
+#include <cmath>
 #include "LocaleES.h"
 #include "components/ScrollbarComponent.h"
 #include "components/TextComponent.h"
@@ -20,9 +21,13 @@
 #include <climits>
 #include <cstdlib>
 #include <unordered_map>
+#include <unordered_set>
 #include "InputManager.h"
 #include "utils/Delegate.h"
 #include "BindingManager.h"
+#include "components/ArtworkResidencyTracker.h"
+#include "components/GridViewportState.h"
+#include <tuple>
 
 #define EXTRAITEMS 2
 #define ALLOWANIMATIONS (Settings::PowerSaverMode() != "instant" && Settings::TransitionStyle() != "instant")
@@ -218,47 +223,57 @@ public:
 
 	void resetLastCursor() { mLastCursor = -1; mLastCursorState = CursorState::CURSOR_STOPPED; }
 	int getLastCursor() { return mLastCursor; }
+	int getCursorDisplayIndex() const { return mCursor; }
+	Vector2i getVisibleRange(int padding = 0);
+	const std::vector<int>& getArtworkPreloadOrder() const { return mArtworkPreloadOrder; }
+	const std::unordered_set<int>& getArtworkRetainSet() const { return mArtworkRetainSet; }
+	size_t getArtworkWindowRevision() const { return mArtworkWindowRevision; }
+	bool setHiddenCursor(const T& object);
+
+	GridViewportState saveViewportState();
+	void restoreViewportState(const GridViewportState& state);
+
+	bool visitArtworkChildren(const std::function<bool(GuiComponent*)>& visitor) override;
+	bool prepareHiddenArtwork();
+	void releaseHiddenArtwork();
+	void releaseArtwork() override;
 
 	virtual bool onMouseClick(int button, bool pressed, int x, int y) override;
 	virtual void onMouseMove(int x, int y) override;
 	virtual bool onMouseWheel(int delta) override;
 	virtual bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
 
-	virtual int getCursorIndex() override
+	int getSourceIndex(int index) const
 	{
-		if (mEntriesReordered && mCursor >= 0 && mCursor < (int)mEntries.size())
-			return mEntries[mCursor].data.sourceIndex;
+		if (mEntriesReordered && index >= 0 && index < static_cast<int>(mEntries.size()))
+			return mEntries[index].data.sourceIndex;
 
-		return mCursor;
+		return index;
 	}
 
-	virtual void setCursorIndex(int index, bool force = false) override
+	int getDisplayIndex(int index) const
 	{
-		if (mEntriesReordered && index >= 0 && index < (int)mEntries.size())
-		{
-			int current = -1;
+		if (!mEntriesReordered || index < 0 || index >= static_cast<int>(mEntries.size()) ||
+			mEntries[index].data.sourceIndex == index)
+			return index;
 
-			if (mEntries[index].data.sourceIndex == index) // common case: entry stayed in place
-				current = index;
-			else
-			{
-				for (int i = 0; i < (int)mEntries.size(); i++)
-				{
-					if (mEntries[i].data.sourceIndex == index)
-					{
-						current = i;
-						break;
-					}
-				}
-			}
+		for (int i = 0; i < static_cast<int>(mEntries.size()); ++i)
+			if (mEntries[i].data.sourceIndex == index)
+				return i;
 
-			if (current < 0)
-				return;
+		return -1;
+	}
 
-			index = current;
-		}
+	int getCursorIndex() override
+	{
+		return getSourceIndex(mCursor);
+	}
 
-		IList<ImageGridData, T>::setCursorIndex(index, force);
+	void setCursorIndex(int index, bool force = false) override
+	{
+		const int position = getDisplayIndex(index);
+		if (position >= 0)
+			IList<ImageGridData, T>::setCursorIndex(position, force);
 	}
 
 	Vector3f getCameraOffset() 
@@ -271,7 +286,6 @@ public:
 
 	Delegate<ILongMouseClickEvent> longMouseClick;
 
-	void		preloadTiles();
 
 	// Groups entries according to IBindable::getProperty(property). Empty = no groups.
 	// Entries are physically reordered (stable sort) so that each group is contiguous; the original order
@@ -370,12 +384,37 @@ protected:
 
 private:
 	void		resetGrid();
+	void		updateStartPosition(int previousCursor);
 	void		calcGridDimension();
 	
-	void		ensureVisibleTileExist();
-	Vector2i	getVisibleRange();
+	// Padding is in rows or columns.
+	static constexpr int GRID_LOAD_PADDING = 2;
+	static constexpr int GRID_RETAIN_PADDING = 4;
+
+	struct ArtworkWindow
+	{
+		struct Slot
+		{
+			int position;
+			int index;
+		};
+
+		std::vector<Slot> prepare;
+		size_t visibleSlots = 0;
+		std::vector<int> retain;
+	};
+
+	ArtworkWindow buildArtworkWindow(const Vector2i& visible, int across, bool prepareHidden);
+	void		ensureVisibleTileExist(bool prepareHidden = false);
+	bool		releaseDistantTileArtwork();
+	using TilePtr = std::shared_ptr<GridTileComponent>;
+	std::unordered_set<TilePtr> mResidentTiles;
+	std::vector<TilePtr> mPendingTileReleases;
+	std::weak_ptr<GridTileComponent> mSelectedTile;
 	void		loadTile(std::shared_ptr<GridTileComponent> tile, typename IList<ImageGridData, T>::Entry& entry);
 	std::shared_ptr<GridTileComponent> createTile(int i, int dimOpposite, Vector2f tileDistance, Vector2f startPosition);
+
+	void positionTile(GridTileComponent& tile, int index, int dimOpposite, Vector2f tileDistance, Vector2f startPosition);
 
 	inline bool isVertical() { return mScrollDirection == SCROLL_VERTICALLY; };
 
@@ -412,7 +451,7 @@ private:
 	int remapBandMove(int from, int axis, int step);
 	void scrollBandToCursor(bool animate);
 	float getBandScrollX(const std::shared_ptr<GridTileComponent>& tile);
-	bool isInBandWindow(int i);
+	bool isInBandWindow(int i, int padding);
 	void animateBandTo(int band, float targetX, bool animate);
 	int getBandAtScreenY(int y);
 	void dragBand(int dx);
@@ -442,6 +481,16 @@ private:
 	std::vector<int> mRowFirst;				 // index of the first entry of each row
 
 	bool mEntriesDirty;
+
+	std::vector<int> mArtworkPreloadOrder;
+	std::unordered_set<int> mArtworkRetainSet;
+	size_t mArtworkWindowRevision = 0;
+	int mArtworkCursor = -1;
+	std::vector<int> mPendingWarmTiles;
+	using TileResidencyKey = std::tuple<int, int, int, int, bool, bool, bool>;
+	using TileTracker = ArtworkResidencyTracker<TileResidencyKey>;
+
+	TileTracker mTileResidency;
 
 	int mLastCursor;
 	CursorState mLastCursorState;
@@ -545,6 +594,10 @@ void ImageGridComponent<T>::applyEntryOrder(const std::vector<int>& order)
 	}
 
 	mEntries = std::move(sorted);
+	mResidentTiles.clear();
+
+	mPendingTileReleases.clear();
+	mTileResidency.invalidate();
 
 	mVisibleTiles.clear();
 	mScrollLoopTiles.clear();
@@ -1070,7 +1123,7 @@ void ImageGridComponent<T>::endBandDrag()
 
 // Band mode: is the tile within the horizontal window (+ margin) of its band? If not, no need to create it
 template<typename T>
-bool ImageGridComponent<T>::isInBandWindow(int i)
+bool ImageGridComponent<T>::isInBandWindow(int i, int padding)
 {
 	if (!hasBands() || i < 0 || i >= (int)mCells.size() || mCells[i].y() >= (int)mGroups.size())
 		return true;
@@ -1081,7 +1134,8 @@ bool ImageGridComponent<T>::isInBandWindow(int i)
 	const float x = mCells[i].x() * distance;
 	const float viewWidth = mSize.x();
 
-	return x + mTileSize.x() >= group.scrollX - EXTRAITEMS * distance && x <= group.scrollX + viewWidth + EXTRAITEMS * distance;
+	const float left = group.scrollX - mPadding.x();
+	return x + mTileSize.x() > left - padding * distance && x < left + viewWidth + padding * distance;
 }
 
 // Band mode: horizontal offset of the band containing this tile (found by its vertical position)
@@ -1136,66 +1190,206 @@ void ImageGridComponent<T>::ensureGroupText(ImageGridGroup& group)
 }
 
 template<typename T>
-Vector2i ImageGridComponent<T>::getVisibleRange()
+Vector2i ImageGridComponent<T>::getVisibleRange(int padding)
 {
+	if (mLayoutDirty)
+		computeLayout();
+
+	const Vector2f step = mTileSize + mMargin;
+	const bool vertical = isVertical();
+	const float spacing = vertical ? step.y() : step.x();
+	if (spacing <= 0 || mGridDimension.x() <= 0 || mGridDimension.y() <= 0)
+		return Vector2i(0, -1);
+
+	const float top = mCameraOffset - (vertical ? mPadding.y() : mPadding.x());
+	float extent = vertical ? mSize.y() : mSize.x();
+	if (vertical && mAutoLayout == Vector2f::Zero() && mLastRowPartial)
+		extent = spacing * (mGridDimension.y() - 2 * EXTRAITEMS);
+
 	if (hasGroups())
 	{
-		if (mLayoutDirty)
-			computeLayout();
-
 		if (mRowTop.empty())
 			return Vector2i(0, -1);
 
-		const Vector2f tileDistance = mTileSize + mMargin;
-
-		const float top = mCameraOffset - EXTRAITEMS * tileDistance.y() - mTileSize.y();
-		const float bottom = mCameraOffset + mSize.y() + EXTRAITEMS * tileDistance.y();
-
-		const int r0 = (int)(std::lower_bound(mRowTop.begin(), mRowTop.end(), top) - mRowTop.begin());
-		const int r1 = (int)(std::upper_bound(mRowTop.begin(), mRowTop.end(), bottom) - mRowTop.begin());
-
-		const int start = r0 < (int)mRowFirst.size() ? mRowFirst[r0] : (int)mEntries.size();
-		const int end = r1 < (int)mRowFirst.size() ? mRowFirst[r1] - 1 : (int)mEntries.size() - 1;
-
-		return Vector2i(start, end);
+		const int rows = static_cast<int>(mRowTop.size());
+		const int first = std::upper_bound(mRowTop.begin(), mRowTop.end(), top - mTileSize.y()) - mRowTop.begin();
+		const int end = std::lower_bound(mRowTop.begin(), mRowTop.end(), top + extent) - mRowTop.begin();
+		const int startRow = std::max(0, first - padding);
+		const int endRow = std::min(rows, end + padding);
+		return Vector2i(startRow < rows ? mRowFirst[startRow] : (int)mEntries.size(),
+			(endRow < rows ? mRowFirst[endRow] : (int)mEntries.size()) - 1);
 	}
 
-	int dimExt = isVertical() ? mGridDimension.y() : mGridDimension.x();
-	int dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
-
-	Vector2f tileDistance = mTileSize + mMargin;
-
-	int position = mCameraOffset / (isVertical() ? tileDistance.y() : tileDistance.x()) * dimOpposite;
-
-	int startIndex = position - EXTRAITEMS * dimOpposite;
-	int endIndex = startIndex + dimExt * dimOpposite;
-
-	return Vector2i(startIndex, endIndex);
+	const int across = vertical ? mGridDimension.x() : mGridDimension.y();
+	const float tile = vertical ? mTileSize.y() : mTileSize.x();
+	const int first = static_cast<int>(std::floor((top - tile) / spacing)) + 1 - padding;
+	const int end = static_cast<int>(std::ceil((top + extent) / spacing)) + padding;
+	return Vector2i(first * across, end * across - 1);
 }
 
 template<typename T>
-std::shared_ptr<GridTileComponent> ImageGridComponent<T>::createTile(int i, int dimOpposite, Vector2f tileDistance, Vector2f startPosition)
+GridViewportState ImageGridComponent<T>::saveViewportState()
 {
-	// Create tiles
-	auto tile = std::make_shared<GridTileComponent>(mWindow);
+	GridViewportState state;
+	if (hasGroups())
+		return state;
 
-	int X = i % (int)dimOpposite;
-	int Y = i / (int)dimOpposite;
+	state.dimensions = mGridDimension;
+	state.entryCount = static_cast<int>(mEntries.size());
+	state.cursorIndex = mCursor;
+	state.startPosition = mStartPosition;
+	state.centerSelection = static_cast<int>(mCenterSelection);
+	state.vertical = isVertical();
+	state.scrollLoop = mScrollLoop;
+	return state;
+}
 
-	if (i < 0)
+template<typename T>
+void ImageGridComponent<T>::restoreViewportState(
+	const GridViewportState& state)
+{
+	if (mShowing || hasGroups() || mEntries.empty() ||
+		state.entryCount != static_cast<int>(mEntries.size()) ||
+		state.cursorIndex != mCursor ||
+		state.dimensions != mGridDimension ||
+		state.centerSelection != static_cast<int>(mCenterSelection) ||
+		state.vertical != isVertical() ||
+		state.scrollLoop != mScrollLoop)
 	{
-		X = (i + mEntries.size() - 1) % (int)dimOpposite;
-		Y = ((i + mEntries.size() - 1) / (int)dimOpposite) - ((mEntries.size() - 1) / (int)dimOpposite);
+		return;
 	}
 
+	const int dimOpposite = isVertical()
+		? mGridDimension.x() : mGridDimension.y();
+	const int dimScrollable = (isVertical()
+		? mGridDimension.y() : mGridDimension.x()) - 2 * EXTRAITEMS;
+
+	const Vector2f tileDistance = mTileSize + mMargin;
+	const float spacing = isVertical()
+		? tileDistance.y() : tileDistance.x();
+
+	if (dimOpposite <= 0 || dimScrollable <= 0 || spacing <= 0)
+		return;
+
+	const int cursorRow = mCursor / dimOpposite;
+	const int firstRow = state.startPosition / dimOpposite;
+
+	if (state.startPosition % dimOpposite != 0 ||
+		cursorRow < firstRow ||
+		cursorRow - firstRow >= dimScrollable)
+	{
+		return;
+	}
+
+	this->cancelAnimation(2);
+
+	mStartPosition = state.startPosition;
+	mCameraOffset = spacing * firstRow;
+
+	mTileResidency.invalidate();
+}
+
+template<typename T>
+bool ImageGridComponent<T>::setHiddenCursor(const T& object)
+{
+	if (mShowing || mEntries.empty())
+		return false;
+
+	// Copy the target before sorting can move its entry.
+	const T target = object;
+	if (mLayoutDirty)
+		computeLayout();
+
+	const auto entry = this->findEntry(target);
+	if (entry == mEntries.end())
+		return false;
+
+	const int dimScrollable = isVertical()
+		? mGridDimension.y() - 2 * EXTRAITEMS
+		: mGridDimension.x() - 2 * EXTRAITEMS;
+
+	const Vector2f tileDistance = mTileSize + mMargin;
+	const float spacing = isVertical() ? tileDistance.y() : tileDistance.x();
+
+	if (dimScrollable <= 0 || spacing <= 0)
+		return false;
+
+	this->cancelAnimation(2);
+
+	// Stop scrolling without firing the selection callback.
+	this->mScrollVelocity = 0;
+	listInput(0);
+	this->mTitleOverlayOpacity = 0;
+
+	const int previousCursor = mCursor;
+	mCursor = static_cast<int>(entry - mEntries.begin());
+
+	if (hasGroups())
+	{
+		mCameraOffset = getGroupedCameraOffset();
+
+		if (hasBands())
+		{
+			this->cancelAnimation(3);
+			for (auto& group : mGroups)
+				group.scrollX = group.scrollCol * tileDistance.x();
+
+			scrollBandToCursor(false);
+		}
+	}
+	else
+	{
+		updateStartPosition(previousCursor);
+
+		const int dimOpposite = Math::max(1,
+			isVertical() ? mGridDimension.x() : mGridDimension.y());
+
+		mCameraOffset = spacing * (mStartPosition / static_cast<float>(dimOpposite));
+	}
+
+	mLastCursor = mCursor;
+	mLastCursorState = CURSOR_STOPPED;
+	mPressedCursor = -1;
+	mIsDragging = false;
+	mTimeHoldingButton = -1;
+
+	mTileResidency.invalidate();
+
+	return true;
+}
+
+template<typename T>
+void ImageGridComponent<T>::positionTile(
+	GridTileComponent& tile, int index, int dimOpposite,
+	Vector2f tileDistance, Vector2f startPosition)
+{
+	if (hasGroups() && index >= 0 && index < (int)mCells.size())
+	{
+		tile.setPosition(
+			mCells[index].x() * tileDistance.x() + startPosition.x(),
+			mRowTop[mCells[index].y()] + startPosition.y());
+		return;
+	}
+
+	int x = index % dimOpposite;
+	if (x < 0)
+		x += dimOpposite;
+	int y = (index - x) / dimOpposite;
+
 	if (!isVertical())
-		std::swap(X, Y);
+		std::swap(x, y);
+
+	tile.setPosition(x * tileDistance.x() + startPosition.x(), y * tileDistance.y() + startPosition.y());
+}
+
+template<typename T>
+std::shared_ptr<GridTileComponent> ImageGridComponent<T>::createTile(
+	int i, int dimOpposite, Vector2f tileDistance, Vector2f startPosition)
+{
+	auto tile = std::make_shared<GridTileComponent>(mWindow);
 
 	tile->setOrigin(0.5f, 0.5f);
-	if (hasGroups() && i >= 0 && i < (int)mCells.size())
-		tile->setPosition(mCells[i].x() * tileDistance.x() + startPosition.x(), mRowTop[mCells[i].y()] + startPosition.y());
-	else
-		tile->setPosition(X * tileDistance.x() + startPosition.x(), Y * tileDistance.y() + startPosition.y());
+	positionTile(*tile, i, dimOpposite, tileDistance, startPosition);
 	tile->setSize(mTileSize);
 
 	if (mTheme)
@@ -1208,162 +1402,370 @@ std::shared_ptr<GridTileComponent> ImageGridComponent<T>::createTile(int i, int 
 }
 
 template<typename T>
-void ImageGridComponent<T>::preloadTiles()
+bool ImageGridComponent<T>::prepareHiddenArtwork()
 {
+	if (mShowing)
+		return false;
+
+	if (mEntries.empty())
+		return true;
+
 	if (mLayoutDirty)
 		computeLayout();
 
-	int dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
-
-	Vector2f startPosition = mTileSize / 2;
-	startPosition += Vector2f(mPadding.x(), mPadding.y());
-
-	Vector2f tileDistance = mTileSize + mMargin;
-
-	for (int i = 0; i < mEntries.size(); i++)
+	if (this->isAnimationPlaying(2) ||
+		(hasBands() && this->isAnimationPlaying(3)))
 	{
-		typename IList<ImageGridData, T>::Entry& entry = mEntries[i];
-		if (entry.data.tile != nullptr)
-			continue;
+		if (mCursor < 0 || mCursor >= static_cast<int>(mEntries.size()))
+			return false;
 
-		auto tile = createTile(i, dimOpposite, tileDistance, startPosition);
-		tile->setVisible(false);
-
-		loadTile(tile, entry);
-		
-		entry.data.tile = tile;
+		if (!setHiddenCursor(mEntries[mCursor].object))
+			return false;
 	}
+
+	const auto range = getVisibleRange();
+	if (range.y() < range.x())
+		return false;
+
+	ensureVisibleTileExist(true);
+	return true;
 }
 
 template<typename T>
-void ImageGridComponent<T>::ensureVisibleTileExist()
+bool ImageGridComponent<T>::visitArtworkChildren(
+	const std::function<bool(GuiComponent*)>& visitor)
 {
-	if (mEntries.size() == 0 || mGridDimension.y() == 0 || mGridDimension.x() == 0)
-		return;
+	if (!GuiComponent::visitArtworkChildren(visitor))
+		return false;
 
-	int dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
+	if (!visitor(&mScrollbar))
+		return false;
 
-	Vector2f tileDistance = mTileSize + mMargin;
+	for (const auto& entry : mEntries)
+	{
+		if (entry.data.tile && !visitor(entry.data.tile.get()))
+			return false;
+	}
 
+	for (const auto& item : mScrollLoopTiles)
+	{
+		if (!visitor(item.second.get()))
+			return false;
+	}
+
+	return true;
+}
+
+template<typename T>
+void ImageGridComponent<T>::releaseArtwork()
+{
+        if (mShowing)
+                return;
+
+        GuiComponent::releaseArtwork();
+
+        for (const auto& tile : mVisibleTiles)
+                tile->setVisible(false);
+        mVisibleTiles.clear();
+        mResidentTiles.clear();
+        mPendingWarmTiles.clear();
+        mPendingTileReleases.clear();
+        mTileResidency.invalidate();
+}
+
+template<typename T>
+void ImageGridComponent<T>::releaseHiddenArtwork()
+{
+        releaseArtwork();
+}
+
+template<typename T>
+bool ImageGridComponent<T>::releaseDistantTileArtwork()
+{
+        if (mPendingTileReleases.empty())
+                return false;
+
+        if (this->isAnimationPlaying(2) || this->isAnimationPlaying(3) || this->getScrollingVelocity() != 0 || !TextureResource::isLoadingIdle())
+        {
+                return true;
+        }
+
+        auto tile = mPendingTileReleases.back();
+        tile->releaseArtwork();
+        mResidentTiles.erase(tile);
+        mPendingTileReleases.pop_back();
+
+        return !mPendingTileReleases.empty();
+}
+
+template<typename T>
+typename ImageGridComponent<T>::ArtworkWindow ImageGridComponent<T>::buildArtworkWindow(
+	const Vector2i& visible, int across, bool prepareHidden)
+{
+	ArtworkWindow window;
+	const int count = static_cast<int>(mEntries.size());
+	// Count the empty spots in the last row when the grid loops.
+	const int period = ((count + across - 1) / across) * across;
+	auto visit = [&](const Vector2i& slots, int padding, auto add)
+	{
+		for (int position = slots.x(); position <= slots.y(); ++position)
+		{
+			int index = position;
+			if (mScrollLoop)
+				index = (index % period + period) % period;
+			if (index >= 0 && index < count && isInBandWindow(index, padding))
+				add(position, index);
+		}
+	};
+
+	std::unordered_set<int> positions;
+	auto schedule = [&](int position, int index)
+	{
+		if (positions.insert(position).second)
+			window.prepare.push_back({position, index});
+	};
+
+	if (mCursor >= 0 && mCursor < count)
+	{
+		schedule(mCursor, mCursor);
+		window.retain.push_back(mCursor);
+	}
+	visit(visible, 0, schedule);
+	window.visibleSlots = window.prepare.size();
+	if (!prepareHidden)
+		visit(getVisibleRange(GRID_LOAD_PADDING), GRID_LOAD_PADDING, schedule);
+
+	visit(getVisibleRange(GRID_RETAIN_PADDING), GRID_RETAIN_PADDING,
+		[&](int, int index) { window.retain.push_back(index); });
+	return window;
+}
+
+template<typename T>
+void ImageGridComponent<T>::ensureVisibleTileExist(bool prepareHidden)
+{
 	if (mLayoutDirty)
 		computeLayout();
 
-	auto range = getVisibleRange();
-	int startIndex = range.x(); // position - EXTRAITEMS * dimOpposite;
-	int endIndex = range.y(); // startIndex + dimExt * dimOpposite;
-
-	if (startIndex < 0)
-		startIndex = 0;
-
-	if (endIndex > mEntries.size() - 1)
-		endIndex = mEntries.size() - 1;
-
-	if (!hasGroups()) // with groups, mTotalHeight is computed by computeLayout()
+	if (mEntriesDirty)
 	{
-		int totalCols = Math::max(0, mEntries.size() - 1) / dimOpposite;
-		mTotalHeight = Math::max(0.0f, (float) (isVertical() ? tileDistance.y() : tileDistance.x()) * (totalCols - 1));
+		mTileResidency.invalidate();
+		mEntriesDirty = false;
 	}
+
+	if (mEntries.empty() ||
+		mGridDimension.x() == 0 || mGridDimension.y() == 0)
+	{
+		mPendingWarmTiles.clear();
+		mPendingTileReleases.clear();
+		if (!mArtworkPreloadOrder.empty() || !mArtworkRetainSet.empty())
+		{
+			mArtworkPreloadOrder.clear();
+			mArtworkRetainSet.clear();
+			++mArtworkWindowRevision;
+		}
+		mTileResidency.invalidate();
+		return;
+	}
+
+	const int count = static_cast<int>(mEntries.size());
+	const int dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
+
+	const Vector2f tileDistance = mTileSize + mMargin;
+	const auto visible = getVisibleRange();
+	const bool cursorVisible = mCursor >= visible.x() && mCursor <= visible.y() && isInBandWindow(mCursor, 0);
+	// Moving between visible tiles keeps the same load window.
+	const int pinnedCursor = cursorVisible && !prepareHidden ? -1 : mCursor;
+
+	const TileResidencyKey key = std::make_tuple(visible.x(), visible.y(), count, pinnedCursor, mShowing, mScrollLoop, prepareHidden);
+
+	const auto work = mTileResidency.workFor(key);
+	if (mArtworkCursor != mCursor && work != TileTracker::Work::Prepare &&
+		mShowing && mCursor >= 0 && mCursor < count && mEntries[mCursor].data.tile)
+		mEntries[mCursor].data.tile->preloadArtwork(true);
+	mArtworkCursor = mCursor;
+
+	if (work == TileTracker::Work::None)
+		return;
 
 	Vector2f startPosition = mTileSize / 2;
 	startPosition += Vector2f(mPadding.x(), mPadding.y());
 
-	auto oldScrollLoopTiles = mScrollLoopTiles;	
-	mScrollLoopTiles.clear();
-
-	int from = mScrollLoop ? Math::min(range.x(), 0) : 0;
-	int to = mScrollLoop ? Math::max(range.y(), mEntries.size()) : mEntries.size();
-
-	for (int idx = from; idx < to; idx++)
+	auto prepareTile = [&](int index, bool visibleSlot)
 	{
-		int i = idx;
-
-		if (mScrollLoop)
+		auto& entry = mEntries[index];
+		if (!entry.data.tile)
 		{
-			int min = dimOpposite == 1 ? 0 : (mEntries.size() % dimOpposite) - dimOpposite;
-			int max = mEntries.size() - min;
+			auto tile = createTile(
+				index, dimOpposite, tileDistance, startPosition);
+			loadTile(tile, entry);
 
-			if (i < min)
-			{
-				while (i < min)
-					i += max;
-			}
-			else if (i >= max)
-			{
-				while (i >= max)
-					i -= max;
-			}
+			entry.data.tile = tile;
 
-			if (i < 0 || i >= mEntries.size())
+			if (mCursor == index)
+			{
+				auto selected = getSelectedTile();
+				if (selected)
+					selected->setSelected(false, false, nullptr, true);
+
+				mLastCursor = mCursor;
+				mSelectedTile = tile;
+				tile->setSelected(true, true, nullptr, true);
+			}
+		}
+		else if (!entry.data.tile->isVisible())
+		{
+			loadTile(entry.data.tile, entry);
+			entry.data.tile->setVisible(true);
+		}
+
+		auto& tile = entry.data.tile;
+
+		if (prepareHidden && index == mCursor && !tile->isSelected())
+		{
+			mSelectedTile = tile;
+			tile->setSelected(true, false, nullptr, true, false);
+		}
+
+		if (mShowing && visibleSlot && !tile->isShowing())
+			tile->onShow();
+		else if (!visibleSlot && tile->isShowing())
+			tile->onHide();
+
+		tile->preloadArtwork(mShowing && visibleSlot);
+		mResidentTiles.insert(tile);
+	};
+
+	if (work == TileTracker::Work::Cleanup)
+	{
+		const bool releasesPending = releaseDistantTileArtwork();
+		if (!mPendingWarmTiles.empty() && TextureResource::isLoadingIdle())
+		{
+			prepareTile(mPendingWarmTiles.back(), false);
+			mPendingWarmTiles.pop_back();
+		}
+		mTileResidency.complete(key, releasesPending || !mPendingWarmTiles.empty());
+		return;
+	}
+
+	mPendingTileReleases.clear();
+
+	if (prepareHidden)
+	{
+		auto selected = getSelectedTile();
+		if (selected && (mCursor < 0 || mCursor >= count || selected != mEntries[mCursor].data.tile))
+			selected->setSelected(false, false, nullptr, true, false);
+	}
+
+	if (!hasGroups())
+	{
+		const int totalCols = (count - 1) / dimOpposite;
+		mTotalHeight = Math::max(0.0f, (isVertical() ? tileDistance.y() : tileDistance.x()) * (totalCols - 1));
+	}
+
+	const auto window = buildArtworkWindow(visible, dimOpposite, prepareHidden);
+
+	std::vector<int> preloadOrder;
+	std::unordered_set<int> scheduled;
+	for (const auto& slot : window.prepare)
+	{
+		const int source = getSourceIndex(slot.index);
+		if (scheduled.insert(source).second)
+			preloadOrder.push_back(source);
+	}
+
+	std::unordered_set<int> retained;
+	std::unordered_set<TilePtr> retainedTiles;
+	for (int index : window.retain)
+	{
+		retained.insert(getSourceIndex(index));
+		retainedTiles.insert(mEntries[index].data.tile);
+	}
+
+	if (preloadOrder != mArtworkPreloadOrder || retained != mArtworkRetainSet)
+	{
+		mArtworkPreloadOrder.swap(preloadOrder);
+		mArtworkRetainSet.swap(retained);
+		++mArtworkWindowRevision;
+	}
+
+	decltype(mScrollLoopTiles) oldScrollLoopTiles;
+	oldScrollLoopTiles.swap(mScrollLoopTiles);
+
+	std::unordered_set<TilePtr> activeTiles;
+	mVisibleTiles.clear();
+
+	bool canPrepareWarmTile = TextureResource::isLoadingIdle();
+	mPendingWarmTiles.clear();
+	std::unordered_set<int> queuedWarmTiles;
+	std::map<int, TilePtr> drawable;
+	for (size_t slot = 0; slot < window.prepare.size(); ++slot)
+	{
+		const int position = window.prepare[slot].position;
+		const int index = window.prepare[slot].index;
+		auto& entry = mEntries[index];
+		const bool visibleSlot = slot < window.visibleSlots;
+		if (!visibleSlot && !mResidentTiles.count(entry.data.tile))
+		{
+			if (!canPrepareWarmTile)
+			{
+				if (queuedWarmTiles.insert(index).second)
+					mPendingWarmTiles.push_back(index);
 				continue;
+			}
+			canPrepareWarmTile = false;
 		}
 
-		typename IList<ImageGridData, T>::Entry& entry = mEntries[i];
-
-		if ((mScrollLoop && idx >= range.x() && idx <= range.y()) || (!mScrollLoop && i >= startIndex && i <= endIndex && isInBandWindow(i)))
+		if (!entry.data.tile || !activeTiles.count(entry.data.tile))
 		{
-			if (entry.data.tile == nullptr)
-			{
-				// Create tiles
-				auto tile = createTile(i, dimOpposite, tileDistance, startPosition);
-				loadTile(tile, entry);
-
-				entry.data.tile = tile;
-
-				if (tile->isVisible())
-					mVisibleTiles.push_back(tile);
-
-				if (mCursor == i)
-				{
-					auto curTile = getSelectedTile();
-					while (curTile != nullptr)
-					{
-						curTile->setSelected(false, false, nullptr, true);
-						curTile = getSelectedTile();
-					}
-
-					mLastCursor = mCursor;
-					tile->setSelected(true, true, nullptr, true);
-				}
-
-				if (mShowing)
-					tile->onShow();
-			}
-			else if (!entry.data.tile->isVisible())
-			{
-				loadTile(entry.data.tile, entry);
-				entry.data.tile->setVisible(true);
-
-				mVisibleTiles.push_back(entry.data.tile);
-
-				if (mShowing)
-					entry.data.tile->onShow();
-			}
-
-			if (mScrollLoop && (i < startIndex || i > endIndex))
-			{
-				auto tile = createTile(idx, dimOpposite, tileDistance, startPosition);
-				loadTile(tile, entry);
-				mScrollLoopTiles[idx] = tile;
-			}
+			prepareTile(index, visibleSlot);
+			activeTiles.insert(entry.data.tile);
+			if (visibleSlot && entry.data.tile->isVisible())
+				drawable.emplace(index, entry.data.tile);
 		}
-		else if (entry.data.tile != nullptr)
+
+		if (visibleSlot && mScrollLoop && position != index)
 		{
-			if (entry.data.tile->isVisible())
-				entry.data.tile->setVisible(false);
+			auto existing = oldScrollLoopTiles.find(position);
+			std::shared_ptr<GridTileComponent> tile;
 
-			auto it = std::find(mVisibleTiles.cbegin(), mVisibleTiles.cend(), entry.data.tile);
-			if (it != mVisibleTiles.cend())
-				mVisibleTiles.erase(it);
-
-			if (!mShowing)
-			{				
-				entry.data.tile->resetImages();
-				entry.data.tile = nullptr;
+			if (existing != oldScrollLoopTiles.end())
+			{
+				tile = existing->second;
+				positionTile(*tile, position, dimOpposite, tileDistance, startPosition);
 			}
-			else if (entry.data.tile->isShowing())
-				entry.data.tile->onHide();
+			else
+			{
+				tile = createTile(position, dimOpposite, tileDistance, startPosition);
+			}
+
+			loadTile(tile, entry);
+			tile->preloadArtwork(mShowing && index == mCursor);
+			mScrollLoopTiles.emplace(position, tile);
 		}
 	}
+
+	for (const auto& item : drawable)
+		mVisibleTiles.push_back(item.second);
+
+	// Give the selected tile first priority again after showing the new tiles.
+	if (mShowing && mCursor >= 0 && mCursor < count && mEntries[mCursor].data.tile)
+		mEntries[mCursor].data.tile->preloadArtwork(true);
+
+	for (const auto& tile : mResidentTiles)
+	{
+		if (activeTiles.count(tile))
+			continue;
+
+		tile->setVisible(false);
+		if (tile->isShowing())
+			tile->onHide();
+		if (!retainedTiles.count(tile))
+			mPendingTileReleases.push_back(tile);
+	}
+
+	std::reverse(mPendingWarmTiles.begin(), mPendingWarmTiles.end());
+	const bool releasesPending = releaseDistantTileArtwork();
+	mTileResidency.complete(key, releasesPending || !mPendingWarmTiles.empty());
 }
 
 template<typename T>
@@ -1448,6 +1850,8 @@ template<typename T>
 void ImageGridComponent<T>::clear()
 {	
 	IList<ImageGridData, T>::clear();
+	mResidentTiles.clear();
+	mSelectedTile.reset();
 	mNextSourceIndex = 0;
 	mEntriesReordered = false;
 	resetGrid();
@@ -1472,12 +1876,17 @@ void ImageGridComponent<T>::setImage(const std::string& imagePath, const T& obj,
 	if (entry != list->end() && (force || (*entry).data.texturePath != imagePath))
 	{
 		(*entry).data.texturePath = imagePath;
+		mResidentTiles.erase((*entry).data.tile);
+		mTileResidency.invalidate();
 
 		// The tile is made again (with its selected state) at the next update. The old one leaves the
 		// visible tiles: left there, it was drawn over the new one (the selected tile is drawn last)
 		// and never freed.
 		if ((*entry).data.tile != nullptr)
 		{
+			if ((*entry).data.tile->isShowing())
+				(*entry).data.tile->onHide();
+
 			auto it = std::find(mVisibleTiles.cbegin(), mVisibleTiles.cend(), (*entry).data.tile);
 			if (it != mVisibleTiles.cend())
 				mVisibleTiles.erase(it);
@@ -1593,11 +2002,8 @@ void ImageGridComponent<T>::update(int deltaTime)
 
 	listUpdate(deltaTime);
 
-	if (mEntriesDirty)
-	{
+	if (mShowing)
 		ensureVisibleTileExist();
-		mEntriesDirty = false;
-	}
 
 	for (auto tile : mVisibleTiles)
 		tile->update(deltaTime);
@@ -1633,9 +2039,8 @@ void ImageGridComponent<T>::onShow()
 {
 	GuiComponent::onShow();
 
-	for (auto entry : mEntries)
-		if (entry.data.tile != nullptr)
-			entry.data.tile->onShow();
+	mTileResidency.invalidate();
+	ensureVisibleTileExist();
 }
 
 template<typename T>
@@ -1643,12 +2048,13 @@ void ImageGridComponent<T>::onHide()
 {
 	GuiComponent::onHide();
 
-	for (auto entry : mEntries)
-		if (entry.data.tile != nullptr)
+	for (const auto& entry : mEntries)
+	{
+		if (entry.data.tile)
 			entry.data.tile->onHide();
+	}
 
-	ensureVisibleTileExist();
-	mEntriesDirty = false;
+	mTileResidency.invalidate();
 }
 
 template<typename T>
@@ -1681,16 +2087,8 @@ void ImageGridComponent<T>::setGridSizeOverride(Vector2f size)
 template<typename T>
 std::shared_ptr<GridTileComponent> ImageGridComponent<T>::getSelectedTile()
 {
-	for (auto tile : mVisibleTiles)
-		if (tile->isSelected())
-			return tile;
-
-	for (auto entry : mEntries)
-		if (entry.data.tile != nullptr)
-			if (entry.data.tile->isSelected())
-				return entry.data.tile;
-
-	return nullptr;
+	auto tile = mSelectedTile.lock();
+	return tile && tile->isSelected() ? tile : nullptr;
 }
 
 template<typename T>
@@ -2107,6 +2505,57 @@ void ImageGridComponent<T>::onSizeChanged()
 }
 
 template<typename T>
+void ImageGridComponent<T>::updateStartPosition(int previousCursor)
+{
+        const float dimScrollable = isVertical() ? mGridDimension.y() - 2 * EXTRAITEMS : mGridDimension.x() - 2 * EXTRAITEMS;
+        const float dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
+
+        const int centralCol = static_cast<int>(dimScrollable - 0.5f) / 2;
+        const int maxCentralCol = static_cast<int>(dimScrollable) / 2;
+        const int oldCol = previousCursor / dimOpposite;
+        const int col = mCursor / dimOpposite;
+        const int firstVisibleCol = mStartPosition / dimOpposite;
+        const int lastCol = (mEntries.size() - 1) / dimOpposite;
+        const int lastScroll = std::max(0, static_cast<int>(lastCol + 1 - dimScrollable));
+
+        if (mCenterSelection == CenterSelection::NEVER)
+        {
+                if (col == 0)
+                        mStartPosition = 0;
+
+                if (col < firstVisibleCol)
+                        mStartPosition = col * dimOpposite;
+                else if (col >= firstVisibleCol + dimScrollable)
+                        mStartPosition = (col - dimScrollable + 1) * dimOpposite;
+        }
+        else
+        {
+                if ((col < centralCol || (col == 0 && col == centralCol)) && mCenterSelection == CenterSelection::PARTIAL)
+                {
+                        mStartPosition = 0;
+                }
+                else if ((col - centralCol) > lastScroll && mCenterSelection == CenterSelection::PARTIAL && !mScrollLoop)
+                {
+                        mStartPosition = lastScroll * dimOpposite;
+                }
+                else if ((maxCentralCol != centralCol && col == firstVisibleCol + maxCentralCol) || col == firstVisibleCol + centralCol)
+                {
+                        if (col == firstVisibleCol + maxCentralCol)
+                                mStartPosition = (col - maxCentralCol) * dimOpposite;
+                        else
+                                mStartPosition = (col - centralCol) * dimOpposite;
+                }
+                else
+                {
+                        if (oldCol == firstVisibleCol + maxCentralCol)
+                                mStartPosition = (col - maxCentralCol) * dimOpposite;
+                        else
+                                mStartPosition = (col - centralCol) * dimOpposite;
+                }
+        }
+}
+
+template<typename T>
 void ImageGridComponent<T>::onCursorChanged(const CursorState& state)
 {
 	if (mEntries.size() == 0)
@@ -2147,24 +2596,7 @@ void ImageGridComponent<T>::onCursorChanged(const CursorState& state)
 		}
 	}
 
-	int oldStart = mStartPosition;
-
-	float dimScrollable = isVertical() ? mGridDimension.y() - 2 * EXTRAITEMS : mGridDimension.x() - 2 * EXTRAITEMS;
-	float dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
-	
-	int centralCol = (int)(dimScrollable - 0.5) / 2;
-	int maxCentralCol = (int)(dimScrollable) / 2;
-
-	int oldCol = (mLastCursor / dimOpposite);
-	int col = (mCursor / dimOpposite);
-
-	int lastCol = ((mEntries.size() - 1) / dimOpposite);
-
-	int lastScroll = std::max(0, (int)(lastCol + 1 - dimScrollable));
-
-	float startPos = 0;
-	float endPos = 1;
-
+	const float dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
 	Vector3f oldPos = Vector3f::Zero();
 
 	if (mLastCursor >= 0 && mLastCursor < mEntries.size() && mEntries[mLastCursor].data.tile != nullptr)
@@ -2178,12 +2610,10 @@ void ImageGridComponent<T>::onCursorChanged(const CursorState& state)
 		if (!mEntries[mCursor].data.tile->isSelected())
 		{
 			auto selectedTile = getSelectedTile();
-			while (selectedTile != nullptr)
-			{
+			if (selectedTile)
 				selectedTile->setSelected(false, true, nullptr, true);
-				selectedTile = getSelectedTile();
-			}
 
+			mSelectedTile = mEntries[mCursor].data.tile;
 			if (!mAnimateSelection)
 			{
 				oldPos = Vector3f(0, 0);
@@ -2204,40 +2634,8 @@ void ImageGridComponent<T>::onCursorChanged(const CursorState& state)
 			mEntries[mCursor].data.tile->startVideo();
 	}
 
-	int firstVisibleCol = mStartPosition / dimOpposite;
-
-	auto oldStartPosition = mStartPosition;
-
-	if (mCenterSelection == CenterSelection::NEVER)
-	{
-		if (col == 0)
-			mStartPosition = 0;
-		if (col < firstVisibleCol)
-			mStartPosition = col * dimOpposite;
-		else if (col >= firstVisibleCol + dimScrollable)
-			mStartPosition = (col - dimScrollable + 1) * dimOpposite;
-	}
-	else
-	{
-		if ((col < centralCol || (col == 0 && col == centralCol)) && mCenterSelection == CenterSelection::PARTIAL)
-			mStartPosition = 0;
-		else if ((col - centralCol) > lastScroll && mCenterSelection == CenterSelection::PARTIAL && !mScrollLoop)
-			mStartPosition = lastScroll * dimOpposite;
-		else if (maxCentralCol != centralCol && col == firstVisibleCol + maxCentralCol || col == firstVisibleCol + centralCol)
-		{
-			if (col == firstVisibleCol + maxCentralCol)
-				mStartPosition = (col - maxCentralCol) * dimOpposite;
-			else
-				mStartPosition = (col - centralCol) * dimOpposite;
-		}
-		else
-		{
-			if (oldCol == firstVisibleCol + maxCentralCol)
-				mStartPosition = (col - maxCentralCol) * dimOpposite;
-			else
-				mStartPosition = (col - centralCol) * dimOpposite;
-		}
-	}
+	const int oldStartPosition = mStartPosition;
+	updateStartPosition(mLastCursor);
 
 	float newCameraOffset = mCameraOffset;
 
@@ -2257,7 +2655,6 @@ void ImageGridComponent<T>::onCursorChanged(const CursorState& state)
 	if (lastCursor != -9999 && (lastCursor < 0 || !ALLOWANIMATIONS))
 	{
 		mCameraOffset = newCameraOffset;
-		mEntriesDirty = true;
 
 		if (mCursorChangedCallback)
 			mCursorChangedCallback(state);
@@ -2437,6 +2834,8 @@ void ImageGridComponent<T>::loadTile(std::shared_ptr<GridTileComponent> tile, ty
 template<typename T>
 void ImageGridComponent<T>::resetGrid()
 {
+	mPendingTileReleases.clear();
+	mTileResidency.invalidate();
 	mVisibleTiles.clear();
 	mLayoutDirty = true;
 	mGroupCamera = 0;
@@ -2643,13 +3042,11 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 					if (mCursor >= 0 && mCursor < mEntries.size() && mEntries[mCursor].data.tile != nullptr)
 					{
 						auto selectedTile = getSelectedTile();
-						while (selectedTile != nullptr)
-						{
+						if (selectedTile)
 							selectedTile->setSelected(false, true, nullptr, true);
-							selectedTile = getSelectedTile();
-						}
 
 						Vector3f oldPos = Vector3f::Zero();
+						mSelectedTile = mEntries[mCursor].data.tile;
 						mEntries[mCursor].data.tile->setSelected(true, true, mAnimateSelection ? nullptr : &oldPos, true);
 					}
 
@@ -2802,13 +3199,11 @@ void ImageGridComponent<T>::onMouseMove(int x, int y)
 				if (mCursor >= 0 && mCursor < mEntries.size() && mEntries[mCursor].data.tile != nullptr)
 				{
 					auto selectedTile = getSelectedTile();
-					while (selectedTile != nullptr)
-					{
+					if (selectedTile)
 						selectedTile->setSelected(false, true, nullptr, true);
-						selectedTile = getSelectedTile();
-					}
 
 					Vector3f oldPos = Vector3f::Zero();
+					mSelectedTile = mEntries[mCursor].data.tile;
 					mEntries[mCursor].data.tile->setSelected(true, true, mAnimateSelection ? nullptr : &oldPos, true, false);
 				}
 
