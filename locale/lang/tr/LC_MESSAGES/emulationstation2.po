@@ -644,7 +644,8 @@ msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr "KENDİ İMZALI SERTİFİKAYA İZİN VER"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr "Yalnızca kendi oluşturduğunuz bir sertifikayı kullanan HTTPS sunucuları için."
+msgstr ""
+"Yalnızca kendi oluşturduğunuz bir sertifikayı kullanan HTTPS sunucuları için."
 
 msgid "ACCOUNT"
 msgstr "HESAP"
@@ -733,7 +734,8 @@ msgstr "OTOMATİK"
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
-"Otomatik: kapak, aksi takdirde büyük kapak, bir ekran görüntüsü, başlık ekranı..."
+"Otomatik: kapak, aksi takdirde büyük kapak, bir ekran görüntüsü, başlık "
+"ekranı..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
 msgstr "FAVORİLER, OYUN SÜRESİ VE KAYITLAR"
@@ -761,8 +763,8 @@ msgstr "KAYITLARI SENKRONİZE ET"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
-"Kayıtlar ve kayıt durumları, RomM aracılığıyla farklı cihazlar "
-"arasında sizinle birlikte taşınır."
+"Kayıtlar ve kayıt durumları, RomM aracılığıyla farklı cihazlar arasında "
+"sizinle birlikte taşınır."
 
 msgid "STORAGE"
 msgstr "DEPOLAMA"
@@ -853,8 +855,7 @@ msgstr "MEDYAYI YENİDEN İNDİR"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
 msgstr ""
-"BİR SENKRONİZASYON İŞLEMİ DEVAM EDİYOR. "
-"İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
+"BİR SENKRONİZASYON İŞLEMİ DEVAM EDİYOR. İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
 msgstr "EN AZ BİR MEDYA TÜRÜ SEÇİN."
@@ -913,8 +914,8 @@ msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
-"Bu cihazın %s ile olan eşleşmesi kaldırılacak ve kütüphanesi oyun"
-" listelerinden silinecektir. İndirilen oyunlar ve kayıt dosyaları korunur."
+"Bu cihazın %s ile olan eşleşmesi kaldırılacak ve kütüphanesi oyun "
+"listelerinden silinecektir. İndirilen oyunlar ve kayıt dosyaları korunur."
 
 msgid "CHANGE AND PAIR"
 msgstr "DEĞİŞTİR VE EŞLEŞTİR"
@@ -1053,6 +1054,61 @@ msgstr "AĞ GEREKLİ"
 
 msgid "INVALID PARAMETERS"
 msgstr "GEÇERSİZ PARAMETRELER"
+
+msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
+msgstr ""
+
+msgid "THIS DISK CONTAINS ANDROID"
+msgstr ""
+
+msgid ""
+"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
+"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
+"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
+"AND WILL START AS A NEWLY RESET DEVICE."
+msgstr ""
+
+msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgstr ""
+
+msgid "CONTINUE?"
+msgstr ""
+
+msgid "INSTALL TO INTERNAL STORAGE"
+msgstr ""
+
+msgid "ANDROID"
+msgstr ""
+
+msgid "ANDROID STORAGE SIZE"
+msgstr ""
+
+msgid "Android user data is erased, Batocera uses the rest."
+msgstr ""
+
+msgid "DATA"
+msgstr ""
+
+msgid "COPY FROM THE SD CARD"
+msgstr ""
+
+msgid "EVERYTHING"
+msgstr ""
+
+msgid "SETTINGS AND BIOS ONLY"
+msgstr ""
+
+msgid "NOTHING"
+msgstr ""
+
+msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "START THE INSTALL?"
+msgstr ""
 
 msgid "VIEW OPTIONS"
 msgstr "SEÇENEKLERİ GÖSTER"
@@ -1292,16 +1348,16 @@ msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
-"Bu oyun içi kayıt, bu cihazda zor mod dışında oluşturulmuş. Yine de "
-"zor modda oynamak ister misiniz?"
+"Bu oyun içi kayıt, bu cihazda zor mod dışında oluşturulmuş. Yine de zor "
+"modda oynamak ister misiniz?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
-"Bu oyun içi kayıt, %s tarihinde, zor mod dışında oluşturulmuş. Yine de "
-"zor modda oynamak ister misiniz?"
+"Bu oyun içi kayıt, %s tarihinde, zor mod dışında oluşturulmuş. Yine de zor "
+"modda oynamak ister misiniz?"
 
 msgid "PLAY"
 msgstr "OYNA"
@@ -1314,8 +1370,8 @@ msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
-"Bu oturum, %s konumundaki otomatik kaydın yerini aldı; ancak bu kaydı "
-"temel almadı. Hangi otomatik kaydı tutmak istiyorsunuz?"
+"Bu oturum, %s konumundaki otomatik kaydın yerini aldı; ancak bu kaydı temel "
+"almadı. Hangi otomatik kaydı tutmak istiyorsunuz?"
 
 msgid "THIS SESSION'S"
 msgstr "BU OTURUMUN"
@@ -2200,6 +2256,30 @@ msgstr "SEÇİLİ ÇERÇEVELERİ KUR/KALDIR"
 msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "ÇERÇEVELER BAŞARIYLA KALDIRILDI"
 
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
 msgid "dim"
 msgstr "KARART"
 
@@ -2976,8 +3056,8 @@ msgstr "UZUN ÖMÜR"
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
-"Uzun ömür modu, pil yıpranmasını yavaşlatmak için "
-"şarjı yaklaşık %80 seviyesinde tutar."
+"Uzun ömür modu, pil yıpranmasını yavaşlatmak için şarjı yaklaşık %80 "
+"seviyesinde tutar."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Emulationstation için ekran çözünürlüğünü ayarlar."
