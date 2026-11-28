@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: batocera-es v44(2026/11/25)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-11-25 11:23+0900\n"
+"PO-Revision-Date: 2026-11-28 10:07+0900\n"
 "Last-Translator: mikakunin\n"
 "Language-Team: mikakunin\n"
 "Language: ja\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 msgid "Searching"
 msgstr "検索中"
@@ -624,309 +624,320 @@ msgid "REBOOT TO APPLY"
 msgstr "再起動すると適用されます"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "ペアリングされていません"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "ペアリング済み"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "機器の機能："
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SERVER"
 msgstr "サーバー"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "自己署名証明書を許可"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
+msgstr "自分で作成した証明書を使用するHTTPSサーバーのみに適用されます"
 
 msgid "ACCOUNT"
-msgstr ""
+msgstr "アカウント"
 
 msgid "STATUS"
-msgstr ""
+msgstr "ステータス"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "このデバイスとペアリング"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "ペアリングコードを入力してください"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "ライブラリー"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "一時停止中"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "同期中..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "同期ステータス"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "今すぐ同期"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "ROMMと同期を開始します"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "ROMMと同期は既に実行中です"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "ライブラリの変更を適用"
 
 msgid "SYSTEMS"
 msgstr "システム"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "不足しているBIOSをコピー"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "BIOSファイルを確認しています..."
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "ROMM でコピーしたBIOS"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "ROMMでコピーしたBIOSファイル"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "ROMMに不足しているBIOSファイルが見つかりません"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "コピー失敗"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "ライブラリー管理"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "メディア、お気に入り、プレイ時間、キャッシュ"
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "サーバーとアカウント"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "メディア"
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "ライブラリから同期"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "ROMと一緒にコピー"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "ライブラリから同期されたメディア以外"
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "表示している画像"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "自動"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
+"自動：カバー画像、無い場合は大型カバー画像、スクリーンショット、タイトル画"
+"面..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "お気に入り、プレイ時間、保存済み"
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "お気に入りを同期"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "ROMM のお気に入りゲームは、Batoceraのお気に入りゲームでもあります"
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "ゲームのプレイ時間をROMM に送信します"
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "このデバイスを再度ペアリングして、使用を許可してください"
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "ROMM によって拒否されました。このデバイスを再度ペアリングしてください"
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "プレイ時間を同期"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "セーブを同期"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
+"ROMM を使えば、セーブデータとセーブステートはデバイス間で引き継がれます"
 
 msgid "STORAGE"
 msgstr "ストレージ"
 
 msgid "USED"
-msgstr ""
+msgstr "使用済み"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "メディアキャッシュサイズ"
 
 msgid "UNLIMITED"
 msgstr "無制限"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "ローカルキャッシュを削除"
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "一掃中..."
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "ファイルを削除しました"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "削除後の空き容量"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "メンテナンス"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "完全再同期"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "このデバイスのペアリングを解除"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "まずサーバーアドレスを入力してください"
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "サーバーに接続しています..."
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "ROMMサーバーに接続できません"
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "ROMMペアリングコード"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "ペアリング中..."
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "ペアリングに失敗"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "ROMMとペアリング済み"
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "まだROMMにゲームはありません。まず同期してください"
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "ROMM システム"
 
 msgid "GAMES"
-msgstr ""
+msgstr "ゲーム"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "同期処理は実行されていません"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "キャンセル中..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "同期を一時停止"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "同期を再開"
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "同期をキャンセル"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "同期処理中"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "同期を一時停止"
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "メディアを再度コピー"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
+msgstr "同期処理を実行中です。完了後にもう一度お試しください"
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "少なくとも1つのメディアの種類を選択してください"
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"このデバイスにないすべてのROMゲーム用に、選択したメディアを再度コピーします"
+"か？"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "メディアを再度コピーしています"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "この端末にはまだ ROMM からゲームがコピーされていません"
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "再度コピー"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "ROMMからコピーした %d 個のゲームをどうしますか？"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "バックグラウンドでメディアを再度コピーしています"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "ROMMコレクションはまだありません。まず同期してください"
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "ROMM コレクション"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "選択したコレクションをコピー"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "少なくとも1つのコレクションを選択してください"
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
 msgstr ""
+"これらのコレクションに含まれるゲームはすべて、既にこのデバイスにコピーされて"
+"います"
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "コピー"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "スマートコレクション"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "サーバーアドレス"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "ROMMサーバーを変更しますか？"
 
 #, c-format
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"このデバイスは %s とのペアリングが解除され、ゲームリストからライブラリが削除"
+"されます。コピー済みのゲームとセーブデータは保持されます"
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "変更してペアリング"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "以前のライブラリを削除しています..."
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"このデバイスをROMMからペアリング解除しますか？\n"
+"コピーしたゲームは保存されます"
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "インストール中"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "ROMから同期中"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "コピーしたゲーム"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "コピーをキャンセル"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "ネットプレイの接続"
@@ -1190,10 +1201,10 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "類似のゲームを探す…"
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "ROMMからコピー"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "ゲームをコピーしました"
 
 msgid "DELETE ITEM"
 msgstr "ファイルを削除"
@@ -1266,86 +1277,93 @@ msgid "EDIT THIS GAME'S METADATA"
 msgstr "このゲームのメタ情報を編集"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "ROMとのセーブデータの同期..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "ROMMに到達できませんでした：ローカルセーブデータが使用されました"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "セーブデータはROMと同期されていません"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
+"このゲーム内セーブデータは、この端末のハードコアモード以外で作成されたもので"
+"す。それでもハードコアモードでプレイしますか？"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
+"このゲーム内セーブデータは、%s のハードコアモード以外で作成されました。それで"
+"もハードコアモードでプレイしますか？"
 
 msgid "PLAY"
-msgstr ""
+msgstr "プレイ"
 
 msgid "another device"
-msgstr ""
+msgstr "別のデバイス"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"このセッションでは、%s の自動保存ファイルを上書きしましたが、そのファイルから"
+"開始しませんでした。どの自動保存ファイルを保持しますか？"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "今回のセッション"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "別のもう一方"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "セーブデータをROMMと同期できませんでした"
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "とにかくプレイする"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "ハードコアセーブデータを置き換えますか？"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "セーブの競合"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "ハードコアセーブを置き換えます"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "ハードコアセーブデータはROMMの履歴に残ります"
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "クラウドセーブを使用"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
 msgstr ""
+"%s から送信されました。あなたのデータはバックアップとして保管されています"
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "このデバイスのセーブデータを保持"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "それが最新版になり、もう一方は履歴に残ります"
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "両方とも保持"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "このデバイスのセーブデータは、専用のチャンネルで保存されます"
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "%s から"
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "同期せずにプレイ"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "ゲームコレクション設定"
@@ -1462,13 +1480,13 @@ msgid "NO DEVICE FOUND"
 msgstr "デバイスが見つかりません"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "コピーできません"
 
 msgid "File not found"
-msgstr ""
+msgstr "ファイルが見つかりません"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "サポートされていないドキュメント"
 
 msgid "ON"
 msgstr "オン"
@@ -1599,7 +1617,7 @@ msgid "LED HARDWARE"
 msgstr "LED ハードウェア"
 
 msgid "ENABLE LED"
-msgstr " LED 有効"
+msgstr "LED 有効"
 
 msgid "LED MODE"
 msgstr "LEDモード"
@@ -1885,19 +1903,19 @@ msgid "RIGHT"
 msgstr "右"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "ROMMとペアリング"
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "ペアリングのリクエストは却下されました"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "ペアリングコードの有効期限が切れました"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "スマホでコードを読み取るか、直接開いてください"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "承認待ち…"
 
 msgid "FAVORITE SONGS"
 msgstr "お気に入りの曲"
@@ -2927,26 +2945,26 @@ msgid "LAUNCH KODI AT BOOT"
 msgstr "起動時に KODI 実行"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "ROMM統合を有効"
 
 msgid "HARDWARE"
 msgstr "ハードウェア"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "バッテリー充電"
 
 msgid "FAST"
-msgstr ""
+msgstr "高速"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "標準"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "長寿命"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
-msgstr ""
+msgstr "バッテリーの劣化を遅らせるため、80%程度まで充電する長寿命モード"
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr ""
@@ -4122,7 +4140,7 @@ msgid "DISLIKED"
 msgstr "低評価"
 
 msgid "SCROLL"
-msgstr ""
+msgstr "スクロール"
 
 msgid "UPDATE AVAILABLE"
 msgstr "更新可能"
@@ -4218,7 +4236,7 @@ msgid "SPINNER"
 msgstr "スピナー"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "ダウンロード済"
 
 msgid "HAVING MEDIAS"
 msgstr "メディア有り"
@@ -4227,88 +4245,88 @@ msgid "MISSING MEDIAS"
 msgstr "メディア無し"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "最終同期"
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "ロム図書館"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "キャンセル"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "同期が中断されました"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "メディアが再度ダウンロードされました"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "同期がキャンセルされました"
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "設定されていません"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "認証が拒否されました。このデバイスを再度ペアリングしてください。"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "サーバーに接続できません"
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "無効なサーバー応答"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "同期に失敗"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "同期ゲーム"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "ゲームのアップデート"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "ライブラリキャッシュへの書き込みができません"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "同期が完了していません"
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "ROMMライブラリが更新されました"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "ROMMコレクションが更新されました"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "メディアのダウンロード"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "ROMMメディアをダウンロードしました"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "同名のフォルダが既に存在します"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "同名のファイルが既に存在します"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "コピーに失敗"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "インストールに失敗"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "このゲームはROMMでは利用できません"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "このデバイスはROMMとペアリングされていません"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "フォルダを作成できません"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "このゲームはROMには含まれていません"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMMが設定されていません"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
 msgstr "RetroAchievements を検索する"
