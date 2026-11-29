@@ -1056,10 +1056,10 @@ msgid "INVALID PARAMETERS"
 msgstr "GEÇERSİZ PARAMETRELER"
 
 msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
+msgstr "DAHİLİ DEPOLAMA BU YERE KURULAMAZ"
 
 msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
+msgstr "BU DİSK ANDROİD İÇERİR"
 
 msgid ""
 "BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
@@ -1067,48 +1067,55 @@ msgid ""
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
+"BATOCERA, ANDROİD'İN YERİNİ ALMAYACAK, ONUN YANINA KURULACAKTIR. ANDROİD "
+"KULLANICI VERİLERİ BÖLÜMÜ KÜÇÜLTÜLECEK VE SİLİNECEKTİR: ANDROİD'DE "
+"DEPOLANAN UYGULAMALAR, OYUNLAR, FOTOĞRAFLAR VE DİĞER TÜM DOSYALAR "
+"KAYBOLACAKTIR. ANDROİD'İN KENDİSİ KURULU KALACAK VE YENİDEN SIFIRLANMIŞ "
+"BİR CİHAZ GİBİ BAŞLAYACAKTIR."
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr ""
+msgstr "DEVAM ETMEDEN ÖNCE SAKLAMAK İSTEDİĞİNİZ HER ŞEYİ YEDEKLEYİN."
 
 msgid "CONTINUE?"
-msgstr ""
+msgstr "DEVAM ET?"
 
 msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
+msgstr "DAHİLİ DEPOLAMA BİRİMİNE YÜKLE"
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROİD"
 
 msgid "ANDROID STORAGE SIZE"
-msgstr ""
+msgstr "ANDROİD DEPOLAMA BOYUTU"
 
 msgid "Android user data is erased, Batocera uses the rest."
 msgstr ""
+"Android kullanıcı verileri silinir, "
+"Batocera ise geri kalan kısmı kullanır."
 
 msgid "DATA"
-msgstr ""
+msgstr "VERİ"
 
 msgid "COPY FROM THE SD CARD"
-msgstr ""
+msgstr "SD KARTTAN KOPYALA"
 
 msgid "EVERYTHING"
-msgstr ""
+msgstr "HER ŞEY"
 
 msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
+msgstr "YALNIZCA AYARLAR VE BIOS"
 
 msgid "NOTHING"
-msgstr ""
+msgstr "HİÇBİR ŞEY"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "DAHİLİ DEPOLAMA BİRİMİNE KURMADAN ÖNCE ŞARJ CİHAZINI TAKIN."
 
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
+msgstr "SEÇİLEN VERİLER DAHİLİ DEPOLAMA ALANINA SIĞMIYOR."
 
 msgid "START THE INSTALL?"
-msgstr ""
+msgstr "KURULUM BAŞLATILSIN MI?"
 
 msgid "VIEW OPTIONS"
 msgstr "SEÇENEKLERİ GÖSTER"
@@ -2257,28 +2264,28 @@ msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "ÇERÇEVELER BAŞARIYLA KALDIRILDI"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
+msgstr "BU CİHAZI KAPATMAYIN"
 
 msgid "MIGRATION IN PROGRESS"
-msgstr ""
+msgstr "TAŞIMA SÜRECİ DEVAM EDİYOR"
 
 msgid "STARTING..."
-msgstr ""
+msgstr "BAŞLIYOR..."
 
 msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "BATOCERA DAHİLİ DEPOLAMA BİRİMİNE YÜKLENDİ."
 
 msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
+msgstr "CİHAZI KAPATIN, ARDINDAN YENİDEN BAŞLATMADAN ÖNCE SD KARTI ÇIKARIN."
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "CİHAZI KAPAT"
 
 msgid "LATER"
-msgstr ""
+msgstr "SONRA"
 
 msgid "check the system/logs directory"
-msgstr ""
+msgstr "system/logs dizinini kontrol edin"
 
 msgid "dim"
 msgstr "KARART"

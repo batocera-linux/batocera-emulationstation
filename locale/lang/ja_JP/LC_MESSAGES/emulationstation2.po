@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: batocera-es v44(2026/11/25)\n"
+"Project-Id-Version: batocera-es v45b(2026/11/29)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-11-28 10:07+0900\n"
+"PO-Revision-Date: 2026-11-29 15:49+0900\n"
 "Last-Translator: mikakunin\n"
 "Language-Team: mikakunin\n"
 "Language: ja\n"
@@ -1053,10 +1053,10 @@ msgid "INVALID PARAMETERS"
 msgstr "無効なパラメーター"
 
 msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
+msgstr "内部ストレージにはインストールできません"
 
 msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
+msgstr "このディスクには ANDROID が含まれています"
 
 msgid ""
 "BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
@@ -1064,48 +1064,54 @@ msgid ""
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
+"BATOCERAはANDROIDと並行してインストールされ、 ANDROID を置き換えません。"
+"ANDROID のユーザーデータパーティションは縮小され、データが消去されます。アプ"
+"リ、ゲーム、写真、その他ANDROIDに保存されているファイルはすべて失われます。"
+"ANDROID自体はインストールされたままで、新規にリセットされたデバイスとして起動"
+"します"
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
 msgstr ""
+"作業を続ける前に、保存しておきたいデータはすべてバックアップしてください"
 
 msgid "CONTINUE?"
-msgstr ""
+msgstr "続行しますか？"
 
 msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
+msgstr "内部ストレージにインストール"
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
-msgstr ""
+msgstr "ANDROID ストレージ容量"
 
 msgid "Android user data is erased, Batocera uses the rest."
-msgstr ""
+msgstr "ANDROIDのユーザーデータは消去され、残りはBATOCERAが使用します"
 
 msgid "DATA"
-msgstr ""
+msgstr "データ"
 
 msgid "COPY FROM THE SD CARD"
-msgstr ""
+msgstr "SDカードからコピー"
 
 msgid "EVERYTHING"
-msgstr ""
+msgstr "すべて"
 
 msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
+msgstr "設定とBIOSのみ"
 
 msgid "NOTHING"
-msgstr ""
+msgstr "なし"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "内部ストレージに取り付ける前に、充電器を接続してください"
 
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
+msgstr "選択されたデータは内部ストレージに収まりません"
 
 msgid "START THE INSTALL?"
-msgstr ""
+msgstr "インストールを開始しますか？"
 
 msgid "VIEW OPTIONS"
 msgstr "表示設定"
@@ -2255,28 +2261,28 @@ msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "ベゼルは正常にアンインストールされました"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
+msgstr "機器の電源を切らないでください"
 
 msgid "MIGRATION IN PROGRESS"
-msgstr ""
+msgstr "移行処理が進行中"
 
 msgid "STARTING..."
-msgstr ""
+msgstr "起動..."
 
 msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "Batoceraを内部ストレージにインストールしました"
 
 msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
+msgstr "シャットダウンしてからSDカードを取り外し、再度起動してください"
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "シャットダウン"
 
 msgid "LATER"
-msgstr ""
+msgstr "後で"
 
 msgid "check the system/logs directory"
-msgstr ""
+msgstr "system/logs ディレクトリを確認してください"
 
 msgid "dim"
 msgstr "輝度を落とす"
