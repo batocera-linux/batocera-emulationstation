@@ -26,7 +26,7 @@ using namespace rapidjson;
 void ArcadeDBScraper::generateRequests(const ScraperSearchParams& params,
 	std::queue<std::unique_ptr<ScraperRequest>>& requests, std::vector<ScraperSearchResult>& results)
 {
-	std::string path = "http://adb.arcadeitalia.net";
+	std::string path = "https://adb.arcadeitalia.net";
 
 	std::string cleanName = params.nameOverride;
 	if (!cleanName.empty())
@@ -45,7 +45,7 @@ void ArcadeDBScraper::generateRequests(const ScraperSearchParams& params,
 		path += "/service_scraper.php?ajax=query_mame&lang=en&use_parent=1&game_name=" + HttpReq::urlEncode(cleanName);
 	}
 
-    requests.push(std::unique_ptr<ScraperRequest>(new ArcadeDBJSONRequest(results, path)));
+	requests.push(std::unique_ptr<ScraperRequest>(new ArcadeDBJSONRequest(results, path)));
 }
 
 bool ArcadeDBScraper::isSupportedPlatform(SystemData* system)
