@@ -846,15 +846,22 @@ void GuiMenu::openDeveloperSettings()
 		// support
 		s->addEntry(_("CREATE A SUPPORT FILE"), true, [window]
 		{
-			window->pushGui(new GuiMsgBox(window, _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."), _("YES"),
-				[window]
-				{
-					if (ApiSystem::getInstance()->generateSupportFile())
-						window->pushGui(new GuiMsgBox(window, _("SUPPORT FILE CREATED IN SAVES FOLDER"), _("OK")));
-					else
-						window->pushGui(new GuiMsgBox(window, _("SUPPORT FILE CREATION FAILED"), _("OK")));
-				},
-				_("NO"), nullptr));
+#if WIN32
+			std::string question = _("CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM INFORMATION (PASSWORDS ARE MASKED).");
+#else
+			std::string question = _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER.");
+#endif
+			window->pushGui(new GuiMsgBox(window, question, _("YES"),
+			[window]
+			{
+				window->pushGui(new GuiLoading<bool>(window, _("PLEASE WAIT"),
+					[](auto gui) { return ApiSystem::getInstance()->generateSupportFile(); },
+					[window](bool created)
+					{
+						window->pushGui(new GuiMsgBox(window, created ? _("SUPPORT FILE CREATED IN SAVES FOLDER") : _("SUPPORT FILE CREATION FAILED"), _("OK")));
+					}));
+			},
+			_("NO"), nullptr));
 		});
 	}
 

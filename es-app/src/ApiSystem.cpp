@@ -880,7 +880,11 @@ std::vector<BiosSystem> ApiSystem::getBiosInformations(const std::string system)
 
 bool ApiSystem::generateSupportFile() 
 {
+#if WIN32
+	return executeScript("retrobat-support");
+#else
 	return executeScript("batocera-support");
+#endif
 }
 
 std::string ApiSystem::getCurrentStorage() 

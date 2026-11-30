@@ -114,6 +114,9 @@ bool Win32ApiSystem::isScriptingSupported(ScriptId script)
 	case ApiSystem::BIOSINFORMATION:
 		executables.push_back("batocera-systems");
 		break;
+	case ApiSystem::SUPPORTFILE:
+		executables.push_back("retrobat-support");
+		break;
 	case ApiSystem::NETPLAY:
 	case ApiSystem::GAMESETTINGS:
 	case ApiSystem::DECORATIONS:
