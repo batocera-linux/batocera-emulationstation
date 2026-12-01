@@ -288,6 +288,7 @@ public:
 #ifdef BATOCERA
     bool isHdrSupported();
     bool isVrrSupported();
+    std::vector<std::string> getGpus();
     std::vector<std::string> getBatteryChargeModes();
     void setBatteryChargeMode(const std::string& mode);
 #endif

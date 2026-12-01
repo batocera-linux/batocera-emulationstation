@@ -763,6 +763,11 @@ bool ApiSystem::isVrrSupported()
 	return executeScript("batocera-resolution supportVrr", nullptr).second == 0;
 }
 
+std::vector<std::string> ApiSystem::getGpus()
+{
+	return executeEnumerationScript("batocera-resolution listGpus");
+}
+
 std::vector<std::string> ApiSystem::getBatteryChargeModes()
 {
 	return executeEnumerationScript("batocera-battery-charge list");
