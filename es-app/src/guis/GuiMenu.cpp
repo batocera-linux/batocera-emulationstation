@@ -758,6 +758,33 @@ void GuiMenu::openDeveloperSettings()
 			ApiSystem::getInstance()->setOverscan(overscan_enabled->getState());
 		}
 	});
+
+	auto gpus = ApiSystem::getInstance()->getGpus();
+	if (gpus.size() > 1)
+	{
+		std::string selectedGpu = SystemConf::getInstance()->get("display.gpu");
+
+		auto optionsGpu = std::make_shared<OptionListComponent<std::string> >(mWindow, _("GRAPHICS CARD"), false);
+		optionsGpu->add(_("AUTO"), "", selectedGpu.empty());
+		for (auto gpu : gpus)
+		{
+			auto pos = gpu.find(' ');
+			if (pos != std::string::npos)
+				optionsGpu->add(gpu.substr(pos + 1), gpu.substr(0, pos), selectedGpu == gpu.substr(0, pos));
+		}
+		if (!optionsGpu->hasSelection())
+			optionsGpu->selectFirstItem();
+
+		s->addWithDescription(_("GRAPHICS CARD"), _("The card that EmulationStation and games render on. The screen stays on the card it is plugged into."), optionsGpu);
+		s->addSaveFunc([optionsGpu, s]
+		{
+			if (optionsGpu->changed())
+			{
+				SystemConf::getInstance()->set("display.gpu", optionsGpu->getSelected());
+				s->setVariable("reboot", true);
+			}
+		});
+	}
 #endif
 
 #ifdef _RPI_
