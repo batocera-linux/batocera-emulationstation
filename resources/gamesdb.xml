@@ -8043,6 +8043,11 @@
       <gun/>
     </game>
   </system>
+  <system id="rawthrills">
+    <game id="halo" name="Halo: Fireteam Raven">
+      <gun/>
+    </game>
+  </system>
   <system id="saturn">
     <game id="default">
       <wheel rotation="180" wheel="joystick1left" downshift="l" upshift="r"/>
