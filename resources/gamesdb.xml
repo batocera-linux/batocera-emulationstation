@@ -6251,6 +6251,7 @@
     </game>
     <game id="extremeg2">
       <controller rumble="true"/>
+      <wheel wheel="joystick1left" rotation="180" accelerate="z" brake="b" downshift="a"/>
     </game>
     <game id="mariogolf">
       <controller rumble="true"/>
@@ -6496,6 +6497,7 @@
     </game>
     <game id="topgearrally2">
       <controller rumble="true"/>
+      <wheel wheel="joystick1left" rotation="180" accelerate="a" brake="b"/>
     </game>
     <game id="topgearrally">
       <controller rumble="true"/>
@@ -6678,6 +6680,7 @@
     </game>
     <game id="f1worldgrandprixii">
       <controller rumble="true"/>
+      <wheel wheel="joystick1left" rotation="180" accelerate="a" brake="b" deadzone="5"/>
     </game>
     <game id="f1worldgrandprix">
       <controller rumble="true"/>
@@ -6740,6 +6743,7 @@
     </game>
     <game id="hotwheelsturboracing">
       <controller rumble="true"/>
+      <wheel wheel="joystick1left" rotation="180" accelerate="a" brake="b" deadzone="20"/>
     </game>
     <game id="hotwheels">
       <wheel wheel="joystick1left" rotation="180" accelerate="a" brake="b" deadzone="20"/>
@@ -6796,6 +6800,7 @@
     </game>
     <game id="rush2extremeracingusa">
       <controller rumble="true"/>
+      <wheel wheel="joystick1left" rotation="180" accelerate="a" brake="b" deadzone="15"/>
     </game>
     <game id="rush2extremeracing">
       <wheel wheel="joystick1left" rotation="180" accelerate="a" brake="b" deadzone="15"/>
