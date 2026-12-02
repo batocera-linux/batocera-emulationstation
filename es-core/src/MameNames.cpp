@@ -148,6 +148,7 @@ MameNames::MameNames()
 						std::unordered_set<std::string> trackballGames;
 						std::unordered_set<std::string> spinnerGames;
 						std::map<std::string, std::string> allGamesNames;
+						std::unordered_set<std::string> allGameIds;
 
 						for (pugi::xml_node gameNode = systemNode.child("game"); gameNode; gameNode = gameNode.next_sibling("game"))
 						{
@@ -158,6 +159,8 @@ MameNames::MameNames()
 							std::string gameName = gameNode.attribute("name").value();
 							if (gameId.empty() || gameId == "default")
 								continue;
+
+							allGameIds.insert(gameId);
 								
 							if (gameNode.child("gun"))
 								gunGames.insert(gameId);
@@ -173,6 +176,9 @@ MameNames::MameNames()
 
 							allGamesNames[gameId] = gameName;
 						}
+
+						if (systemName != "arcade")
+							mNonArcadeGames[Utils::String::trim(systemName)] = allGameIds;
 
 						if (gunGames.size())
 						{
@@ -344,6 +350,29 @@ static std::string getIndexedName(const std::string& name)
 	return result;
 }
 
+bool MameNames::matchesGameType(const std::string& name, const std::string& systemName,
+	const std::unordered_map<std::string, std::unordered_set<std::string>>& classificationGames) const
+{
+	const std::string indexedName = getIndexedName(name);
+	const auto allIt = mNonArcadeGames.find(systemName);
+	const auto typeIt = classificationGames.find(systemName);
+
+	// If this name exactly identifies a game in GamesDB, use only that game's
+	// classification. Do not let a shorter ID match it as a substring.
+	if (allIt != mNonArcadeGames.cend() && allIt->second.find(indexedName) != allIt->second.cend())
+		return typeIt != classificationGames.cend() && typeIt->second.find(indexedName) != typeIt->second.cend();
+
+	// Preserve the historical partial-name fallback for games not listed in GamesDB.
+	if (typeIt == classificationGames.cend())
+		return false;
+
+	for (const auto& gameId : typeIt->second)
+		if (indexedName.find(gameId) != std::string::npos)
+			return true;
+
+	return false;
+}
+
 const bool MameNames::isLightgun(const std::string& _nameName, const std::string& systemName, bool isArcade)
 {
 	if (isArcade)
@@ -355,22 +384,7 @@ const bool MameNames::isLightgun(const std::string& _nameName, const std::string
 		// if none is found : test on non normed names (aka triforce, teknoparrot)
 	}
 
-	auto it = mNonArcadeGunGames.find(systemName);
-	if (it == mNonArcadeGunGames.cend())
-		return false;
-
-	std::string indexedName = getIndexedName(_nameName);
-
-	// Exact match ?
-	if (it->second.find(indexedName) != it->second.cend())
-		return true;
-
-	// name contains ?
-	for (auto gameId : it->second)
-		if (indexedName.find(gameId) != std::string::npos)
-			return true;
-
-	return false;
+	return matchesGameType(_nameName, systemName, mNonArcadeGunGames);
 }
 
 const bool MameNames::isWheel(const std::string& _nameName, const std::string& systemName, bool isArcade)
@@ -384,22 +398,7 @@ const bool MameNames::isWheel(const std::string& _nameName, const std::string& s
 		// if none is found : test on non normed names (aka triforce, teknoparrot)
 	}
 
-	auto it = mNonArcadeWheelGames.find(systemName);
-	if (it == mNonArcadeWheelGames.cend())
-		return false;
-
-	std::string indexedName = getIndexedName(_nameName);
-
-	// Exact match ?
-	if (it->second.find(indexedName) != it->second.cend())
-		return true;
-
-	// name contains ?
-	for (auto gameId : it->second)
-		if (indexedName.find(gameId) != std::string::npos)
-			return true;
-
-	return false;
+	return matchesGameType(_nameName, systemName, mNonArcadeWheelGames);
 }
 
 const bool MameNames::isTrackball(const std::string& _nameName, const std::string& systemName, bool isArcade)
@@ -413,22 +412,7 @@ const bool MameNames::isTrackball(const std::string& _nameName, const std::strin
 		// if none is found : test on non normed names (aka triforce, teknoparrot)
 	}
 
-	auto it = mNonArcadeTrackballGames.find(systemName);
-	if (it == mNonArcadeTrackballGames.cend())
-		return false;
-
-	std::string indexedName = getIndexedName(_nameName);
-
-	// Exact match ?
-	if (it->second.find(indexedName) != it->second.cend())
-		return true;
-
-	// name contains ?
-	for (auto gameId : it->second)
-		if (indexedName.find(gameId) != std::string::npos)
-			return true;
-
-	return false;
+	return matchesGameType(_nameName, systemName, mNonArcadeTrackballGames);
 }
 
 const bool MameNames::isSpinner(const std::string& _nameName, const std::string& systemName, bool isArcade)
@@ -442,20 +426,5 @@ const bool MameNames::isSpinner(const std::string& _nameName, const std::string&
 		// if none is found : test on non normed names (aka triforce, teknoparrot)
 	}
 
-	auto it = mNonArcadeSpinnerGames.find(systemName);
-	if (it == mNonArcadeSpinnerGames.cend())
-		return false;
-
-	std::string indexedName = getIndexedName(_nameName);
-
-	// Exact match ?
-	if (it->second.find(indexedName) != it->second.cend())
-		return true;
-
-	// name contains ?
-	for (auto gameId : it->second)
-		if (indexedName.find(gameId) != std::string::npos)
-			return true;
-
-	return false;
+	return matchesGameType(_nameName, systemName, mNonArcadeSpinnerGames);
 }
