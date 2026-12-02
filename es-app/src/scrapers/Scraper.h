@@ -94,6 +94,7 @@ public:
 
 	virtual void update() override;
 	virtual bool retryOn249() { return true; }
+	virtual bool isNotFound(HttpReq::Status status) { return status == HttpReq::REQ_404_NOTFOUND; }
 
 protected:
 	virtual bool process(const std::string& response, std::vector<ScraperSearchResult>& results) = 0;

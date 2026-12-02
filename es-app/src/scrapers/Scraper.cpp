@@ -369,7 +369,7 @@ void ScraperHttpRequest::update()
 	}
 
 	// Ignored errors
-	if (status == HttpReq::REQ_404_NOTFOUND || status == HttpReq::REQ_IO_ERROR)
+	if (isNotFound(status) || status == HttpReq::REQ_IO_ERROR)
 	{
 		setStatus(ASYNC_DONE);
 		return;

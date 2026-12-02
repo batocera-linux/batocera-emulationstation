@@ -37,6 +37,8 @@ class ArcadeDBJSONRequest : public ScraperHttpRequest
 	}
 
   protected:
+	// ArcadeDB answers 400 for a name it does not know
+	bool isNotFound(HttpReq::Status status) override { return status == HttpReq::REQ_400_BADREQUEST || ScraperHttpRequest::isNotFound(status); }
 	bool process(const std::string& response, std::vector<ScraperSearchResult>& results) override;
 	bool isGameRequest() { return !mRequestQueue; }
 
