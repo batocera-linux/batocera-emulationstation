@@ -9,6 +9,7 @@
 #include <set>
 #include <map>
 #include <mutex>
+#include <condition_variable>
 
 using namespace Utils::Platform;
 

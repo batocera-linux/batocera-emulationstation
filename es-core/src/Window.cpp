@@ -400,7 +400,8 @@ void Window::layoutNotificationPopups()
 
 void Window::processSongTitleNotifications()
 {
-	if (AudioManager::getInstance()->songNameChanged())
+	// getInstance() opens the audio device, the control center has none
+	if (AudioManager::isInitialized() && AudioManager::getInstance()->songNameChanged())
 	{
 		if (Settings::getInstance()->getBool("audio.display_titles"))
 		{
@@ -1251,8 +1252,11 @@ void Window::postToUiThread(const std::function<void()>& func, void* data)
 	{
 		mSleeping = false;
 		mTimeSinceLastInput = 0;
-		PowerSaver::pushRefreshEvent();
 	}
+
+	// In power saver standby the main loop blocks in SDL_WaitEventTimeout
+	// until the screensaver timeout: wake it, or the function waits for input.
+	PowerSaver::pushRefreshEvent();
 }
 
 void Window::processPostedFunctions()

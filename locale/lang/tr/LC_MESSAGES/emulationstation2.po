@@ -625,6 +625,323 @@ msgstr "GÜNCELLEME HAZIR"
 msgid "REBOOT TO APPLY"
 msgstr "UYGULAMAK İÇİN ÖNYÜKLE"
 
+msgid "NOT PAIRED"
+msgstr "EŞLEŞTİRİLMEDİ"
+
+msgid "PAIRED"
+msgstr "EŞLEŞTİRİLDİ"
+
+msgid "PAIRED AS"
+msgstr "OLARAK EŞLEŞTİRİLDİ"
+
+msgid "ROMM"
+msgstr "ROMM"
+
+msgid "SERVER"
+msgstr "SUNUCU"
+
+msgid "ALLOW SELF-SIGNED CERTIFICATE"
+msgstr "KENDİ İMZALI SERTİFİKAYA İZİN VER"
+
+msgid "Only for HTTPS servers using a certificate you created yourself."
+msgstr ""
+"Yalnızca kendi oluşturduğunuz bir sertifikayı kullanan HTTPS sunucuları için."
+
+msgid "ACCOUNT"
+msgstr "HESAP"
+
+msgid "STATUS"
+msgstr "DURUM"
+
+msgid "PAIR THIS DEVICE"
+msgstr "BU CİHAZI EŞLEŞTİRİN"
+
+msgid "ENTER A PAIRING CODE"
+msgstr "BİR EŞLEŞTİRME KODU GİRİN"
+
+msgid "LIBRARY"
+msgstr "KÜTÜPHANE"
+
+msgid "PAUSED"
+msgstr "DURAKLATILDI"
+
+msgid "SYNCHRONIZING..."
+msgstr "SENKRONİZE EDİLİYOR..."
+
+msgid "SYNC STATUS"
+msgstr "SENKRONİZASYON DURUMU"
+
+msgid "SYNCHRONIZE NOW"
+msgstr "ŞİMDİ SENKRONİZE ET"
+
+msgid "ROMM SYNCHRONIZATION STARTED"
+msgstr "ROMM SENKRONİZASYONU BAŞLATILDI"
+
+msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
+msgstr "ROMM SENKRONİZASYONU ZATEN ÇALIŞIYOR"
+
+msgid "APPLY LIBRARY CHANGES"
+msgstr "KÜTÜPHANE DEĞİŞİKLİKLERİNİ UYGULA"
+
+msgid "SYSTEMS"
+msgstr "SİSTEMLER"
+
+msgid "DOWNLOAD MISSING BIOS"
+msgstr "EKSİK BIOS'U İNDİR"
+
+msgid "CHECKING BIOS FILES..."
+msgstr "BIOS DOSYALARI KONTROL EDİLİYOR..."
+
+msgid "BIOS FROM ROMM"
+msgstr "ROMM'DAN BIOS"
+
+msgid "BIOS FILES DOWNLOADED FROM ROMM"
+msgstr "ROMM'DAN İNDİRİLEN BIOS DOSYALARI"
+
+msgid "MISSING BIOS FILES NOT ON ROMM"
+msgstr "ROMM'DA EKSİK BIOS DOSYALARI YOK"
+
+msgid "FAILED DOWNLOADS"
+msgstr "BAŞARISIZ İNDİRMELER"
+
+msgid "LIBRARY MANAGEMENT"
+msgstr "KÜTÜPHANE YÖNETİMİ"
+
+msgid "Media, favorites, play time, cache"
+msgstr "Medya, favoriler, oynatma süresi, önbellek"
+
+msgid "SERVER & ACCOUNT"
+msgstr "SUNUCU VE HESAP"
+
+msgid "MEDIA"
+msgstr "MEDYA"
+
+msgid "SYNC FROM LIBRARY"
+msgstr "KÜTÜPHANEDEN SENKRONİZE ET"
+
+msgid "DOWNLOAD ALONG WITH ROM"
+msgstr "ROM İLE BİRLİKTE İNDİRİN"
+
+msgid "Besides the media synced from the library"
+msgstr "Kütüphaneden senkronize edilen medyanın yanı sıra"
+
+msgid "IMAGE SHOWN"
+msgstr "GÖSTERİLEN GÖRSEL"
+
+msgid "AUTOMATIC"
+msgstr "OTOMATİK"
+
+msgid ""
+"Automatic: the cover, else the large cover, a screenshot, the title screen..."
+msgstr ""
+"Otomatik: kapak, aksi takdirde büyük kapak, bir ekran görüntüsü, başlık "
+"ekranı..."
+
+msgid "FAVORITES, PLAY TIME & SAVES"
+msgstr "FAVORİLER, OYUN SÜRESİ VE KAYITLAR"
+
+msgid "SYNC FAVORITES"
+msgstr "FAVORİLERİ SENKRONİZE ET"
+
+msgid "Games in your RomM favorites are Batocera favorites."
+msgstr "RomM favorilerinizdeki oyunlar, Batocera favorilerinizdir."
+
+msgid "Send the play time of RomM games to RomM."
+msgstr "RomM oyunlarının oynanma sürelerini RomM'a gönderin."
+
+msgid "Pair this device again to allow it."
+msgstr "İzin vermek için bu cihazı tekrar eşleştirin."
+
+msgid "Refused by RomM: pair this device again."
+msgstr "RomM tarafından reddedildi: bu cihazı tekrar eşleştirin."
+
+msgid "SYNC PLAY TIME"
+msgstr "OYUN SÜRESİNİ SENKRONİZE ET"
+
+msgid "SYNC SAVES"
+msgstr "KAYITLARI SENKRONİZE ET"
+
+msgid "Saves and save states follow you between devices through RomM."
+msgstr ""
+"Kayıtlar ve kayıt durumları, RomM aracılığıyla farklı cihazlar arasında "
+"sizinle birlikte taşınır."
+
+msgid "STORAGE"
+msgstr "DEPOLAMA"
+
+msgid "USED"
+msgstr "KULLANILMIŞ"
+
+msgid "MEDIA CACHE SIZE"
+msgstr "MEDYA ÖNBELLEK BOYUTU"
+
+msgid "UNLIMITED"
+msgstr "SINIRSIZ"
+
+msgid "CLEAN UP LOCAL CACHE"
+msgstr "YEREL ÖNBELLEĞİ TEMİZLE"
+
+msgid "CLEANING UP..."
+msgstr "TEMİZLENİYOR..."
+
+msgid "FILES REMOVED"
+msgstr "DOSYALAR KALDIRILDI"
+
+msgid "SPACE FREED"
+msgstr "BOŞALTILAN ALAN"
+
+msgid "MAINTENANCE"
+msgstr "BAKIM"
+
+msgid "FULL RESYNC"
+msgstr "TAM YENİDEN SENKRONİZASYON"
+
+msgid "UNPAIR THIS DEVICE"
+msgstr "BU CİHAZIN EŞLEŞTİRMESİNİ KALDIR"
+
+msgid "ENTER THE SERVER ADDRESS FIRST."
+msgstr "ÖNCE SUNUCU ADRESİNİ GİRİN."
+
+msgid "CONTACTING THE SERVER..."
+msgstr "SUNUCUYLA İLETİŞİM KURULUYOR..."
+
+msgid "UNABLE TO REACH THE ROMM SERVER"
+msgstr "ROMM SUNUCUSUNA ULAŞILAMIYOR"
+
+msgid "ROMM PAIRING CODE"
+msgstr "ROMM EŞLEŞTİRME KODU"
+
+msgid "PAIRING..."
+msgstr "EŞLEŞTİRİLİYOR..."
+
+msgid "PAIRING FAILED"
+msgstr "EŞLEŞTİRME BAŞARISIZ"
+
+msgid "PAIRED WITH ROMM"
+msgstr "ROMM İLE EŞLEŞTİRİLDİ"
+
+msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
+msgstr "HENÜZ ROMM OYUNLARI YOK. ÖNCE SENKRONİZE EDİN."
+
+msgid "ROMM SYSTEMS"
+msgstr "ROMM SİSTEMLERİ"
+
+msgid "GAMES"
+msgstr "OYUNLAR"
+
+msgid "NO SYNCHRONIZATION IN PROGRESS"
+msgstr "DEVAM EDEN SENKRONİZASYON YOK"
+
+msgid "CANCELLING..."
+msgstr "İPTAL EDİLİYOR..."
+
+msgid "SYNCHRONIZATION PAUSED"
+msgstr "SENKRONİZASYON DURAKLATILDI"
+
+msgid "UNPAUSE SYNC"
+msgstr "SENKRONİZASYONU DEVAM ETTİR"
+
+msgid "CANCEL SYNC"
+msgstr "SENKRONİZASYONU İPTAL ET"
+
+msgid "SYNCHRONIZATION IN PROGRESS"
+msgstr "SENKRONİZASYON DEVAM EDİYOR"
+
+msgid "PAUSE SYNC"
+msgstr "SENKRONİZASYONU DURAKLAT"
+
+msgid "DOWNLOAD MEDIA AGAIN"
+msgstr "MEDYAYI YENİDEN İNDİR"
+
+msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
+msgstr ""
+"BİR SENKRONİZASYON İŞLEMİ DEVAM EDİYOR. İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
+
+msgid "SELECT AT LEAST ONE MEDIA TYPE."
+msgstr "EN AZ BİR MEDYA TÜRÜ SEÇİN."
+
+msgid ""
+"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
+msgstr ""
+"BU CİHAZDA BULUNMAYAN TÜM ROMM OYUNLARI İÇİN SEÇİLEN MEDYA DOSYALARINI "
+"TEKRAR İNDİRMEK İSTER MİSİNİZ?"
+
+msgid "DOWNLOADING MEDIA AGAIN"
+msgstr "MEDYA YENİDEN İNDİRİLİYOR"
+
+msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
+msgstr "BU CİHAZDA HENÜZ ROMM'DAN İNDİRİLMİŞ BİR OYUN YOK."
+
+msgid "DOWNLOAD AGAIN"
+msgstr "YENİDEN İNDİR"
+
+#, c-format
+msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgstr "ROMM'DAN İNDİRİLEN %d OYUN İÇİN Mİ?"
+
+msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
+msgstr "ARKA PLANDA MEDYA YENİDEN İNDİRİLİYOR"
+
+msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
+msgstr "HENÜZ ROMM KOLEKSİYONLARI YOK. ÖNCE SENKRONİZE EDİN."
+
+msgid "ROMM COLLECTIONS"
+msgstr "ROMM KOLEKSİYONLARI"
+
+msgid "DOWNLOAD SELECTED COLLECTIONS"
+msgstr "SEÇİLMİŞ KOLEKSİYONLARI İNDİR"
+
+msgid "SELECT AT LEAST ONE COLLECTION."
+msgstr "EN AZ BİR KOLEKSİYON SEÇİN."
+
+msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
+msgstr "BU KOLEKSİYONLARDAKİ TÜM OYUNLAR ZATEN BU CİHAZDA BULUNUYOR."
+
+msgid "DOWNLOAD"
+msgstr "İNDİR"
+
+msgid "SMART COLLECTION"
+msgstr "AKILLI KOLEKSİYON"
+
+msgid "SERVER ADDRESS"
+msgstr "SUNUCU ADRESİ"
+
+msgid "CHANGE THE ROMM SERVER?"
+msgstr "ROMM SUNUCUSUNU DEĞİŞTİR?"
+
+#, c-format
+msgid ""
+"This device will be unpaired from %s and its library removed from the game "
+"lists. Downloaded games and saves are kept."
+msgstr ""
+"Bu cihazın %s ile olan eşleşmesi kaldırılacak ve kütüphanesi oyun "
+"listelerinden silinecektir. İndirilen oyunlar ve kayıt dosyaları korunur."
+
+msgid "CHANGE AND PAIR"
+msgstr "DEĞİŞTİR VE EŞLEŞTİR"
+
+msgid "REMOVING THE PREVIOUS LIBRARY..."
+msgstr "ÖNCEKİ KÜTÜPHANE KALDIRILIYOR..."
+
+msgid ""
+"UNPAIR THIS DEVICE FROM ROMM?\n"
+"DOWNLOADED GAMES ARE KEPT."
+msgstr ""
+"BU CİHAZIN ROMM EŞLEŞTİRMESİNİ KALDIR?\n"
+"İNDİRİLEN OYUNLAR SAKLANIR."
+
+msgid "INSTALLING"
+msgstr "KURULUYOR"
+
+msgid "SYNCING FROM ROMM"
+msgstr "ROMM'DAN SENKRONİZASYON YAPILIYOR"
+
+msgid "GAMES DOWNLOADED"
+msgstr "İNDİRİLEN OYUNLAR"
+
+msgid "DOWNLOAD CANCELLED"
+msgstr "İNDİRME İPTAL EDİLDİ"
+
 msgid "CONNECT TO NETPLAY"
 msgstr "NETPLAY'E BAĞLAN"
 
@@ -723,9 +1040,6 @@ msgstr "TÜM FİLTRELERİ SIFIRLA"
 msgid "FIND GAMES"
 msgstr "OYUNLARI BUL"
 
-msgid "SYSTEMS"
-msgstr "SİSTEMLER"
-
 msgid "INSTALL ON A NEW DISK"
 msgstr "YENİ BİR DİSKE KUR"
 
@@ -740,6 +1054,68 @@ msgstr "AĞ GEREKLİ"
 
 msgid "INVALID PARAMETERS"
 msgstr "GEÇERSİZ PARAMETRELER"
+
+msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
+msgstr "DAHİLİ DEPOLAMA BU YERE KURULAMAZ"
+
+msgid "THIS DISK CONTAINS ANDROID"
+msgstr "BU DİSK ANDROİD İÇERİR"
+
+msgid ""
+"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
+"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
+"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
+"AND WILL START AS A NEWLY RESET DEVICE."
+msgstr ""
+"BATOCERA, ANDROİD'İN YERİNİ ALMAYACAK, ONUN YANINA KURULACAKTIR. ANDROİD "
+"KULLANICI VERİLERİ BÖLÜMÜ KÜÇÜLTÜLECEK VE SİLİNECEKTİR: ANDROİD'DE "
+"DEPOLANAN UYGULAMALAR, OYUNLAR, FOTOĞRAFLAR VE DİĞER TÜM DOSYALAR "
+"KAYBOLACAKTIR. ANDROİD'İN KENDİSİ KURULU KALACAK VE YENİDEN SIFIRLANMIŞ "
+"BİR CİHAZ GİBİ BAŞLAYACAKTIR."
+
+msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgstr "DEVAM ETMEDEN ÖNCE SAKLAMAK İSTEDİĞİNİZ HER ŞEYİ YEDEKLEYİN."
+
+msgid "CONTINUE?"
+msgstr "DEVAM ET?"
+
+msgid "INSTALL TO INTERNAL STORAGE"
+msgstr "DAHİLİ DEPOLAMA BİRİMİNE YÜKLE"
+
+msgid "ANDROID"
+msgstr "ANDROİD"
+
+msgid "ANDROID STORAGE SIZE"
+msgstr "ANDROİD DEPOLAMA BOYUTU"
+
+msgid "Android user data is erased, Batocera uses the rest."
+msgstr ""
+"Android kullanıcı verileri silinir, "
+"Batocera ise geri kalan kısmı kullanır."
+
+msgid "DATA"
+msgstr "VERİ"
+
+msgid "COPY FROM THE SD CARD"
+msgstr "SD KARTTAN KOPYALA"
+
+msgid "EVERYTHING"
+msgstr "HER ŞEY"
+
+msgid "SETTINGS AND BIOS ONLY"
+msgstr "YALNIZCA AYARLAR VE BIOS"
+
+msgid "NOTHING"
+msgstr "HİÇBİR ŞEY"
+
+msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
+msgstr "DAHİLİ DEPOLAMA BİRİMİNE KURMADAN ÖNCE ŞARJ CİHAZINI TAKIN."
+
+msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
+msgstr "SEÇİLEN VERİLER DAHİLİ DEPOLAMA ALANINA SIĞMIYOR."
+
+msgid "START THE INSTALL?"
+msgstr "KURULUM BAŞLATILSIN MI?"
 
 msgid "VIEW OPTIONS"
 msgstr "SEÇENEKLERİ GÖSTER"
@@ -890,6 +1266,12 @@ msgstr "İZLEYİCİ ŞİFRESİ"
 msgid "FIND SIMILAR GAMES..."
 msgstr "BENZER OYUNLARI BUL..."
 
+msgid "DOWNLOAD FROM ROMM"
+msgstr "ROMM'DAN İNDİR"
+
+msgid "GAME DOWNLOADED"
+msgstr "OYUN İNDİRİLDİ"
+
 msgid "DELETE ITEM"
 msgstr "ÖĞEYİ SİL"
 
@@ -959,6 +1341,94 @@ msgstr "KLASÖR ÜST VERİLERİNİ DÜZENLE"
 
 msgid "EDIT THIS GAME'S METADATA"
 msgstr "OYUN ÜST VERİLERİNİ DÜZENLE"
+
+msgid "SYNCING SAVES WITH ROMM..."
+msgstr "KAYITLAR ROMM İLE SENKRONİZE EDİLİYOR..."
+
+msgid "ROMM NOT REACHED: LOCAL SAVE USED"
+msgstr "ROMM'A ULAŞILAMADI: YEREL KAYIT KULLANILDI"
+
+msgid "SAVES NOT SYNCED WITH ROMM"
+msgstr "KAYITLAR ROM İLE SENKRONİZE DEĞİL"
+
+msgid ""
+"This in-game save was made outside hardcore mode on this device. Play it in "
+"hardcore mode anyway?"
+msgstr ""
+"Bu oyun içi kayıt, bu cihazda zor mod dışında oluşturulmuş. Yine de zor "
+"modda oynamak ister misiniz?"
+
+#, c-format
+msgid ""
+"This in-game save was made outside hardcore mode on %s. Play it in hardcore "
+"mode anyway?"
+msgstr ""
+"Bu oyun içi kayıt, %s tarihinde, zor mod dışında oluşturulmuş. Yine de zor "
+"modda oynamak ister misiniz?"
+
+msgid "PLAY"
+msgstr "OYNA"
+
+msgid "another device"
+msgstr "başka bir cihaz"
+
+#, c-format
+msgid ""
+"This session replaced the autosave from %s without starting from it. Which "
+"autosave do you keep?"
+msgstr ""
+"Bu oturum, %s konumundaki otomatik kaydın yerini aldı; ancak bu kaydı temel "
+"almadı. Hangi otomatik kaydı tutmak istiyorsunuz?"
+
+msgid "THIS SESSION'S"
+msgstr "BU OTURUMUN"
+
+msgid "THE OTHER ONE"
+msgstr "DİĞERİNİN"
+
+msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
+msgstr "KAYIT ROMM İLE SENKRONİZE EDİLEMEDİ."
+
+msgid "PLAY ANYWAY"
+msgstr "YİNE DE OYNA"
+
+msgid "REPLACE A HARDCORE SAVE?"
+msgstr "ZOR KAYDI DEĞİŞTİR?"
+
+msgid "SAVE CONFLICT"
+msgstr "ÇATIŞMAYI KAYDET"
+
+msgid "REPLACE THE HARDCORE SAVE"
+msgstr "ZOR KAYIT DOSYASINI DEĞİŞTİR"
+
+msgid "The hardcore save stays in RomM's history."
+msgstr "Zor kayıt, RomM'un geçmişinde kalır."
+
+msgid "USE THE CLOUD SAVE"
+msgstr "BULUT KAYDINI KULLAN"
+
+#, c-format
+msgid "From %s. Yours is kept as a backup."
+msgstr "%s kaynağından. Sizinki yedek olarak tutulur."
+
+msgid "KEEP THIS DEVICE'S SAVE"
+msgstr "BU CİHAZIN KAYDINI SAKLA"
+
+msgid "It becomes the latest; the other one stays in history."
+msgstr "Bu en yenisi olur; diğeri ise geçmişte kalır."
+
+msgid "KEEP BOTH"
+msgstr "İKİSİNİ DE SAKLA"
+
+msgid "This device's save goes on in a channel of its own."
+msgstr "Bu cihazın kaydı kendine ait bir kanalda devam eder."
+
+#, c-format
+msgid "From %s."
+msgstr "%s 'den."
+
+msgid "PLAY WITHOUT SYNCING"
+msgstr "SENKRONİZE ETMEDEN OYNA"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "OYUN KOLEKSİYONU AYARLARI"
@@ -1074,6 +1544,21 @@ msgstr "KULLANICI VERİLERİNİ YEDEKLE"
 msgid "NO DEVICE FOUND"
 msgstr "CİHAZ BULUNAMADI"
 
+msgid "Unable to download"
+msgstr "İndirilemiyor"
+
+msgid "File not found"
+msgstr "Dosya bulunamadı"
+
+msgid "Unsupported document"
+msgstr "Desteklenmeyen belge"
+
+msgid "ON"
+msgstr "AÇIK"
+
+msgid "OFF"
+msgstr "KAPALI"
+
 msgid "CONTROLLER SETTINGS"
 msgstr "KONTROLCÜ AYARLARI"
 
@@ -1093,6 +1578,33 @@ msgstr "KONTROLCÜ #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "P%i KONTROLCÜ"
+
+msgid "RED"
+msgstr "KIRMIZI"
+
+msgid "ORANGE"
+msgstr "TURUNCU"
+
+msgid "YELLOW"
+msgstr "SARI"
+
+msgid "GREEN"
+msgstr "YEŞİL"
+
+msgid "CYAN"
+msgstr "CAM GÖBEĞİ"
+
+msgid "BLUE"
+msgstr "MAVİ"
+
+msgid "PURPLE"
+msgstr "MOR"
+
+msgid "PINK"
+msgstr "PEMBE"
+
+msgid "WHITE"
+msgstr "BEYAZ"
 
 msgid "CONTROLLER MAPPING"
 msgstr "KONTROLCÜ EŞLEMESİ"
@@ -1162,6 +1674,9 @@ msgstr "JOYSTICK KISAYOLLARININ ÇIKIŞ İÇİN KULLANILMASINI KISITLA"
 msgid "GLOBAL HOTKEYS"
 msgstr "GENEL KISAYOL TUŞLARI"
 
+msgid "TRACKBALLS AND SPINNERS"
+msgstr "İZ TOPLARI VE KAYDIRMA TEKERLEKLERİ"
+
 msgid "LED HARDWARE"
 msgstr "LED DONANIM"
 
@@ -1183,14 +1698,20 @@ msgstr "KROMA"
 msgid "PULSE"
 msgstr "NABIZ"
 
-msgid "RED"
-msgstr "KIRMIZI"
+msgid "BATTERY"
+msgstr "PİL"
 
-msgid "GREEN"
-msgstr "YEŞİL"
+msgid "BATTERY LEVELS"
+msgstr "PİL SEVİYELERİ"
 
-msgid "BLUE"
-msgstr "MAVİ"
+msgid "EDIT BATTERY LEVELS"
+msgstr "PİL SEVİYELERİNİ DÜZENLE"
+
+msgid "COLOR PRESET"
+msgstr "RENK ÖN AYARI"
+
+msgid "CUSTOM"
+msgstr "ÖZEL"
 
 msgid "LED BRIGHTNESS"
 msgstr "LED PARLAKLIĞI"
@@ -1200,6 +1721,52 @@ msgstr "varsayılan"
 
 msgid "NOT CONNECTED"
 msgstr "BAĞLI DEĞİL"
+
+msgid "NUMBER OF LEVELS"
+msgstr "SEVİYE SAYISI"
+
+#, c-format
+msgid "LEVEL %i"
+msgstr "SEVİYE %i"
+
+msgid "FROM BATTERY LEVEL"
+msgstr "PİL SEVİYESİNE GÖRE"
+
+msgid "COLOR"
+msgstr "RENK"
+
+msgid "EFFECT"
+msgstr "ETKİ"
+
+msgid "FIXED"
+msgstr "SABİT"
+
+msgid "BLINK"
+msgstr "YANIP SÖNME"
+
+msgid "CHARGER PLUGGED IN"
+msgstr "ŞARJ CİHAZI TAKILI"
+
+msgid "PULSE LEVEL COLOR"
+msgstr "DARBE SEVİYESİ RENGİ"
+
+msgid "LEVEL COLOR"
+msgstr "SEVİYE RENGİ"
+
+msgid "BLINKING GREEN"
+msgstr "YANIP SÖNEN YEŞİL"
+
+msgid "PULSING GREEN"
+msgstr "DARBELİ YEŞİL"
+
+msgid "WHILE CHARGING"
+msgstr "ŞARJ OLURKEN"
+
+msgid "WHEN FULL"
+msgstr "DOLU OLDUĞUNDA"
+
+msgid "RESET TO DEFAULT"
+msgstr "VARSAYILANA SIFIRLA"
 
 msgid "SOUTH"
 msgstr "GÜNEY"
@@ -1256,13 +1823,37 @@ msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "YENİ BİR GENEL KISAYOL TUŞU TANIMLA"
 
 msgid "YOU'VE 4 SECONDS TO PRESS EXACTLY 2 TIMES THE GLOBAL HOTKEY"
-msgstr "GENEL KISAYOL TUŞUNA  2 KEZ BASMAK İÇİN 4 SANİYE VAR"
+msgstr "GENEL KISAYOL TUŞUNA 2 KEZ BASMAK İÇİN 4 SANİYE VAR"
 
 msgid "NO GLOBAL HOTKEY DETECTED"
 msgstr "GENEL KISAYOL TUŞU ALGILANMADI"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "BİRDEN FAZLA GENEL KISAYOL ALGILANDI"
+
+msgid "DECLARE A NEW TRACKBALL"
+msgstr "YENİ BİR İZ TOPU TANIMLA"
+
+msgid "DECLARE A NEW SPINNER"
+msgstr "YENİ BİR KAYDIRMA TEKERLEĞİ TANIMLA"
+
+msgid "TRACKBALLS"
+msgstr "İZ TOPLARI"
+
+msgid "USER DEFINED"
+msgstr "KULLANICI TANIMLI"
+
+msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
+msgstr "BU İZ TOPUNU KALDIRMAK İSTİYOR MUSUN"
+
+msgid "SPINNERS"
+msgstr "KAYDIRMA TEKERLEKLERİ"
+
+msgid "DO YOU WANT TO REMOVE THIS SPINNER"
+msgstr "BU KAYDIRMA TEKERLEĞİNİ KALDIRMAK İSTİYOR MUSUN"
+
+msgid "YOU'VE 8 SECONDS TO MOVE THE DEVICE AS MUCH AS POSSIBLE"
+msgstr "CİHAZI MÜMKÜN OLDUĞUNCA FAZLA HAREKET ETTİRMEK İÇİN 8 SANİYENİZ VAR"
 
 msgid "BORDER SIZE"
 msgstr "KENAR BOYUTU"
@@ -1293,9 +1884,6 @@ msgstr "GİZLİ"
 
 msgid "BORDER COLOR"
 msgstr "KENAR RENGİ"
-
-msgid "WHITE"
-msgstr "BEYAZ"
 
 msgid "BORDER RATIO"
 msgstr "KENAR ORANI"
@@ -1377,6 +1965,21 @@ msgstr "SOL"
 
 msgid "RIGHT"
 msgstr "SAĞ"
+
+msgid "PAIR WITH ROMM"
+msgstr "ROMM İLE EŞLEŞTİR"
+
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr "EŞLEŞTİRME İSTEĞİ REDDEDİLDİ"
+
+msgid "THE PAIRING CODE EXPIRED"
+msgstr "EŞLEŞTİRME KODUNUN SÜRESİ DOLDU"
+
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr "KODU TELEFONUNUZLA TARAYIN VEYA AÇIN"
+
+msgid "WAITING FOR APPROVAL..."
+msgstr "ONAY BEKLENİYOR..."
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORİ ŞARKILAR"
@@ -1470,9 +2073,6 @@ msgstr "MONTREAL"
 
 msgid "SAO PAULO"
 msgstr "SAO PAULO"
-
-msgid "CUSTOM"
-msgstr "ÖZEL"
 
 msgid "CUSTOM RELAY SERVER"
 msgstr "ÖZEL ARA SUNUCU"
@@ -1662,6 +2262,30 @@ msgstr "SEÇİLİ ÇERÇEVELERİ KUR/KALDIR"
 
 msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "ÇERÇEVELER BAŞARIYLA KALDIRILDI"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr "BU CİHAZI KAPATMAYIN"
+
+msgid "MIGRATION IN PROGRESS"
+msgstr "TAŞIMA SÜRECİ DEVAM EDİYOR"
+
+msgid "STARTING..."
+msgstr "BAŞLIYOR..."
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr "BATOCERA DAHİLİ DEPOLAMA BİRİMİNE YÜKLENDİ."
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr "CİHAZI KAPATIN, ARDINDAN YENİDEN BAŞLATMADAN ÖNCE SD KARTI ÇIKARIN."
+
+msgid "SHUT DOWN"
+msgstr "CİHAZI KAPAT"
+
+msgid "LATER"
+msgstr "SONRA"
+
+msgid "check the system/logs directory"
+msgstr "system/logs dizinini kontrol edin"
 
 msgid "dim"
 msgstr "KARART"
@@ -1961,9 +2585,6 @@ msgstr "SERVİSLER"
 
 msgid "DMD"
 msgstr "DMD"
-
-msgid "SERVER"
-msgstr "SUNUCU"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSUNUCU (gerçek dmd için)"
@@ -2269,9 +2890,6 @@ msgstr ""
 msgid "DIRECTORY DEPTH TO INDEX"
 msgstr "İNDEKSLENECEK DİZİN DERİNLİĞİ"
 
-msgid "UNLIMITED"
-msgstr "SINIRSIZ"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2424,8 +3042,29 @@ msgstr "KODİ'Yİ ETKİNLEŞTİR"
 msgid "LAUNCH KODI AT BOOT"
 msgstr "KODİ AÇILIŞTA BAŞLASIN"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr "ROMM ENTEGRASYONUNU ETKİNLEŞTİR"
+
 msgid "HARDWARE"
 msgstr "DONANIM"
+
+msgid "BATTERY CHARGING"
+msgstr "PİL ŞARJI"
+
+msgid "FAST"
+msgstr "HIZLI"
+
+msgid "STANDARD"
+msgstr "STANDART"
+
+msgid "LONG LIFE"
+msgstr "UZUN ÖMÜR"
+
+#, c-format
+msgid "Long life charges to about 80% to slow battery wear."
+msgstr ""
+"Uzun ömür modu, pil yıpranmasını yavaşlatmak için şarjı yaklaşık %80 "
+"seviyesinde tutar."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Emulationstation için ekran çözünürlüğünü ayarlar."
@@ -2451,8 +3090,7 @@ msgstr "DEĞİŞKEN YENİLEME HIZI"
 
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
-msgstr ""
-"Ekranın kare hızıyla uyumlu olmasını sağlar. Ekran titriyorsa kapatın."
+msgstr "Ekranın kare hızıyla uyumlu olmasını sağlar. Ekran titriyorsa kapatın."
 
 msgid "BOOT SPLASH"
 msgstr "AÇILIŞ GÖRSELİ"
@@ -2474,12 +3112,6 @@ msgstr "OYUNU ÇALIŞTIRMADAN ÖNCE BIOS'U DENETLE"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTİMEDYA TUŞLARI"
-
-msgid "ON"
-msgstr "AÇIK"
-
-msgid "OFF"
-msgstr "KAPALI"
 
 msgid "BUTTON LED COLOR"
 msgstr "TUŞ IŞIK RENGİ"
@@ -2519,9 +3151,6 @@ msgstr "açık"
 
 msgid "OVERCLOCK"
 msgstr "HIZ AŞIMI"
-
-msgid "STORAGE"
-msgstr "DEPOLAMA"
 
 msgid "STORAGE DEVICE"
 msgstr "DEPOLAMA CİHAZI"
@@ -3624,6 +4253,9 @@ msgstr "BEĞENİLDİ"
 msgid "DISLIKED"
 msgstr "BEĞENİLMEDİ"
 
+msgid "SCROLL"
+msgstr "KAYDIR"
+
 msgid "UPDATE AVAILABLE"
 msgstr "GÜNCELLEME MEVCUT"
 
@@ -3719,11 +4351,98 @@ msgstr "TRACKBALL"
 msgid "SPINNER"
 msgstr "SPINNER"
 
+msgid "DOWNLOADED"
+msgstr "İNDİRİLDİ"
+
 msgid "HAVING MEDIAS"
 msgstr "MEDYALARINIZ"
 
 msgid "MISSING MEDIAS"
 msgstr "KAYIP MEDYALAR"
+
+msgid "LAST SYNC"
+msgstr "SON SENKRONİZASYON"
+
+msgid "ROMM LIBRARY"
+msgstr "ROMM KÜTÜPHANESİ"
+
+msgid "CANCELLED"
+msgstr "İPTAL EDİLDİ"
+
+msgid "SYNC INTERRUPTED"
+msgstr "SENKRONİZASYON KESİLDİ"
+
+msgid "MEDIA DOWNLOADED AGAIN"
+msgstr "MEDYA YENİDEN İNDİRİLDİ"
+
+msgid "SYNCHRONIZATION CANCELLED"
+msgstr "SENKRONİZASYON İPTAL EDİLDİ"
+
+msgid "NOT CONFIGURED"
+msgstr "YAPILANDIRILMAMIŞ"
+
+msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
+msgstr "İZİN REDDEDİLDİ, BU CİHAZI TEKRAR EŞLEŞTİRİN"
+
+msgid "SERVER UNREACHABLE"
+msgstr "SUNUCUYA ERİŞİLEMİYOR"
+
+msgid "INVALID SERVER RESPONSE"
+msgstr "GEÇERSİZ SUNUCU YANITI"
+
+msgid "SYNC FAILED"
+msgstr "SENKRONİZASYON BAŞARISIZ"
+
+msgid "SYNCHRONIZING GAMES"
+msgstr "OYUNLAR SENKRONİZE EDİLİYOR"
+
+msgid "UPDATING GAMES"
+msgstr "OYUNLAR GÜNCELLENİYOR"
+
+msgid "UNABLE TO WRITE THE LIBRARY CACHE"
+msgstr "KÜTÜPHANE ÖNBELLEĞİNE YAZMA İŞLEMİ BAŞARISIZ OLDU"
+
+msgid "SYNC INCOMPLETE"
+msgstr "SENKRONİZASYON TAMAMLANMADI"
+
+msgid "ROMM LIBRARY UPDATED"
+msgstr "ROMM KÜTÜPHANESİ GÜNCELLENDİ"
+
+msgid "ROMM COLLECTIONS UPDATED"
+msgstr "ROMM KOLEKSİYONLARI GÜNCELLENDİ"
+
+msgid "DOWNLOADING MEDIA"
+msgstr "MEDYA İNDİRİLİYOR"
+
+msgid "ROMM MEDIA DOWNLOADED"
+msgstr "ROMM MEDYASI İNDİRİLDİ"
+
+msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
+msgstr "BU İSİMDE BİR KLASÖR ZATEN VAR"
+
+msgid "A FILE WITH THIS NAME ALREADY EXISTS"
+msgstr "BU İSİMDE BİR DOSYA ZATEN VAR"
+
+msgid "DOWNLOAD FAILED"
+msgstr "İNDİRME BAŞARISIZ"
+
+msgid "INSTALLATION FAILED"
+msgstr "KURULUM BAŞARISIZ"
+
+msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
+msgstr "BU OYUN ROMM'DA MEVCUT DEĞİL"
+
+msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
+msgstr "BU CİHAZ ROMM İLE EŞLEŞTİRİLMEMİŞ"
+
+msgid "UNABLE TO CREATE FOLDER"
+msgstr "KLASÖR OLUŞTURULAMIYOR"
+
+msgid "THIS GAME IS NOT IN ROMM"
+msgstr "BU OYUN ROMM'DA YOK"
+
+msgid "ROMM IS NOT CONFIGURED"
+msgstr "ROMM YAPILANDIRILMAMIŞ"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
 msgstr "RETROBAŞARIMLAR ARANIYOR"
@@ -3742,9 +4461,6 @@ msgstr "EKRAN OKUYUCUSU PASİF EDİLDİ"
 
 msgid "ENABLED"
 msgstr "AKTİF"
-
-msgid "up/down"
-msgstr "yukarı/aşağı"
 
 msgid "WORKING..."
 msgstr "ÇALIŞIYOR..."
@@ -4086,6 +4802,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
 
+#~ msgid "up/down"
+#~ msgstr "yukarı/aşağı"
+
 #~ msgid ""
 #~ "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
@@ -4119,6 +4838,3 @@ msgstr[1] "%d saniye önce"
 
 #~ msgid "SCRAPER SETTINGS"
 #~ msgstr "OYUN BİLGİ AYARLARI"
-
-#~ msgid "ACCOUNT"
-#~ msgstr "HESAP"

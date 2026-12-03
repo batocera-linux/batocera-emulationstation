@@ -3,17 +3,17 @@ msgstr ""
 "Project-Id-Version: emulationstation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-10-27 19:55+0000\n"
+"PO-Revision-Date: 2026-11-30 20:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Loco-Source-Locale: de_DE\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Parser: loco_parse_po\n"
+"X-Loco-Parser: loco_parse_po"
 
 msgid "Searching"
 msgstr "Suche"
@@ -628,6 +628,324 @@ msgstr "UPDATE IST BEREIT"
 msgid "REBOOT TO APPLY"
 msgstr "NEUSTART FÜR ÜBERNAHME"
 
+msgid "NOT PAIRED"
+msgstr "NICHT GEKOPPELT"
+
+msgid "PAIRED"
+msgstr "GEKOPPELT"
+
+msgid "PAIRED AS"
+msgstr "GEKOPPELT ALS"
+
+msgid "ROMM"
+msgstr "ROMM"
+
+msgid "SERVER"
+msgstr "SERVER"
+
+msgid "ALLOW SELF-SIGNED CERTIFICATE"
+msgstr "SELBSTSIGNIERTES ZERTIFIKAT ZULASSEN"
+
+msgid "Only for HTTPS servers using a certificate you created yourself."
+msgstr "Nur für HTTPS-Server, die ein selbst erstelltes Zertifikat verwenden."
+
+msgid "ACCOUNT"
+msgstr "KONTO"
+
+msgid "STATUS"
+msgstr "STATUS"
+
+msgid "PAIR THIS DEVICE"
+msgstr "DIESES GERÄT KOPPELN"
+
+msgid "ENTER A PAIRING CODE"
+msgstr "KOPPLUNGSCODE EINGEBEN"
+
+msgid "LIBRARY"
+msgstr "BIBLIOTHEK"
+
+msgid "PAUSED"
+msgstr "PAUSIERT"
+
+msgid "SYNCHRONIZING..."
+msgstr "SYNCHRONISIERUNG LÄUFT..."
+
+msgid "SYNC STATUS"
+msgstr "SYNCHRONISIERUNGSSTATUS"
+
+msgid "SYNCHRONIZE NOW"
+msgstr "JETZT SYNCHRONISIEREN"
+
+msgid "ROMM SYNCHRONIZATION STARTED"
+msgstr "ROMM-SYNCHRONISIERUNG GESTARTET"
+
+msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
+msgstr "ROMM-SYNCHRONISIERUNG LÄUFT BEREITS"
+
+msgid "APPLY LIBRARY CHANGES"
+msgstr "BIBLIOTHEKSÄNDERUNGEN ÜBERNEHMEN"
+
+msgid "SYSTEMS"
+msgstr "SYSTEME"
+
+msgid "DOWNLOAD MISSING BIOS"
+msgstr "FEHLENDE BIOS-DATEIEN HERUNTERLADEN"
+
+msgid "CHECKING BIOS FILES..."
+msgstr "BIOS-DATEIEN WERDEN ÜBERPRÜFT..."
+
+msgid "BIOS FROM ROMM"
+msgstr "BIOS-DATEIEN VON ROMM"
+
+msgid "BIOS FILES DOWNLOADED FROM ROMM"
+msgstr "BIOS-DATEIEN VON ROMM HERUNTERGELADEN"
+
+msgid "MISSING BIOS FILES NOT ON ROMM"
+msgstr "FEHLENDE BIOS-DATEIEN NICHT AUF ROMM VERFÜGBAR"
+
+msgid "FAILED DOWNLOADS"
+msgstr "FEHLGESCHLAGENE DOWNLOADS"
+
+msgid "LIBRARY MANAGEMENT"
+msgstr "BIBLIOTHEKSVERWALTUNG"
+
+msgid "Media, favorites, play time, cache"
+msgstr "Medien, Favoriten, Spielzeit, Cache"
+
+msgid "SERVER & ACCOUNT"
+msgstr "SERVER & KONTO"
+
+msgid "MEDIA"
+msgstr "MEDIEN"
+
+msgid "SYNC FROM LIBRARY"
+msgstr "AUS BIBLIOTHEK SYNCHRONISIEREN"
+
+msgid "DOWNLOAD ALONG WITH ROM"
+msgstr "ZUSAMMEN MIT ROM HERUNTERLADEN"
+
+msgid "Besides the media synced from the library"
+msgstr "Zusätzlich zu den aus der Bibliothek synchronisierten Medien"
+
+msgid "IMAGE SHOWN"
+msgstr "ANGEZEIGTES BILD"
+
+msgid "AUTOMATIC"
+msgstr "AUTOMATISCH"
+
+msgid ""
+"Automatic: the cover, else the large cover, a screenshot, the title screen..."
+msgstr ""
+"Automatisch: das Cover, andernfalls das große Cover, ein Screenshot, der "
+"Titelbildschirm..."
+
+msgid "FAVORITES, PLAY TIME & SAVES"
+msgstr "FAVORITEN, SPIELZEIT & SPIELSTÄNDE"
+
+msgid "SYNC FAVORITES"
+msgstr "FAVORITEN SYNCHRONISIEREN"
+
+msgid "Games in your RomM favorites are Batocera favorites."
+msgstr ""
+"Spiele in deinen RomM-Favoriten werden auch in Batocera als \" \"Favoriten "
+"geführt."
+
+msgid "Send the play time of RomM games to RomM."
+msgstr "Spielzeit von RomM-Spielen an RomM übertragen."
+
+msgid "Pair this device again to allow it."
+msgstr "Dieses Gerät erneut koppeln, um dies zu erlauben."
+
+msgid "Refused by RomM: pair this device again."
+msgstr "Von RomM abgelehnt: Dieses Gerät erneut koppeln."
+
+msgid "SYNC PLAY TIME"
+msgstr "SPIELZEIT SYNCHRONISIEREN"
+
+msgid "SYNC SAVES"
+msgstr "SPIELSTÄNDE SYNCHRONISIEREN"
+
+msgid "Saves and save states follow you between devices through RomM."
+msgstr ""
+"Spielstände und Save States werden über RomM geräteübergreifend "
+"synchronisiert."
+
+msgid "STORAGE"
+msgstr "DATENSPEICHER"
+
+msgid "USED"
+msgstr "BELEGT"
+
+msgid "MEDIA CACHE SIZE"
+msgstr "GRÖSSE DES MEDIEN-CACHES"
+
+msgid "UNLIMITED"
+msgstr "UNBEGRENZT"
+
+msgid "CLEAN UP LOCAL CACHE"
+msgstr "LOKALEN CACHE BEREINIGEN"
+
+msgid "CLEANING UP..."
+msgstr "BEREINIGUNG LÄUFT..."
+
+msgid "FILES REMOVED"
+msgstr "DATEIEN ENTFERNT"
+
+msgid "SPACE FREED"
+msgstr "FREIGEGEBENER SPEICHERPLATZ"
+
+msgid "MAINTENANCE"
+msgstr "WARTUNG"
+
+msgid "FULL RESYNC"
+msgstr "VOLLSTÄNDIG NEU SYNCHRONISIEREN"
+
+msgid "UNPAIR THIS DEVICE"
+msgstr "KOPPLUNG DIESES GERÄTS AUFHEBEN"
+
+msgid "ENTER THE SERVER ADDRESS FIRST."
+msgstr "ZUERST DIE SERVERADRESSE EINGEBEN."
+
+msgid "CONTACTING THE SERVER..."
+msgstr "VERBINDUNG ZUM SERVER WIRD HERGESTELLT..."
+
+msgid "UNABLE TO REACH THE ROMM SERVER"
+msgstr "ROMM-SERVER NICHT ERREICHBAR"
+
+msgid "ROMM PAIRING CODE"
+msgstr "ROMM-KOPPLUNGSCODE"
+
+msgid "PAIRING..."
+msgstr "KOPPLUNG LÄUFT..."
+
+msgid "PAIRING FAILED"
+msgstr "KOPPLUNG FEHLGESCHLAGEN"
+
+msgid "PAIRED WITH ROMM"
+msgstr "MIT ROMM GEKOPPELT"
+
+msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
+msgstr "NOCH KEINE ROMM-SPIELE VORHANDEN. ZUERST SYNCHRONISIEREN."
+
+msgid "ROMM SYSTEMS"
+msgstr "ROMM-SYSTEME"
+
+msgid "GAMES"
+msgstr "SPIELE"
+
+msgid "NO SYNCHRONIZATION IN PROGRESS"
+msgstr "KEINE SYNCHRONISIERUNG AKTIV"
+
+msgid "CANCELLING..."
+msgstr "WIRD ABGEBROCHEN..."
+
+msgid "SYNCHRONIZATION PAUSED"
+msgstr "SYNCHRONISIERUNG PAUSIERT"
+
+msgid "UNPAUSE SYNC"
+msgstr "SYNCHRONISIERUNG FORTSETZEN"
+
+msgid "CANCEL SYNC"
+msgstr "SYNCHRONISIERUNG ABBRECHEN"
+
+msgid "SYNCHRONIZATION IN PROGRESS"
+msgstr "SYNCHRONISIERUNG LÄUFT"
+
+msgid "PAUSE SYNC"
+msgstr "SYNCHRONISIERUNG PAUSIEREN"
+
+msgid "DOWNLOAD MEDIA AGAIN"
+msgstr "MEDIEN ERNEUT HERUNTERLADEN"
+
+msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
+msgstr "EINE SYNCHRONISIERUNG LÄUFT BEREITS. NACH ABSCHLUSS ERNEUT VERSUCHEN."
+
+msgid "SELECT AT LEAST ONE MEDIA TYPE."
+msgstr "MINDESTENS EINEN MEDIENTYP AUSWÄHLEN."
+
+msgid ""
+"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
+msgstr ""
+"DIE AUSGEWÄHLTEN MEDIEN FÜR ALLE ROMM-SPIELE, DIE NICHT AUF DIESEM GERÄT "
+"VORHANDEN SIND, ERNEUT HERUNTERLADEN?"
+
+msgid "DOWNLOADING MEDIA AGAIN"
+msgstr "MEDIEN WERDEN ERNEUT HERUNTERGELADEN"
+
+msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
+msgstr "NOCH KEINE SPIELE VON ROMM AUF DIESES GERÄT HERUNTERGELADEN."
+
+msgid "DOWNLOAD AGAIN"
+msgstr "ERNEUT HERUNTERLADEN"
+
+#, c-format
+msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgstr "FÜR DIE %d VON ROMM HERUNTERGELADENEN SPIELE?"
+
+msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
+msgstr "MEDIEN WERDEN ERNEUT IM HINTERGRUND HERUNTERGELADEN"
+
+msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
+msgstr "NOCH KEINE ROMM-SAMMLUNGEN VORHANDEN. ZUERST SYNCHRONISIEREN."
+
+msgid "ROMM COLLECTIONS"
+msgstr "ROMM-SAMMLUNGEN"
+
+msgid "DOWNLOAD SELECTED COLLECTIONS"
+msgstr "AUSGEWÄHLTE SAMMLUNGEN HERUNTERLADEN"
+
+msgid "SELECT AT LEAST ONE COLLECTION."
+msgstr "MINDESTENS EINE SAMMLUNG AUSWÄHLEN."
+
+msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
+msgstr "ALLE SPIELE DIESER SAMMLUNGEN SIND BEREITS AUF DIESEM GERÄT VORHANDEN."
+
+msgid "DOWNLOAD"
+msgstr "HERUNTERLADEN"
+
+msgid "SMART COLLECTION"
+msgstr "INTELLIGENTE SAMMLUNG"
+
+msgid "SERVER ADDRESS"
+msgstr "SERVERADRESSE"
+
+msgid "CHANGE THE ROMM SERVER?"
+msgstr "ROMM-SERVER WECHSELN?"
+
+#, c-format
+msgid ""
+"This device will be unpaired from %s and its library removed from the game "
+"lists. Downloaded games and saves are kept."
+msgstr ""
+"Die Kopplung dieses Geräts mit %s wird aufgehoben und dessen Bibliothek aus "
+"den Spielelisten entfernt. Heruntergeladene Spiele und Spielstände bleiben "
+"erhalten."
+
+msgid "CHANGE AND PAIR"
+msgstr "WECHSELN UND KOPPELN"
+
+msgid "REMOVING THE PREVIOUS LIBRARY..."
+msgstr "BISHERIGE BIBLIOTHEK WIRD ENTFERNT..."
+
+msgid ""
+"UNPAIR THIS DEVICE FROM ROMM?\n"
+"DOWNLOADED GAMES ARE KEPT."
+msgstr ""
+"KOPPLUNG DIESES GERÄTS MIT ROMM AUFHEBEN? HERUNTERGELADENE SPIELE BLEIBEN "
+"ERHALTEN."
+
+msgid "INSTALLING"
+msgstr "INSTALLATION LÄUFT"
+
+msgid "SYNCING FROM ROMM"
+msgstr "SYNCHRONISIERUNG MIT ROMM LÄUFT"
+
+msgid "GAMES DOWNLOADED"
+msgstr "SPIELE HERUNTERGELADEN"
+
+msgid "DOWNLOAD CANCELLED"
+msgstr "DOWNLOAD ABGEBROCHEN"
+
 msgid "CONNECT TO NETPLAY"
 msgstr "MIT NETPLAY VERBINDEN"
 
@@ -726,9 +1044,6 @@ msgstr "ALLE FILTER ZURÜCKSETZEN"
 msgid "FIND GAMES"
 msgstr "SPIELE FINDEN"
 
-msgid "SYSTEMS"
-msgstr "SYSTEME"
-
 msgid "INSTALL ON A NEW DISK"
 msgstr "AUF EINEM NEUEN DATENTRÄGER INSTALLIEREN"
 
@@ -743,6 +1058,69 @@ msgstr "NETZWERK BENÖTIGT"
 
 msgid "INVALID PARAMETERS"
 msgstr "UNGÜLTIGE PARAMETER"
+
+msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
+msgstr "INSTALLATION AUF DEM INTERNEN SPEICHER NICHT MÖGLICH"
+
+msgid "THIS DISK CONTAINS ANDROID"
+msgstr "DIESES LAUFWERK ENTHÄLT ANDROID"
+
+msgid ""
+"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
+"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
+"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
+"AND WILL START AS A NEWLY RESET DEVICE."
+msgstr ""
+"BATOCERA WIRD NEBEN ANDROID INSTALLIERT UND ERSETZT ES NICHT. DIE ANDROID-"
+"BENUTZERDATENPARTITION WIRD VERKLEINERT UND GELÖSCHT: APPS, SPIELE, FOTOS "
+"UND ALLE ANDEREN IN ANDROID GESPEICHERTEN DATEIEN GEHEN VERLOREN. ANDROID "
+"SELBST BLEIBT INSTALLIERT UND STARTET WIE EIN AUF WERKSEINSTELLUNGEN "
+"ZURÜCKGESETZTES GERÄT."
+
+msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgstr "SICHERE ALLE DATEN, DIE DU BEHALTEN MÖCHTEST, BEVOR DU FORTFÄHRST."
+
+msgid "CONTINUE?"
+msgstr "FORTFAHREN?"
+
+msgid "INSTALL TO INTERNAL STORAGE"
+msgstr "AUF INTERNEM SPEICHER INSTALLIEREN"
+
+msgid "ANDROID"
+msgstr "ANDROID"
+
+msgid "ANDROID STORAGE SIZE"
+msgstr "ANDROID-SPEICHERGRÖSSE"
+
+msgid "Android user data is erased, Batocera uses the rest."
+msgstr ""
+"Android-Benutzerdaten werden gelöscht. Batocera verwendet den verbleibenden "
+"Speicherplatz."
+
+msgid "DATA"
+msgstr "DATEN"
+
+msgid "COPY FROM THE SD CARD"
+msgstr "VON SD-KARTE KOPIEREN"
+
+msgid "EVERYTHING"
+msgstr "ALLES"
+
+msgid "SETTINGS AND BIOS ONLY"
+msgstr "NUR EINSTELLUNGEN UND BIOS-DATEIEN"
+
+msgid "NOTHING"
+msgstr "NICHTS"
+
+msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
+msgstr ""
+"SCHLIESSE DAS LADEGERÄT AN, BEVOR DU AUF DEM INTERNEN SPEICHER INSTALLIERST."
+
+msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
+msgstr "NICHT GENÜGEND PLATZ FÜR DIE AUSGEWÄHLTEN DATEN IM INTERNEN SPEICHER."
+
+msgid "START THE INSTALL?"
+msgstr "INSTALLATION STARTEN?"
 
 msgid "VIEW OPTIONS"
 msgstr "ANSICHTSOPTIONEN"
@@ -892,6 +1270,12 @@ msgstr "ZUSCHAUER-PASSWORT"
 msgid "FIND SIMILAR GAMES..."
 msgstr "ÄHNLICHE SPIELE FINDEN…"
 
+msgid "DOWNLOAD FROM ROMM"
+msgstr "VON ROMM HERUNTERLADEN"
+
+msgid "GAME DOWNLOADED"
+msgstr "SPIEL HERUNTERGELADEN"
+
 msgid "DELETE ITEM"
 msgstr "ITEM LÖSCHEN"
 
@@ -962,6 +1346,97 @@ msgstr "ORDNER-METADATEN BEARBEITEN"
 
 msgid "EDIT THIS GAME'S METADATA"
 msgstr "METADATEN DIESES SPIELS BEARBEITEN"
+
+msgid "SYNCING SAVES WITH ROMM..."
+msgstr "SPIELSTÄNDE WERDEN MIT ROMM SYNCHRONISIERT..."
+
+msgid "ROMM NOT REACHED: LOCAL SAVE USED"
+msgstr "ROMM NICHT ERREICHBAR: LOKALER SPIELSTAND WIRD VERWENDET"
+
+msgid "SAVES NOT SYNCED WITH ROMM"
+msgstr "SPIELSTÄNDE NICHT MIT ROMM SYNCHRONISIERT"
+
+msgid ""
+"This in-game save was made outside hardcore mode on this device. Play it in "
+"hardcore mode anyway?"
+msgstr ""
+"Dieser Spielstand wurde auf diesem Gerät außerhalb des Hardcore-Modus "
+"erstellt. Trotzdem im Hardcore-Modus weiterspielen?"
+
+#, c-format
+msgid ""
+"This in-game save was made outside hardcore mode on %s. Play it in hardcore "
+"mode anyway?"
+msgstr ""
+"Dieser Spielstand wurde auf %s außerhalb des Hardcore-Modus erstellt. "
+"Trotzdem im Hardcore-Modus weiterspielen?"
+
+msgid "PLAY"
+msgstr "SPIELEN"
+
+msgid "another device"
+msgstr "einem anderen Gerät"
+
+#, c-format
+msgid ""
+"This session replaced the autosave from %s without starting from it. Which "
+"autosave do you keep?"
+msgstr ""
+"Diese Spielsitzung hat den automatischen Spielstand von %s ersetzt, ohne ihn "
+"zuvor zu laden. Welchen automatischen Spielstand möchtest du behalten?"
+
+msgid "THIS SESSION'S"
+msgstr "DEN DIESER SITZUNG"
+
+msgid "THE OTHER ONE"
+msgstr "DEN ANDEREN"
+
+msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
+msgstr "DER SPIELSTAND KONNTE NICHT MIT ROMM SYNCHRONISIERT WERDEN."
+
+msgid "PLAY ANYWAY"
+msgstr "TROTZDEM SPIELEN"
+
+msgid "REPLACE A HARDCORE SAVE?"
+msgstr "HARDCORE-SPIELSTAND ERSETZEN?"
+
+msgid "SAVE CONFLICT"
+msgstr "SPIELSTANDKONFLIKT"
+
+msgid "REPLACE THE HARDCORE SAVE"
+msgstr "HARDCORE-SPIELSTAND ERSETZEN"
+
+msgid "The hardcore save stays in RomM's history."
+msgstr "Der Hardcore-Spielstand bleibt im Verlauf von RomM erhalten."
+
+msgid "USE THE CLOUD SAVE"
+msgstr "CLOUD-SPIELSTAND VERWENDEN"
+
+#, c-format
+msgid "From %s. Yours is kept as a backup."
+msgstr "Von %s. Dein Spielstand bleibt als Sicherung erhalten."
+
+msgid "KEEP THIS DEVICE'S SAVE"
+msgstr "SPIELSTAND DIESES GERÄTS BEHALTEN"
+
+msgid "It becomes the latest; the other one stays in history."
+msgstr ""
+"Er wird zum aktuellsten Spielstand. Der andere bleibt im Verlauf erhalten."
+
+msgid "KEEP BOTH"
+msgstr "BEIDE BEHALTEN"
+
+msgid "This device's save goes on in a channel of its own."
+msgstr ""
+"Der Spielstand dieses Geräts wird in einem eigenen Synchronisierungskanal "
+"weitergeführt."
+
+#, c-format
+msgid "From %s."
+msgstr "Von %s."
+
+msgid "PLAY WITHOUT SYNCING"
+msgstr "OHNE SYNCHRONISIERUNG SPIELEN"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "SPIELSAMMLUNGSEINSTELLUNGEN"
@@ -1077,6 +1552,21 @@ msgstr "BENUTZERDATEN SICHERN"
 msgid "NO DEVICE FOUND"
 msgstr "KEIN GERÄT GEFUNDEN"
 
+msgid "Unable to download"
+msgstr "Download nicht möglich"
+
+msgid "File not found"
+msgstr "Datei nicht gefunden"
+
+msgid "Unsupported document"
+msgstr "Nicht unterstütztes Dokument"
+
+msgid "ON"
+msgstr "EIN"
+
+msgid "OFF"
+msgstr "AUS"
+
 msgid "CONTROLLER SETTINGS"
 msgstr "CONTROLLER EINSTELLUNGEN"
 
@@ -1097,14 +1587,41 @@ msgstr "CONTROLLER #%i"
 msgid "P%i'S CONTROLLER"
 msgstr "P%i'S CONTROLLER"
 
+msgid "RED"
+msgstr "ROT"
+
+msgid "ORANGE"
+msgstr "ORANGE"
+
+msgid "YELLOW"
+msgstr "GELB"
+
+msgid "GREEN"
+msgstr "GRÜN"
+
+msgid "CYAN"
+msgstr "CYAN"
+
+msgid "BLUE"
+msgstr "BLAU"
+
+msgid "PURPLE"
+msgstr "VIOLETT"
+
+msgid "PINK"
+msgstr "PINK"
+
+msgid "WHITE"
+msgstr "WEISS"
+
 msgid "CONTROLLER MAPPING"
 msgstr "CONTROLLER TASTENBELEGUNG"
 
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 "SIE FÜHREN NUN DIE TASTENZUORDNUNG EINES CONTROLLERS DURCH. WEISEN SIE DIE "
 "TASTEN NICHT AUFGRUND IHRER BEZEICHNUNG ZU SONDERN ENTSPRECHEND IHRER "
@@ -1167,6 +1684,9 @@ msgstr "JOYSTICK-HOTKEYS NUR FÜR BEENDEN"
 msgid "GLOBAL HOTKEYS"
 msgstr "GLOBALE HOTKEYS"
 
+msgid "TRACKBALLS AND SPINNERS"
+msgstr "TRACKBALLS UND SPINNER"
+
 msgid "LED HARDWARE"
 msgstr "LED-HARDWARE"
 
@@ -1188,14 +1708,20 @@ msgstr "CHROMA"
 msgid "PULSE"
 msgstr "PULSIEREND"
 
-msgid "RED"
-msgstr "ROT"
+msgid "BATTERY"
+msgstr "AKKU"
 
-msgid "GREEN"
-msgstr "GRÜN"
+msgid "BATTERY LEVELS"
+msgstr "AKKULADESTUFEN"
 
-msgid "BLUE"
-msgstr "BLAU"
+msgid "EDIT BATTERY LEVELS"
+msgstr "AKKULADESTUFEN"
+
+msgid "COLOR PRESET"
+msgstr "FARBVOREINSTELLUNG"
+
+msgid "CUSTOM"
+msgstr "BENUTZERDEFINIERT"
 
 msgid "LED BRIGHTNESS"
 msgstr "LED-HELLIGKEIT"
@@ -1205,6 +1731,52 @@ msgstr "Standard"
 
 msgid "NOT CONNECTED"
 msgstr "NICHT VERBUNDEN"
+
+msgid "NUMBER OF LEVELS"
+msgstr "ANZAHL DER STUFEN"
+
+#, c-format
+msgid "LEVEL %i"
+msgstr "STUFE %i"
+
+msgid "FROM BATTERY LEVEL"
+msgstr "AB AKKULADESTAND"
+
+msgid "COLOR"
+msgstr "FARBE"
+
+msgid "EFFECT"
+msgstr "EFFEKT"
+
+msgid "FIXED"
+msgstr "KONSTANT"
+
+msgid "BLINK"
+msgstr "BLINKEND"
+
+msgid "CHARGER PLUGGED IN"
+msgstr "LADEGERÄT ANGESCHLOSSEN"
+
+msgid "PULSE LEVEL COLOR"
+msgstr "LADESTANDSFARBE PULSIEREND"
+
+msgid "LEVEL COLOR"
+msgstr "LADESTANDSFARBE"
+
+msgid "BLINKING GREEN"
+msgstr "GRÜN BLINKEND"
+
+msgid "PULSING GREEN"
+msgstr "GRÜN PULSIEREND"
+
+msgid "WHILE CHARGING"
+msgstr "WÄHREND DES LADEVORGANGS"
+
+msgid "WHEN FULL"
+msgstr "BEI VOLLSTÄNDIGER LADUNG"
+
+msgid "RESET TO DEFAULT"
+msgstr "AUF STANDARDEINSTELLUNGEN ZURÜCKSETZEN"
 
 msgid "SOUTH"
 msgstr "SÜD"
@@ -1269,6 +1841,30 @@ msgstr "KEIN GLOBALER HOTKEY ERKANNT"
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "MEHR ALS EIN GLOBALER HOTKEY ERKANNT"
 
+msgid "DECLARE A NEW TRACKBALL"
+msgstr "NEUEN TRACKBALL HINZUFÜGEN"
+
+msgid "DECLARE A NEW SPINNER"
+msgstr "NEUEN SPINNER HINZUFÜGEN"
+
+msgid "TRACKBALLS"
+msgstr "TRACKBALLS"
+
+msgid "USER DEFINED"
+msgstr "BENUTZERDEFINIERT"
+
+msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
+msgstr "MÖCHTEST DU DIESEN TRACKBALL ENTFERNEN?"
+
+msgid "SPINNERS"
+msgstr "SPINNER"
+
+msgid "DO YOU WANT TO REMOVE THIS SPINNER"
+msgstr "MÖCHTEST DU DIESEN SPINNER ENTFERNEN?"
+
+msgid "YOU'VE 8 SECONDS TO MOVE THE DEVICE AS MUCH AS POSSIBLE"
+msgstr "DU HAST 8 SEKUNDEN, UM DAS GERÄT SO VIEL WIE MÖGLICH ZU BEWEGEN"
+
 msgid "BORDER SIZE"
 msgstr "RAHMENGRÖSSE"
 
@@ -1298,9 +1894,6 @@ msgstr "VERBORGEN"
 
 msgid "BORDER COLOR"
 msgstr "RAHMENFARBE"
-
-msgid "WHITE"
-msgstr "WEISS"
 
 msgid "BORDER RATIO"
 msgstr "RAHMENVERHÄLTNIS"
@@ -1382,6 +1975,21 @@ msgstr "LINKS"
 
 msgid "RIGHT"
 msgstr "RECHTS"
+
+msgid "PAIR WITH ROMM"
+msgstr "MIT ROMM KOPPELN"
+
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr "DIE KOPPLUNGSANFRAGE WURDE ABGELEHNT"
+
+msgid "THE PAIRING CODE EXPIRED"
+msgstr "DER KOPPLUNGSCODE IST ABGELAUFEN"
+
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr "SCANNE DEN CODE MIT DEINEM SMARTPHONE ODER ÖFFNE"
+
+msgid "WAITING FOR APPROVAL..."
+msgstr "WARTE AUF BESTÄTIGUNG..."
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORITENLIEDER"
@@ -1477,9 +2085,6 @@ msgstr "MONTREAL"
 
 msgid "SAO PAULO"
 msgstr "SAO PAULO"
-
-msgid "CUSTOM"
-msgstr "BENUTZERDEFINIERT"
 
 msgid "CUSTOM RELAY SERVER"
 msgstr "BENUTZERDEFINIERTER RELAY-SERVER"
@@ -1669,6 +2274,31 @@ msgstr "BEZELS ZUM INSTALLIEREN/ENTFERNEN AUSWÄHLEN"
 
 msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "BEZELS ERFOLGREICH DEINSTALLIERT"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr "DIESES GERÄT NICHT AUSSCHALTEN"
+
+msgid "MIGRATION IN PROGRESS"
+msgstr "MIGRATION LÄUFT"
+
+msgid "STARTING..."
+msgstr "WIRD GESTARTET..."
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr "BATOCERA WURDE AUF DEM INTERNEN SPEICHER INSTALLIERT."
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+"FAHRE DAS GERÄT HERUNTER UND ENTFERNE DIE SD-KARTE VOR DEM ERNEUTEN START."
+
+msgid "SHUT DOWN"
+msgstr "HERUNTERFAHREN"
+
+msgid "LATER"
+msgstr "SPÄTER"
+
+msgid "check the system/logs directory"
+msgstr "Verzeichnis system/logs überprüfen"
 
 msgid "dim"
 msgstr "dimmen"
@@ -1966,9 +2596,6 @@ msgstr "SERVICES"
 msgid "DMD"
 msgstr "DMD"
 
-msgid "SERVER"
-msgstr "SERVER"
-
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (für echtes DMD)"
 
@@ -2263,8 +2890,8 @@ msgstr "UI-ELEMENTE BEIM BOOTEN VORLADEN"
 msgid ""
 "Reduces lag when entering gamelists from the system menu, increases boot time"
 msgstr ""
-"Reduziert Verzögerungen bei der Eingabe von Spielelisten aus dem System-"
-"Menü, verlängert Boot-Zeit"
+"Reduziert Verzögerungen bei der Eingabe von Spielelisten aus dem System-Menü,"
+" verlängert Boot-Zeit"
 
 msgid "PRELOAD METADATA MEDIA ON BOOT"
 msgstr "MEDIEN-METADATEN BEIM BOOTEN VORLADEN"
@@ -2278,9 +2905,6 @@ msgstr ""
 
 msgid "DIRECTORY DEPTH TO INDEX"
 msgstr "ZU INDEXIERENDE VERZEICHNISTIEFE"
-
-msgid "UNLIMITED"
-msgstr "UNBEGRENZT"
 
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
@@ -2432,8 +3056,29 @@ msgstr "KODI AKTIVIEREN"
 msgid "LAUNCH KODI AT BOOT"
 msgstr "KODI BEIM BOOTVORGANG STARTEN"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr "ROMM-INTEGRATION AKTIVIEREN"
+
 msgid "HARDWARE"
 msgstr "HARDWARE"
+
+msgid "BATTERY CHARGING"
+msgstr "AKKU-LADEMODUS"
+
+msgid "FAST"
+msgstr "SCHNELL"
+
+msgid "STANDARD"
+msgstr "STANDARD"
+
+msgid "LONG LIFE"
+msgstr "AKKUSCHONEND"
+
+#, c-format
+msgid "Long life charges to about 80% to slow battery wear."
+msgstr ""
+"Der akkuschonende Modus lädt den Akku auf etwa 80 %, um den Akkuverschleiß "
+"zu verringern."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Legt die Auflösung für Emulationstation fest."
@@ -2486,12 +3131,6 @@ msgstr "BIOS-DATEIEN VOR DEM SPIELSTART ÜBERPRÜFEN"
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTIMEDIA-TASTEN"
 
-msgid "ON"
-msgstr "EIN"
-
-msgid "OFF"
-msgstr "AUS"
-
 msgid "BUTTON LED COLOR"
 msgstr "TASTEN-LED FARBE"
 
@@ -2530,9 +3169,6 @@ msgstr "an"
 
 msgid "OVERCLOCK"
 msgstr "ÜBERTAKTEN"
-
-msgid "STORAGE"
-msgstr "DATENSPEICHER"
 
 msgid "STORAGE DEVICE"
 msgstr "DATENSPEICHER-GERÄT"
@@ -3607,11 +4243,11 @@ msgid "INVALID CONTENT"
 msgstr "UNGÜLTIGER INHALT"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on https:"
+"//retroachievements.org"
 msgstr ""
-"Ein gültiger Zugang wird benötigt. Bitte registriere dich auf https://"
-"retroachievements.org"
+"Ein gültiger Zugang wird benötigt. Bitte registriere dich auf https:"
+"//retroachievements.org"
 
 msgid "SLOW"
 msgstr "LANGSAM"
@@ -3627,6 +4263,9 @@ msgstr "MOCHTE ICH"
 
 msgid "DISLIKED"
 msgstr "MOCHTE ICH NICHT"
+
+msgid "SCROLL"
+msgstr "SCROLLEN"
 
 msgid "UPDATE AVAILABLE"
 msgstr "UPDATE VERFÜGBAR"
@@ -3721,11 +4360,98 @@ msgstr "TRACKBALL"
 msgid "SPINNER"
 msgstr "SPINNER"
 
+msgid "DOWNLOADED"
+msgstr "HERUNTERGELADEN"
+
 msgid "HAVING MEDIAS"
 msgstr "VORHANDENE MEDIEN"
 
 msgid "MISSING MEDIAS"
 msgstr "VERMISSTE MEDIEN"
+
+msgid "LAST SYNC"
+msgstr "LETZTE SYNCHRONISIERUNG"
+
+msgid "ROMM LIBRARY"
+msgstr "ROMM-BIBLIOTHEK"
+
+msgid "CANCELLED"
+msgstr "ABGEBROCHEN"
+
+msgid "SYNC INTERRUPTED"
+msgstr "SYNCHRONISIERUNG UNTERBROCHEN"
+
+msgid "MEDIA DOWNLOADED AGAIN"
+msgstr "MEDIEN ERNEUT HERUNTERGELADEN"
+
+msgid "SYNCHRONIZATION CANCELLED"
+msgstr "SYNCHRONISIERUNG ABGEBROCHEN"
+
+msgid "NOT CONFIGURED"
+msgstr "NICHT KONFIGURIERT"
+
+msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
+msgstr "AUTORISIERUNG ABGELEHNT, DIESES GERÄT ERNEUT KOPPELN"
+
+msgid "SERVER UNREACHABLE"
+msgstr "SERVER NICHT ERREICHBAR"
+
+msgid "INVALID SERVER RESPONSE"
+msgstr "UNGÜLTIGE SERVERANTWORT"
+
+msgid "SYNC FAILED"
+msgstr "SYNCHRONISIERUNG FEHLGESCHLAGEN"
+
+msgid "SYNCHRONIZING GAMES"
+msgstr "SPIELE WERDEN SYNCHRONISIERT"
+
+msgid "UPDATING GAMES"
+msgstr "SPIELE WERDEN AKTUALISIERT"
+
+msgid "UNABLE TO WRITE THE LIBRARY CACHE"
+msgstr "BIBLIOTHEKS-CACHE KONNTE NICHT GESCHRIEBEN WERDEN"
+
+msgid "SYNC INCOMPLETE"
+msgstr "SYNCHRONISIERUNG UNVOLLSTÄNDIG"
+
+msgid "ROMM LIBRARY UPDATED"
+msgstr "ROMM-BIBLIOTHEK AKTUALISIERT"
+
+msgid "ROMM COLLECTIONS UPDATED"
+msgstr "ROMM-SAMMLUNGEN AKTUALISIERT"
+
+msgid "DOWNLOADING MEDIA"
+msgstr "MEDIEN WERDEN HERUNTERGELADEN"
+
+msgid "ROMM MEDIA DOWNLOADED"
+msgstr "ROMM-MEDIEN HERUNTERGELADEN"
+
+msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
+msgstr "EIN ORDNER MIT DIESEM NAMEN EXISTIERT BEREITS"
+
+msgid "A FILE WITH THIS NAME ALREADY EXISTS"
+msgstr "EINE DATEI MIT DIESEM NAMEN EXISTIERT BEREITS"
+
+msgid "DOWNLOAD FAILED"
+msgstr "DOWNLOAD FEHLGESCHLAGEN"
+
+msgid "INSTALLATION FAILED"
+msgstr "INSTALLATION FEHLGESCHLAGEN"
+
+msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
+msgstr "DIESES SPIEL IST NICHT AUF ROMM VERFÜGBAR"
+
+msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
+msgstr "DIESES GERÄT IST NICHT MIT ROMM GEKOPPELT"
+
+msgid "UNABLE TO CREATE FOLDER"
+msgstr "ORDNER KONNTE NICHT ERSTELLT WERDEN"
+
+msgid "THIS GAME IS NOT IN ROMM"
+msgstr "DIESES SPIEL IST NICHT IN ROMM VORHANDEN"
+
+msgid "ROMM IS NOT CONFIGURED"
+msgstr "ROMM IST NICHT KONFIGURIERT"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
 msgstr "SUCHE RETROACHIEVEMENTS"
@@ -3744,9 +4470,6 @@ msgstr "BILDSCHIRMLESER DEAKTIVIERT"
 
 msgid "ENABLED"
 msgstr "AKTIVIERT"
-
-msgid "up/down"
-msgstr "hinauf/hinunter"
 
 msgid "WORKING..."
 msgstr "VERARBEITE…"

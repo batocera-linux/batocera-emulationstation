@@ -1,4 +1,6 @@
 #include "guis/GuiMenu.h"
+#include "guis/GuiRommSettings.h"
+#include "romm/RommConfig.h"
 
 #include "components/OptionListComponent.h"
 #include "components/SliderComponent.h"
@@ -207,6 +209,9 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 
 		addEntry(_("SCRAPER").c_str(), true, [this] { openScraperSettings(); }, "iconScraper");
 
+		if (SystemConf::getInstance()->getBool(Romm::CONF_ENABLED, false))
+			addEntry(_("ROMM").c_str(), true, [this] { GuiRommSettings::open(mWindow); }, "iconCloud");
+
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE) || ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEMESDOWNLOADER) ||
 			(ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEBEZELPROJECT) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS)) ||
 			ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
@@ -217,7 +222,9 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 	else
 	{
 		addEntry(_("INFORMATION").c_str(), true, [this] { openSystemInformations(); }, "iconSystem");
-		addEntry(_("UNLOCK USER INTERFACE MODE").c_str(), true, [this] { exitKidMode(); }, "iconAdvanced");
+
+		if (!Settings::getInstance()->getBool("ForceKiosk") && !Settings::getInstance()->getBool("ForceKid"))
+			addEntry(_("UNLOCK USER INTERFACE MODE").c_str(), true, [this] { exitKidMode(); }, "iconAdvanced");
 	}
 
 #ifdef WIN32
@@ -751,6 +758,33 @@ void GuiMenu::openDeveloperSettings()
 			ApiSystem::getInstance()->setOverscan(overscan_enabled->getState());
 		}
 	});
+
+	auto gpus = ApiSystem::getInstance()->getGpus();
+	if (gpus.size() > 1)
+	{
+		std::string selectedGpu = SystemConf::getInstance()->get("display.gpu");
+
+		auto optionsGpu = std::make_shared<OptionListComponent<std::string> >(mWindow, _("GRAPHICS CARD"), false);
+		optionsGpu->add(_("AUTO"), "", selectedGpu.empty());
+		for (auto gpu : gpus)
+		{
+			auto pos = gpu.find(' ');
+			if (pos != std::string::npos)
+				optionsGpu->add(gpu.substr(pos + 1), gpu.substr(0, pos), selectedGpu == gpu.substr(0, pos));
+		}
+		if (!optionsGpu->hasSelection())
+			optionsGpu->selectFirstItem();
+
+		s->addWithDescription(_("GRAPHICS CARD"), _("The card that EmulationStation and games render on. The screen stays on the card it is plugged into."), optionsGpu);
+		s->addSaveFunc([optionsGpu, s]
+		{
+			if (optionsGpu->changed())
+			{
+				SystemConf::getInstance()->set("display.gpu", optionsGpu->getSelected());
+				s->setVariable("reboot", true);
+			}
+		});
+	}
 #endif
 
 #ifdef _RPI_
@@ -839,15 +873,22 @@ void GuiMenu::openDeveloperSettings()
 		// support
 		s->addEntry(_("CREATE A SUPPORT FILE"), true, [window]
 		{
-			window->pushGui(new GuiMsgBox(window, _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."), _("YES"),
-				[window]
-				{
-					if (ApiSystem::getInstance()->generateSupportFile())
-						window->pushGui(new GuiMsgBox(window, _("SUPPORT FILE CREATED IN SAVES FOLDER"), _("OK")));
-					else
-						window->pushGui(new GuiMsgBox(window, _("SUPPORT FILE CREATION FAILED"), _("OK")));
-				},
-				_("NO"), nullptr));
+#if WIN32
+			std::string question = _("CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM INFORMATION (PASSWORDS ARE MASKED).");
+#else
+			std::string question = _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER.");
+#endif
+			window->pushGui(new GuiMsgBox(window, question, _("YES"),
+			[window]
+			{
+				window->pushGui(new GuiLoading<bool>(window, _("PLEASE WAIT"),
+					[](auto gui) { return ApiSystem::getInstance()->generateSupportFile(); },
+					[window](bool created)
+					{
+						window->pushGui(new GuiMsgBox(window, created ? _("SUPPORT FILE CREATED IN SAVES FOLDER") : _("SUPPORT FILE CREATION FAILED"), _("OK")));
+					}));
+			},
+			_("NO"), nullptr));
 		});
 	}
 
@@ -1675,6 +1716,12 @@ void GuiMenu::openSystemSettings()
 	}
 #endif
 
+	// ROMM : shows the RomM menu, and RomM games once this device is paired and synchronized
+	s->addSwitch(_("ENABLE ROMM INTEGRATION"), Romm::CONF_ENABLED, false, [window]
+	{
+		window->postToUiThread([window] { GuiRommSettings::onIntegrationToggled(window); });
+	});
+
 #ifdef BATOCERA
 	s->addGroup(_("HARDWARE"));
 #endif
@@ -1710,6 +1757,41 @@ void GuiMenu::openSystemSettings()
 	    s->addWithLabel(_("BRIGHTNESS") + lnstr, brightnessComponent);
 	  }
 	}
+
+#ifdef BATOCERA
+	auto chargeModes = ApiSystem::getInstance()->getBatteryChargeModes();
+	if (!chargeModes.empty())
+	{
+		std::string selectedCharge = SystemConf::getInstance()->get("system.battery.chargemode");
+		if (selectedCharge.empty())
+			selectedCharge = "auto";
+
+		auto optionsCharge = std::make_shared<OptionListComponent<std::string> >(mWindow, _("BATTERY CHARGING"), false);
+		optionsCharge->add(_("AUTO"), "auto", selectedCharge == "auto");
+		for (auto mode : chargeModes)
+		{
+			if (mode == "fast")
+				optionsCharge->add(_("FAST"), mode, selectedCharge == mode);
+			else if (mode == "standard")
+				optionsCharge->add(_("STANDARD"), mode, selectedCharge == mode);
+			else if (mode == "longlife")
+				optionsCharge->add(_("LONG LIFE"), mode, selectedCharge == mode);
+		}
+		if (!optionsCharge->hasSelection())
+			optionsCharge->selectFirstItem();
+
+		s->addWithDescription(_("BATTERY CHARGING"), _("Long life charges to about 80% to slow battery wear."), optionsCharge);
+		s->addSaveFunc([optionsCharge]
+		{
+			if (optionsCharge->changed())
+			{
+				std::string mode = optionsCharge->getSelected();
+				SystemConf::getInstance()->set("system.battery.chargemode", mode == "auto" ? "" : mode);
+				ApiSystem::getInstance()->setBatteryChargeMode(mode);
+			}
+		});
+	}
+#endif
 
 #ifdef BATOCERA
 	// video device
@@ -2636,7 +2718,7 @@ void GuiMenu::addFeatureItem(Window* window, GuiSettings* settings, const Custom
 	{
 		item->add(_("AUTO"), "auto", storedValue.empty() || storedValue == "auto");
 
-		auto sets = GuiMenu::getDecorationsSets(ViewController::get()->getState().getSystem());
+		auto sets = GuiMenu::getDecorationsSets(ViewController::get()->getSelectedSystem());
 		if (sets.size() > 0)
 		{
 			item->setRowTemplate([window, sets](std::string data, ComponentListRow& row) { createDecorationItemTemplate(window, sets, data, row); });
@@ -3034,7 +3116,7 @@ void GuiMenu::openGamesSettings()
 	// decorations
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS) && !hasGlobalFeature("bezel"))
 	{
-		auto sets = GuiMenu::getDecorationsSets(ViewController::get()->getState().getSystem());
+		auto sets = GuiMenu::getDecorationsSets(ViewController::get()->getSelectedSystem());
 		if (sets.size() > 0)
 		{
 #ifdef BATOCERA
@@ -4487,21 +4569,27 @@ static void compactWifiSlots()
 	}
 }
 
-static void useWifiNetwork(Window* window, const std::string& ssid)
+static void useWifiNetwork(Window* window, const std::string& ssid, const std::function<void()>& onComplete = {})
 {
 	// the script provisions connman from the saved file
 	SystemConf::getInstance()->saveSystemConf();
 
 	if (!ssid.empty() && ssid == ApiSystem::getInstance()->getConnectedWifiSsid())
 	{
+		if (onComplete)
+			onComplete();
+
 		window->pushGui(new GuiMsgBox(window, _("ALREADY CONNECTED")));
 		return;
 	}
 
 	window->pushGui(new GuiLoading<bool>(window, _("PLEASE WAIT"),
 		[ssid](auto gui) { return ApiSystem::getInstance()->connectWifi(ssid); },
-		[window, ssid](bool connected)
+		[window, ssid, onComplete](bool connected)
 		{
+			if (onComplete)
+				onComplete();
+
 			window->pushGui(new GuiMsgBox(window, connected ? _("CONNECTED") : Utils::String::format(_("UNABLE TO CONNECT TO '%s'").c_str(), ssid.c_str())));
 		}));
 }
@@ -4582,11 +4670,11 @@ void GuiMenu::openWifiNetwork(const std::string& slot, const std::function<void(
 	bool isNew = ssid.empty();
 	s->onFinalize([window, slot, isNew, onClose]
 	{
-		onClose();
-
-		std::string newSsid = SystemConf::getInstance()->get(slot + ".ssid");
+		const std::string newSsid = SystemConf::getInstance()->get(slot + ".ssid");
 		if (isNew && !newSsid.empty())
-			useWifiNetwork(window, newSsid);
+			useWifiNetwork(window, newSsid, onClose);
+		else
+			onClose();
 	});
 
 	mWindow->pushGui(s);
@@ -4938,7 +5026,7 @@ void GuiMenu::createDecorationItemTemplate(Window* window, std::vector<Decoratio
 
 	// spacer between icon and text
 	auto spacer = std::make_shared<GuiComponent>(window);
-	spacer->setSize(IMGPADDING, maxSize.y());
+	spacer->setSize(IMGPADDING, 0);
 	row.addElement(spacer, false);
 
 	std::string label = data;
@@ -4960,6 +5048,7 @@ void GuiMenu::createDecorationItemTemplate(Window* window, std::vector<Decoratio
 	// image
 	if (!imageUrl.empty())
 	{
+		spacer->setSize(IMGPADDING, maxSize.y());
 		auto icon = std::make_shared<ImageComponent>(window);
 		icon->setImage(imageUrl, false, maxSize);
 		icon->setMaxSize(maxSize);

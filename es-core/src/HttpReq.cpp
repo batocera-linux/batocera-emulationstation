@@ -2,6 +2,7 @@
 
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
+#include "utils/ZipFile.h"
 #include "Log.h"
 #include <assert.h>
 #include <thread>
@@ -162,6 +163,8 @@ void HttpReq::performRequest(const std::string& url, HttpReqOptions* options)
 	}
 #endif
 
+	mQuietErrors = options != nullptr && options->quietErrors;
+
 	if (options != nullptr && !options->dataToPost.empty())
 	{
 		curl_easy_setopt(mHandle, CURLOPT_POST, 1L);
@@ -188,8 +191,17 @@ void HttpReq::performRequest(const std::string& url, HttpReqOptions* options)
 		return;
 	}
 
-	// Ignore expired SSL certificates
-	curl_easy_setopt(mHandle, CURLOPT_SSL_VERIFYPEER, 0L);
+	// Ignore expired SSL certificates, unless the caller explicitly asked for verification
+	if (options != nullptr && options->verifySsl)
+	{
+		curl_easy_setopt(mHandle, CURLOPT_SSL_VERIFYPEER, 1L);
+		curl_easy_setopt(mHandle, CURLOPT_SSL_VERIFYHOST, 2L);
+	}
+	else
+		curl_easy_setopt(mHandle, CURLOPT_SSL_VERIFYPEER, 0L);
+
+	if (options != nullptr && options->acceptCompressed)
+		curl_easy_setopt(mHandle, CURLOPT_ACCEPT_ENCODING, "");
 
 	//set curl to connection timeout
 	err = curl_easy_setopt(mHandle, CURLOPT_CONNECTTIMEOUT_MS, options != nullptr ? options->connectTimeout : 10000L);
@@ -508,10 +520,30 @@ HttpReq::Status HttpReq::status()
 	return mStatus;
 }
 
-std::string HttpReq::getContent() 
+std::string HttpReq::getContent()
 {
 	if (mFilePath.empty())
-		return mContent.str();
+	{
+		std::string content = mContent.str();
+
+		// Inflate gzip bodies libcurl did not decode (server ignoring Accept-Encoding, libcurl without zlib)
+		if (content.size() > 2 && (uint8_t)content[0] == 0x1F && (uint8_t)content[1] == 0x8B)
+		{
+			for (auto& hdr : mResponseHeaders)
+			{
+				if (Utils::String::toLower(hdr.first) == "content-encoding" && Utils::String::toLower(hdr.second).find("gzip") != std::string::npos)
+				{
+					std::string inflated;
+					if (Utils::Zip::ZipFile::gunzip(content, inflated))
+						return inflated;
+
+					break;
+				}
+			}
+		}
+
+		return content;
+	}
 
 	try
 	{
@@ -541,7 +573,14 @@ std::string HttpReq::getContent()
 void HttpReq::onError(const char* msg)
 {
 	mErrorMsg = msg;
-	LOG(LogError) << "HttpReq::onError (" + std::to_string(mStatus) << ") : " + mErrorMsg;
+	if (mQuietErrors)
+	{
+		LOG(LogDebug) << "HttpReq::onError (" + std::to_string(mStatus) << ") : " + mErrorMsg;
+	}
+	else
+	{
+		LOG(LogError) << "HttpReq::onError (" + std::to_string(mStatus) << ") : " + mErrorMsg;
+	}
 }
 
 std::string HttpReq::getErrorMsg()
