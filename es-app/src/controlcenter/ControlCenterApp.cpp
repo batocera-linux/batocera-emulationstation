@@ -270,6 +270,21 @@ static int selectDisplay(const std::string& arg)
 	return 1;
 }
 
+// labwc places the window by its es-controlcenter rule on every map, so point the rule at the chosen screen
+static void setLabwcOutput(int display)
+{
+	// SDL on Wayland names displays "make model (connector)"
+	const char* name = SDL_GetDisplayName(display);
+	std::string label = name != nullptr ? name : "";
+	size_t open = label.rfind('(');
+	size_t close = label.rfind(')');
+	if (open == std::string::npos || close == std::string::npos || close <= open + 1)
+		return;
+
+	std::string output = label.substr(open + 1, close - open - 1);
+	CcShell::capture("pgrep -x labwc >/dev/null && LABWC_PID=$(pgrep -o -x labwc) batocera-labwc-config --reconfigure --controlcenter '" + output + "'", 5000);
+}
+
 static bool loadTheme()
 {
 	std::string path = ThemeData::getThemeFromCurrentSet("controlcenter");
@@ -352,6 +367,9 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 	const char* driver = SDL_GetCurrentVideoDriver();
 	bool wayland = driver != nullptr && std::string(driver) == "wayland";
 	bool transparent = mode == "overlay" || (mode != "card" && wayland);
+
+	if (wayland && SDL_GetNumVideoDisplays() > 1)
+		setLabwcOutput(display);
 
 	LOG(LogInfo) << "ControlCenter: display " << display << " (" << (SDL_GetDisplayName(display) ? SDL_GetDisplayName(display) : "?") << ") "
 		<< bounds.w << "x" << bounds.h << "+" << bounds.x << "+" << bounds.y << (transparent ? " overlay" : " card");
