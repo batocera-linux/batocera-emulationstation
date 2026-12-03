@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: emulationstation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-11-03 20:41+0100\n"
+"PO-Revision-Date: 2026-12-01 23:09+0100\n"
 "Last-Translator: pedrobarbosa\n"
 "Language-Team: \n"
 "Language: ca\n"
@@ -629,97 +629,97 @@ msgid "REBOOT TO APPLY"
 msgstr "REINICIEU PER APLICAR"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "NO EMPARELLAT"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "EMPARELLAT"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "EMPARELLAT COM"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SERVER"
 msgstr "SERVIDOR"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "PERMETRE CERTIFICAT AUTO-SIGNAT"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
+msgstr "Només per a servidors HTTPS que tu mateix hagis creat."
 
 msgid "ACCOUNT"
 msgstr "COMPTE"
 
 msgid "STATUS"
-msgstr ""
+msgstr "ESTAT"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "EMPARELLAR AQUEST DISPOSITIU"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "ENTREU UN CODI D’EMPARELLAMENT"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "BIBLIOTECA"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "PAUSAT"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "SINCRONITZANT…"
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "ESTAT DE LA SINCRONITZACIÓ"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "SINCRONITZAR ARA"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "LA SINCRONITZACIÓ DE ROMM HA COMENÇAT"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "JA S’ESTÀ DUENT A TERME LA SINCRONITZACIÓ DE ROMM"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "APLICAR CANVIS DE BIBLIOTECA"
 
 msgid "SYSTEMS"
 msgstr "SISTEMES"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "DESCARREGAR BIOS QUE FALTEN"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "COMPROVANT ARXIUS DE BIOS…"
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "BIOS DES DE ROMM"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "ARXIUS BIOS DESCARREGATS DES DE ROMM"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "ARXIUS DE BIOS QUE NO HI SON A ROMM"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "DESCÀRREGUES FALLIDES"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "GESTOR DE BIBLIOTECA"
 
 msgid "Media, favorites, play time, cache"
 msgstr ""
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "SERVIDOR I COMPTE"
 
 msgid "MEDIA"
 msgstr ""
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "SINCRONITZAR DES DE BIBLIOTECA"
 
 msgid "DOWNLOAD ALONG WITH ROM"
 msgstr ""
@@ -728,10 +728,10 @@ msgid "Besides the media synced from the library"
 msgstr ""
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "IMATGE MOSTRADA"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "AUTOMÀTIC"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
@@ -741,7 +741,7 @@ msgid "FAVORITES, PLAY TIME & SAVES"
 msgstr ""
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "SINCRONITZAR FAVORITS"
 
 msgid "Games in your RomM favorites are Batocera favorites."
 msgstr ""
@@ -756,10 +756,10 @@ msgid "Refused by RomM: pair this device again."
 msgstr ""
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "SINCRONITZAR TEMPS DE JOC"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "SINCRONITZAR DESATS"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
@@ -768,7 +768,7 @@ msgid "STORAGE"
 msgstr "EMMAGATZEMATGE"
 
 msgid "USED"
-msgstr ""
+msgstr "EMPRAT"
 
 msgid "MEDIA CACHE SIZE"
 msgstr ""
@@ -780,22 +780,22 @@ msgid "CLEAN UP LOCAL CACHE"
 msgstr ""
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "NETEJANT…"
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "ARXIUS SUPRIMITS"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "ESPAI LLIURAT"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "MANTENIMENT"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "RESINCRONITZACIÓ COMPLETA"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "DESEMPARELLAR AQUEST DISPOSITIU"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
 msgstr ""
@@ -807,52 +807,52 @@ msgid "UNABLE TO REACH THE ROMM SERVER"
 msgstr ""
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "CODI D’EMPARELLAMENT ROMM"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "EMPARELLANT…"
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "EMPARELLAMENT FALLIT"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "EMPARELLAT AMB ROMM"
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
 msgstr ""
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "SISTEMES ROMM"
 
 msgid "GAMES"
-msgstr ""
+msgstr "JOCS"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "NO S’ESTÀ DUENT A TERME CAP SINCRONITZACIÓ"
 
 msgid "CANCELLING..."
 msgstr ""
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "SINCRONITZACIÓ PAUSADA"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "REPRÉN LA SINCRONITZACIÓ"
 
 msgid "CANCEL SYNC"
 msgstr ""
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "SINCRONITZACIÓ EN CURS"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "PAUSAR SINCRONITZACIÓ"
 
 msgid "DOWNLOAD MEDIA AGAIN"
 msgstr ""
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
+msgstr "S’ESTÀ DUENT A TERME UNA SINCRONITZACIÓ. PROVA QUAN S’HAGI FINALITZAT."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
 msgstr ""
@@ -868,7 +868,7 @@ msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
 msgstr ""
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "TORNAR A DESCARREGAR"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
@@ -881,10 +881,10 @@ msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
 msgstr ""
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "COL·LECCIONS ROMM"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "DESCARREGAR LES COL·LECCIONS SELECCIONADES"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
 msgstr ""
@@ -893,16 +893,16 @@ msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
 msgstr ""
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "DESCARREGAR"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "COL·LECCIÓ INTEL·LIGENT"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "ADREÇA DE SERVIDOR"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "VOLS CANVIAR EL SERVIDOR ROMM?"
 
 #, c-format
 msgid ""
@@ -911,7 +911,7 @@ msgid ""
 msgstr ""
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "CANVIAR I EMPRARELLAR"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
 msgstr ""
@@ -925,10 +925,10 @@ msgid "INSTALLING"
 msgstr ""
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "SINCRONITZANT AMB ROMM"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "JOCS DESCARREGATS"
 
 msgid "DOWNLOAD CANCELLED"
 msgstr ""
@@ -1050,7 +1050,7 @@ msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
 msgstr ""
 
 msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
+msgstr "EL DISC CONTÉ ANDROID"
 
 msgid ""
 "BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
@@ -1063,34 +1063,34 @@ msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
 msgstr ""
 
 msgid "CONTINUE?"
-msgstr ""
+msgstr "CONTINUAR?"
 
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
-msgstr ""
+msgstr "MIDA DE L’EMMAGATZEMATGE ANDROID"
 
 msgid "Android user data is erased, Batocera uses the rest."
 msgstr ""
 
 msgid "DATA"
-msgstr ""
+msgstr "DADES"
 
 msgid "COPY FROM THE SD CARD"
-msgstr ""
+msgstr "COPIAR DES DE LA TARGETA SD"
 
 msgid "EVERYTHING"
-msgstr ""
+msgstr "QUALSEVOL"
 
 msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
+msgstr "NOMÉS CONFIGURACIÓ I BIOS"
 
 msgid "NOTHING"
-msgstr ""
+msgstr "RES"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
@@ -1253,7 +1253,7 @@ msgid "DOWNLOAD FROM ROMM"
 msgstr ""
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "JOCS DESCARREGATS"
 
 msgid "DELETE ITEM"
 msgstr "ESBORRAR ELEMENT"
@@ -1346,7 +1346,7 @@ msgid ""
 msgstr ""
 
 msgid "PLAY"
-msgstr ""
+msgstr "JUGAR"
 
 msgid "another device"
 msgstr ""
@@ -1367,7 +1367,7 @@ msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
 msgstr ""
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "JUGAR IGUALMENT"
 
 msgid "REPLACE A HARDCORE SAVE?"
 msgstr ""
@@ -1395,7 +1395,7 @@ msgid "It becomes the latest; the other one stays in history."
 msgstr ""
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "MANTENIR AMBDÓS"
 
 msgid "This device's save goes on in a channel of its own."
 msgstr ""
@@ -1525,10 +1525,10 @@ msgid "Unable to download"
 msgstr ""
 
 msgid "File not found"
-msgstr ""
+msgstr "Arxiu no trobat"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "Document no suportat"
 
 msgid "ON"
 msgstr "ACTIU"
@@ -1560,25 +1560,25 @@ msgid "RED"
 msgstr "VERMELL"
 
 msgid "ORANGE"
-msgstr ""
+msgstr "TARONJA"
 
 msgid "YELLOW"
-msgstr ""
+msgstr "GROC"
 
 msgid "GREEN"
 msgstr "VERD"
 
 msgid "CYAN"
-msgstr ""
+msgstr "CIAN"
 
 msgid "BLUE"
 msgstr "BLAU"
 
 msgid "PURPLE"
-msgstr ""
+msgstr "PORPRA"
 
 msgid "PINK"
-msgstr ""
+msgstr "ROSA"
 
 msgid "WHITE"
 msgstr "BLANC"
@@ -1701,17 +1701,17 @@ msgid "NOT CONNECTED"
 msgstr "NO CONNECTAT"
 
 msgid "NUMBER OF LEVELS"
-msgstr ""
+msgstr "NOMBRE DE NIVELLS"
 
 #, c-format
 msgid "LEVEL %i"
-msgstr ""
+msgstr "NIVELL %i"
 
 msgid "FROM BATTERY LEVEL"
 msgstr ""
 
 msgid "COLOR"
-msgstr ""
+msgstr "COLOR"
 
 msgid "EFFECT"
 msgstr ""
@@ -1738,10 +1738,10 @@ msgid "PULSING GREEN"
 msgstr ""
 
 msgid "WHILE CHARGING"
-msgstr ""
+msgstr "MENTRE ES CARREGA"
 
 msgid "WHEN FULL"
-msgstr ""
+msgstr "QUAN ESTIGUI CARREGADA"
 
 msgid "RESET TO DEFAULT"
 msgstr ""
@@ -4319,7 +4319,7 @@ msgid "SPINNER"
 msgstr "SPINNER"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "DESCARREGATS"
 
 msgid "HAVING MEDIAS"
 msgstr "TENEN IMATGES/VIDEOS"
@@ -4328,10 +4328,10 @@ msgid "MISSING MEDIAS"
 msgstr "NO TENEN IMATGES/VIDEOS"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "ÚLTIMA SINCRONITZACIÓ"
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "BIBLIOTECA ROMM"
 
 msgid "CANCELLED"
 msgstr ""
@@ -4346,7 +4346,7 @@ msgid "SYNCHRONIZATION CANCELLED"
 msgstr ""
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "NO CONFIGURAT"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
 msgstr ""
@@ -4355,16 +4355,16 @@ msgid "SERVER UNREACHABLE"
 msgstr ""
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "RESPOSTA DE SERVIDOR NO VÀLIDA"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "SINCRONITZACIÓ FALLIDA"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "SINCRONITZACIÓ DE JOCS"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "ACTUALITZANT JOCS"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
 msgstr ""
@@ -4373,10 +4373,10 @@ msgid "SYNC INCOMPLETE"
 msgstr ""
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "BIBLIOTECA ROMM ACTUALITZADA"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "COL·LECCIONS ROMM ACTUALITZADES"
 
 msgid "DOWNLOADING MEDIA"
 msgstr ""
@@ -4385,31 +4385,31 @@ msgid "ROMM MEDIA DOWNLOADED"
 msgstr ""
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "JA EXISTEIX UNA CARPETA AMB AQUEST NOM"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "JA EXISTEIX UN ARXIU AMB AQUEST NOM"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "DESCÀRREGA FALLIDA"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "INSTAL·LACIÓ FALLIDA"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "AQUEST JOC NO ESTÀ DISPONIBLE A ROMM"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "EL DISPOSITIU NO ESTÀ EMPARELLAT AMB ROMM"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "NO HA ESTAT POSSIBLE CREAR LA CARPETA"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "AQUEST JOC NO HI ÉS A ROMM"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM NO ESTÀ CONFIGURAT"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
 msgstr "CERCANT TROFEUS"
