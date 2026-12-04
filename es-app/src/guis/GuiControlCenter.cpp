@@ -1221,7 +1221,11 @@ void GuiControlCenter::moveFocusVertical(int dir)
 		return;
 	}
 
-	int targetRow = mFocus->row + dir;
+	// skip rows with nothing enabled
+	int targetRow = -1;
+	for (auto item : items)
+		if ((item->row - mFocus->row) * dir > 0 && (targetRow < 0 || (item->row - targetRow) * dir < 0))
+			targetRow = item->row;
 
 	bool fullWidth = mFocus->kind != CcKind::Tile;
 	float cx = fullWidth ? 0.0f : mFocus->rect.x + mFocus->rect.w / 2.0f;
@@ -1252,6 +1256,12 @@ void GuiControlCenter::moveFocusVertical(int dir)
 	{
 		mFocusTabs = true;
 		mScroll = 0;
+	}
+	else if (dir > 0)
+	{
+		// show what follows the last enabled row
+		mScroll = std::max(0.0f, mContentH - viewHeight());
+		return;
 	}
 
 	ensureFocusVisible();
