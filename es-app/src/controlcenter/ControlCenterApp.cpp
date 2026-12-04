@@ -400,7 +400,7 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 	}
 	else
 	{
-		int w = (int)std::min((float)bounds.h, bounds.w * 0.90f);
+		int w = (int)std::min((float)bounds.w, bounds.h * 4.0f / 3.0f);
 		int h = (int)(bounds.h * 0.82f);
 
 		settings->setInt("WindowWidth", w);
