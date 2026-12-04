@@ -960,7 +960,7 @@ void GuiControlCenter::layout()
 	const float W = mSize.x();
 	const float H = mSize.y();
 
-	float cardW = mFitContent ? (mThemeWidth > 0 ? W * mThemeWidth : std::min(H, W * 0.90f)) : W;
+	float cardW = mFitContent ? (mThemeWidth > 0 ? W * mThemeWidth : std::min(W, H * 4.0f / 3.0f)) : W;
 
 	// tab conditions resolve late: follow the first visible tab until one is picked
 	if (mTab >= (int)mTabs.size() || !isVisible(mTabs[mTab]) || !mTabChosen)
