@@ -332,7 +332,6 @@ std::string HttpApi::getRunnningGameInfo()
 	return ToJson(file);
 }
 
-#ifdef BATOCERA
 static bool isCheevosActive(FileData* game)
 {
 	if (SystemConf::getInstance()->get("global.retroachievements.username").empty() || game->getCurrentGameSetting("retroachievements") != "1")
@@ -476,7 +475,6 @@ std::string HttpApi::getRunningGameAchievementsSummary()
 
 	return ret;
 }
-#endif
 
 std::string HttpApi::getCaps()
 {
