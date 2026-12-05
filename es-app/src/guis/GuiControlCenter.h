@@ -154,6 +154,7 @@ private:
 	bool mClosing;
 	bool mClosed;
 	std::vector<std::string> mCloseActions;
+	bool mHotkeyDown = false;
 
 	void sampleHiddenGraphs(int deltaTime);
 	void loadHistory();

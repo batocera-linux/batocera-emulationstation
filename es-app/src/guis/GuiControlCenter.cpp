@@ -1307,6 +1307,7 @@ void GuiControlCenter::ensureFocusVisible()
 void GuiControlCenter::open()
 {
 	mShown = 0;
+	mHotkeyDown = false;
 	mClosing = false;
 	mClosed = false;
 	mDragOffset = 0;
@@ -1950,6 +1951,17 @@ bool GuiControlCenter::input(InputConfig* config, Input input)
 
 	if (config->getDeviceId() != DEVICE_MOUSE)
 		mShowFocus = true;
+
+	// The card holds the pads while it has the focus, hotkeygen and evmapy don't see them :
+	// hotkey + start still quits the game, once the card is gone
+	if (config->isMappedTo("hotkey", input))
+		mHotkeyDown = input.value != 0;
+	else if (mHotkeyDown && input.value != 0 && config->isMappedTo("start", input))
+	{
+		mCloseActions.push_back("batocera-es-swissknife --emupid >/dev/null && hotkeygen --send exit");
+		close();
+		return true;
+	}
 
 	if (mSheetItem)
 		return sheetInput(config, input);
