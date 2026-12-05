@@ -969,8 +969,10 @@ AudioManager::MusicInfo AudioManager::getMusicInfo()
 	info.cover = mCurrentSongImage;
 	info.paused = Mix_PausedMusic() != 0;
 	info.playing = !info.paused;
+#if SDL_MIXER_MAJOR_VERSION > 2 || (SDL_MIXER_MAJOR_VERSION == 2 && SDL_MIXER_MINOR_VERSION >= 6)
 	info.position = (int)Mix_GetMusicPosition(mCurrentMusic);
 	info.duration = std::max(0, (int)Mix_MusicDuration(mCurrentMusic));
+#endif
 	return info;
 }
 

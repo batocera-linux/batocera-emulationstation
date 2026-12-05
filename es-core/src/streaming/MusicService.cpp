@@ -89,8 +89,10 @@ int MusicService::runScript(const std::string& command)
 {
 	// Keep es_launch_stdout.log for the games
 	Utils::Platform::ProcessStartInfo process(command);
+#ifndef WIN32
 	process.stdoutFilename = "musicservice.log";
 	process.stderrFilename = "musicservice.log";
+#endif
 	return process.run();
 }
 
