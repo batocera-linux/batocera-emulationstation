@@ -304,6 +304,7 @@ if(MSVC)
     add_definitions(-DNOMINMAX)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /MP") #multi-processor compilation
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} /MP") #multi-processor compilation
+    add_compile_options(/wd4244 /wd4267 /wd4305 /wd4146) # Implicit numeric conversions (int / float / double / size_t), harmless here and silent with GCC
 endif()
 
 if(CMAKE_COMPILER_IS_GNUCXX)
