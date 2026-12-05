@@ -36,7 +36,11 @@
 #include <sys/ioctl.h>
 
 static std::atomic<int> sToggleRequests(0);
+static std::atomic<int> sHideRequests(0);
 static std::atomic<bool> sQuitRequested(false);
+
+// exists while the card shows : hotkeygen hides it before sending keys meant for the game
+static const char* SHOWN_FILE = "/var/run/batocera-controlcenter.shown";
 static int sWakePipe[2] = { -1, -1 };
 
 static void wakeMainLoop()
@@ -47,6 +51,12 @@ static void wakeMainLoop()
 static void onToggleSignal(int)
 {
 	sToggleRequests++;
+	wakeMainLoop();
+}
+
+static void onHideSignal(int)
+{
+	sHideRequests++;
 	wakeMainLoop();
 }
 
@@ -412,6 +422,7 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 		sWakePipe[0] = sWakePipe[1] = -1;
 
 	signal(SIGUSR1, onToggleSignal);
+	signal(SIGUSR2, onHideSignal);
 	signal(SIGTERM, onQuitSignal);
 	signal(SIGINT, onQuitSignal);
 
@@ -508,6 +519,7 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 		showWindow();
 		gui->open();
 		hidden = false;
+		Utils::FileSystem::writeAllText(SHOWN_FILE, "");
 		grabTime = SDL_GetTicks() + grabDelay;
 
 		// batocera.conf may have changed since this process started
@@ -525,6 +537,7 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 		grabTime = 0;
 		SDL_HideWindow(sdlWindow);
 		hidden = true;
+		Utils::FileSystem::removeFile(SHOWN_FILE);
 
 		// keys sent now would reach this window, so wait for the game to get the focus back
 		std::string cmds = gui->takeCloseActions();
@@ -603,6 +616,14 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 			}
 		}
 
+		// the card holds the keyboard focus : hotkeys sending keys to the game need it gone
+		if (sHideRequests > 0)
+		{
+			sHideRequests = 0;
+			if (!hidden && !gui->isClosed())
+				gui->close();
+		}
+
 		if (!hidden && gui->isClosed())
 		{
 			hide();
@@ -636,6 +657,7 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 	}
 
 	ungrabJoysticks(grabbed);
+	Utils::FileSystem::removeFile(SHOWN_FILE);
 	if (pausedGame)
 		CcShell::capture("hotkeygen --send pause", 2000);
 
