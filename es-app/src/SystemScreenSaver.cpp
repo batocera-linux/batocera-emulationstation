@@ -256,7 +256,7 @@ void SystemScreenSaver::stopScreenSaver()
 			  Scripting::fireEvent("game-selected", cursor->getSourceFileData()->getSystem()->getName(), cursor->getPath(), cursor->getName());
 	  }
 	  else if (state.viewing == ViewController::SYSTEM_SELECT)
-		  Scripting::fireEvent("system-selected", state.getSystem()->getName());
+		  Scripting::fireEvent("system-selected", ViewController::get()->getSelectedSystem()->getName());
 	}
 
 	// we need this to loop through different videos
