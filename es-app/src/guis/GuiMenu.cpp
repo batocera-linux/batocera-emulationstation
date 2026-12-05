@@ -42,6 +42,8 @@
 #include "AudioManager.h"
 #include "FavoriteMusicManager.h"
 #include "guis/GuiFavoriteMusicSelector.h"
+#include "guis/GuiMusicServicePairing.h"
+#include "streaming/MusicService.h"
 
 #include <LibretroRatio.h>
 #include "guis/GuiUpdate.h"
@@ -4370,6 +4372,35 @@ void GuiMenu::openSoundSettings()
 			AudioManager::getInstance()->stopMusic();
 	});
 
+	auto musicServices = MusicService::getAvailable();
+	if (!musicServices.empty())
+	{
+		Window* window = mWindow;
+
+		std::vector<std::pair<std::string, std::string>> sources = { { _("LOCAL FILES"), "" } };
+		for (auto service : musicServices)
+			sources.push_back(std::make_pair(service->getName(), service->getId()));
+
+		// Applied as soon as it changes, not when the menu closes
+		auto source = s->addOptionList(_("MUSIC SOURCE"), sources, "audio.source", true, nullptr);
+		source->setSelectedChangedCallback([window](const std::string& id)
+		{
+			if (Settings::getInstance()->getString("audio.source") == id)
+				return;
+
+			Settings::getInstance()->setString("audio.source", id);
+			Settings::getInstance()->saveFile();
+			AudioManager::getInstance()->changeSource();
+
+			auto selected = MusicService::getSelected();
+			if (selected != nullptr && selected->getLoginType() == MusicService::LoginType::CODE && !selected->isLinked())
+				window->pushGui(new GuiMusicServicePairing(window, selected, nullptr));
+		});
+
+		for (auto service : musicServices)
+			s->addEntry(Utils::String::toUpper(service->getName()), true, [window, service] { openMusicServiceSettings(window, service); });
+	}
+
 	s->addSwitch(_("DISPLAY SONG TITLES"), "audio.display_titles", true);
 
 	// how long to display the song titles?
@@ -4431,6 +4462,90 @@ void GuiMenu::openSoundSettings()
 	s->addSwitch(_("ENABLE VIDEO PREVIEW AUDIO"), "VideoAudio", true);
 
 	mWindow->pushGui(s);
+}
+
+void GuiMenu::openMusicServiceSettings(Window* window, MusicService* service)
+{
+	service->refresh();
+
+	// Nothing to link : the playlists come from the service, start it if it isn't the music source
+	bool needsAccount = service->getLoginType() != MusicService::LoginType::NONE;
+	if (!needsAccount && !service->isLinked())
+		service->startService();
+
+	auto s = new GuiSettings(window, Utils::String::toUpper(service->getName()));
+	if (needsAccount)
+		s->addGroup(_("ACCOUNT"));
+
+	if (!service->isLinked())
+	{
+		if (service->getLoginType() == MusicService::LoginType::CODE)
+		{
+			s->addEntry(_("LINK ACCOUNT"), true, [window, s, service]
+			{
+				window->pushGui(new GuiMusicServicePairing(window, service, [window, s, service](bool linked)
+				{
+					if (!linked)
+						return;
+
+					delete s;
+					openMusicServiceSettings(window, service);
+				}));
+			});
+		}
+		else
+			s->addWithDescription(_("THE SERVICE DID NOT ANSWER"), "", nullptr, nullptr);
+
+		window->pushGui(s);
+		return;
+	}
+
+	if (needsAccount)
+	{
+		s->addWithDescription(_("LINKED AS"), service->getAccount(), nullptr, nullptr);
+		s->addEntry(_("UNLINK ACCOUNT"), false, [window, s, service]
+		{
+			window->pushGui(new GuiMsgBox(window, _("UNLINK THIS ACCOUNT?"), _("YES"), [window, s, service]
+			{
+				bool active = MusicService::getSelected() == service;
+				if (active)
+					AudioManager::getInstance()->stopMusic(false);
+
+				service->logout();
+
+				if (active)
+					AudioManager::getInstance()->playRandomMusic();
+
+				delete s;
+				openMusicServiceSettings(window, service);
+			}, _("NO"), nullptr));
+		});
+	}
+
+	s->addGroup(_("PLAYBACK"));
+
+	std::string playlistSetting = "audio." + service->getId() + ".playlist";
+
+	std::vector<std::pair<std::string, std::string>> playlists = { { _("NONE"), "" } };
+	for (auto playlist : service->getPlaylists())
+		playlists.push_back(std::make_pair(playlist.name, playlist.id));
+
+	auto playlist = s->addOptionList(_("PLAYLIST"), playlists, playlistSetting, true, nullptr);
+	playlist->setSelectedChangedCallback([service, playlistSetting](const std::string& id)
+	{
+		if (Settings::getInstance()->getString(playlistSetting) == id)
+			return;
+
+		Settings::getInstance()->setString(playlistSetting, id);
+		Settings::getInstance()->saveFile();
+		if (MusicService::getSelected() == service && Settings::BackgroundMusic())
+			service->play(id);
+	});
+
+	if (MusicService::getSelected() == service && AudioManager::getInstance()->isStreaming())
+		s->addEntry(_("NEXT TRACK"), false, [service] { service->next(); });
+
+	window->pushGui(s);
 }
 
 // Provides a complete list of ISO 3166-1 alpha-2 country codes.
@@ -4854,71 +4969,88 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
                 std::string songName = AudioManager::getInstance()->getSongName();
                 std::string currentSongPath = AudioManager::getInstance()->getCurrentSongPath();
 
+                // The service knows the track before ES got its cover, and sends the first title some seconds after it starts
+                auto musicService = MusicService::getSelected();
+                bool streaming = AudioManager::getInstance()->isStreaming() && musicService != nullptr;
+                if (streaming)
+                {
+                    songName = musicService->getTrackTitle();
+                    if (songName.empty())
+                        songName = musicService->getName();
+                }
+
                 if (!songName.empty())
                 {
                     s->addWithDescription(_("SKIP TO THE NEXT SONG"),
                                           _("NOW PLAYING") + ": " + songName,
                                           nullptr,
-                                          [s, window]()
+                                          [s, window, streaming, musicService]()
                                           {
                                               Window* w = window;
+                                              std::string trackId = streaming ? musicService->getStatus().trackId : "";
                                               AudioManager::getInstance()->playRandomMusic(false);
+                                              if (streaming)
+                                                  musicService->waitForTrackChange(trackId);
                                               delete s;
                                               GuiMenu::openQuitMenu_static(w, true, false);
                                           },
                                           "iconSound");
 
-                    std::string favoritesFile = FavoriteMusicManager::getFavoriteMusicFilePath();
-                    auto favorites = FavoriteMusicManager::loadFavoriteSongs(favoritesFile);
-
-                    bool inFavorites = false;
-                    for (const auto& fav : favorites)
+                    // A streamed track has no file to keep in the favorites
+                    if (!AudioManager::getInstance()->isStreaming())
                     {
-                        if (fav.first == currentSongPath)
+                        std::string favoritesFile = FavoriteMusicManager::getFavoriteMusicFilePath();
+                        auto favorites = FavoriteMusicManager::loadFavoriteSongs(favoritesFile);
+
+                        bool inFavorites = false;
+                        for (const auto& fav : favorites)
                         {
-                            inFavorites = true;
-                            break;
+                            if (fav.first == currentSongPath)
+                            {
+                                inFavorites = true;
+                                break;
+                            }
                         }
-                    }
 
-                    std::string fileNameWithoutExt = Utils::FileSystem::getFileName(currentSongPath);
-                    size_t lastDot = fileNameWithoutExt.find_last_of('.');
-                    if (lastDot != std::string::npos) {
-                        fileNameWithoutExt = fileNameWithoutExt.substr(0, lastDot);
-                    }
+                        std::string fileNameWithoutExt = Utils::FileSystem::getFileName(currentSongPath);
+                        size_t lastDot = fileNameWithoutExt.find_last_of('.');
+                        if (lastDot != std::string::npos) {
+                            fileNameWithoutExt = fileNameWithoutExt.substr(0, lastDot);
+                        }
 
-                    if (inFavorites)
-                    {
-                        s->addWithDescription(_("REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"), "",
-                                          nullptr,
-                                          [s, window, currentSongPath, fileNameWithoutExt]()
-                                          {
-                                              Window* w = window;
-                                              if (FavoriteMusicManager::getInstance().removeSongFromFavorites(currentSongPath, fileNameWithoutExt, window))
+                        if (inFavorites)
+                        {
+                            s->addWithDescription(_("REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"), "",
+                                              nullptr,
+                                              [s, window, currentSongPath, fileNameWithoutExt]()
                                               {
-                                                  AudioManager::getInstance()->playRandomMusic(true);
-                                                  delete s;
-                                                  GuiMenu::openQuitMenu_static(w, true, false);
-                                              }
-                                          },
-                                          "iconSound");
-                    }
-                    else
-                    {
-                        s->addWithDescription(_("SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"), "",
-                                          nullptr,
-                                          [s, window, currentSongPath, fileNameWithoutExt]()
-                                          {
-                                              Window* w = window;
-                                              if (FavoriteMusicManager::getInstance().saveSongToFavorites(currentSongPath, fileNameWithoutExt, window))
+                                                  Window* w = window;
+                                                  if (FavoriteMusicManager::getInstance().removeSongFromFavorites(currentSongPath, fileNameWithoutExt, window))
+                                                  {
+                                                      AudioManager::getInstance()->playRandomMusic(true);
+                                                      delete s;
+                                                      GuiMenu::openQuitMenu_static(w, true, false);
+                                                  }
+                                              },
+                                              "iconSound");
+                        }
+                        else
+                        {
+                            s->addWithDescription(_("SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"), "",
+                                              nullptr,
+                                              [s, window, currentSongPath, fileNameWithoutExt]()
                                               {
-                                                  Settings::getInstance()->saveFile();
-                                                  AudioManager::getInstance()->playRandomMusic(true);
-                                                  delete s;
-                                                  GuiMenu::openQuitMenu_static(w, true, false);
-                                              }
-                                          },
-                                          "iconSound");
+                                                  Window* w = window;
+                                                  if (FavoriteMusicManager::getInstance().saveSongToFavorites(currentSongPath, fileNameWithoutExt, window))
+                                                  {
+                                                      Settings::getInstance()->saveFile();
+                                                      AudioManager::getInstance()->playRandomMusic(true);
+                                                      delete s;
+                                                      GuiMenu::openQuitMenu_static(w, true, false);
+                                                  }
+                                              },
+                                              "iconSound");
+                        }
                     }
                 }
             }

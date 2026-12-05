@@ -11,7 +11,7 @@ class NinePatchComponent;
 class GuiInfoPopup : public GuiComponent
 {
 public:
-	GuiInfoPopup(Window* window, std::string message, int duration);
+	GuiInfoPopup(Window* window, std::string message, int duration, const std::string& image = "");
 
 	void render(const Transform4x4f& parentTrans) override;	
 	void update(int deltaTime) override;

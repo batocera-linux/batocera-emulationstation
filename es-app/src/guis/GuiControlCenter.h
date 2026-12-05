@@ -90,6 +90,7 @@ private:
 	void openDoc(Item* item);
 	void showDoc(Item* item, const std::string& path);
 	void adjust(Item* item, int dir);
+	void playerButtons(Item* item, float x, float y, Renderer::Rect* buttons);
 	void runAction(Item* item, const std::string& cmd, const std::string& afterclick, const std::vector<std::string>& updateIds);
 	void afterAction(Item* item, const std::string& afterclick, const std::vector<std::string>& updateIds);
 	void request(const std::shared_ptr<Binding>& binding);
@@ -104,6 +105,7 @@ private:
 	void applySheet(int index);
 
 	Item* itemAt(float x, float y);
+	Vector2f mHitPos;	// where itemAt found its item, in content coordinates
 	int tabAt(float x, float y);
 	int sheetIndexAt(float x, float y);
 	Vector2f toLocal(int x, int y);
@@ -186,6 +188,7 @@ private:
 	std::shared_ptr<Font> mFontSmall;
 	std::shared_ptr<Font> mFontFooter;
 	std::shared_ptr<Font> mFontSub;
+	std::shared_ptr<Font> mFontPlayer;
 
 	unsigned int mColorSeparator;
 

@@ -19,6 +19,9 @@
 #include "LocaleES.h"
 #include "RetroAchievements.h"
 #include "SystemConf.h"
+#include "AudioManager.h"
+#include "Settings.h"
+#include "streaming/MusicService.h"
 #include <algorithm>
 #include <unordered_map>
 #include <mutex>
@@ -493,5 +496,110 @@ std::string HttpApi::getCaps()
 
 	writer.EndObject();
 
+	return s.GetString();
+}
+
+// The music the control center shows : what plays, the source, the volumes
+std::string HttpApi::getMusicInfo()
+{
+	auto info = AudioManager::getInstance()->getMusicInfo();
+	bool inGame = FileData::GetRunningGame() != nullptr;
+
+	// a local file is served by /music/cover
+	std::string cover = info.cover;
+	if (!cover.empty() && !Utils::String::startsWith(cover, "http"))
+		cover = "http://127.0.0.1:1234/music/cover?" + std::to_string(std::hash<std::string>()(cover));
+
+	rapidjson::StringBuffer s;
+	rapidjson::Writer<rapidjson::StringBuffer> writer(s);
+	writer.StartObject();
+	writer.Key("enabled"); writer.Bool(Settings::BackgroundMusic());
+	writer.Key("source"); writer.String(info.source.c_str());
+	writer.Key("sourceName"); writer.String(info.sourceName.c_str());
+	writer.Key("context"); writer.String(info.context.c_str());
+	writer.Key("title"); writer.String(info.title.c_str());
+	writer.Key("artist"); writer.String(info.artist.c_str());
+	writer.Key("album"); writer.String(info.album.c_str());
+	writer.Key("cover"); writer.String(cover.c_str());
+	writer.Key("playing"); writer.Bool(info.playing);
+	writer.Key("paused"); writer.Bool(info.paused);
+	writer.Key("live"); writer.Bool(info.live);
+	writer.Key("position"); writer.Int(info.position);
+	writer.Key("duration"); writer.Int(info.duration);
+	writer.Key("inGame"); writer.Bool(inGame);
+	writer.Key("streamInGames"); writer.Bool(Settings::getInstance()->getBool("audio.stream_in_games"));
+	writer.Key("volume"); writer.Int(std::min(100, Settings::getInstance()->getInt("MusicVolume")));
+	writer.Key("ingameVolume"); writer.Int(std::min(100, Settings::getInstance()->getInt("audio.ingame_volume")));
+	writer.EndObject();
+	return s.GetString();
+}
+
+std::string HttpApi::getMusicSources()
+{
+	rapidjson::StringBuffer s;
+	rapidjson::Writer<rapidjson::StringBuffer> writer(s);
+	writer.StartArray();
+
+	auto add = [&writer](const std::string& id, const std::string& name)
+	{
+		writer.StartObject();
+		writer.Key("id"); writer.String(id.c_str());
+		writer.Key("name"); writer.String(name.c_str());
+		writer.EndObject();
+	};
+
+	add("local", _("Local files"));
+	for (auto service : MusicService::getAvailable())
+		add(service->getId(), service->getName());
+
+	writer.EndArray();
+	return s.GetString();
+}
+
+std::string HttpApi::getMusicPlaylists()
+{
+	rapidjson::StringBuffer s;
+	rapidjson::Writer<rapidjson::StringBuffer> writer(s);
+	writer.StartArray();
+
+	auto service = MusicService::getSelected();
+	if (service != nullptr && service->isLinked())
+	{
+		for (auto& playlist : service->getPlaylists())
+		{
+			writer.StartObject();
+			writer.Key("id"); writer.String(playlist.id.c_str());
+			writer.Key("name"); writer.String(playlist.name.c_str());
+			writer.EndObject();
+		}
+	}
+
+	writer.EndArray();
+	return s.GetString();
+}
+
+// A <gallery> : the tracks or stations that follow
+std::string HttpApi::getMusicQueue()
+{
+	rapidjson::StringBuffer s;
+	rapidjson::Writer<rapidjson::StringBuffer> writer(s);
+	writer.StartArray();
+
+	auto service = MusicService::getSelected();
+	if (service != nullptr && service->isLinked())
+	{
+		int index = 0;
+		for (auto& track : service->getQueue(5))
+		{
+			writer.StartObject();
+			writer.Key("id"); writer.String(std::to_string(index++).c_str());
+			writer.Key("title"); writer.String(track.name.c_str());
+			writer.Key("subtitle"); writer.String(track.artist.c_str());
+			writer.Key("image"); writer.String(track.coverUrl.c_str());
+			writer.EndObject();
+		}
+	}
+
+	writer.EndArray();
 	return s.GetString();
 }

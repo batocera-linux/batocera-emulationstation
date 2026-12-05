@@ -292,7 +292,7 @@ void Window::input(InputConfig* config, Input input)
 // Notification messages
 static std::mutex mNotificationMessagesLock;
 
-void Window::displayNotificationMessage(std::string message, int duration)
+void Window::displayNotificationMessage(std::string message, int duration, const std::string& image)
 {
 	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 
@@ -306,8 +306,9 @@ void Window::displayNotificationMessage(std::string message, int duration)
 	}
 
 	NotificationMessage msg;
-	msg.first = message;
-	msg.second = duration;
+	msg.message = message;
+	msg.duration = duration;
+	msg.image = image;
 	mNotificationMessages.push_back(msg);
 }
 
@@ -322,12 +323,12 @@ void Window::processNotificationMessages()
 	NotificationMessage msg = mNotificationMessages.back();
 	mNotificationMessages.pop_back();
 
-	LOG(LogDebug) << "Notification message :" << msg.first.c_str();
+	LOG(LogDebug) << "Notification message :" << msg.message.c_str();
 	
 	if (mNotificationPopups.size() == 0)
 		PowerSaver::pause();
 
-	auto infoPopup = new GuiInfoPopup(this, msg.first, msg.second);
+	auto infoPopup = new GuiInfoPopup(this, msg.message, msg.duration, msg.image);
 	mNotificationPopups.push_back(infoPopup);
 
 	layoutNotificationPopups();
@@ -401,6 +402,13 @@ void Window::layoutNotificationPopups()
 void Window::processSongTitleNotifications()
 {
 	// getInstance() opens the audio device, the control center has none
+	if (AudioManager::isInitialized())
+	{
+		std::string streamError = AudioManager::getInstance()->takeStreamError();
+		if (!streamError.empty())
+			displayNotificationMessage(streamError);
+	}
+
 	if (AudioManager::isInitialized() && AudioManager::getInstance()->songNameChanged())
 	{
 		if (Settings::getInstance()->getBool("audio.display_titles"))
@@ -423,7 +431,7 @@ void Window::processSongTitleNotifications()
 				}
 
 				lock.unlock();
-				displayNotificationMessage(_U("\uF028  ") + songName); // _("Now playing: ") + 
+				displayNotificationMessage(_U("\uF028  ") + songName, -1, AudioManager::getInstance()->getSongImage()); // _("Now playing: ") + 
 			}
 		}
 

@@ -57,7 +57,7 @@ struct GuiControlCenter::Binding
 	std::function<void(const std::string&)> onResult;
 };
 
-enum class CcKind { Slider, Tile, Cycler, Info, Image, Qr, Graph, Chip };
+enum class CcKind { Slider, Tile, Cycler, Info, Image, Qr, Graph, Chip, Player };
 
 struct GuiControlCenter::Item
 {
@@ -128,6 +128,16 @@ struct GuiControlCenter::Item
 	std::vector<std::string> valueLabels;
 	float warn = -1;
 	bool autoMax = false;
+
+	// a <player> : the music playing, from its JSON, and previous / play-pause / next
+	struct Music
+	{
+		std::string source, context, title, artist, album, cover;
+		bool playing = false, live = false;
+		int position = 0, duration = 0;
+	} music;
+	std::string actionPrevious, actionToggle, actionNext;
+	int playerButton = 1;
 };
 
 struct GuiControlCenter::Tab
@@ -189,6 +199,13 @@ static float lastNumber(const std::string& s, float def)
 	return ret > 0 ? ret : def;
 }
 
+static std::string clockTime(int seconds)
+{
+	char buf[16];
+	snprintf(buf, sizeof(buf), "%d:%02d", std::max(0, seconds) / 60, std::max(0, seconds) % 60);
+	return buf;
+}
+
 static std::string shellQuote(const std::string& s)
 {
 	return "'" + Utils::String::replace(s, "'", "'\\''") + "'";
@@ -242,6 +259,7 @@ GuiControlCenter::GuiControlCenter(Window* window, const std::string& xmlPath, f
 	mFontSmall = menuTheme->TextSmall.font;
 	mFontFooter = menuTheme->Footer.font;
 	mFontSub = Font::get((int)(mFontText->getSize() * 0.72f), mFontText->getPath());
+	mFontPlayer = Font::get((int)(mFontText->getSize() * 1.5f), mFontText->getPath());
 
 	// theme sizes made for a TV get too small on a handheld
 	int subMin = (int)(mRefHeight * 0.024f);
@@ -489,7 +507,7 @@ void GuiControlCenter::buildControls(const std::string& label, const std::vector
 {
 	bool header = (&target == &mHeader || &target == &mFooter);
 
-	std::vector<pugi::xml_node> buttons, progress, texts, switches, choices, images, qrcodes, docs, graphs, galleries;
+	std::vector<pugi::xml_node> buttons, progress, texts, switches, choices, images, qrcodes, docs, graphs, galleries, players;
 	for (auto& c : controls)
 	{
 		std::string n = c.name();
@@ -503,6 +521,7 @@ void GuiControlCenter::buildControls(const std::string& label, const std::vector
 		else if (n == "doc") docs.push_back(c);
 		else if (n == "graph") graphs.push_back(c);
 		else if (n == "gallery") galleries.push_back(c);
+		else if (n == "player") players.push_back(c);
 		else
 			LOG(LogDebug) << "ControlCenter: <" << n << "> is not rendered yet";
 	}
@@ -786,6 +805,50 @@ void GuiControlCenter::buildControls(const std::string& label, const std::vector
 			image->setImage(item->value->value);
 	}
 
+	for (auto& p : players)
+	{
+		Item* item = newItem(CcKind::Player, p);
+		item->actionPrevious = p.attribute("action_previous").as_string();
+		item->actionToggle = p.attribute("action_toggle").as_string();
+		item->actionNext = p.attribute("action_next").as_string();
+		item->image = std::make_shared<WebImageComponent>(mWindow, 30);
+		item->value = bind(p.attribute("display").as_string(), refreshOf(p) > 0 ? refreshOf(p) : 1.0f, tab);
+
+		auto parse = [this, item](const std::string& json)
+		{
+			rapidjson::Document doc;
+			doc.Parse(json.c_str());
+			if (doc.HasParseError() || !doc.IsObject())
+				return;
+
+			auto text = [&doc](const char* key) -> std::string { return doc.HasMember(key) && doc[key].IsString() ? doc[key].GetString() : ""; };
+			auto number = [&doc](const char* key) -> int { return doc.HasMember(key) && doc[key].IsNumber() ? (int)doc[key].GetDouble() : 0; };
+			auto flag = [&doc](const char* key) -> bool { return doc.HasMember(key) && doc[key].IsBool() && doc[key].GetBool(); };
+
+			auto& m = item->music;
+			std::string cover = text("cover");
+			if (cover != m.cover)
+				item->image->setImage(cover);
+
+			m.source = text("sourceName");
+			m.context = text("context");
+			m.title = text("title");
+			m.artist = text("artist");
+			m.album = text("album");
+			m.cover = cover;
+			m.playing = flag("playing");
+			m.live = flag("live");
+			m.position = number("position");
+			m.duration = number("duration");
+			mDirty = true;
+		};
+
+		item->value->onChanged = parse;
+		if (item->value->resolved)
+			parse(item->value->value);
+		firstLabel = "";
+	}
+
 	for (auto& g : galleries)
 	{
 		Item* item = newItem(CcKind::Info, g);
@@ -891,7 +954,7 @@ bool GuiControlCenter::isVisible(Item* item, int depth)
 	if (item->gallery)
 		return false;
 
-	if (item->kind == CcKind::Image || item->kind == CcKind::Qr || item->kind == CcKind::Info || item->doc || (item->kind == CcKind::Chip && item->value))
+	if (item->kind == CcKind::Image || item->kind == CcKind::Qr || item->kind == CcKind::Info || item->kind == CcKind::Player || item->doc || (item->kind == CcKind::Chip && item->value))
 		return item->value && item->value->resolved && !Utils::String::trim(item->value->value).empty();
 
 	return true;
@@ -994,11 +1057,11 @@ void GuiControlCenter::layout()
 		}
 	}
 
-	// the tab's slider tracks line up after its longest label
+	// the tab's slider tracks line up after its longest label, hidden ones too : a row showing up later fits
 	mSliderLabelW = 7.0f * u;
-	for (auto item : items)
+	for (auto item : mTab < (int)mTabs.size() ? mTabs[mTab]->items : items)
 		if (item->kind == CcKind::Slider)
-			mSliderLabelW = std::max(mSliderLabelW, mFontText->sizeText(Utils::String::toUpper(item->label), 1.0f).x() + mPad);
+			mSliderLabelW = std::max(mSliderLabelW, std::ceil(mFontText->sizeText(Utils::String::toUpper(item->label), 1.0f).x()) + 1 + mPad);
 
 	for (size_t i = 0; i < items.size(); )
 	{
@@ -1064,7 +1127,7 @@ void GuiControlCenter::layout()
 			continue;
 		}
 
-		float h = item->kind == CcKind::Info ? 1.05f * mRowH : item->kind == CcKind::Graph ? 2.4f * mRowH : rowH;
+		float h = item->kind == CcKind::Info ? 1.05f * mRowH : item->kind == CcKind::Graph ? 2.4f * mRowH : item->kind == CcKind::Player ? 6.0f * mRowH : rowH;
 		item->rect = Renderer::Rect(0, (int)y, (int)cardW, (int)h);
 		item->row = item->kind == CcKind::Info || item->kind == CcKind::Graph ? -1 : row++;
 		y += h;
@@ -1137,7 +1200,7 @@ float GuiControlCenter::viewHeight()
 
 void GuiControlCenter::sliderTrack(Item* item, float& x, float& w)
 {
-	float labelW = std::min(item->rect.w * 0.32f, mSliderLabelW);
+	float labelW = std::min(item->rect.w * 0.4f, mSliderLabelW);
 	float valueW = mFontText->sizeText("100%", 1.0f).x();
 	for (auto& label : item->valueLabels)
 		valueW = std::max(valueW, mFontText->sizeText(label, 1.0f).x());
@@ -1656,6 +1719,8 @@ void GuiControlCenter::adjust(Item* item, int dir)
 	}
 	else if (item->kind == CcKind::Tile)
 		moveFocusHorizontal(dir);
+	else if (item->kind == CcKind::Player)
+		item->playerButton = clampf(item->playerButton + dir, 0, 2);
 }
 
 void GuiControlCenter::commitCycler(Item* item)
@@ -1787,6 +1852,15 @@ void GuiControlCenter::activate(Item* item)
 		else
 			runAction(item, item->action, item->afterclick, item->updateIds);
 		break;
+
+	case CcKind::Player:
+	{
+		const std::string& cmd = item->playerButton == 0 ? item->actionPrevious : item->playerButton == 1 ? item->actionToggle : item->actionNext;
+		if (item->playerButton == 1)
+			item->music.playing = !item->music.playing;
+		runAction(item, cmd, item->afterclick, item->updateIds);
+		break;
+	}
 
 	case CcKind::Cycler:
 		if (item->pendingIndex >= 0)
@@ -2286,6 +2360,87 @@ void GuiControlCenter::renderItem(Item* item, const Transform4x4f& trans, float 
 		break;
 	}
 
+	case CcKind::Player:
+	{
+		auto& m = item->music;
+		float art = h - 2 * mPad;
+		float ax = x + mPad, ay = y + mPad;
+
+		// a note on a plain square until the cover is there (rendering it starts its download)
+		Renderer::setMatrix(trans);
+		if (m.cover.empty() || item->image->getSize().x() <= 0)
+		{
+			Renderer::drawRoundRect(ax, ay, art, art, 0.15f * art, mColorTrack);
+			drawText(mFontPlayer, _U("\uF001"), ax, ay, art, art, mColorTextDim, ALIGN_CENTER, trans);
+		}
+
+		if (!m.cover.empty())
+		{
+			item->image->setMaxSize(art, art);
+			auto sz = item->image->getSize();
+			item->image->setPosition(ax + (art - sz.x()) / 2, ay + (art - sz.y()) / 2);
+			item->image->render(trans);
+		}
+
+		float tx = ax + art + 2 * mPad;
+		float tw = x + w - mPad - tx;
+		float lineH = mFontSub->getHeight(1.3f);
+		float ty = ay;
+
+		std::string source = Utils::String::toUpper(m.source);
+		if (!m.context.empty())
+			source += "  ·  " + Utils::String::toUpper(m.context);
+		drawText(mFontSub, source, tx, ty, tw, lineH, mColorTextDim, ALIGN_LEFT, trans);
+		ty += lineH;
+
+		std::string title = !m.title.empty() ? m.title : _("Nothing playing");
+		float titleH = mFontPlayer->getHeight(1.15f);
+		drawText(mFontPlayer, title, tx, ty, tw, titleH, mColorText, ALIGN_LEFT, trans);
+		ty += titleH;
+
+		std::string artist = m.artist;
+		if (!m.album.empty())
+			artist += (artist.empty() ? "" : "  ·  ") + m.album;
+		drawText(mFontText, artist, tx, ty, tw, mFontText->getHeight(1.2f), mColorTextDim, ALIGN_LEFT, trans);
+		ty += mFontText->getHeight(1.3f);
+
+		// a radio is live, a track has a length
+		if (m.live)
+			drawText(mFontSub, _U("\uF111  ") + _("LIVE"), tx, ty, tw, lineH, mColorText, ALIGN_LEFT, trans);
+		else if (m.duration > 0)
+		{
+			float timeW = mFontSub->sizeText("00:00", 1.0f).x() + mPad;
+			float bw = tw - 2 * timeW, bh = 0.2f * u;
+			float f = clampf((float)m.position / m.duration, 0.0f, 1.0f);
+			drawText(mFontSub, clockTime(m.position), tx, ty, timeW, lineH, mColorTextDim, ALIGN_LEFT, trans);
+			Renderer::setMatrix(trans);
+			Renderer::drawRect(tx + timeW, ty + (lineH - bh) / 2, bw, bh, mColorTrack);
+			Renderer::drawRect(tx + timeW, ty + (lineH - bh) / 2, bw * f, bh, mColorSelector, mColorSelectorEnd, mSelectorHorizontal);
+			drawText(mFontSub, clockTime(m.duration), tx + timeW + bw, ty, timeW, lineH, mColorTextDim, ALIGN_RIGHT, trans);
+		}
+
+		Renderer::Rect buttons[3];
+		playerButtons(item, x, y, buttons);
+		std::string glyphs[3] = { _U("\uF048"), m.playing ? _U("\uF04C") : _U("\uF04B"), _U("\uF051") };
+
+		for (int i = 0; i < 3; i++)
+		{
+			auto& b = buttons[i];
+			bool selected = focused && item->playerButton == i;
+			bool main = i == 1;
+
+			Renderer::setMatrix(trans);
+			if (selected)
+				Renderer::drawRoundRect(b.x, b.y, b.w, b.h, b.w / 2.0f, mColorSelector);
+			else
+				Renderer::drawRoundRect(b.x, b.y, b.w, b.h, b.w / 2.0f, main ? mColorText : mColorTrack);
+
+			unsigned int color = selected ? mColorSelected : main ? mColorBg : mColorText;
+			drawText(main ? mFontPlayer : mFontText, glyphs[i], b.x, b.y, b.w, b.h, color, ALIGN_CENTER, trans);
+		}
+		break;
+	}
+
 	case CcKind::Cycler:
 	{
 		if (focused)
@@ -2475,6 +2630,24 @@ void GuiControlCenter::renderItem(Item* item, const Transform4x4f& trans, float 
 	}
 }
 
+
+// previous, play-pause and next, centred under the texts of a <player>
+void GuiControlCenter::playerButtons(Item* item, float x, float y, Renderer::Rect* buttons)
+{
+	float h = (float)item->rect.h;
+	float art = h - 2 * mPad;
+	float tx = x + art + 3 * mPad;
+	float tw = x + item->rect.w - mPad - tx;
+
+	float small = 1.5f * mRowH, big = 1.9f * mRowH, gap = 1.2f * mPad;
+	float total = 2 * small + big + 2 * gap;
+	float bx = tx + std::max(0.0f, (tw - total) / 2);
+	float cy = y + h - mPad - big / 2;
+
+	buttons[0] = Renderer::Rect((int)bx, (int)(cy - small / 2), (int)small, (int)small);
+	buttons[1] = Renderer::Rect((int)(bx + small + gap), (int)(cy - big / 2), (int)big, (int)big);
+	buttons[2] = Renderer::Rect((int)(bx + small + big + 2 * gap), (int)(cy - small / 2), (int)small, (int)small);
+}
 
 Renderer::Rect GuiControlCenter::sheetRect(int& visibleRows)
 {
@@ -2811,8 +2984,13 @@ GuiControlCenter::Item* GuiControlCenter::itemAt(float x, float y)
 
 	float cy = y - top + mScroll;
 	for (auto item : focusables())
+	{
 		if (x >= item->rect.x && x < item->rect.x + item->rect.w && cy >= item->rect.y && cy < item->rect.y + item->rect.h)
+		{
+			mHitPos = Vector2f(x, cy);
 			return item;
+		}
+	}
 
 	return nullptr;
 }
@@ -2936,6 +3114,20 @@ bool GuiControlCenter::onMouseClick(int button, bool pressed, int x, int y)
 	}
 	else if (item->kind == CcKind::Cycler)
 		openSheet(item);
+	else if (item->kind == CcKind::Player)
+	{
+		Renderer::Rect buttons[3];
+		playerButtons(item, (float)item->rect.x, (float)item->rect.y, buttons);
+		for (int i = 0; i < 3; i++)
+		{
+			auto& b = buttons[i];
+			if (mHitPos.x() >= b.x && mHitPos.x() < b.x + b.w && mHitPos.y() >= b.y && mHitPos.y() < b.y + b.h)
+			{
+				item->playerButton = i;
+				activate(item);
+			}
+		}
+	}
 	else
 		activate(item);
 

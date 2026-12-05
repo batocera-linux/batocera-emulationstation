@@ -780,6 +780,9 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	if (command.empty())
 		return false;
 
+#ifdef BATOCERA
+	AudioManager::getInstance()->prepareGameLaunch();
+#endif
 	AudioManager::getInstance()->deinit();
 	VolumeControl::getInstance()->deinit();
 

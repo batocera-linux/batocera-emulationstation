@@ -30,6 +30,9 @@
 #endif
 #include "ContentInstaller.h"
 #include "InputManager.h"
+#include "AudioManager.h"
+#include "streaming/MusicService.h"
+#include <fstream>
 
 /* 
 
@@ -47,6 +50,21 @@ POST /launch													-> body must contain the exact file path as text/plain
 POST /input														-> body must contain an input name (left, right, up, down, a, b...) as text/plain
 GET  /runningGame
 GET  /isIdle
+
+Music APIs (batocera)
+-----------------
+GET  /music														-> what plays, the source, the volumes
+GET  /music/cover												-> the cover of a local file
+POST /music/toggle|next|previous
+GET  /music/sources
+POST /music/source												-> body : a source id
+GET  /music/playlists
+POST /music/playlist											-> body : a playlist id
+POST /music/volume												-> body : 0 to 100, +5 or -5
+POST /music/ingamevolume										-> body : the same, for the streams that keep playing in games
+POST /music/ingames												-> body : 1 or 0, keep the streams playing in games
+GET  /music/queue												-> the tracks that follow, as a control center gallery
+POST /music/skipto												-> body : an index of /music/queue
 
 System/Games APIS
 -----------------
@@ -353,6 +371,177 @@ void HttpServerThread::run()
 		}
 
 		res.set_content("{\"msg\":\"OK\"}", "application/json");
+	});
+
+	// The music the control center drives. While a game runs the UI thread waits for it :
+	// the streams are driven from here then, the local music has stopped anyway
+	auto onAudio = [this](const std::function<void()>& func)
+	{
+		if (FileData::GetRunningGame() != nullptr)
+			func();
+		else
+			mWindow->postToUiThread([func]() { func(); });
+	};
+
+	auto ok = [](httplib::Response& res) { res.set_content("{\"msg\":\"OK\"}", "application/json"); };
+
+	mHttpServer->Get("/music", [](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		res.set_content(HttpApi::getMusicInfo(), "application/json");
+	});
+
+	mHttpServer->Get("/music/cover", [](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		std::string cover = AudioManager::getInstance()->getMusicInfo().cover;
+		if (cover.empty() || Utils::String::startsWith(cover, "http") || !Utils::FileSystem::exists(cover))
+		{
+			res.status = 404;
+			return;
+		}
+
+		std::ifstream file(cover, std::ios::binary);
+		std::string data((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+		res.set_content(data, Utils::String::toLower(Utils::FileSystem::getExtension(cover)) == ".png" ? "image/png" : "image/jpeg");
+	});
+
+	mHttpServer->Post(R"(/music/(toggle|next|previous))", [onAudio, ok](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		std::string action = req.matches[1];
+		onAudio([action]
+		{
+			auto audio = AudioManager::getInstance();
+			if (action == "toggle")
+				audio->togglePause();
+			else if (action == "next")
+				audio->nextSong();
+			else
+				audio->previousSong();
+		});
+		ok(res);
+	});
+
+	mHttpServer->Post("/music/skipto", [ok](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		auto service = MusicService::getSelected();
+		if (service != nullptr)
+			service->skipTo(atoi(req.body.c_str()));
+		ok(res);
+	});
+
+	mHttpServer->Get("/music/sources", [](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		res.set_content(HttpApi::getMusicSources(), "application/json");
+	});
+
+	// body : a source id from /music/sources
+	mHttpServer->Post("/music/source", [onAudio, ok](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		std::string id = Utils::String::trim(req.body);
+		onAudio([id]
+		{
+			Settings::getInstance()->setString("audio.source", id == "local" ? "" : id);
+			Settings::getInstance()->saveFile();
+			AudioManager::getInstance()->changeSource();
+		});
+		ok(res);
+	});
+
+	mHttpServer->Get("/music/playlists", [](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		res.set_content(HttpApi::getMusicPlaylists(), "application/json");
+	});
+
+	// body : a playlist id from /music/playlists
+	mHttpServer->Post("/music/playlist", [onAudio, ok](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		std::string id = Utils::String::trim(req.body);
+		onAudio([id]
+		{
+			auto service = MusicService::getSelected();
+			if (service == nullptr)
+				return;
+
+			Settings::getInstance()->setString("audio." + service->getId() + ".playlist", id);
+			Settings::getInstance()->saveFile();
+			service->play(id);
+		});
+		ok(res);
+	});
+
+	// body : 0 to 100, or +5 / -5
+	mHttpServer->Post(R"(/music/(volume|ingamevolume))", [onAudio, ok](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		std::string value = Utils::String::trim(req.body);
+		bool ingame = req.matches[1] == "ingamevolume";
+		onAudio([value, ingame]
+		{
+			bool inGame = FileData::GetRunningGame() != nullptr;
+			std::string name = ingame ? "audio.ingame_volume" : "MusicVolume";
+
+			int volume = atoi(value.c_str());
+			if (!value.empty() && (value[0] == '+' || value[0] == '-'))
+				volume += std::min(100, Settings::getInstance()->getInt(name));
+
+			volume = std::max(0, std::min(100, volume));
+			Settings::getInstance()->setInt(name, volume);
+			Settings::getInstance()->saveFile();
+
+			// ES applies the music volume itself, the game holds it : set the stream's
+			auto service = MusicService::getSelected();
+			if (ingame && inGame && service != nullptr)
+				service->setVolume(volume);
+		});
+		ok(res);
+	});
+
+	// body : 1 or 0
+	mHttpServer->Post("/music/ingames", [onAudio, ok](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		bool on = Utils::String::trim(req.body) == "1";
+		onAudio([on]
+		{
+			Settings::getInstance()->setBool("audio.stream_in_games", on);
+			Settings::getInstance()->saveFile();
+		});
+		ok(res);
+	});
+
+	mHttpServer->Get("/music/queue", [](const httplib::Request& req, httplib::Response& res)
+	{
+		if (!isAllowed(req, res))
+			return;
+
+		res.set_content(HttpApi::getMusicQueue(), "application/json");
 	});
 #endif
 

@@ -51,7 +51,7 @@ public:
 	~Window();
 
 	void pushGui(GuiComponent* gui);
-	void displayNotificationMessage(std::string message, int duration = -1); 
+	void displayNotificationMessage(std::string message, int duration = -1, const std::string& image = "");
 	void removeGui(GuiComponent* gui);
 	GuiComponent* peekGui();
 	inline int getGuiStackSize() { return (int)mGuiStack.size(); }
@@ -148,7 +148,12 @@ private:
 	std::vector<GuiComponent*> mScreenExtras;
 	std::vector<GuiComponent*> mGuiStack;
 
-	typedef std::pair<std::string, int> NotificationMessage;
+	struct NotificationMessage
+	{
+		std::string message;
+		int duration;
+		std::string image;
+	};
 	std::vector<NotificationMessage> mNotificationMessages; 
 
 	std::vector< std::shared_ptr<Font> > mDefaultFonts;

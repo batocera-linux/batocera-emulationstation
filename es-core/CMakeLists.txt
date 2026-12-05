@@ -141,6 +141,8 @@ set(CORE_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/WatchersManager.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/BatteryLevelWatcher.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/NetworkStateWatcher.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/streaming/MusicService.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/streaming/RestMusicService.h
 )
 
 set(CORE_SOURCES	
@@ -272,6 +274,8 @@ set(CORE_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/WatchersManager.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/BatteryLevelWatcher.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/NetworkStateWatcher.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/streaming/MusicService.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/streaming/RestMusicService.cpp
 )
 
 if(${GLSystem} MATCHES "OpenGL ES 3.0")
