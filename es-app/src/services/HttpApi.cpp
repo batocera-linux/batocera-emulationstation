@@ -487,6 +487,9 @@ std::string HttpApi::getCaps()
 	// MetaDataId::SortName is disabled in this EmulationStation 
 	writer.Key("SortName"); writer.Bool(false);
 
+	// POST /launch fires the game-selected event
+	writer.Key("GameSelectedOnLaunch"); writer.Bool(true);
+
 	//	:
 	// add capability info for web client 
 	//	:
