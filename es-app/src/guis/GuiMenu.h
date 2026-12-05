@@ -10,6 +10,8 @@
 #include "KeyboardMapping.h"
 #include "utils/VectorEx.h"
 
+class MusicService;
+
 struct DecorationSetInfo
 {
         DecorationSetInfo() {}
@@ -48,6 +50,7 @@ private:
         void openScraperSettings();
         void openScreensaverOptions();  
         void openSoundSettings();
+	static void openMusicServiceSettings(Window* window, MusicService* service);
         void openUISettings();
         void openUpdatesSettings(bool selectTorrentService = false);
         

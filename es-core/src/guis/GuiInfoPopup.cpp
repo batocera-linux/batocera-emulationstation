@@ -1,12 +1,14 @@
 #include "guis/GuiInfoPopup.h"
 
 #include "components/ComponentGrid.h"
+#include "components/ImageComponent.h"
 #include "components/NinePatchComponent.h"
 #include "components/TextComponent.h"
 #include <SDL_timer.h>
 #include "TextToSpeech.h"
+#include "utils/FileSystemUtil.h"
 
-GuiInfoPopup::GuiInfoPopup(Window* window, std::string message, int duration) :
+GuiInfoPopup::GuiInfoPopup(Window* window, std::string message, int duration, const std::string& image) :
 	GuiComponent(window), mMessage(message), mDuration(duration), mRunning(true), mFadeOut(0)
 {
 	auto theme = ThemeData::getMenuTheme();
@@ -38,6 +40,16 @@ GuiInfoPopup::GuiInfoPopup(Window* window, std::string message, int duration) :
 		mSize[1] = maxHeight;
 	}
 
+	Vector2f textSize = mSize;
+
+	float imageSize = 0;
+	if (!image.empty() && Utils::FileSystem::exists(image))
+	{
+		imageSize = Math::max(textSize.y() * 2.0f, Renderer::getScreenHeight() * 0.08f);
+		mSize[0] = mSize.x() + imageSize * 1.15f;
+		mSize[1] = Math::max(mSize.y(), imageSize);
+	}
+
 	// add a padding to the box
 	int paddingX = (int) (Renderer::getScreenWidth() * 0.03f);
 	int paddingY = (int) (Renderer::getScreenHeight() * 0.02f);
@@ -63,6 +75,21 @@ GuiInfoPopup::GuiInfoPopup(Window* window, std::string message, int duration) :
 	mGrid = new ComponentGrid(window, Vector2i(1, 3));
 	mGrid->setSize(mSize);
 	mGrid->setEntry(s, Vector2i(0, 1), false, true);
+
+	if (imageSize > 0)
+	{
+		auto cover = new ImageComponent(window);
+		cover->setExtraType(ExtraType::EXTRACHILDREN);
+		cover->setImage(image);
+		cover->setMaxSize(imageSize, imageSize);
+		cover->setOrigin(0.5f, 0.5f);
+		cover->setPosition(paddingX / 2.0f + imageSize / 2.0f, mSize.y() / 2.0f);
+		addChild(cover);
+
+		mGrid->setSize(textSize.x() + paddingX, mSize.y());
+		mGrid->setPosition(mSize.x() - mGrid->getSize().x(), 0);
+	}
+
 	addChild(mGrid);
 }
 

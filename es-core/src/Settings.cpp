@@ -303,6 +303,8 @@ void Settings::setDefaults()
 	mBoolMap["RightStickVolume"] = true;
 
 	mIntMap["MusicVolume"] = 128;
+	mIntMap["audio.ingame_volume"] = 70;
+	mBoolMap["audio.stream_in_games"] = false;
 
 	// Audio out device for Video playback using OMX player.
 	mStringMap["OMXAudioDev"] = "both";

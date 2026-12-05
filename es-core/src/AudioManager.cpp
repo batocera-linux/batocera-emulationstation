@@ -11,6 +11,8 @@
 #include "SystemConf.h"
 #include "ThemeData.h"
 #include "Paths.h"
+#include "streaming/MusicService.h"
+#include "LocaleES.h"
 #include "id3v2lib/include/id3v2lib.h"
 
 #include <fstream>
@@ -32,7 +34,7 @@
 AudioManager* AudioManager::sInstance = NULL;
 std::vector<std::shared_ptr<Sound>> AudioManager::sSoundVector;
 
-AudioManager::AudioManager() : mInitialized(false), mCurrentMusic(nullptr), mMusicVolume(MIX_MAX_VOLUME), mVideoPlaying(false)
+AudioManager::AudioManager() : mInitialized(false), mCurrentMusic(nullptr), mMusicVolume(MIX_MAX_VOLUME), mVideoPlaying(false), mStreaming(false), mKeepStreaming(false), mStreamWaitStart(0), mStreamFallback(false), mStreamService(nullptr)
 {
 	init();
 }
@@ -65,6 +67,7 @@ void AudioManager::init()
 		return;
 	
 	mSongNameChanged = false;
+	mKeepStreaming = false;
 	mPlayingSystemThemeSong = "none";
 	std::deque<std::string> mLastPlayed;
 
@@ -229,6 +232,9 @@ bool AudioManager::songWasPlayedRecently(const std::string& song)
 void AudioManager::playRandomMusic(bool continueIfPlaying)
 {
     if (!Settings::BackgroundMusic())
+        return;
+
+    if (playStreamMusic(continueIfPlaying) || waitingForStream())
         return;
 
     if (Settings::getInstance()->getBool("audio.useFavoriteMusic"))
@@ -427,6 +433,7 @@ void AudioManager::playMusic(const std::string& path)
 		return;
 
 	// load a new music
+	std::unique_lock<std::recursive_mutex> lock(mSongLock);
 	mCurrentMusic = Mix_LoadMUS(path.c_str());
 	if (mCurrentMusic == NULL)
 	{
@@ -457,6 +464,13 @@ void AudioManager::musicEnd_callback()
 
 void AudioManager::stopMusic(bool fadeOut)
 {
+	if (mStreaming)
+	{
+		mStreaming = false;
+		if (mStreamService != nullptr && !mKeepStreaming)
+			mStreamService->pause();
+	}
+
 	if (mCurrentMusic == NULL)
 		return;
 
@@ -469,6 +483,7 @@ void AudioManager::stopMusic(bool fadeOut)
 			SDL_Delay(100);
 	}
 
+	std::unique_lock<std::recursive_mutex> lock(mSongLock);
 	Mix_HaltMusic();
 	Mix_FreeMusic(mCurrentMusic);
 	mCurrentMusicPath = "";
@@ -487,13 +502,34 @@ constexpr unsigned int sthash(const char *s, int off = 0)
 	return !s[off] ? 5381 : (sthash(s, off+1)*33) ^ s[off];
 }
 
-void AudioManager::setSongName(const std::string& song)
+void AudioManager::setSongName(const std::string& song, const std::string& title, const std::string& artist)
 {
 	if (song == mCurrentSong)
 		return;
 
+	std::unique_lock<std::recursive_mutex> lock(mSongLock);
 	mCurrentSong = song;
+	mCurrentSongTitle = title.empty() ? song : title;
+	mCurrentSongArtist = artist;
+	mCurrentSongImage = "";
 	mSongNameChanged = true;
+}
+
+// Files without tags are named "Artist - Title"
+void AudioManager::setSongNameFromFile(const std::string& path)
+{
+	std::string stem = Utils::FileSystem::getStem(path);
+	auto dash = stem.find(" - ");
+	if (dash == std::string::npos)
+		setSongName(stem);
+	else
+		setSongName(stem, Utils::String::trim(stem.substr(dash + 3)), Utils::String::trim(stem.substr(0, dash)));
+}
+
+void AudioManager::setSongImage(const std::string& image)
+{
+	std::unique_lock<std::recursive_mutex> lock(mSongLock);
+	mCurrentSongImage = image;
 }
 
 void AudioManager::playSong(const std::string& song)
@@ -503,8 +539,12 @@ void AudioManager::playSong(const std::string& song)
 
 	if (song.empty())
 	{
+		std::unique_lock<std::recursive_mutex> lock(mSongLock);
 		mSongNameChanged = true;
 		mCurrentSong = "";
+		mCurrentSongTitle = "";
+		mCurrentSongArtist = "";
+		mCurrentSongImage = "";
 		return;
 	}
 
@@ -546,7 +586,7 @@ void AudioManager::playSong(const std::string& song)
 				break;
 			default:
 				LOG(LogError) << "Error AudioManager unexpected case while loading mofile " << song;
-				setSongName(Utils::FileSystem::getStem(song.c_str()));				
+				setSongNameFromFile(song);
 				return;
 		}
 
@@ -579,7 +619,7 @@ void AudioManager::playSong(const std::string& song)
 	// now only mp3 will be parsed for ID3: .ogg, .wav and .flac will display file name
 	if (ext != ".mp3")
 	{
-		setSongName(Utils::FileSystem::getStem(song.c_str()));
+		setSongNameFromFile(song);
 		return;
 	}
 
@@ -592,16 +632,41 @@ void AudioManager::playSong(const std::string& song)
 		ID3v2_TextFrame* title_frame = ID3v2_Tag_get_title_frame(tag);
 		if (title_frame != nullptr)
 		{
-			std::string song_name = decode_text_frame(title_frame->data);
+			std::string title = Utils::String::trim(decode_text_frame(title_frame->data));
+			std::string artist;
 
 			ID3v2_TextFrame* artist_frame = ID3v2_Tag_get_artist_frame(tag);
 			if (artist_frame != nullptr)
 			{
-				song_name += " - " + decode_text_frame(artist_frame->data);
+				artist = Utils::String::trim(decode_text_frame(artist_frame->data));
 				free(artist_frame);
 			}
 
-			setSongName(Utils::String::trim(song_name));
+			setSongName(artist.empty() ? title : title + " - " + artist, title, artist);
+
+#ifdef BATOCERA
+			// The album cover goes in the popup and the control center
+			ID3v2_ApicFrame* cover = ID3v2_Tag_get_album_cover_frame(tag);
+			if (cover != nullptr && cover->data != nullptr && cover->data->data != nullptr && cover->data->picture_size > 0)
+			{
+				std::string dir = Utils::FileSystem::getTempPath() + "/musicservice";
+				Utils::FileSystem::createDirectory(dir);
+
+				std::string mime = cover->data->mime_type != nullptr ? cover->data->mime_type : "";
+				std::string path = dir + "/local-" + std::to_string(std::hash<std::string>()(song)) + (mime == ID3v2_MIME_TYPE_PNG ? ".png" : ".jpg");
+				if (!Utils::FileSystem::exists(path))
+				{
+					for (auto file : Utils::FileSystem::getDirContent(dir))
+						if (Utils::String::startsWith(Utils::FileSystem::getFileName(file), "local-"))
+							Utils::FileSystem::removeFile(file);
+
+					std::ofstream out(path, std::ios::binary);
+					out.write(cover->data->data, cover->data->picture_size);
+				}
+
+				setSongImage(path);
+			}
+#endif
 
 			free(title_frame);
 			free(tag);
@@ -630,14 +695,9 @@ void AudioManager::playSong(const std::string& song)
 			LOG(LogError) << "Error AudioManager reading " << song;
 		else if (strncmp(info.tag, "TAG", 3) == 0) 
 		{
-			std::string songTitle(info.title, 30);
-			songTitle = " - " + songTitle.substr(0, 30);
-			if (info.artist != NULL) 
-			{
-				std::string songArtist(info.artist, 30);
-				songTitle += " - " + songArtist.substr(0, 30);
-			}
-			setSongName(songTitle);
+			std::string songTitle = Utils::String::trim(std::string(info.title, strnlen(info.title, 30)));
+			std::string songArtist = Utils::String::trim(std::string(info.artist, strnlen(info.artist, 30)));
+			setSongName(songArtist.empty() ? songTitle : songTitle + " - " + songArtist, songTitle, songArtist);
 			fclose(file);
 			return;
 		}
@@ -647,7 +707,7 @@ void AudioManager::playSong(const std::string& song)
 	else
 		LOG(LogError) << "Error AudioManager opening mp3 file " << song;
 
-	setSongName(Utils::FileSystem::getStem(song.c_str()));
+	setSongNameFromFile(song);
 }
 
 void AudioManager::changePlaylist(const std::shared_ptr<ThemeData>& theme, bool force)
@@ -662,6 +722,10 @@ void AudioManager::changePlaylist(const std::shared_ptr<ThemeData>& theme, bool 
 	mCurrentThemeMusicDirectory = "";
 
 	if (!Settings::BackgroundMusic())
+		return;
+
+	// A stream plays the same for every system : carry on with it (a game paused it, or it kept playing)
+	if (mStreaming || playStreamMusic(true))
 		return;
 
 	const ThemeData::ThemeElement* elem = theme->getElement("system", "directory", "sound");
@@ -708,6 +772,13 @@ void AudioManager::setVideoPlaying(bool state)
 	sInstance->mVideoPlaying = state;
 }
 
+// The services take a volume in percent : follow the same curve as the local music
+int AudioManager::streamVolume(int linearVolume)
+{
+	double logarithmicVolume = (linearVolume <= 0) ? 0 : std::pow(10.0, (std::min(linearVolume, 100) - 100) / 40.0) * 100;
+	return (int)std::round(logarithmicVolume);
+}
+
 int AudioManager::getMaxMusicVolume()
 {
 	int linearVolume = Settings::getInstance()->getInt("MusicVolume");
@@ -722,9 +793,262 @@ int AudioManager::getMaxMusicVolume()
 	return ret;
 }
 
+// Hands the music over to the selected streaming service, false when it can't play (not linked, daemon down)
+bool AudioManager::playStreamMusic(bool continueIfPlaying)
+{
+	auto service = MusicService::getSelected();
+	if (service == nullptr)
+		return false;
+
+	service->start();
+
+	if (!service->isLinked() || service->isUnplayable())
+		return false;
+
+	if (!mStreaming)
+	{
+		stopMusic(false);
+		mPlayingSystemThemeSong = "";
+		mStreaming = true;
+		mStreamService = service;
+		mStreamWaitStart = 0;
+		mStreamFallback = false;
+	}
+
+	if (service->isPlaying())
+	{
+		if (!continueIfPlaying)
+			service->next();
+	}
+	else if (service->getTrackTitle().empty())
+		service->play(Settings::getInstance()->getString("audio." + service->getId() + ".playlist"));
+	else
+		service->resume();
+
+	return true;
+}
+
+void AudioManager::prepareGameLaunch()
+{
+	// a plain percentage : the curve of the music volume loses the stream under the game
+	mKeepStreaming = mStreaming && mStreamService != nullptr && Settings::getInstance()->getBool("audio.stream_in_games");
+	if (mKeepStreaming)
+		mStreamService->setVolume(std::min(100, Settings::getInstance()->getInt("audio.ingame_volume")));
+}
+
+// The daemon needs some seconds after a boot or a source change : the local music only
+// plays if the service still hasn't answered after STREAM_WAIT_MS
+static const unsigned int STREAM_WAIT_MS = 30000;
+
+bool AudioManager::waitingForStream()
+{
+	auto service = MusicService::getSelected();
+	if (service == nullptr || mStreamFallback || service->isUnplayable())
+		return false;
+
+	unsigned int now = SDL_GetTicks();
+	if (mStreamWaitStart == 0)
+		mStreamWaitStart = now;
+
+	if (now - mStreamWaitStart < STREAM_WAIT_MS)
+		return true;
+
+	mStreamFallback = true;
+	return false;
+}
+
+// The stream ES hands the music to, also while a game runs when it keeps playing
+MusicService* AudioManager::activeStream()
+{
+	return mStreaming || mKeepStreaming ? mStreamService : nullptr;
+}
+
+void AudioManager::changeSource()
+{
+	auto previous = mStreamService;
+	auto selected = MusicService::applySelection();
+
+	stopMusic(false);
+	if (previous != nullptr && previous != selected)
+		previous->stop();
+
+	mStreamService = nullptr;
+	mStreamWaitStart = 0;
+	mStreamFallback = false;
+	playRandomMusic(false);
+}
+
+void AudioManager::togglePause()
+{
+	if (auto stream = activeStream())
+	{
+		if (stream->isPlaying())
+			stream->pause();
+		else
+			stream->resume();
+		return;
+	}
+
+	if (!mInitialized)
+		return;
+
+	if (mCurrentMusic == nullptr)
+	{
+		playRandomMusic();
+		return;
+	}
+
+	if (Mix_PausedMusic())
+		Mix_ResumeMusic();
+	else
+		Mix_PauseMusic();
+}
+
+void AudioManager::nextSong()
+{
+	if (auto stream = activeStream())
+		stream->next();
+	else if (mInitialized)
+		playRandomMusic(false);
+}
+
+void AudioManager::previousSong()
+{
+	if (auto stream = activeStream())
+	{
+		stream->previous();
+		return;
+	}
+
+	if (!mInitialized)
+		return;
+
+	// mLastPlayed starts with the current song
+	if (mLastPlayed.size() < 2)
+		return;
+
+	std::string path = mLastPlayed[1];
+	mLastPlayed.pop_front();
+	playMusic(path);
+	playSong(path);
+	mPlayingSystemThemeSong = "";
+}
+
+AudioManager::MusicInfo AudioManager::getMusicInfo()
+{
+	MusicInfo info;
+
+	// the local music fills in while the selected service is offline or has nothing to play
+	auto service = MusicService::getSelected();
+	if (service != nullptr && service->isLinked() && (activeStream() != nullptr || mCurrentMusic == nullptr))
+	{
+		auto status = service->getStatus();
+		info.source = service->getId();
+		info.sourceName = service->getName();
+		info.context = status.context;
+		info.title = status.trackName;
+		info.artist = status.trackArtist;
+		info.album = status.trackAlbum;
+		info.cover = status.coverUrl;
+		info.playing = status.playing;
+		info.paused = status.paused;
+		info.live = status.live;
+		info.position = status.positionMs / 1000;
+		info.duration = status.durationMs / 1000;
+		return info;
+	}
+
+	info.sourceName = _("Local files");
+
+	std::unique_lock<std::recursive_mutex> lock(mSongLock);
+	if (!mInitialized || mCurrentMusic == nullptr)
+		return info;
+
+	info.title = mCurrentSongTitle;
+	info.artist = mCurrentSongArtist;
+	info.cover = mCurrentSongImage;
+	info.paused = Mix_PausedMusic() != 0;
+	info.playing = !info.paused;
+	info.position = (int)Mix_GetMusicPosition(mCurrentMusic);
+	info.duration = std::max(0, (int)Mix_MusicDuration(mCurrentMusic));
+	return info;
+}
+
+std::string AudioManager::takeStreamError()
+{
+	std::string error = mStreamError;
+	mStreamError.clear();
+	return error;
+}
+
+void AudioManager::updateStreamMusic()
+{
+	auto service = MusicService::getSelected();
+
+	// The source changed in the menu
+	if (mStreamService != nullptr && mStreamService != service)
+	{
+		auto previous = mStreamService;
+		stopMusic(false);
+		previous->stop();
+		mStreamService = nullptr;
+		mStreamWaitStart = 0;
+		mStreamFallback = false;
+		playRandomMusic(false);
+		return;
+	}
+
+	if (service == nullptr)
+		return;
+
+	service->start();
+
+	if (!mStreaming)
+	{
+		// The daemon answers some seconds after ES starts, or plays again once another playlist is picked :
+		// take over from the local music then. Nothing plays while waiting for it, the local music once that ends.
+		if (service->isLinked() && !service->isUnplayable())
+			playRandomMusic();
+		else if (mCurrentMusic == nullptr && mStreamWaitStart != 0 && !mStreamFallback && !waitingForStream())
+			playRandomMusic();
+
+		return;
+	}
+
+	if (!service->isLinked() || service->isUnplayable())
+	{
+		if (service->isUnplayable() && service->getStatus().offline)
+			mStreamError = Utils::String::format(_("%s IS OFFLINE").c_str(), service->getName().c_str());
+		else if (service->isUnplayable())
+			mStreamError = Utils::String::format(_("%s : NOTHING TO PLAY IN THIS PLAYLIST").c_str(), service->getName().c_str());
+		else
+			mStreamError = Utils::String::format(_("%s IS NOT ANSWERING").c_str(), service->getName().c_str());
+
+		mStreaming = false;
+		playRandomMusic();
+		return;
+	}
+
+	int volume = streamVolume(Settings::getInstance()->getInt("MusicVolume"));
+	service->setVolume(mVideoPlaying ? volume / 5 : volume);
+
+	std::string title, cover;
+	if (service->takeTrackChange(title, cover) && title != mCurrentSong)
+	{
+		std::unique_lock<std::recursive_mutex> lock(mSongLock);
+		mCurrentSong = title;
+		mCurrentSongImage = cover;
+		mSongNameChanged = true;
+	}
+}
+
 void AudioManager::update(int deltaTime)
 {
 	if (sInstance == nullptr || !sInstance->mInitialized || !Settings::BackgroundMusic())
+		return;
+
+	sInstance->updateStreamMusic();
+	if (sInstance->mStreaming)
 		return;
 
 	float deltaVol = deltaTime / 8.0f;
