@@ -91,10 +91,10 @@ void main(void)
 	
 	vec2 step = 1.0 / textureSize;
 	
-	vec2 decal = vec2(-offset / outputSize.x, offset / outputSize.y);	
+	vec2 decal = vec2(-offset / outputSize.x, -offset / outputSize.y);	
 
 	vec2 v_padtex = vec2(v_tex.x / (1.0 + decal.x), v_tex.y * (1.0 + decal.y) - decal.y);
-	if (decal.y < 0.0) // If outputSize is negative
+	if (decal.y < 0.0)
 		v_padtex.y = v_tex.y * (1.0 - decal.y);
 	
 	vec4 sourceColor = sampleTexture(u_tex, v_padtex + decal);

@@ -211,24 +211,28 @@ void ImageComponent::updateVertices()
 
 	const float        px = mTexture->isTiled() ? mSize.x() / getTextureSize().x() : 1.0f;
 	const float        py = mTexture->isTiled() ? mSize.y() / getTextureSize().y() : 1.0f;
+	// Preserve the tile phase when the component spans a fractional number of rows.
+	const float tileOffset = 1.0f - py;
+	const float topV = mFlipY ? 1.0f - mTopLeftCrop.y() : tileOffset + mTopLeftCrop.y();
+	const float bottomV = mFlipY ? tileOffset + 1.0f - mBottomRightCrop.y() : mBottomRightCrop.y();
 	const unsigned int color = Renderer::convertColor(mColorShift);
 	const unsigned int colorEnd = Renderer::convertColor(mColorShiftEnd);
 
 	mVertices[0] = {
 		{ topLeft.x(),					topLeft.y()  },
-		{ mTopLeftCrop.x(),				py - mTopLeftCrop.y()     }, color };
+		{ mTopLeftCrop.x(),				topV }, color };
 
 	mVertices[1] = {
 		{ topLeft.x(),					bottomRight.y() },
-		{ mTopLeftCrop.x(),				1.0f - mBottomRightCrop.y() }, mColorGradientHorizontal ? colorEnd : color };
+		{ mTopLeftCrop.x(),				bottomV }, mColorGradientHorizontal ? colorEnd : color };
 
 	mVertices[2] = {
 		{ bottomRight.x(),				topLeft.y()	},
-		{ mBottomRightCrop.x() * px,	py - mTopLeftCrop.y()     }, mColorGradientHorizontal ? color : colorEnd };
+		{ mBottomRightCrop.x() * px,	topV }, mColorGradientHorizontal ? color : colorEnd };
 
 	mVertices[3] = {
 		{ bottomRight.x(),				bottomRight.y() },
-		{ mBottomRightCrop.x() * px,    1.0f - mBottomRightCrop.y() }, color };
+		{ mBottomRightCrop.x() * px,    bottomV }, color };
 
 	// Fix vertices for min Target
 	if (mTargetIsMin)
@@ -267,12 +271,6 @@ void ImageComponent::updateVertices()
 			mVertices[i].tex[0] = px - mVertices[i].tex[0];
 	}
 
-	if (mFlipY)
-	{
-		for (int i = 0; i < 4; ++i)
-			mVertices[i].tex[1] = py - mVertices[i].tex[1];
-	}
-
 	updateColors();
 	updateRoundCorners();
 }
@@ -295,21 +293,28 @@ void ImageComponent::setImage(const std::string&  path, bool tile, const MaxSize
 	if (!mPath.empty() && mPath == canonicalPath)
 		return;
 	
+	auto gifPlaylist = dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get());
+	if (gifPlaylist && !gifPlaylist->isCurrentFrame(canonicalPath))
+		setPlaylist(nullptr);
+
 	if (allowMultiImagePlaylist && !canonicalPath.empty())
 	{
 		auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(canonicalPath));
-		if (ext == ".gif" || ext == ".apng")
+		if (ext == ".gif")
 		{
-			int totalFrames, frameTime;
-			if (ImageIO::getMultiBitmapInformation(canonicalPath, totalFrames, frameTime) && totalFrames > 0)
+			auto data = ResourceManager::getInstance()->getFileData(canonicalPath);
+			auto animation = AnimatedImage::open(data.ptr, data.length);
+			if (animation && animation->frameCount() > 1)
 			{
-				mPath = "";
-				mForceLoad = true; // Disable async for animated gifs
-
+				auto playlist = std::make_shared<AnimatedGifPlaylist>(canonicalPath, animation->frameCount(), animation->frameDelay());
+				setPlaylist(playlist, false);
+				mAnimationTiled = tile;
+				mAnimationMaxSize = maxSize;
+				mAnimatedImage = std::move(animation);
+				mForceLoad = true;
 				setAllowFading(false);
-				setPlaylist(std::make_shared<AnimatedGifPlaylist>(canonicalPath, totalFrames, frameTime));
-				if (!mPath.empty())
-					return;
+				setImage(playlist->getNextItem(), tile, maxSize, false, false);
+				return;
 			}
 		}
 		else if (ext == ".m3u")
@@ -370,10 +375,15 @@ void ImageComponent::setImage(const std::string&  path, bool tile, const MaxSize
 			mTexture = mPlaylistCache[mPath];
 		else
 		{
-			std::shared_ptr<TextureResource> texture = TextureResource::get(mPath, tile, mLinear, mForceLoad, mDynamic, true, maxSize.empty() ? pDefaultMaxSize : &maxSize, shareId);
+			std::shared_ptr<TextureResource> texture = TextureResource::get(mPath, tile, mLinear, mForceLoad, mDynamic, true, maxSize.empty() ? pDefaultMaxSize : &maxSize, shareId, mAnimatedImage.get());
 
 			if (mPlaylist != nullptr)
+			{
 				mPlaylistCache[mPath] = texture;
+				// Once all frames are cached, the next loop can draw them from memory.
+				if (mAnimatedImage && mPlaylistCache.size() == static_cast<size_t>(mAnimatedImage->frameCount()))
+					mAnimatedImage.reset();
+			}
 
 			if (mShowing && !mForceLoad && mDynamic && !mAllowFading && texture != nullptr && !texture->isLoaded())
 			{
@@ -406,6 +416,8 @@ void ImageComponent::setImage(const std::string&  path, bool tile, const MaxSize
 
 void ImageComponent::setImage(const char* path, size_t length, bool tile)
 {
+	if (mAnimatedImage || dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get()))
+		setPlaylist(nullptr);
 	mPath = "";
 	if (mTexture != nullptr)
 		mTexture->setRequired(false);
@@ -425,6 +437,8 @@ void ImageComponent::setImage(const char* path, size_t length, bool tile)
 
 void ImageComponent::setImage(const std::shared_ptr<TextureResource>& texture)
 {
+	if (mAnimatedImage || dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get()))
+		setPlaylist(nullptr);
 	if (mTexture != nullptr)
 		mTexture->setRequired(false);
 
@@ -1013,11 +1027,14 @@ std::vector<HelpPrompt> ImageComponent::getHelpPrompts()
 	return ret;
 }
 
-void ImageComponent::setPlaylist(std::shared_ptr<IPlaylist> playList)
+void ImageComponent::setPlaylist(std::shared_ptr<IPlaylist> playList, bool selectFirst)
 {
+	mAnimatedImage.reset();
 	mPlaylistCache.clear();
 	mPlaylist = playList;
-	if (mPlaylist == nullptr)
+	mAnimationTiled = false;
+	mAnimationMaxSize = MaxSizeInfo::Empty;
+	if (mPlaylist == nullptr || !selectFirst)
 		return;
 
 	auto image = mPlaylist->getNextItem();
@@ -1087,8 +1104,10 @@ void ImageComponent::update(int deltaTime)
 			auto item = mPlaylist->getNextItem();
 			if (!item.empty())
 			{
-				// LOG(LogDebug) << "getNextItem: " << item;
-				setImage(item); // , false, getMaxSizeInfo(), true, false);
+				if (dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get()))
+					setImage(item, mAnimationTiled, mAnimationMaxSize, false, false);
+				else
+					setImage(item);
 			}
 
 			mPlaylistTimer = 0.0;

@@ -110,27 +110,27 @@ void RatingComponent::updateVertices()
 	switch (mHorizontalAlignment)
 	{
 	case ALIGN_RIGHT:
-		mVertices[0] = { { sz - fw, y },           { 0.0f,              1.0f }, color };
-		mVertices[1] = { { sz - fw, h },           { 0.0f,              0.0f }, color };
-		mVertices[2] = { { sz - fw + w,    y },    { mValue * numStars, 1.0f }, color };
-		mVertices[3] = { { sz - fw + w,    h },    { mValue * numStars, 0.0f }, color };
+		mVertices[0] = { { sz - fw, y },           { 0.0f,              0.0f }, color };
+		mVertices[1] = { { sz - fw, h },           { 0.0f,              1.0f }, color };
+		mVertices[2] = { { sz - fw + w,    y },    { mValue * numStars, 0.0f }, color };
+		mVertices[3] = { { sz - fw + w,    h },    { mValue * numStars, 1.0f }, color };
 
-		mVertices[4] = { { sz - fw, 0.0f },        { 0.0f,              1.0f }, unFilledColor };
-		mVertices[5] = { { sz - fw, h },           { 0.0f,              0.0f }, unFilledColor };
-		mVertices[6] = { { sz,   0.0f },           { numStars,          1.0f }, unFilledColor };
-		mVertices[7] = { { sz,   h },              { numStars,          0.0f }, unFilledColor };
+		mVertices[4] = { { sz - fw, 1.0f },        { 0.0f,              0.0f }, unFilledColor };
+		mVertices[5] = { { sz - fw, h },           { 0.0f,              1.0f }, unFilledColor };
+		mVertices[6] = { { sz,   1.0f },           { numStars,          0.0f }, unFilledColor };
+		mVertices[7] = { { sz,   h },              { numStars,          1.0f }, unFilledColor };
 		break;
 
 	default:
-		mVertices[0] = { { x,    y    },           { 0.0f,              1.0f }, color };
-		mVertices[1] = { { x,    h    },           { 0.0f,              0.0f }, color };
-		mVertices[2] = { { w,    y    },           { mValue * numStars, 1.0f }, color };
-		mVertices[3] = { { w,    h    },           { mValue * numStars, 0.0f }, color };
+		mVertices[0] = { { x,    y    },           { 0.0f,              0.0f }, color };
+		mVertices[1] = { { x,    h    },           { 0.0f,              1.0f }, color };
+		mVertices[2] = { { w,    y    },           { mValue * numStars, 0.0f }, color };
+		mVertices[3] = { { w,    h    },           { mValue * numStars, 1.0f }, color };
 										           
-		mVertices[4] = { { x,    y    },           { 0.0f,              1.0f }, unFilledColor };
-		mVertices[5] = { { x,    h    },           { 0.0f,              0.0f }, unFilledColor };
-		mVertices[6] = { { fw,   y    },           { numStars,          1.0f }, unFilledColor };
-		mVertices[7] = { { fw,   h    },           { numStars,          0.0f }, unFilledColor };
+		mVertices[4] = { { x,    y    },           { 0.0f,              0.0f }, unFilledColor };
+		mVertices[5] = { { x,    h    },           { 0.0f,              1.0f }, unFilledColor };
+		mVertices[6] = { { fw,   y    },           { numStars,          0.0f }, unFilledColor };
+		mVertices[7] = { { fw,   h    },           { numStars,          1.0f }, unFilledColor };
 		break;
 	}
 
