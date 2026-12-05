@@ -55,7 +55,10 @@ target_include_directories(id3v2lib
 
 set_target_properties(id3v2lib PROPERTIES C_STANDARD 99)
 
-target_compile_options(id3v2lib PUBLIC -Wall)
+# Warnings for this library only (PUBLIC passed -Wall, i.e. /Wall with MSVC, to ES)
+if(NOT MSVC)
+  target_compile_options(id3v2lib PRIVATE -Wall)
+endif()
 
 install(
   TARGETS id3v2lib

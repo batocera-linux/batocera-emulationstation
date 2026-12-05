@@ -6,4 +6,8 @@ include(GNUInstallDirs)
 option(BUILD_SHARED_LIBS "Build shared libraries instead of static ones." OFF)
 
 add_subdirectory(src)
-add_subdirectory(test)
+
+# The library's own test program is not needed to build ES
+if(NOT MSVC)
+  add_subdirectory(test)
+endif()
