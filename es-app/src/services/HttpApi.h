@@ -17,7 +17,7 @@ public:
 	static std::string getSystemGames(SystemData* system);
 
 	static std::string getRunnningGameInfo();
-#ifdef BATOCERA
+
 	static std::string getRunningGameSaveStates();
 	static std::string getRunningGameAchievements();
 	static std::string getRunningGameAchievementsSummary();
@@ -26,7 +26,7 @@ public:
 	static std::string getMusicSources();
 	static std::string getMusicPlaylists();
 	static std::string getMusicQueue();
-#endif
+
 
 	static std::string ToJson(SystemData* system, bool localpaths = false);
 	static std::string ToJson(FileData* file, bool localpaths = false);
