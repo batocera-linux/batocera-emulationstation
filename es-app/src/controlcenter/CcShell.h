@@ -31,6 +31,9 @@ public:
 	static std::vector<std::string> extractCommands(const std::string& tmpl);
 	static std::string capture(const std::string& cmd, int timeoutMs = 3000);
 
+	// Runs cmd in its own session without waiting, so whatever it leaves behind keeps running
+	static void spawn(const std::string& cmd);
+
 private:
 	struct CacheEntry
 	{

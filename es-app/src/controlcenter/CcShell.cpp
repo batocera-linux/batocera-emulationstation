@@ -188,6 +188,32 @@ std::string CcShell::capture(const std::string& cmd, int timeoutMs)
 	return out;
 }
 
+void CcShell::spawn(const std::string& cmd)
+{
+	LOG(LogInfo) << "ControlCenter: spawn " << cmd;
+
+	pid_t pid = fork();
+	if (pid == 0)
+	{
+		setsid();
+		if (fork() != 0)
+			_exit(0);
+
+		int devnull = open("/dev/null", O_RDWR);
+		if (devnull >= 0)
+		{
+			dup2(devnull, STDIN_FILENO);
+			dup2(devnull, STDOUT_FILENO);
+			dup2(devnull, STDERR_FILENO);
+		}
+		execl("/bin/sh", "sh", "-c", cmd.c_str(), (char*)NULL);
+		_exit(127);
+	}
+
+	if (pid > 0)
+		waitpid(pid, nullptr, 0);
+}
+
 std::string CcShell::resolve(const std::string& cmd, int ttlMs)
 {
 	std::shared_ptr<Pending> pending;
