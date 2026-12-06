@@ -547,7 +547,7 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 			pausedGame = false;
 		}
 		if (!cmds.empty())
-			std::thread([cmds]() { CcShell::capture("sleep 0.3; " + cmds, 60000); }).detach();
+			CcShell::spawn("sleep 0.3; " + cmds);
 	};
 
 	int lastTime = SDL_GetTicks();
@@ -707,7 +707,7 @@ bool toggleControlCenterInProcess(Window* window)
 		{
 			std::string cmds = sInProcess->takeCloseActions();
 			if (!cmds.empty())
-				std::thread([cmds]() { CcShell::capture(cmds, 60000); }).detach();
+				CcShell::spawn(cmds);
 
 			delete sInProcess;
 			sInProcess = nullptr;
