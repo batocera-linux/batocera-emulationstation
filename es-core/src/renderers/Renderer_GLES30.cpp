@@ -537,7 +537,7 @@ namespace Renderer
 			        if (distance > 0.0) {
 			            discard;
 			        }
-			        else if (pos.x >= 1.0 && pos.y >= 1.0 && pos.x <= outputSize.x - 1.0 && pos.y <= outputSize.y - 1.0) {
+			        else if (pos.x >= 1.0 && pos.y >= 1.0 && pos.x <= outputSize.x - 1.0 && pos.y <= abs(outputSize.y) - 1.0) {
 			            float pixelValue = 1.0 - smoothstep(-0.75, 0.5, distance);
 			            clr.a *= pixelValue;
 			        }

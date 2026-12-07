@@ -195,7 +195,12 @@ bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length
 		return false;
 	}
 
-	unsigned char* dataRGBA = new unsigned char[width * height * 4];
+	auto dataRGBA = allocateImagePixels(width * height * 4);
+	if (!dataRGBA)
+	{
+		nsvgDelete(svgImage);
+		return false;
+	}
 
 	double scale = ((float)((int)height)) / svgImage->height;
 	double scaleV = ((float)((int)width)) / svgImage->width;
@@ -203,20 +208,24 @@ bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length
 		scale = scaleV;
 
 	NSVGrasterizer* rast = nsvgCreateRasterizer();
-	nsvgRasterize(rast, svgImage, 0, 0, scale, dataRGBA, (int)width, (int)height, (int)width * 4);
+	nsvgRasterize(rast, svgImage, 0, 0, scale, dataRGBA.get(), (int)width, (int)height, (int)width * 4);
 	nsvgDeleteRasterizer(rast);
 	nsvgDelete(svgImage);
 
-	ImageIO::flipPixelsVert(dataRGBA, width, height);
-
-	mDataRGBA = dataRGBA;
+	mDataRGBA = dataRGBA.release();
 
 	return true;
 }
 
-bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t length, int subImageIndex)
+bool TextureData::initGifFrame(GifAnimation& gif)
 {
-	if (length == 0)
+	const int index = Utils::String::toInteger(mPath.substr(mPath.rfind(',') + 1));
+	return initImageFromMemory(nullptr, 0, index, &gif);
+}
+
+bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t length, int subImageIndex, GifAnimation* gif)
+{
+	if (!gif && length == 0)
 		return false;
 
 	// If already initialised then don't read again
@@ -233,7 +242,9 @@ bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t leng
 	size_t width, height;
 	Vector2i size;
 	Vector2i physicalSize;
-	unsigned char* imageRGBA = ImageIO::loadFromMemoryRGBA32((const unsigned char*)(fileData), length, width, height, &maxSize, &physicalSize, &size, subImageIndex);
+	auto imageRGBA = gif
+		? gif->renderFrame(subImageIndex, &maxSize, width, height, &physicalSize, &size)
+		: ImageIO::loadFromMemoryRGBA32(fileData, length, width, height, &maxSize, &physicalSize, &size, subImageIndex);
 	
 	mPhysicalSize = Vector2f(physicalSize.x(), physicalSize.y());
 	mSize = size.empty() ? physicalSize : size;
@@ -245,7 +256,7 @@ bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t leng
 		return false;
 	}
 
-	return initFromRGBA(imageRGBA, width, height, false);
+	return initFromRGBA(imageRGBA.release(), width, height, false);
 }
 
 bool TextureData::initFromRGBA(unsigned char* dataRGBA, size_t width, size_t height, bool copyData)
@@ -260,12 +271,16 @@ bool TextureData::initFromRGBA(unsigned char* dataRGBA, size_t width, size_t hei
 	}
 
 	if (mDataRGBA)
+	{
+		if (!copyData) std::free(dataRGBA);
 		return true;
+	}
 
 	if (copyData)
 	{
 		// Take a copy
-		mDataRGBA = new unsigned char[width * height * 4];
+		mDataRGBA = allocateImagePixels(width * height * 4).release();
+		if (!mDataRGBA) return false;
 		memcpy(mDataRGBA, dataRGBA, width * height * 4);
 	}
 	else
@@ -284,7 +299,7 @@ bool TextureData::updateFromExternalRGBA(unsigned char* dataRGBA, size_t width, 
 	std::unique_lock<std::mutex> lock(mMutex);
 
 	if (!mIsExternalDataRGBA && mDataRGBA != nullptr)
-		delete[] mDataRGBA;
+		std::free(mDataRGBA);
 
 #if defined(USE_OPENGLES_30)
 	const bool dimensionsChanged = mSize.x() != static_cast<int>(width) || mSize.y() != static_cast<int>(height);
@@ -581,7 +596,7 @@ bool TextureData::uploadAndBind()
 #endif
 
 		if (mDataRGBA != nullptr && !mIsExternalDataRGBA)
-			delete[] mDataRGBA;
+			std::free(mDataRGBA);
 
 		mDataRGBA = nullptr;
 	}
@@ -607,7 +622,7 @@ void TextureData::releaseRAM()
 	std::unique_lock<std::mutex> lock(mMutex);
 
 	if (mDataRGBA != nullptr && !mIsExternalDataRGBA)
-		delete[] mDataRGBA;
+		std::free(mDataRGBA);
 
 	mDataRGBA = 0;
 }

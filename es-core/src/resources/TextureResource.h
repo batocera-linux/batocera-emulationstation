@@ -16,12 +16,12 @@
 class TextureResource : public IReloadable
 {
 public:
-	TextureResource(const std::string& path, bool tile, bool linear, bool dynamic, bool allowAsync, const MaxSizeInfo* maxSize = nullptr);
+	TextureResource(const std::string& path, bool tile, bool linear, bool dynamic, bool allowAsync, const MaxSizeInfo* maxSize = nullptr, GifAnimation* gif = nullptr);
 
 public:
 	static void cancelAsync(std::shared_ptr<TextureResource> texture);
 
-	static std::shared_ptr<TextureResource> get(const std::string& path, bool tile = false, bool linear = false, bool forceLoad = false, bool dynamic = true, bool asReloadable = true, const MaxSizeInfo* maxSize = nullptr, const std::string& shareId = "");
+	static std::shared_ptr<TextureResource> get(const std::string& path, bool tile = false, bool linear = false, bool forceLoad = false, bool dynamic = true, bool asReloadable = true, const MaxSizeInfo* maxSize = nullptr, const std::string& shareId = "", GifAnimation* gif = nullptr);
 	static void cleanupTextureResourceCache();
 	
 	void initFromPixels(unsigned char* dataRGBA, size_t width, size_t height);

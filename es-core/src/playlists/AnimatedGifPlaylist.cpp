@@ -2,8 +2,9 @@
 #include "utils/StringUtil.h"
 #include "utils/FileSystemUtil.h"
 
-AnimatedGifPlaylist::AnimatedGifPlaylist(const std::string& fileName, int totalFrames, int delay)
+AnimatedGifPlaylist::AnimatedGifPlaylist(const std::string& fileName, int totalFrames, int delay, bool gifPlayback)
 {
+	mGifPlayback = gifPlayback;
 	mDelay = delay;
 	mTotalFrames = totalFrames;
 	mFileName = fileName;

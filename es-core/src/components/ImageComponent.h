@@ -112,7 +112,7 @@ public:
 	void update(int deltaTime) override;
 	void onPaddingChanged() override;
 
-	void setPlaylist(std::shared_ptr<IPlaylist> playList);
+	void setPlaylist(std::shared_ptr<IPlaylist> playList, bool selectFirst = true);
 
 	std::string getImagePath() { return mPath; }
 	bool isTiled();
@@ -188,6 +188,7 @@ private:
 	bool				 mCustomShaderEnabled;
 	
 	std::shared_ptr<IPlaylist> mPlaylist;
+	std::unique_ptr<GifAnimation> mGif;
 	std::map<std::string, std::shared_ptr<TextureResource>> mPlaylistCache;
 
 	float mPlaylistTimer;

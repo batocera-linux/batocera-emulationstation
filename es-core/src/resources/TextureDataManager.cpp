@@ -193,7 +193,7 @@ void TextureDataManager::cleanupVRAM()
 	}
 }
 
-void TextureDataManager::load(std::shared_ptr<TextureData> tex, bool block)
+void TextureDataManager::load(std::shared_ptr<TextureData> tex, bool block, GifAnimation* gif)
 {
 	// See if it's already loaded
 	if (tex->isLoaded() && !tex->isMaxSizeValid() && tex->getMemoryUsage(MemoryUsageType::Allocated) > 0)
@@ -206,7 +206,9 @@ void TextureDataManager::load(std::shared_ptr<TextureData> tex, bool block)
 
 	mLoader->remove(tex);	
 
-	if (!block)
+	if (gif)
+		tex->initGifFrame(*gif);
+	else if (!block)
 		mLoader->load(tex);
 	else
 		tex->load();	
