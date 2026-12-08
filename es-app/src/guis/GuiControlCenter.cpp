@@ -1,6 +1,7 @@
 #include "guis/GuiControlCenter.h"
 
 #include "controlcenter/CcShell.h"
+#include "controlcenter/CcSpectrum.h"
 #include "controlcenter/GuiTextViewer.h"
 #include "guis/GuiImageViewer.h"
 #include "components/ImageComponent.h"
@@ -135,8 +136,12 @@ struct GuiControlCenter::Item
 		std::string source, context, title, artist, album, cover;
 		bool playing = false, live = false;
 		int position = 0, duration = 0;
+		float bars = 0;
+		int barsTime = 0;
+		float band[CcSpectrum::BANDS] = {};
 	} music;
 	std::string actionPrevious, actionToggle, actionNext;
+	std::shared_ptr<Binding> visualiser;
 	int playerButton = 1;
 };
 
@@ -151,6 +156,9 @@ struct GuiControlCenter::Tab
 static const float SLIDE_IN_MS = 230.0f;
 static const float SLIDE_OUT_MS = 170.0f;
 static const int CYCLER_APPLY_MS = 900;
+static const float BARS_FADE_MS = 250.0f;
+static const float BARS_RISE_MS = 40.0f;
+static const float BARS_FALL_MS = 120.0f;
 
 static std::string tr(const std::string& text)
 {
@@ -811,6 +819,8 @@ void GuiControlCenter::buildControls(const std::string& label, const std::vector
 		item->actionPrevious = p.attribute("action_previous").as_string();
 		item->actionToggle = p.attribute("action_toggle").as_string();
 		item->actionNext = p.attribute("action_next").as_string();
+		if (p.attribute("visualiser"))
+			item->visualiser = bind(p.attribute("visualiser").as_string(), 0, tab);
 		item->image = std::make_shared<WebImageComponent>(mWindow, 30);
 		item->value = bind(p.attribute("display").as_string(), refreshOf(p) > 0 ? refreshOf(p) : 1.0f, tab);
 
@@ -827,8 +837,12 @@ void GuiControlCenter::buildControls(const std::string& label, const std::vector
 
 			auto& m = item->music;
 			std::string cover = text("cover");
+			// cleared first : a cover that fails to download would leave the previous one up
 			if (cover != m.cover)
+			{
+				item->image->setImage("");
 				item->image->setImage(cover);
+			}
 
 			m.source = text("sourceName");
 			m.context = text("context");
@@ -1212,6 +1226,12 @@ void GuiControlCenter::sliderTrack(Item* item, float& x, float& w)
 static bool isEnabled(GuiControlCenter::Item* item)
 {
 	return !item->enabled || (item->enabled->resolved && !Utils::String::trim(item->enabled->value).empty());
+}
+
+// visualiser="${...}" : empty turns the bars off
+static bool showsBars(GuiControlCenter::Item* item)
+{
+	return !item->visualiser || (item->visualiser->resolved && !Utils::String::trim(item->visualiser->value).empty());
 }
 
 std::vector<GuiControlCenter::Item*> GuiControlCenter::focusables()
@@ -2161,6 +2181,7 @@ void GuiControlCenter::update(int deltaTime)
 			request(b);
 	}
 
+	bool listening = false;
 	for (auto item : mItems)
 	{
 		if (item->running > 0 && item->value && item->value->holdMs < 300)
@@ -2175,6 +2196,41 @@ void GuiControlCenter::update(int deltaTime)
 
 		if (item->image)
 			item->image->update(deltaTime);
+
+		// redraw every frame only while the bars move on the shown tab
+		auto& m = item->music;
+		bool moving = item->kind == CcKind::Player && m.playing && showsBars(item);
+		if (item->kind == CcKind::Player && !mClosed && (moving || m.bars > 0) && (item->value->tab == -1 || item->value->tab == mTab))
+		{
+			listening |= moving;
+			m.barsTime += deltaTime;
+			m.bars = moving ? std::min(1.0f, m.bars + deltaTime / BARS_FADE_MS) : std::max(0.0f, m.bars - deltaTime / BARS_FADE_MS);
+
+			// the recorded levels when there are some, else a made-up dance
+			float levels[CcSpectrum::BANDS];
+			bool recorded = mSpectrum && mSpectrum->getLevels(levels);
+			float t = m.barsTime / 1000.0f;
+
+			for (int i = 0; i < CcSpectrum::BANDS; i++)
+			{
+				float target = recorded ? levels[i] : 0.5f + 0.22f * std::sin(t * (2.1f + 0.73f * i) + 1.7f * i) + 0.18f * std::sin(t * (5.3f + 1.1f * i) + i) + 0.1f * std::sin(11.7f * t + 2.3f * i);
+				float rate = deltaTime / (target > m.band[i] ? BARS_RISE_MS : BARS_FALL_MS);
+				m.band[i] += (target - m.band[i]) * std::min(1.0f, rate);
+			}
+
+			mDirty = true;
+		}
+	}
+
+	if (listening && !mSpectrum)
+		mSpectrum.reset(new CcSpectrum());
+
+	if (mSpectrum)
+	{
+		if (listening)
+			mSpectrum->start();
+		else
+			mSpectrum->stop();
 	}
 
 	if (mRepeatDir != 0 && mFocus && mFocus->kind == CcKind::Slider)
@@ -2366,12 +2422,16 @@ void GuiControlCenter::renderItem(Item* item, const Transform4x4f& trans, float 
 		float art = h - 2 * mPad;
 		float ax = x + mPad, ay = y + mPad;
 
-		// a note on a plain square until the cover is there (rendering it starts its download)
+		// a gradient square until the cover is there (rendering it starts its download), with a note when no bars show
 		Renderer::setMatrix(trans);
-		if (m.cover.empty() || item->image->getSize().x() <= 0)
+		bool hasCover = !m.cover.empty() && item->image->hasImage();
+		bool bars = !m.title.empty() && showsBars(item);
+		if (!hasCover)
 		{
-			Renderer::drawRoundRect(ax, ay, art, art, 0.15f * art, mColorTrack);
-			drawText(mFontPlayer, _U("\uF001"), ax, ay, art, art, mColorTextDim, ALIGN_CENTER, trans);
+			Renderer::drawRect(ax, ay, art, art, mColorTrack);
+			Renderer::drawRect(ax, ay, art, art, withAlpha(mColorSelector, 0x66), withAlpha(mColorSelector, 0x00), true);
+			if (!bars)
+				drawText(mFontPlayer, _U("\uF001"), ax, ay, art, art, mColorTextDim, ALIGN_CENTER, trans);
 		}
 
 		if (!m.cover.empty())
@@ -2380,6 +2440,28 @@ void GuiControlCenter::renderItem(Item* item, const Transform4x4f& trans, float 
 			auto sz = item->image->getSize();
 			item->image->setPosition(ax + (art - sz.x()) / 2, ay + (art - sz.y()) / 2);
 			item->image->render(trans);
+
+			// darken the bottom of the cover so the bars read on light art
+			if (bars && hasCover)
+			{
+				Renderer::setMatrix(trans);
+				Renderer::drawRect(ax + (art - sz.x()) / 2, ay + art / 2, sz.x(), sz.y() / 2, 0x00000000, 0x0000008C, true);
+			}
+		}
+
+		// equaliser bars over the art, moving while it plays and resting low while paused
+		if (bars)
+		{
+			const int n = CcSpectrum::BANDS;
+			float bw = 0.085f * art, gap = 0.05f * art;
+			float bx = ax + (art - n * bw - (n - 1) * gap) / 2, base = ay + 0.88f * art;
+
+			Renderer::setMatrix(trans);
+			for (int i = 0; i < n; i++)
+			{
+				float bh = art * (0.05f + 0.42f * m.bars * m.band[i]);
+				Renderer::drawRoundRect(bx + i * (bw + gap), base - bh, bw, bh, std::min(bw, bh) / 2, withAlpha(mColorSelector, 0xE6));
+			}
 		}
 
 		float tx = ax + art + 2 * mPad;

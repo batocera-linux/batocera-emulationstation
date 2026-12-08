@@ -12,6 +12,7 @@
 #include <vector>
 
 class CcShell;
+class CcSpectrum;
 class Font;
 class ImageComponent;
 struct TextCache;
@@ -121,6 +122,7 @@ private:
 	float sliderFraction(Item* item);
 
 	CcShell* mShell;
+	std::unique_ptr<CcSpectrum> mSpectrum;
 	float mRefHeight;
 	float mUnit;
 	float mRowH;
