@@ -3,36 +3,38 @@ EmulationStation
 
 EmulationStation is a cross-platform graphical front-end for emulators with controller navigation.
 
+For artwork stored as RLE4- or RLE8-compressed BMP, convert the image to PNG before importing it.
+
 Building
 ========
 
 EmulationStation uses some C++11 code, which means you'll need to use at least g++-4.7 on Linux, or Visual Studio 2015 on Windows, to compile.
 
-EmulationStation has a few dependencies. For building, you'll need CMake, SDL2, SDL2_image, FreeType, cURL, RapidJSON, LibVLC, SDLMixer.  You also should probably install the `fonts-droid` package which contains fallback fonts for Chinese/Japanese/Korean characters, but ES will still work fine without it (this package is only used at run-time). Your distro may also offer a "system developer" group of packages that includes essential compilation tools, it is recommended to install that first.
+EmulationStation has a few dependencies. For building, you'll need CMake, SDL2, FreeType, cURL, RapidJSON, LibVLC, SDLMixer.  You also should probably install the `fonts-droid` package which contains fallback fonts for Chinese/Japanese/Korean characters, but ES will still work fine without it (this package is only used at run-time). Your distro may also offer a "system developer" group of packages that includes essential compilation tools, it is recommended to install that first.
 
 **On Debian/Ubuntu:**
 All of this can be easily installed with `apt-get`:
 ```bash
-sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libfreetype6-dev \
+sudo apt-get install libsdl2-dev libsdl2-mixer-dev libfreetype6-dev \
   libcurl4-openssl-dev rapidjson-dev libasound2-dev libgl1-mesa-dev build-essential \
   libboost-all-dev cmake fonts-droid-fallback libvlc-dev libvlccore-dev vlc-bin libint-dev gettext
 ```
 **On Fedora:**
 All of this can be easily installed with `dnf` (with rpmfusion activated) :
 ```bash
-sudo dnf install SDL2-devel SDL2_image-devel freetype-devel curl-devel \
+sudo dnf install SDL2-devel freetype-devel curl-devel \
   alsa-lib-devel mesa-libGL-devel cmake \
   vlc-devel rapidjson-devel 
 ```
 **On Arch/Manjaro:**
 All of this can be easily installed with `pacman`:
 ```bash
-sudo pacman -S base-devel cmake sdl2_image sdl2_mixer sdl2 rapidjson boost
+sudo pacman -S base-devel cmake sdl2_mixer sdl2 rapidjson boost
 ```
 **On Solus:**
 All of this can be easily installed with `eopkg`:
 ```bash
-sudo eopkg it -c system.devel sdl2-devel sdl2-image-devel freetype2-devel curl-devel \
+sudo eopkg it -c system.devel sdl2-devel freetype2-devel curl-devel \
   rapidjson-devel alsa-lib-devel mesalib-devel vlc-devel sdl2-mixer-devel \
   libcec-devel
 ```

@@ -191,7 +191,6 @@ else()
     find_package(OpenGLES REQUIRED)
 endif()
 find_package(Freetype REQUIRED)
-find_package(SDL2_image 2.0.2 REQUIRED CONFIG)
 # batocera / background musics
 find_package(SDL2MIXER REQUIRED)
 # batocera / customisations

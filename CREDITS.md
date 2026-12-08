@@ -15,7 +15,7 @@ SDL 2
 	http://www.libsdl.org/
 
 
-SDL2_image, stb_image, stb_image_resize2, tiny_webp
+stb_image, stb_image_resize2, stb_image_write, tiny_webp
 
 FreeType
 	http://www.freetype.org

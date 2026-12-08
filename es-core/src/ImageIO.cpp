@@ -288,7 +288,8 @@ struct GifAnimation::State
 	{
 		if (gif.transparent >= 0 || !(gif.flags & 128)) return;
 		const auto* entry = gif.pal[gif.bgindex];
-		color[0] = entry[2]; color[1] = entry[1]; color[2] = entry[0]; color[3] = 255;
+		memcpy(color, entry, 3);
+		color[3] = 255;
 	}
 
 	// Some frames cover only part of the picture. Set up the canvas before stb draws.
@@ -331,7 +332,6 @@ struct GifAnimation::State
 				}
 			}
 			// These settings belong to the frame we just drew. The next frame gets its own.
-			if (gif.transparent >= 0) gif.pal[gif.transparent][3] = 255;
 			gif.transparent = -1;
 			gif.eflags = 0;
 		}

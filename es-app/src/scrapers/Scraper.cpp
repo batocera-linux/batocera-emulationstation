@@ -10,7 +10,9 @@
 #include "ImageIO.h"
 #include "resources/ResourceManager.h"
 
-#include <SDL_image.h>
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#define STBI_WRITE_NO_STDIO
+#include "utils/stb_image_write.h"
 #include <cstring>
 #include <climits>
 #include <filesystem>
@@ -713,21 +715,23 @@ bool resizeImage(const std::string& path, int maxWidth, int maxHeight)
 		return false;
 	if (resized.empty()) return true;
 
-	std::unique_ptr<SDL_Surface, decltype(&SDL_FreeSurface)> surface(
-		SDL_CreateRGBSurfaceWithFormatFrom(resized.data(), maxWidth, maxHeight, 32, maxWidth * 4,
-			SDL_PIXELFORMAT_RGBA32), SDL_FreeSurface);
-	if (!surface) return false;
-
 	namespace fs = std::filesystem;
 	auto destination = fs::u8path(path);
 	auto temp = destination;
 	temp += ".resize";
 	std::error_code error;
-	auto name = temp.u8string();
+	std::ofstream output(temp, std::ios::binary);
+	if (!output) return false;
+	auto write = [](void* stream, void* data, int size) { static_cast<std::ofstream*>(stream)->write(static_cast<const char*>(data), size); };
 	bool saved;
-	if (jpeg) saved = IMG_SaveJPG(surface.get(), name.c_str(), 75) == 0;
-	else if (png) saved = IMG_SavePNG(surface.get(), name.c_str()) == 0;
-	else saved = SDL_SaveBMP(surface.get(), name.c_str()) == 0;
+	if (jpeg)
+		saved = stbi_write_jpg_to_func(write, &output, maxWidth, maxHeight, 4, resized.data(), 80);
+	else if (png)
+		saved = stbi_write_png_to_func(write, &output, maxWidth, maxHeight, 4, resized.data(), 0);
+	else
+		saved = stbi_write_bmp_to_func(write, &output, maxWidth, maxHeight, 4, resized.data());
+	output.close();
+	saved = saved && output.good();
 	if (saved) fs::rename(temp, destination, error);
 	saved = saved && !error;
 	fs::remove(temp, error);
