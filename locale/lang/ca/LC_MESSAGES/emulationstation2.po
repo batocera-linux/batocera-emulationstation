@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: emulationstation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-12-01 23:09+0100\n"
+"PO-Revision-Date: 2026-12-08 16:30+0100\n"
 "Last-Translator: pedrobarbosa\n"
 "Language-Team: \n"
 "Language: ca\n"
@@ -710,22 +710,22 @@ msgid "LIBRARY MANAGEMENT"
 msgstr "GESTOR DE BIBLIOTECA"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Multimèdia, favorits, temps de joc, memòria cau"
 
 msgid "SERVER & ACCOUNT"
 msgstr "SERVIDOR I COMPTE"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "MULTIMÈDIA"
 
 msgid "SYNC FROM LIBRARY"
 msgstr "SINCRONITZAR DES DE BIBLIOTECA"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "DESCARREGA JUNTAMENT AMB LA ROM"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "Juntament amb el multimèdia sincronitzat des de la biblioteca"
 
 msgid "IMAGE SHOWN"
 msgstr "IMATGE MOSTRADA"
@@ -735,25 +735,25 @@ msgstr "AUTOMÀTIC"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
-msgstr ""
+msgstr "Automàtic: la capsa; si no, la capsa gran, captura, pantalla de títol…"
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "FAVORITS, TEMPS DE JOC I ESTATS DESATS"
 
 msgid "SYNC FAVORITES"
 msgstr "SINCRONITZAR FAVORITS"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "Els jocs dels teus favorits de RomM també ho seran de Batocera."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "Enviar el temps de joc amb RomM."
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "Torna a emparellar aquest dispositiu per autoritzar-lo."
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "Refusat per RomM: torna a emparellar el dispositiu."
 
 msgid "SYNC PLAY TIME"
 msgstr "SINCRONITZAR TEMPS DE JOC"
@@ -763,6 +763,7 @@ msgstr "SINCRONITZAR DESATS"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
+"Els desats i estats desats es mantindran entre dispositius a través de RomM."
 
 msgid "STORAGE"
 msgstr "EMMAGATZEMATGE"
@@ -771,13 +772,13 @@ msgid "USED"
 msgstr "EMPRAT"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "MEMÒRIA CAU DEL MULTIMÈDIA"
 
 msgid "UNLIMITED"
 msgstr "IL·LIMITAT"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "NETEJAR LA MEMÒRIA CAU LOCAL"
 
 msgid "CLEANING UP..."
 msgstr "NETEJANT…"
@@ -798,13 +799,13 @@ msgid "UNPAIR THIS DEVICE"
 msgstr "DESEMPARELLAR AQUEST DISPOSITIU"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "INTRODUEIX L’ADREÇA DE SERVIDOR EN PRIMER LLOC."
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "CONTACTANT AMB EL SERVIDOR…"
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "NO ES POT CONTACTAR AMB EL SERVIDOR ROMM"
 
 msgid "ROMM PAIRING CODE"
 msgstr "CODI D’EMPARELLAMENT ROMM"
@@ -819,7 +820,7 @@ msgid "PAIRED WITH ROMM"
 msgstr "EMPARELLAT AMB ROMM"
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "ENCARA NO HI HAN JOCS ROMM. SINCRONITZA EN PRIMER LLOC."
 
 msgid "ROMM SYSTEMS"
 msgstr "SISTEMES ROMM"
@@ -831,7 +832,7 @@ msgid "NO SYNCHRONIZATION IN PROGRESS"
 msgstr "NO S’ESTÀ DUENT A TERME CAP SINCRONITZACIÓ"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "CANCEL·LANT…"
 
 msgid "SYNCHRONIZATION PAUSED"
 msgstr "SINCRONITZACIÓ PAUSADA"
@@ -840,7 +841,7 @@ msgid "UNPAUSE SYNC"
 msgstr "REPRÉN LA SINCRONITZACIÓ"
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "CANCEL·LAR SINCRONITZACIÓ"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
 msgstr "SINCRONITZACIÓ EN CURS"
@@ -849,36 +850,38 @@ msgid "PAUSE SYNC"
 msgstr "PAUSAR SINCRONITZACIÓ"
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "TORNAR A DESCARREGAR MULTIMÈDIA"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
 msgstr "S’ESTÀ DUENT A TERME UNA SINCRONITZACIÓ. PROVA QUAN S’HAGI FINALITZAT."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "SELECCIONA COM A MÍNIM UN TIPUS DE MULTIMÈDIA."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"TORNAR A DESCARREGAR EL MULTIMÈDIA SELECCIONAT PER A TOTS ELS JOCS NO "
+"PRESENTS AL DISPOSITIU?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "TORNANT A DESCARREGAR EL MULTIMÈDIA"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "ENCARA NO HI HA JOCS DESCARREGATS DES DE ROMM."
 
 msgid "DOWNLOAD AGAIN"
 msgstr "TORNAR A DESCARREGAR"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "PER ALS %d JOCS DESCARREGADS DES DE ROMM?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "TORNANT A DESCARREGAR MULTIMÈDIA EN SEGON PLA"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "ENCARA NO HI HA COL·LECCIONS. SINCRONITZA ABANS."
 
 msgid "ROMM COLLECTIONS"
 msgstr "COL·LECCIONS ROMM"
@@ -887,10 +890,10 @@ msgid "DOWNLOAD SELECTED COLLECTIONS"
 msgstr "DESCARREGAR LES COL·LECCIONS SELECCIONADES"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "SELECCIONA COM A MÍNIM UNA COL·LECCIÓ."
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
+msgstr "JA TENS TOTS ELS JOCS D’AQUESTA COL·LECCIÓ EN AQUEST DISPOSITIU."
 
 msgid "DOWNLOAD"
 msgstr "DESCARREGAR"
@@ -909,20 +912,25 @@ msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"Aquest dispositiu serà desemparellat des de %s i la seva biblioteca serà "
+"esborrada de les llistes de jocs. Els jocs descarregats i desats es "
+"mantindran."
 
 msgid "CHANGE AND PAIR"
 msgstr "CANVIAR I EMPRARELLAR"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "TREIENT DE LA BIBLIOTECA ANTERIOR…"
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"DESEMPARELLAR AQUEST DISPOSITIU DES DE ROMM?\n"
+"ELS JOCS DESCARREGATS ES MANTINDRAN."
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "INTAL·LANT"
 
 msgid "SYNCING FROM ROMM"
 msgstr "SINCRONITZANT AMB ROMM"
@@ -931,7 +939,7 @@ msgid "GAMES DOWNLOADED"
 msgstr "JOCS DESCARREGATS"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "DESCÀRREGA CANCEL·LADA"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "CONNECTAR A NETPLAY"
@@ -1047,7 +1055,7 @@ msgid "INVALID PARAMETERS"
 msgstr "VALORS NO VÀLIDS"
 
 msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
+msgstr "NO ES POT INSTAL·LAR EN L’EMMAGATZEMATGE INTERN"
 
 msgid "THIS DISK CONTAINS ANDROID"
 msgstr "EL DISC CONTÉ ANDROID"
@@ -1058,15 +1066,20 @@ msgid ""
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
+"BATOCERA S'INSTAL·LARÀ DESPRÉS D’ANDROID, NO EL SOBREESCRIURÀ. LA PARTICIÓ "
+"D'USUARI D'ANDROID ES REDUIRÀ I S'ESBORRARÀ: ES PERDRAN APLICACIONS, JOCS, "
+"FOTOS I QUALSEVOL ALTRE FITXER EMMAGATZEMAT A ANDROID. ANDROID COM A TAL ES "
+"MANTINDRÀ INSTAL·LAT I COMENÇARÀ COM UN NOU DISPOSITIU RESETEJAT."
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
 msgstr ""
+"FES CÒPIA DE SEGURETAT DE TOT EL QUE VULGUIS CONSERVAR ABANS DE CONTINUAR."
 
 msgid "CONTINUE?"
 msgstr "CONTINUAR?"
 
 msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
+msgstr "INSTAL·LAR EN L’EMMAGATZEMATGE INTERN"
 
 msgid "ANDROID"
 msgstr "ANDROID"
@@ -1075,7 +1088,7 @@ msgid "ANDROID STORAGE SIZE"
 msgstr "MIDA DE L’EMMAGATZEMATGE ANDROID"
 
 msgid "Android user data is erased, Batocera uses the rest."
-msgstr ""
+msgstr "Dades d’usuari Android esborrat; Batocera usa la resta."
 
 msgid "DATA"
 msgstr "DADES"
@@ -1093,13 +1106,13 @@ msgid "NOTHING"
 msgstr "RES"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "ENDOLLA EL CARREGADOR ABANS D’INSTAL·LAR EN L’EMMAGATZEMATGE INTERN."
 
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
+msgstr "LA SELECCIÓ NO HI CAP EN L’EMMAGATZEMATGE INTERN."
 
 msgid "START THE INSTALL?"
-msgstr ""
+msgstr "COMENÇAR LA INSTAL·LACIÓ?"
 
 msgid "VIEW OPTIONS"
 msgstr "VEURE OPCIONS"
@@ -1250,7 +1263,7 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "CERCAR JOCS SIMILARS…"
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "DESCARREGA DES DE ROMM"
 
 msgid "GAME DOWNLOADED"
 msgstr "JOCS DESCARREGATS"
@@ -1326,13 +1339,13 @@ msgid "EDIT THIS GAME'S METADATA"
 msgstr "EDITAR LES METADADES DEL JOC"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "SINCRONITZANT DESATS AMB ROMM…"
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "NO ES POT CONNECTAR AMB ROMM. S’USA DESAT LOCAL"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "DESATS NO SINCRONITZATS AMB ROMM"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
@@ -1349,63 +1362,65 @@ msgid "PLAY"
 msgstr "JUGAR"
 
 msgid "another device"
-msgstr ""
+msgstr "un altre dispositiu"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"Aquesta sessió reemplaça l’auto-desat des de %s sense començar en ell. Quin "
+"auto-desat vols mantindre?"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "D’AQUESTA SESSIÓ"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "L’ALTRE"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "EL DESAT NO POT SER SINCRONITZAT AMB ROMM."
 
 msgid "PLAY ANYWAY"
 msgstr "JUGAR IGUALMENT"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "SOBREESCRIURE UN DESAT HARDCORE?"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "DESAT AMB CONFLICTE"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "SOBREESCRIU EL DESAT HARDCORE"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "El desat hardcore es manté en l’històric de RomM."
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "USAR EL DESAT AL NÚVOL"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr ""
+msgstr "Des de %s. El teu es manté com a còpia de seguretat."
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "MANTENIR AQUEST DESAT DE DISPOSITIU"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "Es torna l’últim; l’altre es manté en l’històric."
 
 msgid "KEEP BOTH"
 msgstr "MANTENIR AMBDÓS"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "El desat de dispositius va en un canal propi."
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "Des de %s."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "JUGAR SENSE SINCRONITZAR"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "CONFIGURACIÓ DE COL·LECCIONS DE JOCS"
@@ -1522,7 +1537,7 @@ msgid "NO DEVICE FOUND"
 msgstr "DISPOSITIU NO TROBAT"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "No ha estat possible la descàrrega"
 
 msgid "File not found"
 msgstr "Arxiu no trobat"
@@ -1653,7 +1668,7 @@ msgid "GLOBAL HOTKEYS"
 msgstr "DRECERES GLOBALS"
 
 msgid "TRACKBALLS AND SPINNERS"
-msgstr ""
+msgstr "TRACKBALLS I SPINNERS"
 
 msgid "LED HARDWARE"
 msgstr "LED DE MAQUINARI"
@@ -1677,16 +1692,16 @@ msgid "PULSE"
 msgstr "PULSE"
 
 msgid "BATTERY"
-msgstr ""
+msgstr "BATERIA"
 
 msgid "BATTERY LEVELS"
-msgstr ""
+msgstr "NIVELLS DE BATERIA"
 
 msgid "EDIT BATTERY LEVELS"
-msgstr ""
+msgstr "EDITAR ELS NIVELLS DE BATERIA"
 
 msgid "COLOR PRESET"
-msgstr ""
+msgstr "PRESELECCIÓ DE COLOR"
 
 msgid "CUSTOM"
 msgstr "PERSONALITZAT"
@@ -1708,34 +1723,34 @@ msgid "LEVEL %i"
 msgstr "NIVELL %i"
 
 msgid "FROM BATTERY LEVEL"
-msgstr ""
+msgstr "DES DE NIVELL DE BATERIA"
 
 msgid "COLOR"
 msgstr "COLOR"
 
 msgid "EFFECT"
-msgstr ""
+msgstr "EFECTE"
 
 msgid "FIXED"
-msgstr ""
+msgstr "FIX"
 
 msgid "BLINK"
-msgstr ""
+msgstr "PARPELLEIG"
 
 msgid "CHARGER PLUGGED IN"
-msgstr ""
+msgstr "CARREGADOR ENDOLLAT"
 
 msgid "PULSE LEVEL COLOR"
-msgstr ""
+msgstr "NIVELL DE COLOR DEL POLS"
 
 msgid "LEVEL COLOR"
-msgstr ""
+msgstr "NIVELL DE COLOR"
 
 msgid "BLINKING GREEN"
-msgstr ""
+msgstr "VERD PARPELLEJANT"
 
 msgid "PULSING GREEN"
-msgstr ""
+msgstr "VERD POLSANT"
 
 msgid "WHILE CHARGING"
 msgstr "MENTRE ES CARREGA"
@@ -1744,7 +1759,7 @@ msgid "WHEN FULL"
 msgstr "QUAN ESTIGUI CARREGADA"
 
 msgid "RESET TO DEFAULT"
-msgstr ""
+msgstr "RESTABLIR PER DEFECTE"
 
 msgid "SOUTH"
 msgstr "SUD"
@@ -1810,28 +1825,28 @@ msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "S’HA DETECTAT MÉS D’UNA DREÇERA GLOBAL"
 
 msgid "DECLARE A NEW TRACKBALL"
-msgstr ""
+msgstr "DECLARAR UN NOU TRACKBALL"
 
 msgid "DECLARE A NEW SPINNER"
-msgstr ""
+msgstr "DECLARAR UN NOU SPINNER"
 
 msgid "TRACKBALLS"
-msgstr ""
+msgstr "TRACKBALLS"
 
 msgid "USER DEFINED"
-msgstr ""
+msgstr "PERSONALITZAT"
 
 msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr ""
+msgstr "VOLS ELIMINAR AQUEST TRACKBALL"
 
 msgid "SPINNERS"
-msgstr ""
+msgstr "SPINNERS"
 
 msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr ""
+msgstr "VOLS ELIMINAR AQUEST SPINNER"
 
 msgid "YOU'VE 8 SECONDS TO MOVE THE DEVICE AS MUCH AS POSSIBLE"
-msgstr ""
+msgstr "TENS 8 SEGONS PER A MOURE EL DISPOSITIU TANT COM PUGUIS"
 
 msgid "BORDER SIZE"
 msgstr "MIDA DE LA VORA"
@@ -1945,19 +1960,19 @@ msgid "RIGHT"
 msgstr "DRETA"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "EMPARELLAR AMB ROMM"
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "LA PETICIÓ D’EMPARELLAMENT HA ESTAT DENEGADA"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "EL CODI D’EMPARELLAMENT HA EXPIRAT"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "ESCANEJA EL CODI AMB EL TEU MÒBIL, O OBRE"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "ESPERANT APROVACIÓ…"
 
 msgid "FAVORITE SONGS"
 msgstr "CANÇONS FAVORITES"
@@ -2242,28 +2257,28 @@ msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "MOTLLURES DESINSTAL·LADES SATISFACTÒRIAMENT"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
+msgstr "NO APAGUIS AQUEST DISPOSITIU"
 
 msgid "MIGRATION IN PROGRESS"
-msgstr ""
+msgstr "MIGRACIÓ EN PROGRÈS"
 
 msgid "STARTING..."
-msgstr ""
+msgstr "COMENÇANT…"
 
 msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "S’HA INSTAL·LAT BATOCERA EN L’EMMAGATZEMATGE INTERN."
 
 msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
+msgstr "APAGAR. EXTREURE LA TARGETA SD ABANS DE TORNAR A INICIAR."
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "APAGAR"
 
 msgid "LATER"
-msgstr ""
+msgstr "DESPRÉS"
 
 msgid "check the system/logs directory"
-msgstr ""
+msgstr "comprova la carpeta system/logs"
 
 msgid "dim"
 msgstr "atenuar pantalla"
@@ -3021,26 +3036,28 @@ msgid "LAUNCH KODI AT BOOT"
 msgstr "INICIAR KODI A L'INICIAR EL SISTEMA"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "ACTIVAR INTEGRACIÓ ROMM"
 
 msgid "HARDWARE"
 msgstr "MAQUINARI"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "CARREGANT BATERIA"
 
 msgid "FAST"
-msgstr ""
+msgstr "RÀPIDA"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "NORMAL"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "ESTALVI DE VIDA ÚTIL"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
+"Estalvi de vida últil carrega al voltant del 80% per a reduïr el desgast de "
+"la bateria."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Estableix la resolució de pantalla per emulestation."
@@ -4223,7 +4240,7 @@ msgid "DISLIKED"
 msgstr "NO AGRADAT"
 
 msgid "SCROLL"
-msgstr ""
+msgstr "DESPLAÇAR"
 
 msgid "UPDATE AVAILABLE"
 msgstr "ACTUALITZACIÓ DISPONIBLE"
@@ -4334,25 +4351,25 @@ msgid "ROMM LIBRARY"
 msgstr "BIBLIOTECA ROMM"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "CANCEL·LAT"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "SINCRONITZACIÓ INTERROMPUDA"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "EL MULTIMÈDIA S’HA DESCARREGAT UN ALTRE COP"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "SINCRONITZACIÓ CANCEL·LADA"
 
 msgid "NOT CONFIGURED"
 msgstr "NO CONFIGURAT"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "AUTORITZACIÓ REBUTJADA. TORNA A EMPARELLAR EL DISPOSITIU"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "SERVIDOR NO ACCESSIBLE"
 
 msgid "INVALID SERVER RESPONSE"
 msgstr "RESPOSTA DE SERVIDOR NO VÀLIDA"
@@ -4367,10 +4384,10 @@ msgid "UPDATING GAMES"
 msgstr "ACTUALITZANT JOCS"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "NO ES POT ESCRIURE A LA MEMÒRIA CAU DE BIBLIOTECA"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "SINCRONITZACIÓ INCOMPLETA"
 
 msgid "ROMM LIBRARY UPDATED"
 msgstr "BIBLIOTECA ROMM ACTUALITZADA"
@@ -4379,10 +4396,10 @@ msgid "ROMM COLLECTIONS UPDATED"
 msgstr "COL·LECCIONS ROMM ACTUALITZADES"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "DESCARREGANT MULTIMÈDIA"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "MULTIMÈDIA ROMM DESCARREGADA"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
 msgstr "JA EXISTEIX UNA CARPETA AMB AQUEST NOM"
