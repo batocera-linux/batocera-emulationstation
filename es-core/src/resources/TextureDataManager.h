@@ -16,7 +16,7 @@
 class TextureDataManager;
 class TextureData;
 class TextureResource;
-class GifAnimation;
+class AnimatedImage;
 
 enum class MemoryUsageType { Allocated, VRAM, RAM, Estimated };
 enum class TextureLoadMode { STANDARD, NOLOAD, MOVETOTOPONLY, LOADNOMOVETOTOP };
@@ -87,7 +87,7 @@ public:
 	size_t	getTotalMemoryUsage(MemoryUsageType type = MemoryUsageType::Allocated);
 
 	// Load a texture, freeing resources as necessary to make space
-	void load(std::shared_ptr<TextureData> tex, bool block = false, GifAnimation* gif = nullptr);
+	void load(std::shared_ptr<TextureData> tex, bool block = false, AnimatedImage* animation = nullptr);
 
 	void clearQueue();
 	int getQueueSize();

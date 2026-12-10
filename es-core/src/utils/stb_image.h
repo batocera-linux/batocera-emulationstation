@@ -6576,7 +6576,7 @@ static stbi_uc *stbi__process_gif_raster(stbi__context *s, stbi__gif *g)
 
 // this function is designed to support animated gifs, although stb_image doesn't support it
 // two back is the image from two frames ago, used for a very specific disposal format
-static stbi_uc *stbi__gif_load_frame(stbi__context *s, stbi__gif *g, int *comp, int req_comp, stbi_uc *saved, void (*prepare)(void *), void *user)
+static stbi_uc *stbi__gif_load_next(stbi__context *s, stbi__gif *g, int *comp, int req_comp, stbi_uc *saved)
 {
    int dispose, first_frame;
    int x, y, w, h;
@@ -6594,7 +6594,7 @@ static stbi_uc *stbi__gif_load_frame(stbi__context *s, stbi__gif *g, int *comp, 
 
       first_frame = 1;
       memset(g->out, 0, 4 * g->w * g->h); // clear to transparent
-   } else if (!prepare) {
+   } else {
       // second frame - how do we dispose of the previous one?
       dispose = (g->eflags & 0x1C) >> 2;
       if ((dispose == 3) && !saved) {
@@ -6668,9 +6668,7 @@ static stbi_uc *stbi__gif_load_frame(stbi__context *s, stbi__gif *g, int *comp, 
 
             // if we have a background color set and no transparent color, first frame should clear to background
             // first frame needs to initialize the image
-            if (prepare) {
-               prepare(user);
-            } else if (first_frame && g->bgindex >= 0 && g->transparent < 0) {
+            if (first_frame && g->bgindex >= 0 && g->transparent < 0) {
                stbi_uc bg[4] = { 0, 0, 0, 255 };
                for (x = 0; x < 3; ++x)
                   bg[x] = g->pal[g->bgindex][x];
@@ -6712,11 +6710,6 @@ static stbi_uc *stbi__gif_load_frame(stbi__context *s, stbi__gif *g, int *comp, 
             return stbi__errpuc("unknown code", "Corrupt GIF");
       }
    }
-}
-
-static stbi_uc *stbi__gif_load_next(stbi__context *s, stbi__gif *g, int *comp, int req_comp, stbi_uc *saved)
-{
-   return stbi__gif_load_frame(s, g, comp, req_comp, saved, NULL, NULL);
 }
 
 typedef struct stbi__gif_frame_hdr {

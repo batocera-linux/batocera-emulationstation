@@ -294,8 +294,7 @@ void ImageComponent::setImage(const std::string&  path, bool tile, const MaxSize
 		return;
 	
 	auto gifPlaylist = dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get());
-	if (gifPlaylist && gifPlaylist->usesGifDecoder() &&
-		canonicalPath != gifPlaylist->fileName() + "," + std::to_string(gifPlaylist->currentIndex()))
+	if (gifPlaylist && !gifPlaylist->isCurrentFrame(canonicalPath))
 		setPlaylist(nullptr);
 
 	if (allowMultiImagePlaylist && !canonicalPath.empty())
@@ -304,12 +303,14 @@ void ImageComponent::setImage(const std::string&  path, bool tile, const MaxSize
 		if (ext == ".gif")
 		{
 			auto data = ResourceManager::getInstance()->getFileData(canonicalPath);
-			auto gif = GifAnimation::open(data.ptr, data.length);
-			if (gif && gif->frameCount() > 1)
+			auto animation = AnimatedImage::open(data.ptr, data.length);
+			if (animation && animation->frameCount() > 1)
 			{
-				auto playlist = std::make_shared<AnimatedGifPlaylist>(canonicalPath, gif->frameCount(), gif->frameDelay(), true);
+				auto playlist = std::make_shared<AnimatedGifPlaylist>(canonicalPath, animation->frameCount(), animation->frameDelay());
 				setPlaylist(playlist, false);
-				mGif = std::move(gif);
+				mAnimationTiled = tile;
+				mAnimationMaxSize = maxSize;
+				mAnimatedImage = std::move(animation);
 				mForceLoad = true;
 				setAllowFading(false);
 				setImage(playlist->getNextItem(), tile, maxSize, false, false);
@@ -374,14 +375,14 @@ void ImageComponent::setImage(const std::string&  path, bool tile, const MaxSize
 			mTexture = mPlaylistCache[mPath];
 		else
 		{
-			std::shared_ptr<TextureResource> texture = TextureResource::get(mPath, tile, mLinear, mForceLoad, mDynamic, true, maxSize.empty() ? pDefaultMaxSize : &maxSize, shareId, mGif.get());
+			std::shared_ptr<TextureResource> texture = TextureResource::get(mPath, tile, mLinear, mForceLoad, mDynamic, true, maxSize.empty() ? pDefaultMaxSize : &maxSize, shareId, mAnimatedImage.get());
 
 			if (mPlaylist != nullptr)
 			{
 				mPlaylistCache[mPath] = texture;
 				// Once all frames are cached, the next loop can draw them from memory.
-				if (mGif && mPlaylistCache.size() == static_cast<size_t>(mGif->frameCount()))
-					mGif.reset();
+				if (mAnimatedImage && mPlaylistCache.size() == static_cast<size_t>(mAnimatedImage->frameCount()))
+					mAnimatedImage.reset();
 			}
 
 			if (mShowing && !mForceLoad && mDynamic && !mAllowFading && texture != nullptr && !texture->isLoaded())
@@ -415,7 +416,7 @@ void ImageComponent::setImage(const std::string&  path, bool tile, const MaxSize
 
 void ImageComponent::setImage(const char* path, size_t length, bool tile)
 {
-	if (mGif || dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get()))
+	if (mAnimatedImage || dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get()))
 		setPlaylist(nullptr);
 	mPath = "";
 	if (mTexture != nullptr)
@@ -436,7 +437,7 @@ void ImageComponent::setImage(const char* path, size_t length, bool tile)
 
 void ImageComponent::setImage(const std::shared_ptr<TextureResource>& texture)
 {
-	if (mGif || dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get()))
+	if (mAnimatedImage || dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get()))
 		setPlaylist(nullptr);
 	if (mTexture != nullptr)
 		mTexture->setRequired(false);
@@ -1028,9 +1029,11 @@ std::vector<HelpPrompt> ImageComponent::getHelpPrompts()
 
 void ImageComponent::setPlaylist(std::shared_ptr<IPlaylist> playList, bool selectFirst)
 {
-	mGif.reset();
+	mAnimatedImage.reset();
 	mPlaylistCache.clear();
 	mPlaylist = playList;
+	mAnimationTiled = false;
+	mAnimationMaxSize = MaxSizeInfo::Empty;
 	if (mPlaylist == nullptr || !selectFirst)
 		return;
 
@@ -1101,8 +1104,10 @@ void ImageComponent::update(int deltaTime)
 			auto item = mPlaylist->getNextItem();
 			if (!item.empty())
 			{
-				// LOG(LogDebug) << "getNextItem: " << item;
-				setImage(item); // , false, getMaxSizeInfo(), true, false);
+				if (dynamic_cast<AnimatedGifPlaylist*>(mPlaylist.get()))
+					setImage(item, mAnimationTiled, mAnimationMaxSize, false, false);
+				else
+					setImage(item);
 			}
 
 			mPlaylistTimer = 0.0;

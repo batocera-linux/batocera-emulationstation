@@ -217,15 +217,15 @@ bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length
 	return true;
 }
 
-bool TextureData::initGifFrame(GifAnimation& gif)
+bool TextureData::initAnimatedFrame(AnimatedImage& animation)
 {
 	const int index = Utils::String::toInteger(mPath.substr(mPath.rfind(',') + 1));
-	return initImageFromMemory(nullptr, 0, index, &gif);
+	return initImageFromMemory(nullptr, 0, index, &animation);
 }
 
-bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t length, int subImageIndex, GifAnimation* gif)
+bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t length, int subImageIndex, AnimatedImage* animation)
 {
-	if (!gif && length == 0)
+	if (!animation && length == 0)
 		return false;
 
 	// If already initialised then don't read again
@@ -242,8 +242,8 @@ bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t leng
 	size_t width, height;
 	Vector2i size;
 	Vector2i physicalSize;
-	auto imageRGBA = gif
-		? gif->renderFrame(subImageIndex, &maxSize, width, height, &physicalSize, &size)
+	auto imageRGBA = animation
+		? animation->renderFrame(subImageIndex, &maxSize, width, height, &physicalSize, &size)
 		: ImageIO::loadFromMemoryRGBA32(fileData, length, width, height, &maxSize, &physicalSize, &size, subImageIndex);
 	
 	mPhysicalSize = Vector2f(physicalSize.x(), physicalSize.y());

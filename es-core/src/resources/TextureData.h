@@ -30,8 +30,8 @@ public:
 	//!!!! Needs to be canonical path. Caller should check for duplicates before calling this
 	void initFromPath(const std::string& path);
 	bool initSVGFromMemory(const unsigned char* fileData, size_t length);
-	bool initImageFromMemory(const unsigned char* fileData, size_t length, int subImageIndex = -1, GifAnimation* gif = nullptr);
-	bool initGifFrame(GifAnimation& gif);
+	bool initImageFromMemory(const unsigned char* fileData, size_t length, int subImageIndex = -1, AnimatedImage* animation = nullptr);
+	bool initAnimatedFrame(AnimatedImage& animation);
 	bool initFromRGBA(unsigned char* dataRGBA, size_t width, size_t height, bool copyData = true);
 
 	// Read the data into memory if necessary

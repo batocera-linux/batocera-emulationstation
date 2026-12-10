@@ -188,7 +188,9 @@ private:
 	bool				 mCustomShaderEnabled;
 	
 	std::shared_ptr<IPlaylist> mPlaylist;
-	std::unique_ptr<GifAnimation> mGif;
+	std::unique_ptr<AnimatedImage> mAnimatedImage;
+	bool mAnimationTiled = false;
+	MaxSizeInfo mAnimationMaxSize = MaxSizeInfo::Empty;
 	std::map<std::string, std::shared_ptr<TextureResource>> mPlaylistCache;
 
 	float mPlaylistTimer;

@@ -52,12 +52,12 @@ inline ImagePixels allocateImagePixels(size_t bytes)
 	return ImagePixels(static_cast<unsigned char*>(std::malloc(bytes)));
 }
 
-// Each player keeps its place in the GIF so it can read the next frame without starting over.
-class GifAnimation
+// Each instance retains its position for sequential frame decoding. Currently supports GIF.
+class AnimatedImage
 {
 public:
-	static std::unique_ptr<GifAnimation> open(std::shared_ptr<const unsigned char> bytes, size_t length);
-	~GifAnimation();
+	static std::unique_ptr<AnimatedImage> open(std::shared_ptr<const unsigned char> bytes, size_t length);
+	~AnimatedImage();
 	int frameCount() const;
 	int frameDelay() const;
 	Vector2i sourceSize() const;
@@ -67,9 +67,9 @@ public:
 
 private:
 	friend class ImageIO;
-	static std::unique_ptr<GifAnimation> open(std::shared_ptr<const unsigned char> bytes, size_t length, int requiredFrame);
+	static std::unique_ptr<AnimatedImage> open(std::shared_ptr<const unsigned char> bytes, size_t length, int requiredFrame);
 	struct State;
-	explicit GifAnimation(std::unique_ptr<State> state);
+	explicit AnimatedImage(std::unique_ptr<State> state);
 	std::unique_ptr<State> mState;
 };
 

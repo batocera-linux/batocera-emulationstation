@@ -1,4 +1,5 @@
 #include "ImageIO.h"
+#include "GifAnimation.h"
 
 #include "Log.h"
 #include <climits>
@@ -21,9 +22,6 @@
 #define STB_IMAGE_RESIZE_IMPLEMENTATION
 #include "utils/stb_image_resize2.h"
 
-#define STB_IMAGE_STATIC
-#define STB_IMAGE_IMPLEMENTATION
-#define STBI_NO_FAILURE_STRINGS
 #define STBI_NO_STDIO
 #include "utils/stb_image.h"
 
@@ -103,7 +101,7 @@ namespace
 
 		const auto gamma = isPng ? pngGamma(data, size) : 0;
 		const double displayGamma = 2.2 * gamma / 100000.0;
-		// Use the same rounding and cutoff as libpng.
+		// Match libpng: round the exponent to five decimal places and use a 5% threshold.
 		const double exponent = gamma ? std::round(100000.0 / displayGamma) / 100000.0 : 1.0;
 		correctGamma = gamma && (displayGamma < 0.95 || exponent < 0.95);
 		const bool wideGamma = correctGamma && size > 24 && data[24] == 16;
@@ -202,224 +200,82 @@ namespace
 
 namespace
 {
-	bool gifSignature(const unsigned char* bytes, size_t length)
+	bool validRgbaSize(int width, int height)
 	{
-		return bytes && length >= 6 && (!memcmp(bytes, "GIF87a", 6) || !memcmp(bytes, "GIF89a", 6));
-	}
-
-	// Count the GIF frames and read the first frame delay without decoding any pixels.
-	bool gifDelays(const unsigned char* bytes, size_t length, int& frames, int& firstDelay)
-	{
-		if (!gifSignature(bytes, length) || length < 13)
-			return false;
-		size_t pos = 13;
-		auto skip = [&](size_t n) {
-			if (n > length - pos) return false;
-			pos += n;
-			return true;
-		};
-		auto skipPalette = [&](unsigned flags) {
-			return !(flags & 128) || skip(3u << ((flags & 7) + 1));
-		};
-		if (!skipPalette(bytes[10])) return false;
-		int delay = 100;
-		while (pos < length)
-		{
-			const unsigned tag = bytes[pos++];
-			if (tag == 0x3b) return frames > 0;
-			if (tag == 0x2c)
-			{
-				if (!skip(9) || !skipPalette(bytes[pos - 1]) || !skip(1)) return false;
-				if (frames++ == 0) firstDelay = delay;
-				delay = 100;
-			}
-			else if (tag == 0x21)
-			{
-				if (!skip(1)) return false;
-				if (bytes[pos - 1] == 0xf9)
-				{
-					if (!skip(6) || bytes[pos - 6] != 4 || bytes[pos - 1] != 0) return false;
-					delay = 10 * (bytes[pos - 4] + 256 * bytes[pos - 3]);
-					if (!delay) delay = 100;
-					continue;
-				}
-			}
-			else return false;
-
-			while (pos < length && bytes[pos] != 0)
-			{
-				const unsigned block = bytes[pos++];
-				if (!skip(block)) return false;
-			}
-			if (!skip(1)) return false;
-		}
-		return false;
+		return width > 0 && height > 0 && width <= INT_MAX / 4 / height;
 	}
 }
 
-struct GifAnimation::State
+struct AnimatedImage::State
 {
-	std::shared_ptr<const unsigned char> bytes;
-	int length = 0;
-	int frames = 0;
-	int firstDelay = 100;
-	stbi__context stream{};
-	stbi__gif gif{};
-	int frame = -1;
-	std::vector<unsigned char> previous;
-	STBIR_RESIZE sampler{};
-	Vector2i samplerSize{};
+	std::unique_ptr<GifAnimation> decoder;
+	STBIR_RESIZE resizeSampler{};
+	Vector2i samplerTargetSize{};
 
-	void reset()
-	{
-		stbi_image_free(gif.out);
-		gif = {};
-		frame = -1;
-		stbi__start_mem(&stream, bytes.get(), length);
-	}
-
-	~State()
-	{
-		stbir_free_samplers(&sampler);
-		stbi_image_free(gif.out);
-	}
-
-	void background(unsigned char color[4]) const
-	{
-		if (gif.transparent >= 0 || !(gif.flags & 128)) return;
-		const auto* entry = gif.pal[gif.bgindex];
-		memcpy(color, entry, 3);
-		color[3] = 255;
-	}
-
-	// Some frames cover only part of the picture. Set up the canvas before stb draws.
-	void prepareFrame()
-	{
-		if (frame < 0)
-		{
-			unsigned char color[4]{};
-			background(color);
-			for (int i = 0; i < gif.w * gif.h; ++i)
-				memcpy(gif.out + 4 * i, color, 4);
-		}
-		const int width = gif.max_x - gif.start_x;
-		// Mode 3 means we must put these pixels back when this frame ends.
-		if (((gif.eflags >> 2) & 7) == 3 && width > 0)
-		{
-			previous.resize(size_t(width) * ((gif.max_y - gif.start_y) / gif.line_size));
-			size_t offset = 0;
-			for (int y = gif.start_y; y < gif.max_y; y += gif.line_size, offset += width)
-				memcpy(previous.data() + offset, gif.out + y + gif.start_x, width);
-		}
-	}
-
-	bool next()
-	{
-		if (frame >= 0)
-		{
-			const int disposal = (gif.eflags >> 2) & 7;
-			if ((disposal == 2 || disposal == 3) && gif.max_x > gif.start_x)
-			{
-				unsigned char color[4]{};
-				background(color);
-				for (int y = gif.start_y; y < gif.max_y; y += gif.line_size)
-				{
-					if (disposal == 3)
-						memcpy(gif.out + y + gif.start_x, previous.data() + size_t((y - gif.start_y) / gif.line_size) * (gif.max_x - gif.start_x), gif.max_x - gif.start_x);
-					else
-						for (int x = gif.start_x; x < gif.max_x; x += 4)
-							memcpy(gif.out + y + x, color, 4);
-				}
-			}
-			// These settings belong to the frame we just drew. The next frame gets its own.
-			gif.transparent = -1;
-			gif.eflags = 0;
-		}
-		int channels;
-		auto pixels = stbi__gif_load_frame(&stream, &gif, &channels, 4, nullptr,
-			[](void* state) { static_cast<State*>(state)->prepareFrame(); }, this);
-		if (!pixels || pixels == reinterpret_cast<unsigned char*>(&stream)) return false;
-		++frame;
-		return true;
-	}
+	~State() { stbir_free_samplers(&resizeSampler); }
 };
 
-GifAnimation::GifAnimation(std::unique_ptr<State> state) : mState(std::move(state)) {}
-GifAnimation::~GifAnimation() = default;
+AnimatedImage::AnimatedImage(std::unique_ptr<State> state) : mState(std::move(state)) {}
+AnimatedImage::~AnimatedImage() = default;
 
-std::unique_ptr<GifAnimation> GifAnimation::open(std::shared_ptr<const unsigned char> bytes, size_t length)
+std::unique_ptr<AnimatedImage> AnimatedImage::open(std::shared_ptr<const unsigned char> bytes, size_t length)
 {
 	return open(std::move(bytes), length, -1);
 }
 
-std::unique_ptr<GifAnimation> GifAnimation::open(std::shared_ptr<const unsigned char> bytes, size_t length, int requiredFrame)
+std::unique_ptr<AnimatedImage> AnimatedImage::open(std::shared_ptr<const unsigned char> bytes, size_t length, int requiredFrame)
 {
-	if (!gifSignature(bytes.get(), length) || length < 13 || length > INT_MAX) return nullptr;
-	const int w = bytes.get()[6] + 256 * bytes.get()[7];
-	const int h = bytes.get()[8] + 256 * bytes.get()[9];
-	if (!w || !h || !stbi__mad3sizes_valid(4, w, h, 0)) return nullptr;
+	auto decoder = GifAnimation::open(std::move(bytes), length, requiredFrame);
+	if (!decoder) return nullptr;
 	std::unique_ptr<State> state(new State());
-	if (requiredFrame >= 0)
-	{
-		// We only need one frame here, so skip counting the rest.
-		if (requiredFrame == INT_MAX) return nullptr;
-		state->frames = requiredFrame + 1;
-	}
-	else if (!gifDelays(bytes.get(), length, state->frames, state->firstDelay))
-		return nullptr;
-	state->bytes = std::move(bytes);
-	state->length = static_cast<int>(length);
-	state->reset();
-	return std::unique_ptr<GifAnimation>(new GifAnimation(std::move(state)));
+	state->decoder = std::move(decoder);
+	return std::unique_ptr<AnimatedImage>(new AnimatedImage(std::move(state)));
 }
 
-int GifAnimation::frameCount() const { return mState->frames; }
-int GifAnimation::frameDelay() const { return mState->firstDelay; }
+int AnimatedImage::frameCount() const { return mState->decoder->frameCount(); }
+int AnimatedImage::frameDelay() const { return mState->decoder->frameDelay(); }
 
-Vector2i GifAnimation::sourceSize() const
+Vector2i AnimatedImage::sourceSize() const
 {
-	const auto bytes = mState->bytes.get();
-	return Vector2i(bytes[6] + 256 * bytes[7], bytes[8] + 256 * bytes[9]);
+	return mState->decoder->sourceSize();
 }
 
-bool GifAnimation::render(int index, Vector2i target, unsigned char* output)
+bool AnimatedImage::render(int index, Vector2i target, unsigned char* output)
 {
 	auto& state = *mState;
-	if (!output || index < 0 || index >= state.frames ||
-		target.x() <= 0 || target.y() <= 0 || !stbi__mad3sizes_valid(4, target.x(), target.y(), 0)) return false;
-	if (index < state.frame) state.reset();
-	while (state.frame < index)
-		if (!state.next()) { state.reset(); return false; }
-	auto& gif = state.gif;
+	if (!output || !validRgbaSize(target.x(), target.y())) return false;
+	const auto* pixels = state.decoder->decodeFrame(index);
+	if (!pixels) return false;
+	const auto source = sourceSize();
 	const int stride = 4 * target.x();
-	const bool resize = target != sourceSize();
+	const bool resize = target != source;
 	if (resize)
 	{
-		if (target != state.samplerSize)
+		if (target != state.samplerTargetSize)
 		{
-			stbir_free_samplers(&state.sampler);
-			state.samplerSize = {};
-			stbir_resize_init(&state.sampler, gif.out, gif.w, gif.h, gif.w * 4,
+			stbir_free_samplers(&state.resizeSampler);
+			state.samplerTargetSize = {};
+			stbir_resize_init(&state.resizeSampler, pixels, source.x(), source.y(), source.x() * 4,
 				output, target.x(), target.y(), stride, STBIR_RGBA, STBIR_TYPE_UINT8);
-			stbir_set_filters(&state.sampler, STBIR_FILTER_BOX, STBIR_FILTER_BOX);
-			if (!stbir_build_samplers(&state.sampler)) return false;
-			state.samplerSize = target;
+			stbir_set_filters(&state.resizeSampler, STBIR_FILTER_BOX, STBIR_FILTER_BOX);
+			if (!stbir_build_samplers(&state.resizeSampler)) return false;
+			state.samplerTargetSize = target;
 		}
 		else
-			stbir_set_buffer_ptrs(&state.sampler, gif.out, gif.w * 4, output, stride);
-		if (!stbir_resize_extended(&state.sampler)) return false;
+			stbir_set_buffer_ptrs(&state.resizeSampler, pixels, source.x() * 4, output, stride);
+		if (!stbir_resize_extended(&state.resizeSampler)) return false;
 	}
 	else
-		memcpy(output, gif.out, size_t(gif.h) * stride);
+		memcpy(output, pixels, size_t(source.y()) * stride);
 	return true;
 }
 
-ImagePixels GifAnimation::renderFrame(int index, MaxSizeInfo* maxSize, size_t& width, size_t& height,
+ImagePixels AnimatedImage::renderFrame(int index, MaxSizeInfo* maxSize, size_t& width, size_t& height,
 	Vector2i* baseSize, Vector2i* packedSize)
 {
 	const auto original = sourceSize();
 	const auto target = ImageIO::getRasterOutputSize(original, maxSize, Vector2i(Renderer::getScreenWidth(), Renderer::getScreenHeight()));
-	if (target.x() <= 0 || target.y() <= 0 || !stbi__mad3sizes_valid(4, target.x(), target.y(), 0)) return nullptr;
+	if (!validRgbaSize(target.x(), target.y())) return nullptr;
 	auto pixels = allocateImagePixels(size_t(target.x()) * target.y() * 4);
 	if (!pixels || !render(index, target, pixels.get())) return nullptr;
 	width = target.x();
@@ -445,10 +301,10 @@ ImagePixels ImageIO::loadFromMemoryRGBA32(const unsigned char * data, const size
 	if (data == nullptr || size == 0)
 		return nullptr;
 
-	if (gifSignature(data, size))
+	if (GifAnimation::matches(data, size))
 	{
 		// The synchronous call owns the lifetime of the borrowed input.
-		auto gif = GifAnimation::open(std::shared_ptr<const unsigned char>(std::shared_ptr<const unsigned char>(), data), size, std::max(0, subImageIndex));
+		auto gif = AnimatedImage::open(std::shared_ptr<const unsigned char>(std::shared_ptr<const unsigned char>(), data), size, std::max(0, subImageIndex));
 		if (!gif) return nullptr;
 		return gif->renderFrame(std::max(0, subImageIndex), maxSize, width, height, baseSize, packedSize);
 	}
@@ -467,7 +323,7 @@ bool ImageIO::resizeForScraper(const unsigned char* data, int length, int& width
 	if (!width) width = static_cast<int>(std::min<int64_t>(INT_MAX, int64_t(height) * w / h));
 	else if (!height) height = static_cast<int>(std::min<int64_t>(INT_MAX, int64_t(width) * h / w));
 	if (w <= width && h <= height) return true;
-	if (!width || !height || !stbi__mad3sizes_valid(4, width, height, 0)) return false;
+	if (!validRgbaSize(width, height)) return false;
 	bool correctGamma = false;
 	unsigned char gammaTable[256];
 	std::unique_ptr<unsigned char, decltype(&stbi_image_free)> pixels(
@@ -586,7 +442,7 @@ bool ImageIO::getMultiBitmapInformation(const std::string& path, int& totalFrame
 		auto source = ResourceManager::getInstance()->getFileData(path);
 		int frames = 0;
 		int firstDelay = 100;
-		if (!gifDelays(source.ptr.get(), source.length, frames, firstDelay) || frames < 2) return false;
+		if (!GifAnimation::readMetadata(source.ptr.get(), source.length, frames, firstDelay) || frames < 2) return false;
 		totalFrames = frames;
 		frameTime = firstDelay;
 		return true;
