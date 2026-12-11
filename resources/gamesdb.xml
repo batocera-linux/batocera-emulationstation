@@ -4371,9 +4371,6 @@
     <game id="SWDC">
       <wheel/>
     </game>
-    <game id="swracer">
-      <wheel rotation="270"/>
-    </game>
     <game id="swtrilgy">
       <gun/>
     </game>
