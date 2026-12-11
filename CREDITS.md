@@ -14,8 +14,8 @@ PugiXML
 SDL 2
 	http://www.libsdl.org/
 
-FreeImage
-	http://www.freeimage.sourceforge.net
+
+stb_image, stb_image_resize2, stb_image_write, tiny_webp
 
 FreeType
 	http://www.freetype.org

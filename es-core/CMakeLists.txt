@@ -9,6 +9,7 @@ set(CORE_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/GuiComponent.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/HelpStyle.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReq.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/GifAnimation.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/ImageIO.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/InputConfig.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/InputManager.h
@@ -134,8 +135,11 @@ set(CORE_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/Randomizer.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/VectorEx.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/HtmlColor.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/tiny_webp.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/StbGifFrameDecoder.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image_resize2.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image_write.h
 
 	# Watchers
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/WatchersManager.h
@@ -153,6 +157,7 @@ set(CORE_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/GuiComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/HelpStyle.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReq.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/GifAnimation.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/ImageIO.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/InputConfig.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/InputManager.cpp

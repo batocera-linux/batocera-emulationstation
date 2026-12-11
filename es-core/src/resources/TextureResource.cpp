@@ -12,7 +12,7 @@ TextureDataManager		TextureResource::sTextureDataManager;
 std::map< TextureResource::TextureKeyType, std::weak_ptr<TextureResource> > TextureResource::sTextureMap;
 std::set<TextureResource*> 	TextureResource::sNonDynamicTextureResources;
 
-TextureResource::TextureResource(const std::string& path, bool tile, bool linear, bool dynamic, bool allowAsync, const MaxSizeInfo* maxSize) : mTextureData(nullptr), mForceLoad(false)
+TextureResource::TextureResource(const std::string& path, bool tile, bool linear, bool dynamic, bool allowAsync, const MaxSizeInfo* maxSize, AnimatedImage* animation) : mTextureData(nullptr), mForceLoad(false)
 {
 	// Create a texture data object for this texture
 	if (!path.empty())
@@ -27,10 +27,11 @@ TextureResource::TextureResource(const std::string& path, bool tile, bool linear
 
 			data->initFromPath(path);
 
-			if (allowAsync && Settings::getInstance()->getBool("AsyncImages")) // && ImageIO::loadImageSize(ResourceManager::getInstance()->getResourcePath(path), &width, &height))
+			// The player owns the GIF decoder. Finish this frame before the player moves on.
+			if (!animation && allowAsync && Settings::getInstance()->getBool("AsyncImages"))
 				data->setScalable(Utils::FileSystem::isSVG(path));
 			else				
-				sTextureDataManager.load(data, true); // Force the texture manager to load it using a blocking load
+				sTextureDataManager.load(data, true, animation);
 		}
 		else
 		{
@@ -41,7 +42,8 @@ TextureResource::TextureResource(const std::string& path, bool tile, bool linear
 
 			mTextureData->setDynamic(false);
 			mTextureData->initFromPath(path);
-			mTextureData->load();			
+			if (animation) mTextureData->initAnimatedFrame(*animation);
+			else mTextureData->load();			
 		}
 	}
 	else
@@ -81,7 +83,7 @@ void TextureResource::cleanupTextureResourceCache()
 		sTextureMap.erase(tmp);
 }
 
-std::shared_ptr<TextureResource> TextureResource::get(const std::string& path, bool tile, bool linear, bool forceLoad, bool dynamic, bool asReloadable, const MaxSizeInfo* maxSize, const std::string& shareId)
+std::shared_ptr<TextureResource> TextureResource::get(const std::string& path, bool tile, bool linear, bool forceLoad, bool dynamic, bool asReloadable, const MaxSizeInfo* maxSize, const std::string& shareId, AnimatedImage* animation)
 {
 	std::shared_ptr<ResourceManager>& rm = ResourceManager::getInstance();
 
@@ -123,7 +125,8 @@ std::shared_ptr<TextureResource> TextureResource::get(const std::string& path, b
 					{
 						dt->releaseVRAM();
 						dt->releaseRAM();
-						dt->load();
+						if (animation) dt->initAnimatedFrame(*animation);
+						else dt->load();
 					}
 				}
 			}
@@ -136,7 +139,7 @@ std::shared_ptr<TextureResource> TextureResource::get(const std::string& path, b
 
 	// need to create it
 	std::shared_ptr<TextureResource> tex;
-	tex = std::make_shared<TextureResource>(std::get<0>(key), tile, linear, dynamic, !forceLoad, maxSize);
+	tex = std::make_shared<TextureResource>(std::get<0>(key), tile, linear, dynamic, !forceLoad, maxSize, animation);
 
 	auto loadMode = forceLoad ? TextureLoadMode::STANDARD: TextureLoadMode::NOLOAD;
 	std::shared_ptr<TextureData> data = sTextureDataManager.get(tex.get(), loadMode);

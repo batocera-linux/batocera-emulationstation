@@ -1,18 +1,21 @@
+#pragma once
+
 #include "components/ImageComponent.h"
 
 class AnimatedGifPlaylist : public IPlaylist
 {
 public:
-	AnimatedGifPlaylist(const std::string& fileName, int totalFrames, int delay);
+	AnimatedGifPlaylist(const std::string& fileName, int frameCount, int delay);
 
+	bool isCurrentFrame(const std::string& path) const;
 	std::string getNextItem() override;
-	int getDelay() override;
-	bool getRotateOnShow() override;
+	int getDelay() override { return mDelay; }
 
 private:
-	std::string mFileName;
-	int  mTotalFrames;
-	int  mDelay;
+	std::string currentFramePath() const;
 
-	int  mCurrentIndex;
+	std::string mFileName;
+	int mFrameCount;
+	int mDelay;
+	int mFrameIndex = -1;
 };
