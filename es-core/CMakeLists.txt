@@ -137,7 +137,7 @@ set(CORE_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/HtmlColor.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/tiny_webp.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image.h
-	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image_gif_wrapper.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/StbGifFrameDecoder.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image_resize2.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image_write.h
 

@@ -6,7 +6,7 @@
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_NO_FAILURE_STRINGS
 #define STBI_NO_STDIO
-#include "utils/stb_image_gif_wrapper.h"
+#include "utils/StbGifFrameDecoder.h"
 
 bool GifAnimation::matches(const unsigned char* bytes, size_t length)
 {
