@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: emulationstation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-11-22 07:00+0100\n"
+"PO-Revision-Date: 2026-12-10 11:30+0100\n"
 "Last-Translator: Eder Etxebarria\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
@@ -71,12 +71,10 @@ msgid "Basic"
 msgstr "Oinarrizkoa"
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"KONTUZ: UNEAN EZARRITAKO EMULADOREAK/NUKLEOAK EZ DU JOKO HONEN FITXATEGI-"
-"FORMATUA ONARTZEN.\n"
+"KONTUZ: UNEAN EZARRITAKO EMULADOREAK/NUKLEOAK EZ DU JOKO HONEN FITXATEGI-FORMATUA ONARTZEN.\n"
 "HALA ERE ABIARAZI NAHI DUZU?"
 
 msgid "YES"
@@ -86,12 +84,10 @@ msgid "NO"
 msgstr "EZ"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"KONTUZ: SISTEMARI BIOS FITXATEGIREN BAT FALTA ZAIO, ETA BALITEKE JOKOAK ONDO "
-"EZ FUNTZIONATZEA.\n"
+"KONTUZ: SISTEMARI BIOS FITXATEGIREN BAT FALTA ZAIO, ETA BALITEKE JOKOAK ONDO EZ FUNTZIONATZEA.\n"
 "HALA ERE ABIARAZI NAHI DUZU?"
 
 msgid "Preloading UI"
@@ -632,309 +628,323 @@ msgid "REBOOT TO APPLY"
 msgstr "BERRABIARAZI APLIKATZEKO"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "PAREKATU GABE"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "PAREKATUTA"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "HONELA PAREKATUTA"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SERVER"
 msgstr "ZERBITZARIA"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "BAIMENDU AUTOSINATUTAKO ZIURTAGIRIA"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
 msgstr ""
+"Zuk zeuk sortutako ziurtagiria erabiltzen duten HTTPS zerbitzarietarako "
+"soilik."
 
 msgid "ACCOUNT"
-msgstr ""
+msgstr "KONTUA"
 
 msgid "STATUS"
 msgstr "EGOERA"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "PAREKATU GAILU HAU"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "SARTU PAREKATZE-KODE BAT"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "LIBURUTEGIA"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "PAUSATUTA"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "SINKRONIZATZEN..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "SINKRONIZAZIOAREN EGOERA"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "SINKRONIZATU ORAIN"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "ROMM SINKRONIZAZIOA HASI DA"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "ROMM SINKRONIZAZIOA MARTXAN DAGO DAGOENEKO"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "APLIKATU LIBURUTEGIKO ALDAKETAK"
 
 msgid "SYSTEMS"
 msgstr "SISTEMAK"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "DESKARGATU FALTA DIREN BIOSAK"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "BIOS FITXATEGIAK EGIAZTATZEN..."
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "ROMMEKO BIOSAK"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "ROMMETIK DESKARGATUTAKO BIOS FITXATEGIAK"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "FALTA DIREN ETA ROMMEN EZ DAUDEN BIOS FITXATEGIAK"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "HUTS EGINDAKO DESKARGAK"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "LIBURUTEGIAREN KUDEAKETA"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Multimedia, gogokoak, joko-denbora, cachea"
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "ZERBITZARIA ETA KONTUA"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "MULTIMEDIA"
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "SINKRONIZATU LIBURUTEGITIK"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "DESKARGATU ROMAREKIN BATERA"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "Liburutegitik sinkronizatutako multimediaz gain"
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "ERAKUTSITAKO IRUDIA"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "AUTOMATIKOA"
 
 msgid ""
-"Automatic: the cover, else the large cover, a screenshot, the title screen..."
+"Automatic: the cover, else the large cover, a screenshot, the title "
+"screen..."
 msgstr ""
+"Automatikoa: azala, bestela azal handia, pantaila-argazki bat, izenburu-"
+"pantaila..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "GOGOKOAK, JOKO-DENBORA ETA GORDETAKO PARTIDAK"
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "SINKRONIZATU GOGOKOAK"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "Zure RomM gogokoetako jokoak Batoceraren gogokoak dira."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "Bidali RomM jokoen joko-denbora RomMera."
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "Parekatu berriro gailu hau hori baimentzeko."
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "RomMek ukatu du: parekatu berriro gailu hau."
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "SINKRONIZATU JOKO-DENBORA"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "SINKRONIZATU GORDETAKO PARTIDAK"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
+"Gordetako partidek eta egoerek gailu batetik bestera jarraitzen dizute "
+"RomMen bidez."
 
 msgid "STORAGE"
 msgstr "BILTEGIRATZEA"
 
 msgid "USED"
-msgstr ""
+msgstr "ERABILITA"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "MULTIMEDIA-CACHEAREN TAMAINA"
 
 msgid "UNLIMITED"
 msgstr "MUGAGABEA"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "GARBITU CACHE LOKALA"
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "GARBITZEN..."
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "KENDUTAKO FITXATEGIAK"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "ASKATUTAKO LEKUA"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "MANTENTZE-LANAK"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "BERRIRO SINKRONIZATU DENA"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "DESPAREKATU GAILU HAU"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "SARTU ZERBITZARIAREN HELBIDEA LEHENIK."
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "ZERBITZARIAREKIN HARREMANETAN JARTZEN..."
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "EZIN IZAN DA ROMM ZERBITZARIRA IRITSI"
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "ROMM PAREKATZE-KODEA"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "PAREKATZEN..."
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "PAREKATZEAK HUTS EGIN DU"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "ROMMEKIN PAREKATUTA"
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "EZ DAGO ROMM JOKORIK ORAINDIK. SINKRONIZATU LEHENIK."
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "ROMM SISTEMAK"
 
 msgid "GAMES"
-msgstr ""
+msgstr "JOKOAK"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "EZ DAGO SINKRONIZAZIORIK MARTXAN"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "BERTAN BEHERA UZTEN..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "SINKRONIZAZIOA PAUSATUTA"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "JARRAITU SINKRONIZAZIOAREKIN"
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "UTZI SINKRONIZAZIOA"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "SINKRONIZAZIOA MARTXAN"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "PAUSATU SINKRONIZAZIOA"
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "DESKARGATU BERRIRO MULTIMEDIA"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
+msgstr "SINKRONIZAZIO BAT MARTXAN DAGO. SAIATU BERRIRO AMAITZEN DENEAN."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "HAUTATU GUTXIENEZ MULTIMEDIA MOTA BAT."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"GAILU HONETAN EZ DAUDEN ROMM JOKO GUZTIEN MULTIMEDIA HAUTATUA BERRIRO "
+"DESKARGATU?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "MULTIMEDIA BERRIRO DESKARGATZEN"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "GAILU HONETAN EZ DA ROMMETIK JOKORIK DESKARGATU ORAINDIK."
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "DESKARGATU BERRIRO"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "ROMMETIK DESKARGATUTAKO %d JOKOENTZAT?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "MULTIMEDIA BERRIRO DESKARGATZEN ATZEKO PLANOAN"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "EZ DAGO ROMM BILDUMARIK ORAINDIK. SINKRONIZATU LEHENIK."
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "ROMM BILDUMAK"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "DESKARGATU HAUTATUTAKO BILDUMAK"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "HAUTATU GUTXIENEZ BILDUMA BAT."
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
+msgstr "BILDUMA HAUETAKO JOKO GUZTIAK GAILU HONETAN DAUDE DAGOENEKO."
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "DESKARGATU"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "BILDUMA ADIMENDUNA"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "ZERBITZARIAREN HELBIDEA"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "ROMM ZERBITZARIA ALDATU?"
 
 #, c-format
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"Gailu hau zerbitzari honetatik desparekatuko da: %s. Bere liburutegia joko-"
+"zerrendetatik kenduko da. Deskargatutako jokoak eta gordetako partidak "
+"mantendu egingo dira."
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "ALDATU ETA PAREKATU"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "AURREKO LIBURUTEGIA KENTZEN..."
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"GAILU HAU ROMMETIK DESPAREKATU?\n"
+"DESKARGATUTAKO JOKOAK MANTENDU EGINGO DIRA."
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "INSTALATZEN"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "ROMMETIK SINKRONIZATZEN"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "DESKARGATUTAKO JOKOAK"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "DESKARGA BERTAN BEHERA UTZI DA"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "KONEKTATU SAREKO JOKORA"
@@ -1050,10 +1060,10 @@ msgid "INVALID PARAMETERS"
 msgstr "PARAMETRO BALIOGABEAK"
 
 msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
+msgstr "EZIN DA BARNE-BILTEGIRATZEAN INSTALATU"
 
 msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
+msgstr "DISKO HONEK ANDROID DAUKA"
 
 msgid ""
 "BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
@@ -1061,48 +1071,55 @@ msgid ""
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
+"BATOCERA ANDROIDEN ONDOAN INSTALATUKO DA, EZ HAREN ORDEZ. ANDROIDEN "
+"ERABILTZAILE-DATUEN PARTIZIOA TXIKITU ETA EZABATU EGINGO DA: ANDROIDEN "
+"GORDETAKO APLIKAZIOAK, JOKOAK, ARGAZKIAK ETA BESTE FITXATEGI GUZTIAK GALDU "
+"EGINGO DIRA. ANDROID BERA INSTALATUTA GERATZEN DA, ETA FABRIKAKO EGOERARA "
+"BERREZARRITAKO GAILU BAT BEZALA ABIARAZIKO DA."
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr ""
+msgstr "EGIN GORDE NAHI DUZUN GUZTIAREN BABESKOPIA JARRAITU AURRETIK."
 
 msgid "CONTINUE?"
-msgstr ""
+msgstr "JARRAITU?"
 
 msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
+msgstr "INSTALATU BARNE-BILTEGIRATZEAN"
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
-msgstr ""
+msgstr "ANDROIDEN BILTEGIRATZE-TAMAINA"
 
 msgid "Android user data is erased, Batocera uses the rest."
 msgstr ""
+"Androiden erabiltzaile-datuak ezabatzen dira; gainerakoa Batocerak "
+"erabiltzen du."
 
 msgid "DATA"
-msgstr ""
+msgstr "DATUAK"
 
 msgid "COPY FROM THE SD CARD"
-msgstr ""
+msgstr "KOPIATU SD TXARTELETIK"
 
 msgid "EVERYTHING"
-msgstr ""
+msgstr "DENA"
 
 msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
+msgstr "EZARPENAK ETA BIOSAK SOILIK"
 
 msgid "NOTHING"
-msgstr ""
+msgstr "EZER EZ"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "KONEKTATU KARGAGAILUA BARNE-BILTEGIRATZEAN INSTALATU AURRETIK."
 
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
+msgstr "HAUTATUTAKO DATUAK EZ DIRA BARNE-BILTEGIRATZEAN SARTZEN."
 
 msgid "START THE INSTALL?"
-msgstr ""
+msgstr "INSTALAZIOA HASI?"
 
 msgid "VIEW OPTIONS"
 msgstr "IKUSPEGI-AUKERAK"
@@ -1253,10 +1270,10 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "BILATU ANTZEKO JOKOAK..."
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "DESKARGATU ROMMETIK"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "JOKOA DESKARGATU DA"
 
 msgid "DELETE ITEM"
 msgstr "EZABATU ELEMENTUA"
@@ -1329,86 +1346,92 @@ msgid "EDIT THIS GAME'S METADATA"
 msgstr "EDITATU JOKO HONEN METADATUAK"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "GORDETAKO PARTIDAK ROMMEKIN SINKRONIZATZEN..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "EZIN IZAN DA ROMMERA IRITSI: GORDETAKO PARTIDA LOKALA ERABILI DA"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "GORDETAKO PARTIDAK EZ DIRA ROMMEKIN SINKRONIZATU"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
+"Jokoko gordetako partida hau hardcore modutik kanpo egin zen gailu honetan. "
+"Hala ere hardcore moduan jokatu nahi duzu?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
+"Jokoko gordetako partida hau hardcore modutik kanpo egin zen (gailua: %s). "
+"Hala ere hardcore moduan jokatu nahi duzu?"
 
 msgid "PLAY"
-msgstr ""
+msgstr "JOKATU"
 
 msgid "another device"
-msgstr ""
+msgstr "beste gailu bat"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"Saio honek gordetze automatikoa ordezkatu du, hartatik abiatu gabe "
+"(jatorria: %s). Zein gordetze automatiko mantendu nahi duzu?"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "SAIO HONETAKOA"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "BESTEA"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "EZIN IZAN DA GORDETAKO PARTIDA ROMMEKIN SINKRONIZATU."
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "JOKATU HALA ERE"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "HARDCORE MODUKO GORDETAKO PARTIDA BAT ORDEZKATU?"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "GORDETAKO PARTIDEN GATAZKA"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "ORDEZKATU HARDCORE MODUKO GORDETAKO PARTIDA"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "Hardcore moduko gordetako partida RomMen historian geratzen da."
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "ERABILI HODEIKO GORDETAKO PARTIDA"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr ""
+msgstr "Jatorria: %s. Zurea babeskopia gisa mantentzen da."
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "MANTENDU GAILU HONETAKO GORDETAKO PARTIDA"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "Azkena bihurtzen da; bestea historian geratzen da."
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "MANTENDU BIAK"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "Gailu honetako gordetako partidak bere kanal propioan jarraitzen du."
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "Jatorria: %s."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "JOKATU SINKRONIZATU GABE"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "JOKO-BILDUMEN EZARPENAK"
@@ -1525,13 +1548,13 @@ msgid "NO DEVICE FOUND"
 msgstr "EZ DA GAILURIK AURKITU"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "Ezin izan da deskargatu"
 
 msgid "File not found"
-msgstr ""
+msgstr "Ez da fitxategia aurkitu"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "Onartzen ez den dokumentua"
 
 msgid "ON"
 msgstr "AKTIBATUTA"
@@ -1948,19 +1971,19 @@ msgid "RIGHT"
 msgstr "ESKUINA"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "PAREKATU ROMMEKIN"
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "PAREKATZE-ESKAERA UKATU DA"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "PAREKATZE-KODEA IRAUNGI DA"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "ESKANEATU KODEA ZURE TELEFONOAREKIN, EDO IREKI"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "ONARPENAREN ZAIN..."
 
 msgid "FAVORITE SONGS"
 msgstr "GOGOKO ABESTIAK"
@@ -2203,12 +2226,10 @@ msgid "CLIENT SECRET"
 msgstr "BEZERO-SEKRETUA"
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
-"KONTUZ: HAUTATU DITUZUN SISTEMA BATZUEK EZ DUTE PLATAFORMARIK EZARRITA. "
-"EMAITZAK BESTE SISTEMA BATZUETAKOAK IZAN DAITEZKE!\n"
+"KONTUZ: HAUTATU DITUZUN SISTEMA BATZUEK EZ DUTE PLATAFORMARIK EZARRITA. EMAITZAK BESTE SISTEMA BATZUETAKOAK IZAN DAITEZKE!\n"
 "HALA ERE JARRAITU?"
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
@@ -2245,28 +2266,28 @@ msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "MARKOAK BEHAR BEZALA DESINSTALATU DIRA"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
+msgstr "EZ ITZALI GAILU HAU"
 
 msgid "MIGRATION IN PROGRESS"
-msgstr ""
+msgstr "MIGRAZIOA MARTXAN"
 
 msgid "STARTING..."
-msgstr ""
+msgstr "ABIARAZTEN..."
 
 msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "BATOCERA BARNE-BILTEGIRATZEAN INSTALATU DA."
 
 msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
+msgstr "ITZALI, ETA ATERA SD TXARTELA BERRIRO PIZTU AURRETIK."
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "ITZALI"
 
 msgid "LATER"
-msgstr ""
+msgstr "GERO"
 
 msgid "check the system/logs directory"
-msgstr ""
+msgstr "begiratu system/logs karpeta"
 
 msgid "dim"
 msgstr "ilundu"
@@ -2700,8 +2721,8 @@ msgstr "GARBITU JOKO-ZERRENDAK ETA KENDU ERABILI GABEKO MULTIMEDIA"
 
 msgid "Remove unused entries, and clean references to missing medias."
 msgstr ""
-"Kendu erabili gabeko sarrerak eta garbitu falta diren multimedia-fitxategien "
-"erreferentziak."
+"Kendu erabili gabeko sarrerak eta garbitu falta diren multimedia-fitxategien"
+" erreferentziak."
 
 msgid "Cleaning"
 msgstr "Garbitzen"
@@ -2770,7 +2791,8 @@ msgstr "GORDE METADATUAK IRTETZEAN"
 msgid "PARSE GAMELISTS ONLY"
 msgstr "ANALIZATU JOKO-ZERRENDAK SOILIK"
 
-msgid "Debug tool: Don't check if the ROMs actually exist. Can cause problems!"
+msgid ""
+"Debug tool: Don't check if the ROMs actually exist. Can cause problems!"
 msgstr ""
 "Arazketa-tresna: ez egiaztatu ROMak benetan dauden. Arazoak sor ditzake!"
 
@@ -2855,7 +2877,8 @@ msgid "PRELOAD UI ELEMENTS ON BOOT"
 msgstr "KARGATU INTERFAZEAREN ELEMENTUAK AURREZ ABIARAZTEAN"
 
 msgid ""
-"Reduces lag when entering gamelists from the system menu, increases boot time"
+"Reduces lag when entering gamelists from the system menu, increases boot "
+"time"
 msgstr ""
 "Sistemen menutik joko-zerrendetara sartzean atzerapena murrizten du, baina "
 "abiarazte-denbora luzatzen du"
@@ -2874,8 +2897,8 @@ msgid "DIRECTORY DEPTH TO INDEX"
 msgstr "INDEXATZEKO KARPETA-SAKONERA"
 
 msgid ""
-"Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
-"files."
+"Maximum depth scanned inside each ROM folder, to ignore subfolders with many"
+" files."
 msgstr ""
 "ROM karpeta bakoitzaren barruan arakatzen den gehieneko sakonera, fitxategi "
 "asko dituzten azpikarpetak baztertzeko."
@@ -2965,8 +2988,8 @@ msgid "KEYBOARD VARIANT"
 msgstr "TEKLATUAREN ALDAERA"
 
 msgid ""
-"Select the physical keyboard layout. A reboot may be required for changes to "
-"take full effect."
+"Select the physical keyboard layout. A reboot may be required for changes to"
+" take full effect."
 msgstr ""
 "Hautatu teklatu fisikoaren diseinua. Baliteke berrabiarazi behar izatea "
 "aldaketek guztiz eragina izan dezaten."
@@ -3010,8 +3033,7 @@ msgid ""
 "To unlock and return to the full user interface, enter this code:"
 msgstr ""
 "Erabiltzaile-interfazea modu mugatu batera aldatzen ari zara:\n"
-"Horrek menuko aukera gehienak ezkutatuko ditu, sisteman aldaketarik egin ez "
-"dadin.\n"
+"Horrek menuko aukera gehienak ezkutatuko ditu, sisteman aldaketarik egin ez dadin.\n"
 "Desblokeatu eta interfaze osora itzultzeko, sartu kode hau:"
 
 msgid "Do you want to proceed?"
@@ -3027,26 +3049,28 @@ msgid "LAUNCH KODI AT BOOT"
 msgstr "ABIARAZI KODI SISTEMA PIZTEAN"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "GAITU ROMM INTEGRAZIOA"
 
 msgid "HARDWARE"
 msgstr "HARDWAREA"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "BATERIAREN KARGA"
 
 msgid "FAST"
-msgstr ""
+msgstr "AZKARRA"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "ESTANDARRA"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "IRAUPEN LUZEA"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
+"Iraupen luzea moduak bateria ehuneko 80 ingururaino kargatzen du, haren "
+"higadura moteltzeko."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Pantailaren bereizmena ezartzen du EmulationStationerako."
@@ -3165,8 +3189,8 @@ msgid "CPU SECURITY MITIGATIONS"
 msgstr "PUZAREN SEGURTASUN-ARINDUAK"
 
 msgid ""
-"Disabling mitigations may improve performance on some systems at the cost of "
-"reduced protection against certain CPU vulnerabilities."
+"Disabling mitigations may improve performance on some systems at the cost of"
+" reduced protection against certain CPU vulnerabilities."
 msgstr ""
 "Arinduak desgaitzeak errendimendua hobe dezake sistema batzuetan, baina "
 "PUZaren zenbait ahuleziaren aurkako babesa murrizten du."
@@ -3196,8 +3220,8 @@ msgid ""
 "Automatically decrease frame delay temporarily to prevent frame drops. Can "
 "introduce stuttering."
 msgstr ""
-"Fotograma-atzerapena aldi baterako automatikoki murrizten du, fotogramak gal "
-"ez daitezen. Etenaldiak eragin ditzake."
+"Fotograma-atzerapena aldi baterako automatikoki murrizten du, fotogramak gal"
+" ez daitezen. Etenaldiak eragin ditzake."
 
 msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
 msgstr "FRESKATZE-MAIZTASUN ALDAKORRA (G-SYNC, FREESYNC)"
@@ -3277,8 +3301,8 @@ msgstr "JOKO LEUNAK (IRAGAZKI BILINEALA)"
 
 msgid "Store past states to rewind to in realtime, if the core supports it."
 msgstr ""
-"Gorde iraganeko egoerak denbora errealean atzera egin ahal izateko, nukleoak "
-"onartzen badu."
+"Gorde iraganeko egoerak denbora errealean atzera egin ahal izateko, nukleoak"
+" onartzen badu."
 
 msgid "INTEGER SCALING (PIXEL PERFECT)"
 msgstr "ESKALATZE OSOA (PIXEL PERFECT)"
@@ -3749,8 +3773,7 @@ msgid ""
 "DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
 msgstr ""
 "ESTEKATU DITUZUN FITXATEGI BATZUK JOKO-ZERRENDAREN BIDETIK KANPO DAUDE.\n"
-"FITXATEGI HORIEN KOPIA BAT ERABILI NAHI DUZU, JOKO-ZERRENDAREKIKO BIDE "
-"ERLATIBOAREKIN?"
+"FITXATEGI HORIEN KOPIA BAT ERABILI NAHI DUZU, JOKO-ZERRENDAREKIKO BIDE ERLATIBOAREKIN?"
 
 msgid "FILE BROWSER"
 msgstr "FITXATEGI-ARAKATZAILEA"
@@ -4205,8 +4228,8 @@ msgid "INVALID CONTENT"
 msgstr "EDUKI BALIOGABEA"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
 msgstr ""
 "Baliozko kontu bat behar da. Sortu kontu bat https://retroachievements.org "
 "webgunean"
@@ -4323,7 +4346,7 @@ msgid "SPINNER"
 msgstr "SPINNER"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "DESKARGATUTAKOAK"
 
 msgid "HAVING MEDIAS"
 msgstr "MULTIMEDIA DUTENAK"
@@ -4332,88 +4355,88 @@ msgid "MISSING MEDIAS"
 msgstr "MULTIMEDIA FALTA DUTENAK"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "AZKEN SINKRONIZAZIOA"
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "ROMM LIBURUTEGIA"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "BERTAN BEHERA UTZITA"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "SINKRONIZAZIOA ETEN DA"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "MULTIMEDIA BERRIRO DESKARGATU DA"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "SINKRONIZAZIOA BERTAN BEHERA UTZI DA"
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "KONFIGURATU GABE"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "BAIMENA UKATU DA; PAREKATU BERRIRO GAILU HAU"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "ZERBITZARIA ESKURAEZINA"
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "ZERBITZARIAREN ERANTZUN BALIOGABEA"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "SINKRONIZAZIOAK HUTS EGIN DU"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "JOKOAK SINKRONIZATZEN"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "JOKOAK EGUNERATZEN"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "EZIN IZAN DA LIBURUTEGIAREN CACHEA IDATZI"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "SINKRONIZAZIO OSATUGABEA"
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "ROMM LIBURUTEGIA EGUNERATU DA"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "ROMM BILDUMAK EGUNERATU DIRA"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "MULTIMEDIA DESKARGATZEN"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "ROMM MULTIMEDIA DESKARGATU DA"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "BADAGO DAGOENEKO IZEN HORRETAKO KARPETA BAT"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "BADAGO DAGOENEKO IZEN HORRETAKO FITXATEGI BAT"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "DESKARGAK HUTS EGIN DU"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "INSTALAZIOAK HUTS EGIN DU"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "JOKO HAU EZ DAGO ESKURAGARRI ROMMEN"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "GAILU HAU EZ DAGO ROMMEKIN PAREKATUTA"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "EZIN IZAN DA KARPETA SORTU"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "JOKO HAU EZ DAGO ROMMEN"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM EZ DAGO KONFIGURATUTA"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
 msgstr "RETROACHIEVEMENTS BILATZEN"
@@ -4776,8 +4799,7 @@ msgstr[1] "duela %d segundo"
 #~ msgid "up/down"
 #~ msgstr "gora/behera"
 
-#~ msgid ""
-#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
 #~ "Kargatu gordetako azken egoera jokua abiaraztean eta gorde egoera jokotik "
 #~ "irtetean"
@@ -4842,16 +4864,16 @@ msgstr[1] "duela %d segundo"
 
 #~ msgid ""
 #~ "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION "
-#~ "RELATIVE TO ITS EQUIVALENT ON A SNES CONTROLLER, NOT ITS PHYSICAL LABEL. "
-#~ "IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, USE THE SELECT BUTTON. SKIP "
-#~ "ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY KEY. PRESS THE SOUTH "
-#~ "BUTTON TO CONFIRM WHEN DONE."
+#~ "RELATIVE TO ITS EQUIVALENT ON A SNES CONTROLLER, NOT ITS PHYSICAL LABEL. IF "
+#~ "YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, USE THE SELECT BUTTON. SKIP ALL "
+#~ "BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY KEY. PRESS THE SOUTH BUTTON TO"
+#~ " CONFIRM WHEN DONE."
 #~ msgstr ""
 #~ "KONTROLATZAILE BAT MAPEATZERA ZOAZ. BOTOIEN POSIZIOAN OINARRITUTA MAPEATU "
-#~ "SNES KONTROLATZAILEAREN BALIOKIDEAN OINARRITUTA, EZ BERE ETIKETA "
-#~ "FISIKOAN. EZ BADAUKAZU TEKLA BEREZIRIK HOTKEY-RAKO ERABILI SELECT "
-#~ "BOTOIA.SALTATU EZ DITUZUN BOTOI/STICK GUZTIAK EDOZIEN BOTOI MANTENDUZ. "
-#~ "AMAITZEAN SAKATU HEGO BOTOIA KONFIRMATZEKO"
+#~ "SNES KONTROLATZAILEAREN BALIOKIDEAN OINARRITUTA, EZ BERE ETIKETA FISIKOAN. "
+#~ "EZ BADAUKAZU TEKLA BEREZIRIK HOTKEY-RAKO ERABILI SELECT BOTOIA.SALTATU EZ "
+#~ "DITUZUN BOTOI/STICK GUZTIAK EDOZIEN BOTOI MANTENDUZ. AMAITZEAN SAKATU HEGO "
+#~ "BOTOIA KONFIRMATZEKO"
 
 #~ msgid "SCRAPE RATINGS"
 #~ msgstr "LORTU PUNTUAZIOAK"
@@ -4914,12 +4936,10 @@ msgstr[1] "duela %d segundo"
 #~ msgstr "SISTEMA HAUEN DATUAK LORTU"
 
 #~ msgid ""
-#~ "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. "
-#~ "RESULTS MAY BE EVEN MORE INACCURATE THAN USUAL!\n"
+#~ "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE EVEN MORE INACCURATE THAN USUAL!\n"
 #~ "CONTINUE ANYWAY?"
 #~ msgstr ""
-#~ "KONTUZ: AUKERATU DITUZUN SISTEMA BATZUEK EZ DUTE PLATAFORMARIK EZARRITA. "
-#~ "EMAITZAK NORMALEAN BAINO ZEHAZTASUN GUTXIAGOKOAK IZAN DAITEZKE!\n"
+#~ "KONTUZ: AUKERATU DITUZUN SISTEMA BATZUEK EZ DUTE PLATAFORMARIK EZARRITA. EMAITZAK NORMALEAN BAINO ZEHAZTASUN GUTXIAGOKOAK IZAN DAITEZKE!\n"
 #~ "JARRAITU HALA ERE?"
 
 #~ msgid "GAMES SETTINGS"
@@ -4936,16 +4956,16 @@ msgstr[1] "duela %d segundo"
 
 #~ msgid ""
 #~ "YOU ARE GOING TO REMAP A CONTROLLER. IF YOU HAVE ONLY ONE JOYSTICK, "
-#~ "CONFIGURE THE DIRECTIONS KEYS AND SKIP JOYSTICK CONFIG BY HOLDING A "
-#~ "BUTTON. IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, CHOOSE THE SELECT "
-#~ "BUTTON. SKIP ALL BUTTONS YOU DO NOT HAVE BY HOLDING A KEY. BUTTONS NAMES "
-#~ "ARE BASED ON THE SNES CONTROLLER."
+#~ "CONFIGURE THE DIRECTIONS KEYS AND SKIP JOYSTICK CONFIG BY HOLDING A BUTTON. "
+#~ "IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, CHOOSE THE SELECT BUTTON. SKIP "
+#~ "ALL BUTTONS YOU DO NOT HAVE BY HOLDING A KEY. BUTTONS NAMES ARE BASED ON THE"
+#~ " SNES CONTROLLER."
 #~ msgstr ""
 #~ "AGINTE BAT KONFIGURATZERA ZOAZ. JOYSTICK BAT SOILIK BADUZU NORABIDEAK "
-#~ "KONFIGURATU ETA AHAZTU BESTE KONFIGURAZIOA BOTO BAT SAKATU ETA MANTENDUZ. "
-#~ "EZ BADUZU BOTOI BEREZIRIK HOTKEY-ARENTZAT ERABILI EZAZU SELECT BOTOIA. "
-#~ "ZURE AGINTEAN EXISTITZEN EZ DIREN BOTOIEI EZ EGIN KASURIK BOTOI BAT "
-#~ "SAKATU ETA MANTENDUZ."
+#~ "KONFIGURATU ETA AHAZTU BESTE KONFIGURAZIOA BOTO BAT SAKATU ETA MANTENDUZ. EZ"
+#~ " BADUZU BOTOI BEREZIRIK HOTKEY-ARENTZAT ERABILI EZAZU SELECT BOTOIA. ZURE "
+#~ "AGINTEAN EXISTITZEN EZ DIREN BOTOIEI EZ EGIN KASURIK BOTOI BAT SAKATU ETA "
+#~ "MANTENDUZ."
 
 #~ msgid "INPUT P%i"
 #~ msgstr "P%i SARRERA"

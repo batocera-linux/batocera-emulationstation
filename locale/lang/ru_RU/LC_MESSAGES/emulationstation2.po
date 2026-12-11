@@ -629,25 +629,25 @@ msgid "REBOOT TO APPLY"
 msgstr "ПЕРЕЗАГРУЗИТЕ ДЛЯ ПРИМЕНЕНИЯ"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "НЕ СОПРЯЖЕНО"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "СОПРЯЖЕНО"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "СОПРЯЖЕНО КАК"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SERVER"
 msgstr "СЕРВЕР"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "РАЗРЕШИТЬ САМОПОДПИСАННЫЙ СЕРТИФИКАТ"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
+msgstr "Только для HTTPS-серверов, исп. самостоятельно созданный сертификат."
 
 msgid "ACCOUNT"
 msgstr "АККАУНТ"
@@ -656,282 +656,289 @@ msgid "STATUS"
 msgstr "СОСТОЯНИЕ"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "СОПРЯЖЕНИЕ УСТРОЙСТВА"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "ВВЕДИТЕ КОД СОПРЯЖЕНИЯ"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "БИБЛИОТЕКА"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "ПАУЗА"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "СТАТУС СИНХРОНИЗАЦИИ"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "СИНХРОНИЗИРОВАТЬ"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "ROMM ЗАПУЩЕНА СИНХРОНИЗАЦИЯ"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "ROMM УЖЕ СИНХРОНИЗИРУЕТСЯ"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "ПРИМЕНИТЬ ИЗМЕНЕНИЯ БИБЛИОТЕКИ"
 
 msgid "SYSTEMS"
 msgstr "СИСТЕМЫ"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "СКАЧАТЬ ОТСУТСТВУЮЩИЕ БИОСЫ"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "ПРОВЕРКА БИОСОВ..."
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "БИОСЫ ИЗ ROMM"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "БИОСЫ СКАЧАНЫ ИЗ ROMM"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "ОТСУТСТВУЮЩИЕ БИОСЫ НЕ НАЙДЕНЫ В ROMM"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "ОШИБКИ ЗАГРУЗКИ"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "УПРАВЛЕНИЕ БИБЛИОТЕКОЙ"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Медиа, избранное, время игры, кэш"
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "СЕРВЕР И АККАУНТ"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "МЕДИА"
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ИЗ БИБЛИОТЕКИ"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "СКАЧИВАТЬ ВМЕСТЕ С РОМОМ"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "Помимо медиа, синхронизированных из библиотеки"
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "ПОКАЗ ИЗОБРАЖЕНИЯ"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "АВТОМАТИЧЕСКИ"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
-msgstr ""
+msgstr "Автоматически: обложка, большая обложка, скриншот, титульный экран..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "ИЗБРАННОЕ, ВРЕМЯ ИГРЫ И СОХРАНЕНИЯ"
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ИЗБРАННОГО"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "Игры в избранном RomM добавляются в избранное Batocera."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "Отправлять время игры в RomM."
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "Повторно сопрягите устройство, чтобы разрешить это."
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "RomM отклонил запрос: повторно сопрягите устройство."
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "СИНХР. ВРЕМЕНИ ИГРЫ"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "СИНХР. СОХРАНЕНИЙ"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
+"Сохранения и состояния игр синхронизируются между устройствами через RomM."
 
 msgid "STORAGE"
 msgstr "МЕСТО ХРАНЕНИЯ"
 
 msgid "USED"
-msgstr ""
+msgstr "ИСПОЛЬЗОВАНО"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "РАЗМЕР КЭША МЕДИА"
 
 msgid "UNLIMITED"
-msgstr ""
+msgstr "БЕЗ ОГРАНИЧЕНИЙ"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "ОЧИСТИТЬ ЛОКАЛЬНЫЙ КЭШ"
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "ОЧИСТКА..."
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "ФАЙЛЫ УДАЛЕНЫ"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "ОСВОБОЖДЕНО МЕСТА"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "ОБСЛУЖИВАНИЕ"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "ПОЛНАЯ СИНХРОНИЗАЦИЯ"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "ОТМЕНИТЬ СОПР. УСТРОЙСТВА"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "СНАЧАЛА ВВЕДИТЕ АДРЕС СЕРВЕРА."
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "СВЯЗЬ С СЕРВЕРОМ..."
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "НЕ УДАЁТСЯ ПОДКЛЮЧИТЬСЯ К СЕРВЕРУ"
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "ROMM КОД СОПРЯЖЕНИЯ"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "СОПРЯЖЕНИЕ..."
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "ОШИБКА СОПРЯЖЕНИЯ"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "СОПРЯЖЕНО С ROMM"
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "НЕТ ИГР ИЗ ROMM. СНАЧАЛА СИНХРОНИЗИРУЙТЕ."
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "ROMM СИСТЕМЫ"
 
 msgid "GAMES"
-msgstr ""
+msgstr "ИГРЫ"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ НЕ АКТИВНА"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "ОТМЕНА..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "СИНХР. ПРИОСТАНОВЛЕНА"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "ВОЗОБНОВИТЬ СИНХР."
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "ОТМЕНИТЬ СИНХР."
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "ИДЁТ СИНХРОНИЗАЦИЯ"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "ПРИОСТАНОВИТЬ СИНХР."
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "СНОВА СКАЧАТЬ МЕДИА"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
+msgstr "ВЫПОЛНЯЕТСЯ СИНХРОНИЗАЦИЯ. ПОПРОБУЙТЕ СНОВА ПОЗДНЕЕ."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "ВЫБЕРИТЕ ХОТЯ БЫ ОДИН ТИП МЕДИА."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"СНОВА СКАЧАТЬ ВЫБРАННЫЕ МЕДИА ДЛЯ ВСЕХ ИГР ROMM, КОТОРЫХ НЕТ НА ЭТОМ "
+"УСТРОЙСТВЕ?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "ПОВТОРНАЯ ЗАГРУЗКА МЕДИА"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "НА УСТРОЙСТВО ЕЩЁ НЕ СКАЧАНО НИ ОДНОЙ ИГРЫ ИЗ ROMM."
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "СКАЧАТЬ СНОВА"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "ДЛЯ %d ИГР, СКАЧАННЫХ ИЗ ROMM?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "ПОВТОРНАЯ ЗАГРУЗКА МЕДИА В ФОНОВОМ РЕЖИМЕ"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "НЕТ КОЛЛЕКЦИЙ ROMM. СНАЧАЛА СИНХРОНИЗИРУЙТЕ."
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "ROMM КОЛЛЕКЦИИ"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "СКАЧАТЬ ВЫБРАННЫЕ КОЛЛЕКЦИИ"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "ВЫБЕРИТЕ ХОТЯ БЫ ОДНУ КОЛЛЕКЦИЮ."
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
+msgstr "ВСЕ ИГРЫ ИЗ ЭТИХ КОЛЛЕКЦИЙ УЖЕ ЕСТЬ НА УСТРОЙСТВЕ."
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "СКАЧАТЬ"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "УМНАЯ КОЛЛЕКЦИЯ"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "АДРЕС СЕРВЕРА"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "СМЕНИТЬ СЕРВЕР ROMM?"
 
 #, c-format
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"Устройство будет отвязано от %s, а его библиотека удалена из списков игр. "
+"Скачанные игры и сохранения останутся."
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "СМЕНИТЬ И СОПРЯЧЬ"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "УДАЛЕНИЕ ПРЕЖНЕЙ БИБЛИОТЕКИ..."
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"ОТВЯЗАТЬ УСТРОЙСТВО ОТ ROMM?\n"
+"СКАЧАННЫЕ ИГРЫ ОСТАНУТСЯ."
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "УСТАНОВКА"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ИЗ ROMM"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "ИГРЫ СКАЧАНЫ"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "ЗАГРУЗКА ОТМЕНЕНА"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "ПОДКЛЮЧИТЬСЯ К NETPLAY"
@@ -1047,10 +1054,10 @@ msgid "INVALID PARAMETERS"
 msgstr "НЕВЕРНЫЕ ПАРАМЕТРЫ"
 
 msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
+msgstr "НЕВОЗМОЖНО УСТАНОВИТЬ НА ВНУТРЕННИЙ НОСИТЕЛЬ"
 
 msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
+msgstr "НА ДИСКЕ УСТАНОВЛЕН ANDROID"
 
 msgid ""
 "BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
@@ -1058,48 +1065,53 @@ msgid ""
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
+"BATOCERA БУДЕТ УСТАНОВЛЕНА РЯДОМ С ANDROID, А НЕ ВМЕСТО НЕГО. РАЗДЕЛ "
+"USERDATA ANDROID БУДЕТ УМЕНЬШЕН И ОЧИЩЕН: ПРИЛОЖЕНИЯ, ИГРЫ, ФОТОГРАФИИ И ВСЕ "
+"ОСТАЛЬНЫЕ ФАЙЛЫ В ANDROID, БУДУТ ПОТЕРЯНЫ. САМА ANDROID ОСТАНЕТСЯ "
+"УСТАНОВЛЕННОЙ И ЗАПУСТИТСЯ КАК ПОСЛЕ СБРОСА УСТРОЙСТВА."
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr ""
+msgstr "ПЕРЕД ПРОДОЛЖЕНИЕМ СОХРАНИТЕ ВСЁ, ЧТО ХОТИТЕ ОСТАВИТЬ."
 
 msgid "CONTINUE?"
-msgstr ""
+msgstr "ПРОДОЛЖИТЬ?"
 
 msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
+msgstr "УСТАНОВИТЬ НА ВНУТРЕННИЙ НОСИТЕЛЬ"
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
-msgstr ""
+msgstr "РАЗМЕР ХРАНИЛИЩА ANDROID"
 
 msgid "Android user data is erased, Batocera uses the rest."
-msgstr ""
+msgstr "Данные Android будут удалены, остальное место займёт Batocera."
 
 msgid "DATA"
-msgstr ""
+msgstr "ДАННЫЕ"
 
 msgid "COPY FROM THE SD CARD"
-msgstr ""
+msgstr "КОПИРОВАТЬ С SD-КАРТЫ"
 
 msgid "EVERYTHING"
-msgstr ""
+msgstr "ВСЁ"
 
 msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
+msgstr "ТОЛЬКО НАСТРОЙКИ И БИОС"
 
 msgid "NOTHING"
-msgstr ""
+msgstr "НИЧЕГО"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
+"ПОДКЛЮЧИТЕ ЗАРЯДНОЕ УСТРОЙСТВО ПЕРЕД УСТАНОВКОЙ НА ВНУТРЕННИЙ НОСИТЕЛЬ."
 
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
+msgstr "ВЫБРАННЫЕ ДАННЫЕ НЕ ПОМЕЩАЮТСЯ НА ВНУТРЕННЕМ НОСИТЕЛЕ."
 
 msgid "START THE INSTALL?"
-msgstr ""
+msgstr "НАЧАТЬ УСТАНОВКУ?"
 
 msgid "VIEW OPTIONS"
 msgstr "НАСТРОЙКИ"
@@ -1250,10 +1262,10 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "НАЙТИ ПОХОЖИЕ ИГРЫ…"
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "СКАЧАТЬ ИЗ ROMM"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "ИГРА СКАЧАНА"
 
 msgid "DELETE ITEM"
 msgstr "УДАЛИТЬ ОБЪЕКТ"
@@ -1326,86 +1338,92 @@ msgid "EDIT THIS GAME'S METADATA"
 msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "СИНХР. СОХРАНЕНИЙ С ROMM..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "НЕТ СВЯЗИ С ROMM: ИСП. ЛОКАЛЬНОЕ СОХРАНЕНИЕ"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "СОХРАНЕНИЯ НЕ СИНХР. С ROMM"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
+"Сохранение было создано на устройстве без хардкорного режима. Всё равно "
+"запустить в хардкорном режиме?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
+"Сохранение было создано на устройстве %s без хардкорного режима. Всё равно "
+"запустить в хардкорном режиме?"
 
 msgid "PLAY"
-msgstr ""
+msgstr "ИГРАТЬ"
 
 msgid "another device"
-msgstr ""
+msgstr "другое устройство"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"Игровая сессия перезаписала автосохранение с устройства %s, не загрузив его. "
+"Какое сохранение оставить?"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "ТЕКУЩЕЕ"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "ДРУГОЕ"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СИНХР. СОХРАНЕНИЕ С ROMM."
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "ВСЁ РАВНО ИГРАТЬ"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "ЗАМЕНИТЬ ХАРДКОРНОЕ СОХРАНЕНИЕ?"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "КОНФЛИКТ СОХРАНЕНИЙ"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "ЗАМЕНИТЬ ХАРДКОРНОЕ СОХРАНЕНИЕ"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "Хардкорное сохранение останется в истории RomM."
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "ИСП. ОБЛАЧНОЕ СОХРАНЕНИЕ"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr ""
+msgstr "С устройства %s. Сохранение останется в резервной копии."
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "ОСТАВИТЬ СОХР. С ЭТОГО УСТРОЙСТВА"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "Оно станет последним, а другое останется в истории."
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "ОСТАВИТЬ ОБА"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "Сохранение с устройства будет храниться отдельно."
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "Из %s."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "ИГРАТЬ БЕЗ СИНХРОНИЗАЦИИ"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "НАСТРОЙКИ КОЛЛЕКЦИИ ИГР"
@@ -1522,13 +1540,13 @@ msgid "NO DEVICE FOUND"
 msgstr "УСТРОЙСТВО НЕ НАЙДЕНО"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "Не удалось скачать"
 
 msgid "File not found"
-msgstr ""
+msgstr "Файл не найден"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "Неподдерживаемый документ"
 
 msgid "ON"
 msgstr "ВКЛ"
@@ -1560,25 +1578,25 @@ msgid "RED"
 msgstr "КРАСНЫЙ"
 
 msgid "ORANGE"
-msgstr ""
+msgstr "ОРАНЖЕВЫЙ"
 
 msgid "YELLOW"
-msgstr ""
+msgstr "ЖЁЛТЫЙ"
 
 msgid "GREEN"
 msgstr "ЗЕЛЁНЫЙ"
 
 msgid "CYAN"
-msgstr ""
+msgstr "ГОЛУБОЙ"
 
 msgid "BLUE"
 msgstr "СИНИЙ"
 
 msgid "PURPLE"
-msgstr ""
+msgstr "ФИОЛЕТОВЫЙ"
 
 msgid "PINK"
-msgstr ""
+msgstr "РОЗОВЫЙ"
 
 msgid "WHITE"
 msgstr "БЕЛЫЙ"
@@ -1652,7 +1670,7 @@ msgid "GLOBAL HOTKEYS"
 msgstr "ГЛОБАЛЬНЫЕ ХОТКЕИ"
 
 msgid "TRACKBALLS AND SPINNERS"
-msgstr ""
+msgstr "ТРЕКБОЛЫ И СПИННЕРЫ"
 
 msgid "LED HARDWARE"
 msgstr "LED HARDWARE"
@@ -1676,16 +1694,16 @@ msgid "PULSE"
 msgstr "ПУЛЬСАЦИЯ"
 
 msgid "BATTERY"
-msgstr ""
+msgstr "БАТАРЕЯ"
 
 msgid "BATTERY LEVELS"
-msgstr ""
+msgstr "УРОВНИ ЗАРЯДА"
 
 msgid "EDIT BATTERY LEVELS"
-msgstr ""
+msgstr "ИЗМЕНИТЬ УРОВНИ ЗАРЯДА"
 
 msgid "COLOR PRESET"
-msgstr ""
+msgstr "ЦВЕТОВАЯ СХЕМА"
 
 msgid "CUSTOM"
 msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ"
@@ -1700,50 +1718,50 @@ msgid "NOT CONNECTED"
 msgstr "НЕ ПОДКЛЮЧЕНО"
 
 msgid "NUMBER OF LEVELS"
-msgstr ""
+msgstr "КОЛИЧЕСТВО УРОВНЕЙ"
 
 #, c-format
 msgid "LEVEL %i"
-msgstr ""
+msgstr "УРОВЕНЬ %i"
 
 msgid "FROM BATTERY LEVEL"
-msgstr ""
+msgstr "ОТ УРОВНЯ ЗАРЯДА"
 
 msgid "COLOR"
-msgstr ""
+msgstr "ЦВЕТ"
 
 msgid "EFFECT"
-msgstr ""
+msgstr "ЭФФЕКТ"
 
 msgid "FIXED"
-msgstr ""
+msgstr "ФИКСИРОВАННЫЙ"
 
 msgid "BLINK"
-msgstr ""
+msgstr "МИГАНИЕ"
 
 msgid "CHARGER PLUGGED IN"
-msgstr ""
+msgstr "ЗАРЯДКА ПОДКЛЮЧЕНА"
 
 msgid "PULSE LEVEL COLOR"
-msgstr ""
+msgstr "ЦВЕТ ПУЛЬСАЦИИ"
 
 msgid "LEVEL COLOR"
-msgstr ""
+msgstr "ЦВЕТ УРОВНЯ"
 
 msgid "BLINKING GREEN"
-msgstr ""
+msgstr "МИГАЮЩИЙ ЗЕЛЁНЫЙ"
 
 msgid "PULSING GREEN"
-msgstr ""
+msgstr "ПУЛЬСИРУЮЩИЙ ЗЕЛЁНЫЙ"
 
 msgid "WHILE CHARGING"
-msgstr ""
+msgstr "ПРИ ЗАРЯДКЕ"
 
 msgid "WHEN FULL"
-msgstr ""
+msgstr "ПРИ ПОЛНОМ ЗАРЯДЕ"
 
 msgid "RESET TO DEFAULT"
-msgstr ""
+msgstr "СБРОСИТЬ НАСТРОЙКИ"
 
 msgid "SOUTH"
 msgstr "ЮГ"
@@ -1809,28 +1827,28 @@ msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "ОБНАРУЖЕНО БОЛЕЕ ОДНОГО ГЛОБАЛЬНОГО ХОТКЕЯ"
 
 msgid "DECLARE A NEW TRACKBALL"
-msgstr ""
+msgstr "ДОБАВИТЬ ТРЕКБОЛ"
 
 msgid "DECLARE A NEW SPINNER"
-msgstr ""
+msgstr "ДОБАВИТЬ СПИННЕР"
 
 msgid "TRACKBALLS"
-msgstr ""
+msgstr "ТРЕКБОЛЫ"
 
 msgid "USER DEFINED"
-msgstr ""
+msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ"
 
 msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr ""
+msgstr "УДАЛИТЬ ЭТОТ ТРЕКБОЛ"
 
 msgid "SPINNERS"
-msgstr ""
+msgstr "СПИННЕРЫ"
 
 msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr ""
+msgstr "УДАЛИТЬ ЭТОТ СПИННЕР"
 
 msgid "YOU'VE 8 SECONDS TO MOVE THE DEVICE AS MUCH AS POSSIBLE"
-msgstr ""
+msgstr "У ВАС ЕСТЬ 8 СЕК., ЧТОБЫ КАК МОЖНО СИЛЬНЕЕ ДВИГАТЬ УСТРОЙСТВО"
 
 msgid "BORDER SIZE"
 msgstr "РАЗМЕР РАМКИ"
@@ -1944,19 +1962,19 @@ msgid "RIGHT"
 msgstr "ВПРАВО"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "СВЯЗАТЬ С ROMM"
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "В ЗАПРОСЕ НА СОПРЯЖЕНИЕ ОТКАЗАНО"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "КОД СОПРЯЖЕНИЯ ИСТЁК"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "ОТСКАНИРУЙТЕ КОД ТЕЛЕФОНОМ ИЛИ ОТКРОЙТЕ"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ..."
 
 msgid "FAVORITE SONGS"
 msgstr "ИЗБРАННЫЕ ПЕСНИ"
@@ -1992,7 +2010,7 @@ msgid "CONNECTED"
 msgstr "ПОДКЛЮЧЕНО"
 
 msgid "ALREADY CONNECTED"
-msgstr ""
+msgstr "УЖЕ ПОДКЛЮЧЕНО"
 
 msgid "SEARCHING WI-FI NETWORKS"
 msgstr "ПОИСК WI-FI СЕТИ"
@@ -2241,28 +2259,28 @@ msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "РАМКИ УСПЕШНО УДАЛЕНЫ"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
+msgstr "НЕ ВЫКЛЮЧАЙТЕ УСТРОЙСТВО"
 
 msgid "MIGRATION IN PROGRESS"
-msgstr ""
+msgstr "ИДЁТ ПЕРЕНОС ДАННЫХ"
 
 msgid "STARTING..."
-msgstr ""
+msgstr "ЗАПУСК..."
 
 msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "BATOCERA УСТАНОВЛЕНА НА ВНУТРЕННИЙ НОСИТЕЛЬ."
 
 msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
+msgstr "ВЫКЛЮЧИТЕ УСТРОЙСТВО, ИЗВЛЕКИТЕ SD-КАРТУ И ВКЛЮЧИТЕ СНОВА."
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "ВЫКЛЮЧИТЬ"
 
 msgid "LATER"
-msgstr ""
+msgstr "ПОЗЖЕ"
 
 msgid "check the system/logs directory"
-msgstr ""
+msgstr "проверьте папку system/logs"
 
 msgid "dim"
 msgstr "затемнение"
@@ -2645,7 +2663,7 @@ msgid "VSYNC"
 msgstr "VSYNC"
 
 msgid "ANTI-ALIASING (MSAA)"
-msgstr ""
+msgstr "СГЛАЖИВАНИЕ (MSAA)"
 
 msgid "FPS LIMIT"
 msgstr "ЛИМИТ FPS"
@@ -2818,10 +2836,10 @@ msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "УПРАВЛЯТЬ EMULATIONSTATION ТОЛЬКО ПЕРВЫМ КОНТРОЛЛЕРОМ"
 
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
-msgstr ""
+msgstr "ПРАВЫЙ СТИК РЕГУЛИРУЕТ ГРОМКОСТЬ"
 
 msgid "Move the right stick up/down to raise or lower the audio volume."
-msgstr ""
+msgstr "Двигайте правый стик вверх/вниз, чтобы изменить громкость звука."
 
 msgid "GUN MOVE TOLERENCE"
 msgstr "ДОПУСТИМОСТЬ ПЕРЕМЕЩЕНИЯ ПИСТОЛЕТА"
@@ -2858,12 +2876,14 @@ msgstr ""
 "Уменьшает лаги во время просмотра списка игр, увеличивает время загрузки"
 
 msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
+msgstr "ГЛУБИНА ПОИСКА В ПАПКАХ"
 
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
 msgstr ""
+"Максимальная глубина сканирования вложенных папок с ромами, чтобы "
+"игнорировать подпапки."
 
 msgid "THREADED LOADING"
 msgstr "МНОГОПОТОЧНАЯ ЗАГРУЗКА"
@@ -2899,7 +2919,7 @@ msgid "UPDATE TYPE"
 msgstr "ВЕТКА ОБНОВЛЕНИЯ"
 
 msgid "ARCHITECTURE UPDATE"
-msgstr ""
+msgstr "ОБНОВЛЕНИЕ АРХИТЕКТУРЫ"
 
 msgid "APPLY UPDATE"
 msgstr "ПРИМЕНИТЬ ОБНОВЛЕНИЕ"
@@ -3009,26 +3029,26 @@ msgid "LAUNCH KODI AT BOOT"
 msgstr "АВТОЗАПУСК KODI"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "ВКЛЮЧИТЬ ИНТЕГРАЦИЮ С ROMM"
 
 msgid "HARDWARE"
 msgstr "ЖЕЛЕЗО"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "ЗАРЯДКА БАТАРЕИ"
 
 msgid "FAST"
-msgstr ""
+msgstr "БЫСТРАЯ"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "СТАНДАРТНАЯ"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "ПРОДЛЕНИЕ СРОКА СЛУЖБЫ"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
-msgstr ""
+msgstr "Режим зарядки примерно до 80% to для замедления износа батареи."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Устанавливает разрешение экрана для emulationstation."
@@ -3043,10 +3063,10 @@ msgid "Available options can change depending on current audio output."
 msgstr "Доступные опции могут меняться в зависимости от текущего аудио выхода."
 
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
-msgstr ""
+msgstr "Позволяет выводить HDR-контент, например стриминг Moonlight HDR."
 
 msgid "VARIABLE REFRESH RATE"
 msgstr "ПЕРЕМЕННАЯ ЧАСТОТА ОБНОВЛЕНИЯ"
@@ -3054,6 +3074,8 @@ msgstr "ПЕРЕМЕННАЯ ЧАСТОТА ОБНОВЛЕНИЯ"
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
+"Позволяет экрану подстраиваться под частоту кадров. Отключите, если экран "
+"мерцает."
 
 msgid "BOOT SPLASH"
 msgstr "ВСТУПИТЕЛЬНОЕ ИНТРО"
@@ -3530,13 +3552,13 @@ msgstr "ВКЛЮЧИТЬ ЗВУК В ВИДЕО"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ПОДКЛЮЧИТЬСЯ К '%s'"
 
 msgid "WI-FI NETWORKS"
-msgstr ""
+msgstr "WI-FI СЕТИ"
 
 msgid "ADD A WI-FI NETWORK"
-msgstr ""
+msgstr "ДОБАВИТЬ СЕТЬ WI-FI"
 
 msgid "WI-FI SSID"
 msgstr "ИМЯ СЕТИ WI-FI"
@@ -3545,7 +3567,7 @@ msgid "WI-FI KEY"
 msgstr "ПАРОЛЬ СЕТИ WI-FI"
 
 msgid "USE"
-msgstr ""
+msgstr "ИСПОЛЬЗОВАТЬ"
 
 msgid "FORGET"
 msgstr "ЗАБЫТЬ"
@@ -4128,7 +4150,7 @@ msgid "never played"
 msgstr "не играл"
 
 msgid "RetroAchievements"
-msgstr "ретродостижения"
+msgstr "РетроДостижения"
 
 msgid "arcade"
 msgstr "аркады"
@@ -4202,7 +4224,7 @@ msgid "DISLIKED"
 msgstr "НЕ НРАВИТСЯ"
 
 msgid "SCROLL"
-msgstr ""
+msgstr "ПРОКРУТКА"
 
 msgid "UPDATE AVAILABLE"
 msgstr "ДОСТУПНО ОБНОВЛЕНИЕ"
@@ -4298,7 +4320,7 @@ msgid "SPINNER"
 msgstr "СПИННЕР"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "СКАЧАНО"
 
 msgid "HAVING MEDIAS"
 msgstr "ИМЕЮЩИЕ МЕДИА"
@@ -4307,88 +4329,88 @@ msgid "MISSING MEDIAS"
 msgstr "ОТСУТСТВУЮЩИЕ МЕДИА"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "ПОСЛЕДНЯЯ СИНХР."
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "ROMM БИБЛИОТЕКА"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "ОТМЕНЕНО"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "СИНХР. ПРЕРВАНА"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "МЕДИА СКАЧАНЫ ПОВТОРНО"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ОТМЕНЕНА"
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "НЕ НАСТРОЕНО"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "АВТОРИЗАЦИЯ ОТКЛОНЕН , ПОВТОРИТЕ СОПРЯЖЕНИЕ"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "СЕРВЕР НЕДОСТУПЕН"
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "НЕКОРРЕКТНЫЙ ОТВЕТ СЕРВЕРА"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "ОШИБКА СИНХР."
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ИГР"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "ОБНОВЛЕНИЕ ИГР"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАПИСАТЬ КЭШ БИБЛИОТЕКИ"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "СИНХР. НЕ ЗАВЕРШЕНА"
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "ROMM БИБЛИОТЕКА ОБНОВЛЕНА"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "ROMM КОЛЛЕКЦИИ ОБНОВЛЕНЫ"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "ЗАГРУЗКА МЕДИА"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "ROMM МЕДИА СКАЧАНЫ"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "ПАПКА С ТАКИМ ИМЕНЕМ УЖЕ СУЩЕСТВУЕТ"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "ФАЙЛ С ТАКИМ ИМЕНЕМ УЖЕ СУЩЕСТВУЕТ"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "ОШИБКА ЗАГРУЗКИ"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "ОШИБКА УСТАНОВКИ"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "ИГРА НЕДОСТУПНА В ROMM"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "УСТРОЙСТВО НЕ СОПРЯЖЕНО С ROMM"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СОЗДАТЬ ПАПКУ"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "ИГРЫ НЕТ В ROMM"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM НЕ НАСТРОЕНА"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
 msgstr "ПОИСК РЕТРОДОСТИЖЕНИЙ"
