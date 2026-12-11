@@ -437,6 +437,7 @@ set(COMMON_LIBRARIES
     nanosvg 
     id3v2lib	
 	libcheevos	
+    sigil
 )
   
 if(UDEV_FOUND)

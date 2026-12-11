@@ -8,3 +8,4 @@ endif()
 
 add_subdirectory("id3v2lib")
 add_subdirectory("libcheevos")
+add_subdirectory("sigil")
