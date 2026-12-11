@@ -111,9 +111,13 @@ Font::Font(int size, const std::string& path, bool menuScaling) : mSize(size), m
 	for (unsigned int i = 0; i < 255; i++)
 		mGlyphCacheArray[i] = NULL;
 
-	// always initialize ASCII characters
-	for(unsigned int i = 32; i < 128; i++)
-		getGlyph(i);
+	// Determine maximum ASCII glyph height without creating textures.
+	for (unsigned int i = 32; i < 128; i++)
+	{
+		FT_Face face = getFaceForChar(i);
+		if (face && !FT_Load_Char(face, i, FT_LOAD_RENDER))
+			mMaxGlyphHeight = std::max(mMaxGlyphHeight, static_cast<int>(face->glyph->bitmap.rows));
+	}
 
 	clearFaceCache();
 }
@@ -181,7 +185,7 @@ std::shared_ptr<Font> Font::get(int size, const std::string& path, bool menuScal
 Font::FontTexture::FontTexture()
 {
 	textureId = 0;
-	textureSize = Vector2i(2048, 512);
+	textureSize = Vector2i::Zero();
 	writePos = Vector2i::Zero();
 	rowHeight = 0;
 }
@@ -256,10 +260,9 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 	// make a new one
 	FontTexture* tex = new FontTexture();
 
-	int x = Math::min(2048, mSize * 64);
-	int y = Math::min(2048, Math::max(glyphSize.y(), mSize) + 2) * 1.2;
+	int atlasSize = Math::min(1024, Math::max(mSize * 6, Math::max(glyphSize.x(), glyphSize.y()) + 2));
 
-	tex->textureSize = Vector2i(x, y);
+	tex->textureSize = Vector2i(atlasSize, atlasSize);
 	tex->initTexture();
 
 	tex_out = tex;
@@ -271,6 +274,7 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 	{
 		LOG(LogError) << "Glyph too big to fit on a new texture (glyph size > " << tex_out->textureSize.x() << ", " << tex_out->textureSize.y() << ")!";
 		delete tex;
+		mTextures.pop_back();
 		tex_out = NULL;
 	}
 }
@@ -414,10 +418,6 @@ Font::Glyph* Font::getGlyph(unsigned int id)
 	// upload glyph bitmap to texture
 	if (glyphSize.x() > 0 && glyphSize.y() > 0)
 		Renderer::updateTexture(tex->textureId, Renderer::Texture::ALPHA, cursor.x(), cursor.y(), glyphSize.x(), glyphSize.y(), g->bitmap.buffer);
-
-	// update max glyph height - Limit to ascii table. If we don't it can take in the fallback fonts
-	if (glyphSize.y() > mMaxGlyphHeight && id >= 32 && id < 128)
-		mMaxGlyphHeight = glyphSize.y();
 
 	mGlyphMap[id] = pGlyph;
 
