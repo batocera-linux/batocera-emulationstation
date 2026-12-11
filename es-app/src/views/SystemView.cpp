@@ -916,7 +916,7 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 			prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { mCarousel.setCursor(SystemData::getRandomSystem()); }));
 	}
 
-	if (SystemData::IsManufacturerSupported)
+	if (SystemData::IsManufacturerSupported && !mCarousel.hasGroups())
 		prompts.push_back(HelpPrompt("b", _("NAVIGATION BAR"), [&] { showNavigationBar(); }));
 
 #ifdef _ENABLE_FILEMANAGER_

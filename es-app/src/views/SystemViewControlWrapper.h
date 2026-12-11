@@ -46,6 +46,11 @@ public:
 		return mGrid;
 	}
 
+	bool hasGroups()
+	{
+		return mGrid != nullptr && !mGrid->getGroupBy().empty();
+	}
+
 	void setCursorChangedCallback(const std::function<void(CursorState state)>& func)
 	{
 		if (mText) mText->setCursorChangedCallback(func);
