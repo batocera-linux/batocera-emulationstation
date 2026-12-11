@@ -103,7 +103,7 @@ Font::Font(int size, const std::string& path, bool menuScaling) : mSize(size), m
 		mSize = 2;
 
 	mLoaded = true;
-	mMaxGlyphHeight = mSize;
+	mMaxGlyphHeight = 0;
 
 	if(!sLibrary)
 		initLibrary();
@@ -111,7 +111,13 @@ Font::Font(int size, const std::string& path, bool menuScaling) : mSize(size), m
 	for (unsigned int i = 0; i < 255; i++)
 		mGlyphCacheArray[i] = NULL;
 
-	// Glyphs are loaded on demand instead of preloading.
+	// Determine maximum ASCII glyph height without creating textures.
+	for (unsigned int i = 32; i < 128; i++)
+	{
+		FT_Face face = getFaceForChar(i);
+		if (face && !FT_Load_Char(face, i, FT_LOAD_RENDER))
+			mMaxGlyphHeight = std::max(mMaxGlyphHeight, static_cast<int>(face->glyph->bitmap.rows));
+	}
 
 	clearFaceCache();
 }
@@ -179,7 +185,7 @@ std::shared_ptr<Font> Font::get(int size, const std::string& path, bool menuScal
 Font::FontTexture::FontTexture()
 {
 	textureId = 0;
-	textureSize = Vector2i(2048, 512);
+	textureSize = Vector2i::Zero();
 	writePos = Vector2i::Zero();
 	rowHeight = 0;
 }
@@ -254,7 +260,7 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 	// make a new one
 	FontTexture* tex = new FontTexture();
 
-	int atlasSize = Math::min(2048, Math::max(mSize * 6, Math::max(glyphSize.x(), glyphSize.y()) + 2));
+	int atlasSize = Math::min(1024, Math::max(mSize * 6, Math::max(glyphSize.x(), glyphSize.y()) + 2));
 
 	tex->textureSize = Vector2i(atlasSize, atlasSize);
 	tex->initTexture();
@@ -412,10 +418,6 @@ Font::Glyph* Font::getGlyph(unsigned int id)
 	// upload glyph bitmap to texture
 	if (glyphSize.x() > 0 && glyphSize.y() > 0)
 		Renderer::updateTexture(tex->textureId, Renderer::Texture::ALPHA, cursor.x(), cursor.y(), glyphSize.x(), glyphSize.y(), g->bitmap.buffer);
-
-	// update max glyph height - Limit to ascii table. If we don't it can take in the fallback fonts
-	if (glyphSize.y() > mMaxGlyphHeight && id >= 32 && id < 128)
-		mMaxGlyphHeight = glyphSize.y();
 
 	mGlyphMap[id] = pGlyph;
 
