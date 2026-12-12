@@ -251,6 +251,8 @@ bool GuiSaveState::input(InputConfig* config, Input input)
 			const SaveStateItem& toCopy = mGrid->getSelected();
 			
 			int slot = mRepository->getNextFreeSlot(mGame, toCopy.saveState->config);
+			if (slot < 0 && toCopy.saveState->config != nullptr)
+				slot = toCopy.saveState->config->firstslot;
 			if (slot >= 0)
 			{				
 				if (toCopy.saveState->copyToSlot(slot))
