@@ -11,6 +11,8 @@
 #include "renderers/Renderer.h"
 #include "InputManager.h"
 #include <vector>
+#include <unordered_set>
+#include "SystemConf.h"
 
 #ifdef HAVE_UDEV
 #include <poll.h>
@@ -257,6 +259,7 @@ GunManager::GunManager()
 		}
 	}
 	udev_initial_gunsList();
+	renumberGuns();
 #endif
 }
 
@@ -601,22 +604,37 @@ void GunManager::updateGuns(Window* window)
 #ifdef HAVE_UDEV
 	const char* val_gun;
 	const char* val_gunborder;
+	const char* val_guncolor;
+	const char* val_syspath;
 	bool bGunborder;
+	unsigned int guncolor;
 	const char* action;
 
 	while (udev_monitor && udev_input_poll_hotplug_available(udev_monitor)) 
 	{
 		struct udev_device *dev = udev_monitor_receive_device(udev_monitor);
 		bool dev_handled = false;
+		const char* val_vsyspath;
 
 		if (dev != NULL) 
 		{
 			val_gun = udev_device_get_property_value(dev, "ID_INPUT_GUN"); // ID_INPUT_GUN and ID_INPUT_MOUSE for some tests
 			val_gunborder = udev_device_get_property_value(dev, "ID_INPUT_GUN_NEED_BORDERS");
+			val_guncolor = udev_device_get_property_value(dev, "ID_INPUT_GUN_COLOR");
+			val_syspath = udev_device_get_syspath(dev);
+			// prefer the virtual system over the syspath
+			val_vsyspath = udev_device_get_property_value(dev, "VIRTUAL_SYSPATH");
+			if(val_vsyspath != NULL && val_vsyspath[0] != '\0') {
+			  val_syspath = val_vsyspath;
+			}
+
 			bGunborder = false;
+			guncolor = 0x00000000;
 
 			if (val_gunborder != NULL && strncmp(val_gunborder, "1", 1) == 0)
 				bGunborder = true;
+			if(val_guncolor != NULL)
+			  guncolor = stringToColor(val_guncolor);
 
 			action = udev_device_get_action(dev);
 
@@ -624,13 +642,17 @@ void GunManager::updateGuns(Window* window)
 			{
 				if (strncmp(action, "add", 3) == 0)
 				{
-				  if (udev_addGun(dev, window, bGunborder))
-						dev_handled = true;
+				  if (udev_addGun(dev, window, bGunborder, guncolor, val_syspath)) {
+				    dev_handled = true;
+				    renumberGuns();
+				  }
 				}
 				else if (strncmp(action, "remove", 6) == 0)
 				{
-					if (udev_removeGun(dev, window)) 
-						dev_handled = true;
+				  if (udev_removeGun(dev, window)) {
+				    dev_handled = true;
+				    renumberGuns();
+				  }
 				}
 			}
 
@@ -931,10 +953,66 @@ void GunManager::updateGuns(Window* window)
 
 void GunManager::renumberGuns()
 {
-	// Renumber guns
-	int idx = 0;
-	for (Gun* gun : mGuns) 
-		gun->mIndex = idx++;	
+#ifndef WIN32
+  // on linux, before renumbering indexes, we reorganize mGuns (sort)
+  // sort by usb ports then devpath& ; in case systemconfig are set, prefer them
+  // SystemConf(lightgun1) then mSyspath then devpath
+
+  auto compareGunPath = [](const Gun* a, const Gun* b) {
+    if (a->mSyspath != b->mSyspath)
+      return a->mSyspath < b->mSyspath;
+    return a->devpath < b->devpath;
+  };
+
+  // base sorted by syspath then devpath
+  std::vector<Gun*> sortedByPath;
+  for (Gun* gun : mGuns)
+  {
+    sortedByPath.push_back(gun);
+  }
+  std::sort(sortedByPath.begin(), sortedByPath.end(), compareGunPath);
+
+  std::vector<Gun*> orderedGuns;
+  std::unordered_set<Gun*> assignedGuns;
+
+  // 1. prioriry : global.lightgun1 .. global.lightgun8
+  // as in batocera-launcher, it is a bit different from pads : lightgun1 name acts as a priority for this gun name
+  // ie, if it is sinden and there are 2 sinden, p1 and p2 will be sinden, even if lightgun2 value is gun4ir which will be set for p3
+  for (int player = 0; player < 4 /* 4 values for global.lightgunX */; ++player)
+  {
+    const std::string gunOption = "global.lightgun" + std::to_string(player + 1);
+    const std::string targetName = SystemConf::getInstance()->get(gunOption);
+
+    if (targetName.empty())
+      continue;
+
+    for (Gun* gun : sortedByPath)
+    {
+      if (assignedGuns.find(gun) == assignedGuns.end() && gun->mName == targetName)
+      {
+        orderedGuns.push_back(gun);
+        assignedGuns.insert(gun);
+        break;
+      }
+    }
+  }
+
+  // 2. add remaining guns
+  for (Gun* gun : sortedByPath)
+  {
+    if (assignedGuns.find(gun) == assignedGuns.end())
+    {
+      orderedGuns.push_back(gun);
+    }
+  }
+
+  // 3. update mguns
+  mGuns = std::move(orderedGuns);
+#endif
+  // Renumber guns
+  int idx = 0;
+  for (Gun* gun : mGuns) 
+    gun->mIndex = idx++;
 }
 
 bool GunManager::isReplacingMouse()
@@ -1020,7 +1098,10 @@ void GunManager::udev_initial_gunsList()
 	struct udev_list_entry *devs = NULL;
 	struct udev_list_entry *item = NULL;
 	const char* val_gunborder;
+	const char* val_guncolor;
+	const char* val_syspath;
 	bool bGunborder;
+	unsigned int guncolor;
 
 	struct udev_enumerate *enumerate = udev_enumerate_new(udev);
 	udev_enumerate_add_match_property(enumerate, "ID_INPUT_GUN", "1");
@@ -1032,18 +1113,37 @@ void GunManager::udev_initial_gunsList()
 	{
 		const char         *name = udev_list_entry_get_name(item);
 		struct udev_device *dev = udev_device_new_from_syspath(udev, name);
+		const char* val_vsyspath;
 
 		val_gunborder = udev_device_get_property_value(dev, "ID_INPUT_GUN_NEED_BORDERS"); // ID_INPUT_GUN and ID_INPUT_MOUSE for some tests
+		val_guncolor = udev_device_get_property_value(dev, "ID_INPUT_GUN_COLOR");
+		val_syspath = name;
+		// prefer the virtual system over the syspath
+		val_vsyspath = udev_device_get_property_value(dev, "VIRTUAL_SYSPATH");
+		if(val_vsyspath != NULL && val_vsyspath[0] != '\0') {
+		  val_syspath = val_vsyspath;
+		}
+
 		bGunborder = false;
+		guncolor = 0x00000000;
 
 		if (val_gunborder != NULL && strncmp(val_gunborder, "1", 1) == 0)
 		  bGunborder = true;
+		if (val_guncolor != NULL)
+		  guncolor = stringToColor(val_guncolor);
 
-		if (udev_addGun(dev, NULL, bGunborder) == false) udev_device_unref(dev); // unhandled device
+		if (udev_addGun(dev, NULL, bGunborder, guncolor, val_syspath) == false) udev_device_unref(dev); // unhandled device
 	}
 }
 
-bool GunManager::udev_addGun(struct udev_device *dev, Window* window, bool needGunBorder)
+unsigned int GunManager::stringToColor(const std::string& color) {
+  if(color == "red")   return 0xFF0000FF;
+  if(color == "blue")  return 0xFFFF0000;
+  if(color == "black") return 0xFF000000;
+  return 0x00000000;
+}
+
+bool GunManager::udev_addGun(struct udev_device *dev, Window* window, bool needGunBorder, unsigned int color, const std::string& syspath)
 {
 	char ident[256];
 	const char* devnode;
@@ -1081,6 +1181,8 @@ bool GunManager::udev_addGun(struct udev_device *dev, Window* window, bool needG
 	newgun->dev = dev;
 	newgun->fd = fd;
 	newgun->mNeedBorders = needGunBorder;
+	newgun->mColor = color;
+	newgun->mSyspath = syspath;
 	newgun->m_lastTick = SDL_GetTicks();
 
 	if (!newgun->mName.empty() && window != NULL && Settings::getInstance()->getBool("ShowGunsNotifications"))

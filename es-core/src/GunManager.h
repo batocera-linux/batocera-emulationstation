@@ -66,6 +66,8 @@ public:
 	{
 		mIndex = 0;
 		mNeedBorders = false;
+		mColor = 0x00000000; // reserved color for no color
+		mSyspath = "";
 		m_isMouse = false;
 		m_pStabilizer = nullptr;
 		m_lastTick = 0;
@@ -87,6 +89,8 @@ public:
 	int index() { return mIndex; }
 	std::string& name() { return mName; }
 	bool needBorders() { return mNeedBorders; }
+	unsigned int color() { return mColor; }
+	std::string syspath() { return mSyspath; }
 	bool isMouse() { return m_isMouse; }
 
 	Stabilizer* getStabilizer();
@@ -99,6 +103,8 @@ private:
 	std::string mName;
 	int  mIndex;
 	bool mNeedBorders;
+	unsigned int mColor;
+	std::string mSyspath;
 	bool m_isMouse;
 
 #ifdef HAVE_UDEV
@@ -127,11 +133,11 @@ public:
 	void updateGuns(Window* window);
 
 	bool isReplacingMouse();
-
+	void renumberGuns();
 private:
 	bool updateGunPosition(Gun* gun);
 	int readGunEvents(Gun* gun);
-	void renumberGuns();
+  	unsigned int stringToColor(const std::string& color);
 
 	std::vector<Gun*> mGuns;
 
@@ -141,7 +147,7 @@ private:
 
   static bool udev_input_poll_hotplug_available(struct udev_monitor *dev);
   void udev_initial_gunsList();
-  bool udev_addGun(struct udev_device *dev, Window* window, bool needGunBorder);
+  bool udev_addGun(struct udev_device *dev, Window* window, bool needGunBorder, unsigned int color, const std::string& syspath);
   bool udev_removeGun(struct udev_device *dev, Window* window);
   void udev_closeGun(Gun* gun);
 #elif WIN32
