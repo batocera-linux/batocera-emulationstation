@@ -842,7 +842,7 @@ void Window::render()
 				Vector2f topLeft = { gun->x() - pointerSize, gun->y() - pointerSize };
 				Vector2f bottomRight = { gun->x() + pointerSize, gun->y() + pointerSize };
 
-				auto aimColor = guns.size() == 1 ? 0xFFFFFFFF : _gunAimColors[gun->index() % _gunAimColors.size()];
+				auto aimColor = guns.size() == 1 ? 0xFFFFFFFF : (gun->color() != 0x00000000) ? gun->color() : _gunAimColors[gun->index() % _gunAimColors.size()];
 
 				if (gun->isLButtonDown() || gun->isRButtonDown())
 				{

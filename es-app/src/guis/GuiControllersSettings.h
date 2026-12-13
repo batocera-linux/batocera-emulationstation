@@ -36,6 +36,7 @@ private:
 	void openControllersHotkeys();
   	void openGlobalHotkeys();
   	void openKeyboardtopads();
+  	void openLightguns();
     	void openTrackballSpinners();
   	void openLEDBatteryLevels();
   	void initializeGlobalHotkeys(Window* window, GuiSettings* s);

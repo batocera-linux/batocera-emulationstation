@@ -31,6 +31,7 @@
 
 #define gettext_controllerid _("CONTROLLER #%i")
 #define gettext_playerid _("P%i'S CONTROLLER")
+#define gettext_gunid _("GUN #%i")
 
 // Windows build does not have bluetooth support, so affect the label for Windows
 #if WIN32
@@ -163,32 +164,6 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 			GuiMsgBoxIcon::ICON_INFORMATION));
 	});
 
-	bool sindenguns_menu = false;
-	bool wiiguns_menu = false;
-	bool steamdeckguns_menu = false;
-
-	for (auto gun : InputManager::getInstance()->getGuns())
-	{
-		sindenguns_menu |= gun->needBorders();
-		wiiguns_menu |= gun->name() == "Wii Gun calibrated";
-		steamdeckguns_menu |= gun->name() == "Steam Gun";
-	}
-
-	for (auto joy : InputManager::getInstance()->getInputConfigs())
-		wiiguns_menu |= joy->getDeviceName() == "Nintendo Wii Remote";
-
-	for (auto mouse : InputManager::getInstance()->getMice()) // the Steam Mouse can be converted to a Steam Gun via options
-		steamdeckguns_menu |= mouse == "Steam Mouse";
-
-	if (sindenguns_menu)
-		addEntry(_("SINDEN GUN SETTINGS"), true, [this] { openControllersSpecificSettings_sindengun(); });
-
-	if (wiiguns_menu)
-		addEntry(_("WIIMOTE GUN SETTINGS"), true, [this] { openControllersSpecificSettings_wiigun(); });
-
-	if (steamdeckguns_menu)
-		addEntry(_("STEAMDECK MOUSE/GUN SETTINGS"), true, [this] { openControllersSpecificSettings_steamdeckgun(); });
-
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
 	{
 		addGroup(_("BLUETOOTH"));
@@ -278,9 +253,6 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	if (Settings::getInstance()->getBool("ShowControllerActivity"))
 		addSwitch(_("SHOW CONTROLLER BATTERY LEVEL"), "ShowControllerBattery", true);
 
-	addSwitch(_("SHOW GUN NOTIFICATIONS"), "ShowGunsNotifications", true);	
-	addSwitch(_("DRAW GUN CROSSHAIR"), "DrawGunCrosshair", true);
-
 #ifdef BATOCERA
 	addGroup(_("BEHAVIOR"));
 
@@ -295,6 +267,7 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	addEntry(_("KEYBOARDTOPADS"), true, [this] { openKeyboardtopads(); });
 	addEntry(_("TRACKBALLS AND SPINNERS"), true, [this] { openTrackballSpinners(); });
 #endif
+	addEntry(_("LIGHTGUNS"), true, [this] { openLightguns(); });
 
 #ifdef BATOCERA
 	// controller LEDs
@@ -970,6 +943,93 @@ void GuiControllersSettings::openTrackballSpinners()
 {
 	GuiSettings* s = new GuiSettings(mWindow, _("TRACKBALLS AND SPINNERS"));
 	initializeTrackballSpinners(mWindow, s);
+
+	mWindow->pushGui(s);
+}
+
+void GuiControllersSettings::openLightguns()
+{
+	GuiSettings* s = new GuiSettings(mWindow, _("LIGHTGUNS"));
+
+	// options
+	s->addGroup(_("DISPLAY OPTIONS"));
+	s->addSwitch(_("SHOW GUN NOTIFICATIONS"), "ShowGunsNotifications", true);
+	s->addSwitch(_("DRAW GUN CROSSHAIR"), "DrawGunCrosshair", true);
+
+	// specific options
+	bool sindenguns_menu = false;
+	bool wiiguns_menu = false;
+	bool steamdeckguns_menu = false;
+
+	for (auto gun : InputManager::getInstance()->getGuns())
+	{
+		sindenguns_menu |= gun->needBorders();
+		wiiguns_menu |= gun->name() == "Wii Gun calibrated";
+		steamdeckguns_menu |= gun->name() == "Steam Gun";
+	}
+
+	for (auto joy : InputManager::getInstance()->getInputConfigs())
+		wiiguns_menu |= joy->getDeviceName() == "Nintendo Wii Remote";
+
+	for (auto mouse : InputManager::getInstance()->getMice()) // the Steam Mouse can be converted to a Steam Gun via options
+		steamdeckguns_menu |= mouse == "Steam Mouse";
+
+	if (sindenguns_menu || wiiguns_menu || steamdeckguns_menu)
+	  s->addGroup(_("SPECIFIC GUNS OPTIONS"));
+
+	if (sindenguns_menu)
+		s->addEntry(_("SINDEN GUN SETTINGS"), true, [this] { openControllersSpecificSettings_sindengun(); });
+
+	if (wiiguns_menu)
+		s->addEntry(_("WIIMOTE GUN SETTINGS"), true, [this] { openControllersSpecificSettings_wiigun(); });
+
+	if (steamdeckguns_menu)
+		s->addEntry(_("STEAMDECK MOUSE/GUN SETTINGS"), true, [this] { openControllersSpecificSettings_steamdeckgun(); });
+
+	// guns order
+#if WIN32
+#else
+	s->addGroup(controllers_group_label);
+
+	// compute list of guns names
+	std::vector<std::string> uniqueGunNames;
+	for (auto gun : InputManager::getInstance()->getGuns()) {
+	  uniqueGunNames.push_back(gun->name());
+	}
+	for (int player = 0; player < /* MAX_PLAYERS, 4 is enough for guns */ 4; player++)
+	{
+	  std::string gun_option = "global.lightgun"+std::to_string(player + 1);
+	  std::string gun_value = SystemConf::getInstance()->get(gun_option);
+	  if(gun_value != "") {
+	    uniqueGunNames.push_back(gun_value);
+	  }
+	}
+	std::sort(uniqueGunNames.begin(), uniqueGunNames.end());
+	uniqueGunNames.erase(std::unique(uniqueGunNames.begin(), uniqueGunNames.end()), uniqueGunNames.end());
+	
+	for (int player = 0; player < /* MAX_PLAYERS, 4 is enough for guns */ 4; player++)
+	{
+	  std::string label = Utils::String::format(gettext_gunid.c_str(), player + 1);
+	  std::string gun_option = "global.lightgun"+std::to_string(player + 1);
+	  std::string gun_value = SystemConf::getInstance()->get(gun_option);
+
+	  auto inputOptionList = std::make_shared<OptionListComponent<std::string> >(mWindow, label, false);
+	  inputOptionList->add(_("AUTO"), "", gun_value == "");
+
+	  // add guns
+	  for (auto name : uniqueGunNames) {
+	    inputOptionList->add(name, name, name == gun_value);
+	  }
+
+	  s->addWithLabel(label, inputOptionList);
+
+	  s->addSaveFunc([inputOptionList, gun_option]
+	  {
+	    SystemConf::getInstance()->set(gun_option, inputOptionList->getSelected());
+	    InputManager::getInstance()->getGunManager()->renumberGuns();
+	  });
+	}
+#endif
 
 	mWindow->pushGui(s);
 }
