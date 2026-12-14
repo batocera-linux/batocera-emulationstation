@@ -1579,6 +1579,12 @@ msgstr "تشغيل"
 msgid "OFF"
 msgstr "تعطيل"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "خصائص وحدة التحكم"
 
@@ -1598,6 +1604,10 @@ msgstr "#%i وحدة التحكم"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "%i وحدة تحكم اللاعب"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "أحمر"
@@ -1640,15 +1650,6 @@ msgstr ""
 "لتخطي (الأزرار) / (عصيان اللعب) التي ليست لديك اضغط مطولاً على اي زر. اضغط "
 "على زر الأسفل (الجنوب) للتأكيد عندما تنتهي من التعديل."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "إعدادات مسدس سِينْدِن"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "إعدادات مسدس ويموت"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "جهاز ستيم/إعدادات المسدس"
-
 msgid "BLUETOOTH"
 msgstr "بلوتوث"
 
@@ -1676,12 +1677,6 @@ msgstr "عرض نشاط وحدة التحكم"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "عرض نسبة بطارية وحدة التحكم"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "إظهار إشعارات المسدس"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "رسم تصويب البندقية"
-
 msgid "BEHAVIOR"
 msgstr "سلوك"
 
@@ -1695,6 +1690,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr "مفاتيح الاختصار العامة"
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1836,6 +1834,27 @@ msgstr "مفتاح اختصار"
 msgid "DEFAULT"
 msgstr "افتراضي"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "إظهار إشعارات المسدس"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "رسم تصويب البندقية"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "إعدادات مسدس سِينْدِن"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "إعدادات مسدس ويموت"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "جهاز ستيم/إعدادات المسدس"
+
+msgid "AUTO"
+msgstr "تلقائي"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "لم يتم العثور على جهاز (JAMMASD، IPAC…)"
 
@@ -1877,9 +1896,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "حجم الإطار"
-
-msgid "AUTO"
-msgstr "تلقائي"
 
 msgid "THIN"
 msgstr "رقيق"
@@ -2021,6 +2037,28 @@ msgstr "فُتحة"
 
 msgid "COPY TO FREE SLOT"
 msgstr "نسخ إلى فُتحة فارغة"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "إدخال"
@@ -2696,6 +2734,14 @@ msgstr "حد الإطارات في الثانية"
 msgid "OVERSCAN"
 msgstr "المسح الزائد"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "استعمال قارئ OMX (مُسرَّع بالأجهزة)"
 
@@ -2717,6 +2763,11 @@ msgstr "مستوى السجل"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "أنشئ ملف دعم"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "أترغب في إنشاء مِلف دعم؟ هذا يتضمن كل البيانات الموجودة في مجلد النظام."
@@ -3533,6 +3584,12 @@ msgstr "الموسيقى"
 msgid "FRONTEND MUSIC"
 msgstr "موسيقى الواجهة"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "عرض عناوين الأغاني"
 
@@ -3562,6 +3619,27 @@ msgstr "تفعيل أصوات التنقل"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "تفعيل صوت فيديو المعاينة"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4143,6 +4221,9 @@ msgstr "حفظ البيانات الوصفية. الرجاء الانتظار…
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "أترغب في تبديل الشاشة ؟"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "كل الألعاب"
@@ -4816,6 +4897,18 @@ msgstr[2] "منذ %d ثانيتين"
 msgstr[3] "منذ %d ثوانٍ"
 msgstr[4] "منذ %d ثانية"
 msgstr[5] "منذ %d ثانية"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "أعلى/أسفل"

@@ -1536,6 +1536,12 @@ msgstr "Zapnuté"
 msgid "OFF"
 msgstr "Vypnuté"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "Nastavenia ovládača"
 
@@ -1555,6 +1561,10 @@ msgstr "Ovládač #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "Ovládač P%i"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "červená"
@@ -1597,15 +1607,6 @@ msgstr ""
 "Preskočte všetky tlačidlá a páčky, ktoré nemáte podržadním nejakého "
 "tlačidla. Stlačte južné tlačidlo na potvrdenie, až skončíte."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "Nastavenia zbrane Sinden"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "Nastavenia zbrane Wiimote"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "Nastavenia myši/zbrane Steamdeck"
-
 msgid "BLUETOOTH"
 msgstr "Bluetooth"
 
@@ -1633,12 +1634,6 @@ msgstr "Zobraziť aktivitu ovládača"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "Zobraziť úroveň batérie ovládača"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "Zobraziť upozornenia zbraní"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "Kresliť nitkový kríž zbrane"
-
 msgid "BEHAVIOR"
 msgstr "Správanie"
 
@@ -1652,6 +1647,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr "Globálne hotkey"
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1793,6 +1791,27 @@ msgstr "Hotkey"
 msgid "DEFAULT"
 msgstr "Predvolené"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "Zobraziť upozornenia zbraní"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "Kresliť nitkový kríž zbrane"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "Nastavenia zbrane Sinden"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "Nastavenia zbrane Wiimote"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "Nastavenia myši/zbrane Steamdeck"
+
+msgid "AUTO"
+msgstr "Auto"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "Nenašlo sa zariadenie (JammaSD, IPAC)"
 
@@ -1834,9 +1853,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "Veľkosť okraja"
-
-msgid "AUTO"
-msgstr "Auto"
 
 msgid "THIN"
 msgstr "Tenký"
@@ -1978,6 +1994,28 @@ msgstr "Slot"
 
 msgid "COPY TO FREE SLOT"
 msgstr "Kopírovať do voľného slotu"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "Vstup"
@@ -2653,6 +2691,14 @@ msgstr ""
 msgid "OVERSCAN"
 msgstr "Overscan"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "Použiť OMX prehrávač (hardvérovo akcelerovaný)"
 
@@ -2674,6 +2720,11 @@ msgstr "Úroveň záznamu"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "Vytvoriť podporný súbor"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3493,6 +3544,12 @@ msgstr "Hudba"
 msgid "FRONTEND MUSIC"
 msgstr "Hudba rozhrania"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "Zobraziť názvy skladieb"
 
@@ -3522,6 +3579,27 @@ msgstr "Povoliť zvuky navigácie"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "Povoliť zvuk pri video náhľade"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4104,6 +4182,9 @@ msgstr "Ukladám metadáta, počkajte prosím…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "Chcete prepnúť obrazovku?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "všetky hry"
@@ -4751,6 +4832,18 @@ msgid_plural "%d seconds ago"
 msgstr[0] "Pred %d sekundou"
 msgstr[1] "Pred %d sekundami"
 msgstr[2] "Pred %d sekundami"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "hore/dolu"

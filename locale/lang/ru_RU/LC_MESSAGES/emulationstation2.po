@@ -1554,6 +1554,12 @@ msgstr "ВКЛ"
 msgid "OFF"
 msgstr "ВЫКЛ"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "НАСТРОЙКИ КОНТРОЛЛЕРА"
 
@@ -1573,6 +1579,10 @@ msgstr "КОНТРОЛЛЕР #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "P%i КОНТРОЛЛЕР"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "КРАСНЫЙ"
@@ -1615,15 +1625,6 @@ msgstr ""
 "ХОТКЕЯ, ИСПОЛЬЗУЙТЕ КНОПКУ SELECT. ПРОПУСТИТЕ ВСЕ КНОПКИ/СТИКИ, КОТОРЫХ У "
 "ВАС НЕТ, УДЕРЖИВАЯ ЛЮБУЮ КНОПКУ."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "НАСТРОЙКИ SINDEN GUN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "НАСТРОЙКИ WIIMOTE GUN"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "STEAMDECK МЫШЬ/НАСТРОЙКИ ПИСТОЛЕТА"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1651,12 +1652,6 @@ msgstr "ПОКАЗАТЬ АКТИВНОСТЬ КОНТРОЛЛЕРА"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "ПОКАЗАТЬ УРОВЕНЬ ЗАРЯДА КОНТРОЛЛЕРА"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "ПОКАЗЫВАТЬ GUN УВЕДОМЛЕНИЯ"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "ОТОБРАЖАТЬ ПЕРЕКРЕСТИЕ ПИСТОЛЕТА"
-
 msgid "BEHAVIOR"
 msgstr "ПОВЕДЕНИЕ"
 
@@ -1671,6 +1666,9 @@ msgstr "ГЛОБАЛЬНЫЕ ХОТКЕИ"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "ТРЕКБОЛЫ И СПИННЕРЫ"
+
+msgid "LIGHTGUNS"
+msgstr ""
 
 msgid "LED HARDWARE"
 msgstr "LED HARDWARE"
@@ -1811,6 +1809,27 @@ msgstr "ГОРЯЧАЯ КНОПКА"
 msgid "DEFAULT"
 msgstr "ПО УМОЛЧАНИЮ"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "ПОКАЗЫВАТЬ GUN УВЕДОМЛЕНИЯ"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "ОТОБРАЖАТЬ ПЕРЕКРЕСТИЕ ПИСТОЛЕТА"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "НАСТРОЙКИ SINDEN GUN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "НАСТРОЙКИ WIIMOTE GUN"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "STEAMDECK МЫШЬ/НАСТРОЙКИ ПИСТОЛЕТА"
+
+msgid "AUTO"
+msgstr "АВТО"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "УСТРОЙСТВО НЕ НАЙДЕНО (JAMMASD, IPAC…)"
 
@@ -1852,9 +1871,6 @@ msgstr "У ВАС ЕСТЬ 8 СЕК., ЧТОБЫ КАК МОЖНО СИЛЬНЕ�
 
 msgid "BORDER SIZE"
 msgstr "РАЗМЕР РАМКИ"
-
-msgid "AUTO"
-msgstr "АВТО"
 
 msgid "THIN"
 msgstr "ТОНКИЙ"
@@ -1996,6 +2012,28 @@ msgstr "СЛОТ"
 
 msgid "COPY TO FREE SLOT"
 msgstr "КОПИРОВАТЬ В СВОБОДНЫЙ СЛОТ"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "ВВОД"
@@ -2671,6 +2709,14 @@ msgstr "ЛИМИТ FPS"
 msgid "OVERSCAN"
 msgstr "ВЫЛЕТЫ РАЗВЁРТКИ"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ИСП. OMX ПЛЕЕР (АППАРАТНОЕ УСКОРЕНИЕ)"
 
@@ -2692,6 +2738,11 @@ msgstr "УРОВЕНЬ ЖУРНАЛА"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "СОЗДАТЬ ФАЙЛ ПОДДЕРЖКИ"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3520,6 +3571,12 @@ msgstr "МУЗЫКА"
 msgid "FRONTEND MUSIC"
 msgstr "ФОНОВАЯ МУЗЫКА"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "ПОКАЗАТЬ НАЗВАНИЕ ПЕСНИ"
 
@@ -3549,6 +3606,27 @@ msgstr "ВКЛЮЧИТЬ ЗВУКИ НАВИГАЦИИ"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ВКЛЮЧИТЬ ЗВУК В ВИДЕО"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4130,6 +4208,9 @@ msgstr "СОХРАНЕНИЕ МЕТАДАННЫХ. ПОДОЖДИТЕ…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "ВЫ ХОТИТЕ ПЕРЕКЛЮЧИТЬ ЭКРАН?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "все игры"
@@ -4777,6 +4858,18 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "вверх/вниз"

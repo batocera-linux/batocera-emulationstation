@@ -1068,10 +1068,10 @@ msgid ""
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
 "BATOCERA, ANDROİD'İN YERİNİ ALMAYACAK, ONUN YANINA KURULACAKTIR. ANDROİD "
-"KULLANICI VERİLERİ BÖLÜMÜ KÜÇÜLTÜLECEK VE SİLİNECEKTİR: ANDROİD'DE "
-"DEPOLANAN UYGULAMALAR, OYUNLAR, FOTOĞRAFLAR VE DİĞER TÜM DOSYALAR "
-"KAYBOLACAKTIR. ANDROİD'İN KENDİSİ KURULU KALACAK VE YENİDEN SIFIRLANMIŞ "
-"BİR CİHAZ GİBİ BAŞLAYACAKTIR."
+"KULLANICI VERİLERİ BÖLÜMÜ KÜÇÜLTÜLECEK VE SİLİNECEKTİR: ANDROİD'DE DEPOLANAN "
+"UYGULAMALAR, OYUNLAR, FOTOĞRAFLAR VE DİĞER TÜM DOSYALAR KAYBOLACAKTIR. "
+"ANDROİD'İN KENDİSİ KURULU KALACAK VE YENİDEN SIFIRLANMIŞ BİR CİHAZ GİBİ "
+"BAŞLAYACAKTIR."
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
 msgstr "DEVAM ETMEDEN ÖNCE SAKLAMAK İSTEDİĞİNİZ HER ŞEYİ YEDEKLEYİN."
@@ -1090,8 +1090,7 @@ msgstr "ANDROİD DEPOLAMA BOYUTU"
 
 msgid "Android user data is erased, Batocera uses the rest."
 msgstr ""
-"Android kullanıcı verileri silinir, "
-"Batocera ise geri kalan kısmı kullanır."
+"Android kullanıcı verileri silinir, Batocera ise geri kalan kısmı kullanır."
 
 msgid "DATA"
 msgstr "VERİ"
@@ -1559,6 +1558,12 @@ msgstr "AÇIK"
 msgid "OFF"
 msgstr "KAPALI"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "KONTROLCÜ AYARLARI"
 
@@ -1578,6 +1583,10 @@ msgstr "KONTROLCÜ #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "P%i KONTROLCÜ"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "KIRMIZI"
@@ -1620,15 +1629,6 @@ msgstr ""
 "ELİNİZDE BULUNMAYAN TÜM TUŞLARI/ÇUBUKLARI HERHANGİ TUŞA BASILI TUTARAK "
 "ATLAYIN. İŞLEMİN YAPILDIĞINI ONAYLAMAK İÇİN GÜNEY TUŞUNA BASIN."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "SINDEN SİLAH AYARLARI"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "WIIMOTE SİLAH AYARLARI"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "STEAMDECK FARE/SİLAH AYARLARI"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1656,12 +1656,6 @@ msgstr "KONTROLCÜ ETKİNLİKLERİNİ GÖSTER"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "KONTROLCÜ PİL SEVİYESİNİ GÖSTER"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "SİLAH BİLDİRİMLERİNİ GÖSTER"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "SİLAH NİŞANGAHINI GÖSTER"
-
 msgid "BEHAVIOR"
 msgstr "DAVRANIŞ"
 
@@ -1676,6 +1670,9 @@ msgstr "GENEL KISAYOL TUŞLARI"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "İZ TOPLARI VE KAYDIRMA TEKERLEKLERİ"
+
+msgid "LIGHTGUNS"
+msgstr ""
 
 msgid "LED HARDWARE"
 msgstr "LED DONANIM"
@@ -1816,6 +1813,27 @@ msgstr "KISAYOL TUŞU"
 msgid "DEFAULT"
 msgstr "VARSAYILAN"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "SİLAH BİLDİRİMLERİNİ GÖSTER"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "SİLAH NİŞANGAHINI GÖSTER"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "SINDEN SİLAH AYARLARI"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "WIIMOTE SİLAH AYARLARI"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "STEAMDECK FARE/SİLAH AYARLARI"
+
+msgid "AUTO"
+msgstr "OTOMATİK"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "CİHAZ BULUNAMADI (JAMMASD, IPAC...)"
 
@@ -1857,9 +1875,6 @@ msgstr "CİHAZI MÜMKÜN OLDUĞUNCA FAZLA HAREKET ETTİRMEK İÇİN 8 SANİYENİ
 
 msgid "BORDER SIZE"
 msgstr "KENAR BOYUTU"
-
-msgid "AUTO"
-msgstr "OTOMATİK"
 
 msgid "THIN"
 msgstr "İNCE"
@@ -2001,6 +2016,28 @@ msgstr "YUVA"
 
 msgid "COPY TO FREE SLOT"
 msgstr "BOŞ YUVAYA KOPYALA"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "GİRDİ"
@@ -2679,6 +2716,14 @@ msgstr "FPS SINIRI"
 msgid "OVERSCAN"
 msgstr "AŞIRI TARAMA"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYER KULLAN (DONANIM HIZLANDIRMALI)"
 
@@ -2700,6 +2745,11 @@ msgstr "KAYIT SEVİYESİ"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "DESTEK DOSYASI OLUŞTUR"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "DESTEK DOSYASI OLUŞTUR? BU SİSTEM KLASÖRÜNDEKİ TÜM VERİLERİ İÇERİR."
@@ -3542,6 +3592,12 @@ msgstr "MÜZİK"
 msgid "FRONTEND MUSIC"
 msgstr "ARABİRİM MÜZİĞİ"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "ŞARKI ADLARINI GÖSTER"
 
@@ -3571,6 +3627,27 @@ msgstr "GEZİNTİ SESLERİNİ ETKİNLEŞTİR"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VİDEO ÖNİZLEME SESİNİ ETKİNLEŞTİR"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4152,6 +4229,9 @@ msgstr "ÜST VERİ KAYDEDİLİYOR. LÜTFEN BEKLEYİN..."
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "EKRANI DEĞİŞTİRMEK İSTİYOR MUSUN ?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "TÜM OYUNLAR"
@@ -4801,6 +4881,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "yukarı/aşağı"

@@ -1534,6 +1534,12 @@ msgstr "PÄÄLLÄ"
 msgid "OFF"
 msgstr "POIS"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "OHJAIMEN ASETUKSET"
 
@@ -1553,6 +1559,10 @@ msgstr ""
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "P%i OHJAIN"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "PUNAINEN"
@@ -1591,15 +1601,6 @@ msgid ""
 "BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 
-msgid "SINDEN GUN SETTINGS"
-msgstr ""
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr ""
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr ""
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1627,12 +1628,6 @@ msgstr "NÄYTÄ OHJAIMEN AKTIIVISUUS"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "NÄYTÄ OHJAIMEN AKUNTASO"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr ""
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr ""
-
 msgid "BEHAVIOR"
 msgstr ""
 
@@ -1646,6 +1641,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1787,6 +1785,27 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "OLETUS"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr ""
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr ""
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr ""
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr ""
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr ""
+
+msgid "AUTO"
+msgstr "AUTOMAATTINEN"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
@@ -1828,9 +1847,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr ""
-
-msgid "AUTO"
-msgstr "AUTOMAATTINEN"
 
 msgid "THIN"
 msgstr "OHUT"
@@ -1972,6 +1988,28 @@ msgstr "LOHKO"
 
 msgid "COPY TO FREE SLOT"
 msgstr "KOPIOI VAPAASEEN LOHKOON"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "SYÖTE"
@@ -2645,6 +2683,14 @@ msgstr ""
 msgid "OVERSCAN"
 msgstr "YLISKANNAUS"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "KÄYTÄ OMX-SOITINTA (LAITTEISTO KIIHDYTETTY)"
 
@@ -2666,6 +2712,11 @@ msgstr "LOKITUKSEN TASO"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "LUO TUKITIEDOSTO"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3481,6 +3532,12 @@ msgstr "MUSIIKKI"
 msgid "FRONTEND MUSIC"
 msgstr "KÄYTTÖLIITTYMÄN MUSIIKKI"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "NÄYTÄ KAPPALEIDEN NIMET"
 
@@ -3510,6 +3567,27 @@ msgstr ""
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "OTA KÄYTTÖÖN VIDEOIDEN ESIKATSELUN ÄÄNI"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4091,6 +4169,9 @@ msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr ""
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgstr ""
+
+msgid "Local files"
 msgstr ""
 
 msgid "all games"
@@ -4724,6 +4805,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekuntti sitten"
 msgstr[1] "%d sekunttia sitten"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid ""
 #~ "Load latest savestate on game launch and savestate when exiting game."

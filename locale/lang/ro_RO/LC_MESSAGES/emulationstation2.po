@@ -1541,6 +1541,12 @@ msgstr "PORNIT"
 msgid "OFF"
 msgstr "OPRIT"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "SETĂRI CONTROLER"
 
@@ -1560,6 +1566,10 @@ msgstr "CONTROLER #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "CONTROLERUL JUCĂTORULUI %i"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "ROȘU"
@@ -1603,15 +1613,6 @@ msgstr ""
 "MANETELE PE CARE NU LE AI ȚINÂND APĂSAT ORICE BUTON. APASĂ BUNTONUL DIN SUD "
 "PENTRU A CONFIRMA DUPĂ CE AI TERMINAT."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "SETĂRI PISTOL SINDEN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "SETĂRI PISTOL WII"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "SETĂRI MAUS/PISTOL STEAMDECK"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1639,12 +1640,6 @@ msgstr "AFIȘEAZĂ ACTIVITATEA CONTROLERELOR"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "AFIȘEAZĂ NIVELUL BATERIEI CONTROLERELOR"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "AFIȘEAZĂ NOTIFICĂRI PISTOL"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "DESENEAZĂ ȚINTĂ PISTOL"
-
 msgid "BEHAVIOR"
 msgstr "COMPORTAMENT"
 
@@ -1658,6 +1653,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr "SCURTĂTURI GLOBALE"
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1799,6 +1797,27 @@ msgstr "TASTĂ RAPIDĂ"
 msgid "DEFAULT"
 msgstr "IMPLICIT"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "AFIȘEAZĂ NOTIFICĂRI PISTOL"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "DESENEAZĂ ȚINTĂ PISTOL"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "SETĂRI PISTOL SINDEN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "SETĂRI PISTOL WII"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "SETĂRI MAUS/PISTOL STEAMDECK"
+
+msgid "AUTO"
+msgstr "AUTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "NICIUN DISPOZITIV GĂSIT (JAMMASD, IPAC…)"
 
@@ -1840,9 +1859,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "MĂRIME CHENAR"
-
-msgid "AUTO"
-msgstr "AUTO"
 
 msgid "THIN"
 msgstr "SUBȚIRE"
@@ -1984,6 +2000,28 @@ msgstr "SLOT"
 
 msgid "COPY TO FREE SLOT"
 msgstr "COPIAZĂ ÎNTR-UN SLOT LIBER"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "INTRARE"
@@ -2663,6 +2701,14 @@ msgstr "LIMITĂ FPS"
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "FOLOSEȘTE OMX PLAYER (CU ACCELERARE HARDWARE)"
 
@@ -2684,6 +2730,11 @@ msgstr "NIVEL JURNALIZARE"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "CREEAZĂ UN FIȘIER DE SUPORT"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3524,6 +3575,12 @@ msgstr "MUZICĂ"
 msgid "FRONTEND MUSIC"
 msgstr "MUZICĂ DE FUNDAL"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "AFIȘEAZĂ TITLUL PIESEI"
 
@@ -3553,6 +3610,27 @@ msgstr "ACTIVEAZĂ SUNETELE ÎN NAVIGARE"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ACTIVEAZĂ PREVIZUALIZARE VIDEO CU SUNET"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4134,6 +4212,9 @@ msgstr "SE SALVEAZĂ METADATELE. TE ROG AȘTEAPTĂ…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "DOREȘTI SĂ COMUȚI ECRANUL?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "toate jocurile"
@@ -4782,6 +4863,18 @@ msgid_plural "%d seconds ago"
 msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "sus/jos"

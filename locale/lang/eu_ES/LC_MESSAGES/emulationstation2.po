@@ -71,10 +71,12 @@ msgid "Basic"
 msgstr "Oinarrizkoa"
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
+"FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"KONTUZ: UNEAN EZARRITAKO EMULADOREAK/NUKLEOAK EZ DU JOKO HONEN FITXATEGI-FORMATUA ONARTZEN.\n"
+"KONTUZ: UNEAN EZARRITAKO EMULADOREAK/NUKLEOAK EZ DU JOKO HONEN FITXATEGI-"
+"FORMATUA ONARTZEN.\n"
 "HALA ERE ABIARAZI NAHI DUZU?"
 
 msgid "YES"
@@ -84,10 +86,12 @@ msgid "NO"
 msgstr "EZ"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
+"CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"KONTUZ: SISTEMARI BIOS FITXATEGIREN BAT FALTA ZAIO, ETA BALITEKE JOKOAK ONDO EZ FUNTZIONATZEA.\n"
+"KONTUZ: SISTEMARI BIOS FITXATEGIREN BAT FALTA ZAIO, ETA BALITEKE JOKOAK ONDO "
+"EZ FUNTZIONATZEA.\n"
 "HALA ERE ABIARAZI NAHI DUZU?"
 
 msgid "Preloading UI"
@@ -735,8 +739,7 @@ msgid "AUTOMATIC"
 msgstr "AUTOMATIKOA"
 
 msgid ""
-"Automatic: the cover, else the large cover, a screenshot, the title "
-"screen..."
+"Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
 "Automatikoa: azala, bestela azal handia, pantaila-argazki bat, izenburu-"
 "pantaila..."
@@ -1562,6 +1565,12 @@ msgstr "AKTIBATUTA"
 msgid "OFF"
 msgstr "DESAKTIBATUTA"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "AGINTE-KONTROLEN EZARPENAK"
 
@@ -1581,6 +1590,10 @@ msgstr "%i. AGINTE-KONTROLA"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "%i. JOKALARIAREN AGINTE-KONTROLA"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "GORRIA"
@@ -1624,15 +1637,6 @@ msgstr ""
 "SALTATZEKO, EUTSI EDOZEIN BOTOI SAKATUTA. AMAITZEAN, SAKATU HEGOALDEKO "
 "BOTOIA BERRESTEKO."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "SINDEN PISTOLAREN EZARPENAK"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "WIIMOTE PISTOLAREN EZARPENAK"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "STEAM DECK XAGU/PISTOLAREN EZARPENAK"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1660,12 +1664,6 @@ msgstr "ERAKUTSI AGINTE-KONTROLEN JARDUERA"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "ERAKUTSI AGINTE-KONTROLEN BATERIA-MAILA"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "ERAKUTSI PISTOLEN JAKINARAZPENAK"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "MARRAZTU PISTOLAREN MIRA"
-
 msgid "BEHAVIOR"
 msgstr "PORTAERA"
 
@@ -1680,6 +1678,9 @@ msgstr "LASTER-TEKLA OROKORRAK"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLAK ETA SPINNERRAK"
+
+msgid "LIGHTGUNS"
+msgstr ""
 
 msgid "LED HARDWARE"
 msgstr "LED HARDWAREA"
@@ -1820,6 +1821,27 @@ msgstr "LASTER-TEKLA"
 msgid "DEFAULT"
 msgstr "LEHENETSIA"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "ERAKUTSI PISTOLEN JAKINARAZPENAK"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "MARRAZTU PISTOLAREN MIRA"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "SINDEN PISTOLAREN EZARPENAK"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "WIIMOTE PISTOLAREN EZARPENAK"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "STEAM DECK XAGU/PISTOLAREN EZARPENAK"
+
+msgid "AUTO"
+msgstr "AUTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "EZ DA GAILURIK AURKITU (JAMMASD, IPAC...)"
 
@@ -1861,9 +1883,6 @@ msgstr "8 SEGUNDO DITUZU GAILUA AHALIK ETA GEHIEN MUGITZEKO"
 
 msgid "BORDER SIZE"
 msgstr "ERTZAREN TAMAINA"
-
-msgid "AUTO"
-msgstr "AUTO"
 
 msgid "THIN"
 msgstr "MEHEA"
@@ -2005,6 +2024,28 @@ msgstr "ZIRRIKITUA"
 
 msgid "COPY TO FREE SLOT"
 msgstr "KOPIATU ZIRRIKITU LIBRE BATERA"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "SARRERA"
@@ -2226,10 +2267,12 @@ msgid "CLIENT SECRET"
 msgstr "BEZERO-SEKRETUA"
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
-"KONTUZ: HAUTATU DITUZUN SISTEMA BATZUEK EZ DUTE PLATAFORMARIK EZARRITA. EMAITZAK BESTE SISTEMA BATZUETAKOAK IZAN DAITEZKE!\n"
+"KONTUZ: HAUTATU DITUZUN SISTEMA BATZUEK EZ DUTE PLATAFORMARIK EZARRITA. "
+"EMAITZAK BESTE SISTEMA BATZUETAKOAK IZAN DAITEZKE!\n"
 "HALA ERE JARRAITU?"
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
@@ -2680,6 +2723,14 @@ msgstr "FPS MUGA"
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ERABILI OMX PLAYER (HARDWARE BIDEZKO AZELERAZIOA)"
 
@@ -2702,6 +2753,11 @@ msgstr "ERREGISTRO-MAILA"
 msgid "CREATE A SUPPORT FILE"
 msgstr "SORTU LAGUNTZA-FITXATEGI BAT"
 
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
+
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
 "LAGUNTZA-FITXATEGI BAT SORTU? ZURE SISTEMA-KARPETAKO DATU GUZTIAK BARNE "
@@ -2721,8 +2777,8 @@ msgstr "GARBITU JOKO-ZERRENDAK ETA KENDU ERABILI GABEKO MULTIMEDIA"
 
 msgid "Remove unused entries, and clean references to missing medias."
 msgstr ""
-"Kendu erabili gabeko sarrerak eta garbitu falta diren multimedia-fitxategien"
-" erreferentziak."
+"Kendu erabili gabeko sarrerak eta garbitu falta diren multimedia-fitxategien "
+"erreferentziak."
 
 msgid "Cleaning"
 msgstr "Garbitzen"
@@ -2791,8 +2847,7 @@ msgstr "GORDE METADATUAK IRTETZEAN"
 msgid "PARSE GAMELISTS ONLY"
 msgstr "ANALIZATU JOKO-ZERRENDAK SOILIK"
 
-msgid ""
-"Debug tool: Don't check if the ROMs actually exist. Can cause problems!"
+msgid "Debug tool: Don't check if the ROMs actually exist. Can cause problems!"
 msgstr ""
 "Arazketa-tresna: ez egiaztatu ROMak benetan dauden. Arazoak sor ditzake!"
 
@@ -2877,8 +2932,7 @@ msgid "PRELOAD UI ELEMENTS ON BOOT"
 msgstr "KARGATU INTERFAZEAREN ELEMENTUAK AURREZ ABIARAZTEAN"
 
 msgid ""
-"Reduces lag when entering gamelists from the system menu, increases boot "
-"time"
+"Reduces lag when entering gamelists from the system menu, increases boot time"
 msgstr ""
 "Sistemen menutik joko-zerrendetara sartzean atzerapena murrizten du, baina "
 "abiarazte-denbora luzatzen du"
@@ -2897,8 +2951,8 @@ msgid "DIRECTORY DEPTH TO INDEX"
 msgstr "INDEXATZEKO KARPETA-SAKONERA"
 
 msgid ""
-"Maximum depth scanned inside each ROM folder, to ignore subfolders with many"
-" files."
+"Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
+"files."
 msgstr ""
 "ROM karpeta bakoitzaren barruan arakatzen den gehieneko sakonera, fitxategi "
 "asko dituzten azpikarpetak baztertzeko."
@@ -2988,8 +3042,8 @@ msgid "KEYBOARD VARIANT"
 msgstr "TEKLATUAREN ALDAERA"
 
 msgid ""
-"Select the physical keyboard layout. A reboot may be required for changes to"
-" take full effect."
+"Select the physical keyboard layout. A reboot may be required for changes to "
+"take full effect."
 msgstr ""
 "Hautatu teklatu fisikoaren diseinua. Baliteke berrabiarazi behar izatea "
 "aldaketek guztiz eragina izan dezaten."
@@ -3033,7 +3087,8 @@ msgid ""
 "To unlock and return to the full user interface, enter this code:"
 msgstr ""
 "Erabiltzaile-interfazea modu mugatu batera aldatzen ari zara:\n"
-"Horrek menuko aukera gehienak ezkutatuko ditu, sisteman aldaketarik egin ez dadin.\n"
+"Horrek menuko aukera gehienak ezkutatuko ditu, sisteman aldaketarik egin ez "
+"dadin.\n"
 "Desblokeatu eta interfaze osora itzultzeko, sartu kode hau:"
 
 msgid "Do you want to proceed?"
@@ -3189,8 +3244,8 @@ msgid "CPU SECURITY MITIGATIONS"
 msgstr "PUZAREN SEGURTASUN-ARINDUAK"
 
 msgid ""
-"Disabling mitigations may improve performance on some systems at the cost of"
-" reduced protection against certain CPU vulnerabilities."
+"Disabling mitigations may improve performance on some systems at the cost of "
+"reduced protection against certain CPU vulnerabilities."
 msgstr ""
 "Arinduak desgaitzeak errendimendua hobe dezake sistema batzuetan, baina "
 "PUZaren zenbait ahuleziaren aurkako babesa murrizten du."
@@ -3220,8 +3275,8 @@ msgid ""
 "Automatically decrease frame delay temporarily to prevent frame drops. Can "
 "introduce stuttering."
 msgstr ""
-"Fotograma-atzerapena aldi baterako automatikoki murrizten du, fotogramak gal"
-" ez daitezen. Etenaldiak eragin ditzake."
+"Fotograma-atzerapena aldi baterako automatikoki murrizten du, fotogramak gal "
+"ez daitezen. Etenaldiak eragin ditzake."
 
 msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
 msgstr "FRESKATZE-MAIZTASUN ALDAKORRA (G-SYNC, FREESYNC)"
@@ -3301,8 +3356,8 @@ msgstr "JOKO LEUNAK (IRAGAZKI BILINEALA)"
 
 msgid "Store past states to rewind to in realtime, if the core supports it."
 msgstr ""
-"Gorde iraganeko egoerak denbora errealean atzera egin ahal izateko, nukleoak"
-" onartzen badu."
+"Gorde iraganeko egoerak denbora errealean atzera egin ahal izateko, nukleoak "
+"onartzen badu."
 
 msgid "INTEGER SCALING (PIXEL PERFECT)"
 msgstr "ESKALATZE OSOA (PIXEL PERFECT)"
@@ -3547,6 +3602,12 @@ msgstr "MUSIKA"
 msgid "FRONTEND MUSIC"
 msgstr "INTERFAZEAREN MUSIKA"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "ERAKUTSI ABESTIEN IZENBURUAK"
 
@@ -3576,6 +3637,27 @@ msgstr "GAITU NABIGAZIO-SOINUAK"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "GAITU BIDEO-AURREBISTAREN AUDIOA"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -3773,7 +3855,8 @@ msgid ""
 "DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
 msgstr ""
 "ESTEKATU DITUZUN FITXATEGI BATZUK JOKO-ZERRENDAREN BIDETIK KANPO DAUDE.\n"
-"FITXATEGI HORIEN KOPIA BAT ERABILI NAHI DUZU, JOKO-ZERRENDAREKIKO BIDE ERLATIBOAREKIN?"
+"FITXATEGI HORIEN KOPIA BAT ERABILI NAHI DUZU, JOKO-ZERRENDAREKIKO BIDE "
+"ERLATIBOAREKIN?"
 
 msgid "FILE BROWSER"
 msgstr "FITXATEGI-ARAKATZAILEA"
@@ -4158,6 +4241,9 @@ msgstr "METADATUAK GORDETZEN. ITXARON, MESEDEZ..."
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "PANTAILA ALDATU NAHI DUZU?"
 
+msgid "Local files"
+msgstr ""
+
 msgid "all games"
 msgstr "joko guztiak"
 
@@ -4228,8 +4314,8 @@ msgid "INVALID CONTENT"
 msgstr "EDUKI BALIOGABEA"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
 "Baliozko kontu bat behar da. Sortu kontu bat https://retroachievements.org "
 "webgunean"
@@ -4796,10 +4882,23 @@ msgid_plural "%d seconds ago"
 msgstr[0] "duela segundo %d"
 msgstr[1] "duela %d segundo"
 
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
+
 #~ msgid "up/down"
 #~ msgstr "gora/behera"
 
-#~ msgid "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
 #~ "Kargatu gordetako azken egoera jokua abiaraztean eta gorde egoera jokotik "
 #~ "irtetean"
@@ -4864,16 +4963,16 @@ msgstr[1] "duela %d segundo"
 
 #~ msgid ""
 #~ "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION "
-#~ "RELATIVE TO ITS EQUIVALENT ON A SNES CONTROLLER, NOT ITS PHYSICAL LABEL. IF "
-#~ "YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, USE THE SELECT BUTTON. SKIP ALL "
-#~ "BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY KEY. PRESS THE SOUTH BUTTON TO"
-#~ " CONFIRM WHEN DONE."
+#~ "RELATIVE TO ITS EQUIVALENT ON A SNES CONTROLLER, NOT ITS PHYSICAL LABEL. "
+#~ "IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, USE THE SELECT BUTTON. SKIP "
+#~ "ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY KEY. PRESS THE SOUTH "
+#~ "BUTTON TO CONFIRM WHEN DONE."
 #~ msgstr ""
 #~ "KONTROLATZAILE BAT MAPEATZERA ZOAZ. BOTOIEN POSIZIOAN OINARRITUTA MAPEATU "
-#~ "SNES KONTROLATZAILEAREN BALIOKIDEAN OINARRITUTA, EZ BERE ETIKETA FISIKOAN. "
-#~ "EZ BADAUKAZU TEKLA BEREZIRIK HOTKEY-RAKO ERABILI SELECT BOTOIA.SALTATU EZ "
-#~ "DITUZUN BOTOI/STICK GUZTIAK EDOZIEN BOTOI MANTENDUZ. AMAITZEAN SAKATU HEGO "
-#~ "BOTOIA KONFIRMATZEKO"
+#~ "SNES KONTROLATZAILEAREN BALIOKIDEAN OINARRITUTA, EZ BERE ETIKETA "
+#~ "FISIKOAN. EZ BADAUKAZU TEKLA BEREZIRIK HOTKEY-RAKO ERABILI SELECT "
+#~ "BOTOIA.SALTATU EZ DITUZUN BOTOI/STICK GUZTIAK EDOZIEN BOTOI MANTENDUZ. "
+#~ "AMAITZEAN SAKATU HEGO BOTOIA KONFIRMATZEKO"
 
 #~ msgid "SCRAPE RATINGS"
 #~ msgstr "LORTU PUNTUAZIOAK"
@@ -4936,10 +5035,12 @@ msgstr[1] "duela %d segundo"
 #~ msgstr "SISTEMA HAUEN DATUAK LORTU"
 
 #~ msgid ""
-#~ "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE EVEN MORE INACCURATE THAN USUAL!\n"
+#~ "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. "
+#~ "RESULTS MAY BE EVEN MORE INACCURATE THAN USUAL!\n"
 #~ "CONTINUE ANYWAY?"
 #~ msgstr ""
-#~ "KONTUZ: AUKERATU DITUZUN SISTEMA BATZUEK EZ DUTE PLATAFORMARIK EZARRITA. EMAITZAK NORMALEAN BAINO ZEHAZTASUN GUTXIAGOKOAK IZAN DAITEZKE!\n"
+#~ "KONTUZ: AUKERATU DITUZUN SISTEMA BATZUEK EZ DUTE PLATAFORMARIK EZARRITA. "
+#~ "EMAITZAK NORMALEAN BAINO ZEHAZTASUN GUTXIAGOKOAK IZAN DAITEZKE!\n"
 #~ "JARRAITU HALA ERE?"
 
 #~ msgid "GAMES SETTINGS"
@@ -4956,16 +5057,16 @@ msgstr[1] "duela %d segundo"
 
 #~ msgid ""
 #~ "YOU ARE GOING TO REMAP A CONTROLLER. IF YOU HAVE ONLY ONE JOYSTICK, "
-#~ "CONFIGURE THE DIRECTIONS KEYS AND SKIP JOYSTICK CONFIG BY HOLDING A BUTTON. "
-#~ "IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, CHOOSE THE SELECT BUTTON. SKIP "
-#~ "ALL BUTTONS YOU DO NOT HAVE BY HOLDING A KEY. BUTTONS NAMES ARE BASED ON THE"
-#~ " SNES CONTROLLER."
+#~ "CONFIGURE THE DIRECTIONS KEYS AND SKIP JOYSTICK CONFIG BY HOLDING A "
+#~ "BUTTON. IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, CHOOSE THE SELECT "
+#~ "BUTTON. SKIP ALL BUTTONS YOU DO NOT HAVE BY HOLDING A KEY. BUTTONS NAMES "
+#~ "ARE BASED ON THE SNES CONTROLLER."
 #~ msgstr ""
 #~ "AGINTE BAT KONFIGURATZERA ZOAZ. JOYSTICK BAT SOILIK BADUZU NORABIDEAK "
-#~ "KONFIGURATU ETA AHAZTU BESTE KONFIGURAZIOA BOTO BAT SAKATU ETA MANTENDUZ. EZ"
-#~ " BADUZU BOTOI BEREZIRIK HOTKEY-ARENTZAT ERABILI EZAZU SELECT BOTOIA. ZURE "
-#~ "AGINTEAN EXISTITZEN EZ DIREN BOTOIEI EZ EGIN KASURIK BOTOI BAT SAKATU ETA "
-#~ "MANTENDUZ."
+#~ "KONFIGURATU ETA AHAZTU BESTE KONFIGURAZIOA BOTO BAT SAKATU ETA MANTENDUZ. "
+#~ "EZ BADUZU BOTOI BEREZIRIK HOTKEY-ARENTZAT ERABILI EZAZU SELECT BOTOIA. "
+#~ "ZURE AGINTEAN EXISTITZEN EZ DIREN BOTOIEI EZ EGIN KASURIK BOTOI BAT "
+#~ "SAKATU ETA MANTENDUZ."
 
 #~ msgid "INPUT P%i"
 #~ msgstr "P%i SARRERA"

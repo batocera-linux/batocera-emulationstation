@@ -1532,6 +1532,12 @@ msgstr "YMLAEN"
 msgid "OFF"
 msgstr "BANT"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr ""
 
@@ -1550,6 +1556,10 @@ msgstr ""
 
 #, c-format
 msgid "P%i'S CONTROLLER"
+msgstr ""
+
+#, c-format
+msgid "GUN #%i"
 msgstr ""
 
 msgid "RED"
@@ -1589,15 +1599,6 @@ msgid ""
 "BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 
-msgid "SINDEN GUN SETTINGS"
-msgstr ""
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr ""
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr ""
-
 msgid "BLUETOOTH"
 msgstr ""
 
@@ -1625,12 +1626,6 @@ msgstr "DANGOS GWEITHGARWCH RHEOLYDD"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr ""
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr ""
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr ""
-
 msgid "BEHAVIOR"
 msgstr ""
 
@@ -1644,6 +1639,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1785,6 +1783,27 @@ msgstr "BYSELL FRYS"
 msgid "DEFAULT"
 msgstr ""
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr ""
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr ""
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr ""
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr ""
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr ""
+
+msgid "AUTO"
+msgstr "AWTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
@@ -1826,9 +1845,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr ""
-
-msgid "AUTO"
-msgstr "AWTO"
 
 msgid "THIN"
 msgstr ""
@@ -1970,6 +1986,28 @@ msgstr "SLOT"
 
 msgid "COPY TO FREE SLOT"
 msgstr "COPI I SLOT RHYDD"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "MEWNBWN"
@@ -2642,6 +2680,14 @@ msgstr ""
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr ""
 
@@ -2663,6 +2709,11 @@ msgstr "LEFEL LOG"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "CREU FFEIL CEFNOGAETH"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3461,6 +3512,12 @@ msgstr "CERDDORIAETH"
 msgid "FRONTEND MUSIC"
 msgstr "CERDDORIAETH BLAEN"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "ARDDANGOS TEITLAU SONG"
 
@@ -3490,6 +3547,27 @@ msgstr "GALLUOGI SEINIAU MORDWYO"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "GALLUOGI SAIN FIDEO"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4068,6 +4146,9 @@ msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr ""
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgstr ""
+
+msgid "Local files"
 msgstr ""
 
 msgid "all games"
@@ -4738,6 +4819,18 @@ msgstr[2] "%d eiliadau yn ôl"
 msgstr[3] "%d eiliadau yn ôl"
 msgstr[4] "%d eiliadau yn ôl"
 msgstr[5] "%d eiliadau yn ôl"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "lan/lawr"

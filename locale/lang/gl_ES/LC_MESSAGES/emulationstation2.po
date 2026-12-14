@@ -1534,6 +1534,12 @@ msgstr "ACTIVADO"
 msgid "OFF"
 msgstr "APAGADO"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "AXUSTES DO MANDO"
 
@@ -1553,6 +1559,10 @@ msgstr "MANDO #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "MANDO P%i"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "VERMELLO"
@@ -1595,15 +1605,6 @@ msgstr ""
 "BOTÓN SELECT. OMITE TODO BOTÓN/PANCA QUE NON TEÑAS PREMENDO CALQUERA BOTÓN. "
 "PREME O BOTÓN SUR PARA CONFIRMAR CANDO REMATES."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "AXUSTES PISTOLA SINDEN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "AXUSTES PISTOLA WIIMOTE"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "AXUSTES RATO/PISTOLA STEAMDECK"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1631,12 +1632,6 @@ msgstr "AMOSAR ACTIVIDADE DO MANDO"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "AMOSAR NIVEL DE BATERÍA DO MANDO"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "AMOSAR NOTIFICACIÓNS DE ARMAS"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "DEBUXAR PUNTO DE MIRA DA PISTOLA"
-
 msgid "BEHAVIOR"
 msgstr "COMPORTAMENTO"
 
@@ -1650,6 +1645,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr "TECLAS DE ATALLO GLOBAIS"
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1791,6 +1789,27 @@ msgstr "TECLA DE ATALLO"
 msgid "DEFAULT"
 msgstr "POR DEFECTO"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "AMOSAR NOTIFICACIÓNS DE ARMAS"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "DEBUXAR PUNTO DE MIRA DA PISTOLA"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "AXUSTES PISTOLA SINDEN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "AXUSTES PISTOLA WIIMOTE"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "AXUSTES RATO/PISTOLA STEAMDECK"
+
+msgid "AUTO"
+msgstr "AUTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "DISPOSITIVO NON ATOPADO (JAMMASD, IPAC…)"
 
@@ -1833,9 +1852,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "TAMAÑO DO BORDO"
-
-msgid "AUTO"
-msgstr "AUTO"
 
 msgid "THIN"
 msgstr "DELGADO"
@@ -1977,6 +1993,28 @@ msgstr "RAÑURA"
 
 msgid "COPY TO FREE SLOT"
 msgstr "COPIAR A UNHA RAÑURA LIBRE"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "ENTRADA"
@@ -2653,6 +2691,14 @@ msgstr "LÍMITE DE FPS"
 msgid "OVERSCAN"
 msgstr "SOBREESCANEADO"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR O REPRODUCTOR OMX (ACELERADO POR HARDWARE)"
 
@@ -2674,6 +2720,11 @@ msgstr "NIVEL DO REXISTRO"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "CREAR FICHEIRO DE ASISTENCIA"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3508,6 +3559,12 @@ msgstr "MUSICA"
 msgid "FRONTEND MUSIC"
 msgstr "MÚSICA DE FONDO"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "AMOSAR TÍTULOS DE CANCIÓNS"
 
@@ -3537,6 +3594,27 @@ msgstr "ACTIVAR SONS DE NAVEGACIÓN"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ACTIVAR AUDIO DO VÍDEO DE MOSTRA"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4118,6 +4196,9 @@ msgstr "GARDANDO METADATOS. AGARDA…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "QUERES CAMBIAR A PANTALLA ?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "todos os xogos"
@@ -4756,6 +4837,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "hai %d segundo"
 msgstr[1] "hai %d segundos"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "arriba/abaixo"

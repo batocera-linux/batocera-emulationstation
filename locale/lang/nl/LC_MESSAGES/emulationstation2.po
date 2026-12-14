@@ -1537,6 +1537,12 @@ msgstr "AAN"
 msgid "OFF"
 msgstr "UIT"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "INSTELLINGEN CONTROLLER"
 
@@ -1556,6 +1562,10 @@ msgstr "CONTROLLER #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "P%i'S CONTROLLER"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "ROOD"
@@ -1599,15 +1609,6 @@ msgstr ""
 "DOOR EEN KNOP INGEDRUKT TE HOUDEN. DRUK OP DE ZUID-KNOP OM TE BEVESTIGEN "
 "WANNEER U KLAAR BENT."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "INSTELLINGEN VAN SINDEN GUN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "INSTELLINGEN VAN WIIMOTE GUN"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "INSTELLINGEN VAN STEAMDECK MUIS/GUN"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1635,12 +1636,6 @@ msgstr "TOON ACTIVITEIT CONTROLLER"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "TOON BATTERIJNIVEAU CONTROLLER"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "TOON GUN-MELDINGEN"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "TEKEN PISTOOL KRUIS"
-
 msgid "BEHAVIOR"
 msgstr "GEDRAG"
 
@@ -1654,6 +1649,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr "GLOBALE SNELTOETSEN"
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1795,6 +1793,27 @@ msgstr "SNELTOETS"
 msgid "DEFAULT"
 msgstr "STANDAARD"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "TOON GUN-MELDINGEN"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "TEKEN PISTOOL KRUIS"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "INSTELLINGEN VAN SINDEN GUN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "INSTELLINGEN VAN WIIMOTE GUN"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "INSTELLINGEN VAN STEAMDECK MUIS/GUN"
+
+msgid "AUTO"
+msgstr "AUTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "GEEN APPARAAT GEVONDEN (JAMMASD, IPAC…)"
 
@@ -1836,9 +1855,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "RAND MAAT"
-
-msgid "AUTO"
-msgstr "AUTO"
 
 msgid "THIN"
 msgstr "DUN"
@@ -1980,6 +1996,28 @@ msgstr "SLOT"
 
 msgid "COPY TO FREE SLOT"
 msgstr "KOPIEER NAAR VRIJ SLOT"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "INVOER"
@@ -2656,6 +2694,14 @@ msgstr "FPS LIMIET"
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "GEBRUIK OMX SPELER (HARDWARE VERSNELD)"
 
@@ -2677,6 +2723,11 @@ msgstr "LOG NIVEAU"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "MAAK EEN ONDERSTEUNINGSBESTAND"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3522,6 +3573,12 @@ msgstr "MUZIEK"
 msgid "FRONTEND MUSIC"
 msgstr "FRONTEND MUZIEK"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "MUZIEKTITELS WEERGEVEN"
 
@@ -3551,6 +3608,27 @@ msgstr "NAVIGATIEGELUIDEN INSCHAKELEN"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VIDEO PREVIEW AUDIO INSCHAKELEN"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4132,6 +4210,9 @@ msgstr "METADATA OPSLAAN. EVEN WACHTEN…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "WILT U VAN SCHERM VERANDEREN?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "alle spellen"
@@ -4770,6 +4851,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "omhoog/omlaag"

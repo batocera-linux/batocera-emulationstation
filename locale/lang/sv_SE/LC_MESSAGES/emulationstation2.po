@@ -72,7 +72,8 @@ msgid "Basic"
 msgstr "Grundläggande"
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
+"FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 "VARNING: DEN VALDA EMULATORN/KÄRNAN STÖDER INTE DET HÄR SPELETS FILFORMAT.\n"
@@ -85,10 +86,12 @@ msgid "NO"
 msgstr "NEJ"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
+"CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"VARNING: SYSTEMET SAKNAR BIOS-FILER, SÅ SPELET KANSKE INTE FUNGERAR SOM DET SKA.\n"
+"VARNING: SYSTEMET SAKNAR BIOS-FILER, SÅ SPELET KANSKE INTE FUNGERAR SOM DET "
+"SKA.\n"
 "VILL DU STARTA DET ÄNDÅ?"
 
 msgid "Preloading UI"
@@ -641,8 +644,7 @@ msgstr "TILLÅT SJÄLVSIGNERAT CERTIFIKAT"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
 msgstr ""
-"Endast för HTTPS-servrar som använder ett certifikat som du själv har "
-"skapat."
+"Endast för HTTPS-servrar som använder ett certifikat som du själv har skapat."
 
 msgid "ACCOUNT"
 msgstr "KONTO"
@@ -729,8 +731,7 @@ msgid "AUTOMATIC"
 msgstr "AUTOMATISKT"
 
 msgid ""
-"Automatic: the cover, else the large cover, a screenshot, the title "
-"screen..."
+"Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
 "Automatiskt: omslaget, annars det stora omslaget, en skärmbild eller "
 "titelskärmen …"
@@ -1368,8 +1369,8 @@ msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
-"Den här sessionen ersatte autosparfilen från %s utan att fortsätta från den."
-" Vilken autosparfil vill du behålla?"
+"Den här sessionen ersatte autosparfilen från %s utan att fortsätta från den. "
+"Vilken autosparfil vill du behålla?"
 
 msgid "THIS SESSION'S"
 msgstr "DEN HÄR SESSIONENS"
@@ -1550,6 +1551,12 @@ msgstr "PÅ"
 msgid "OFF"
 msgstr "AV"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "INSTÄLLNINGAR FÖR STYRENHET"
 
@@ -1569,6 +1576,10 @@ msgstr "HANDKONTROLL #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "P%i'S handkontroll"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "RÖD"
@@ -1611,15 +1622,6 @@ msgstr ""
 "SELECT-KNAPPEN. HOPPA ÖVER ALLA KNAPPAR/SPAKAR SOM DU INTE HAR GENOM ATT "
 "HÅLLA IN VALFRI KNAPP. TRYCK PÅ SYDKNAPPEN FÖR ATT BEKRÄFTA NÄR DU ÄR KLAR."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "SINDEN VAPENINSTÄLLNINGAR"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "INSTÄLLNINGAR FÖR WIIMOTE-PISTOL"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "INSTÄLLNINGAR FÖR STEAMDECK MUS/PISTOL"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1647,12 +1649,6 @@ msgstr "VISA handkontroll-AKTIVITET"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "VISA STYRENHETENS BATTERINIVÅ"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "VISA VAPENNOTISER"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "DRA PISTOL HÅRKORS"
-
 msgid "BEHAVIOR"
 msgstr "BETEENDE"
 
@@ -1667,6 +1663,9 @@ msgstr "GLOBALA snabbtangentS"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "STYRKULOR OCH VRIDREGLAGE"
+
+msgid "LIGHTGUNS"
+msgstr ""
 
 msgid "LED HARDWARE"
 msgstr "LED-HÅRDVARA"
@@ -1807,6 +1806,27 @@ msgstr "SNABBTANGENT"
 msgid "DEFAULT"
 msgstr "STANDARD"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "VISA VAPENNOTISER"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "DRA PISTOL HÅRKORS"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "SINDEN VAPENINSTÄLLNINGAR"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "INSTÄLLNINGAR FÖR WIIMOTE-PISTOL"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "INSTÄLLNINGAR FÖR STEAMDECK MUS/PISTOL"
+
+msgid "AUTO"
+msgstr "AUTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "INGEN ENHET HITTADES (JAMMASD, IPAC…)"
 
@@ -1850,9 +1870,6 @@ msgstr "DU HAR 8 SEKUNDER PÅ DIG ATT RÖRA ENHETEN SÅ MYCKET SOM MÖJLIGT"
 
 msgid "BORDER SIZE"
 msgstr "BORDER STORLEK"
-
-msgid "AUTO"
-msgstr "AUTO"
 
 msgid "THIN"
 msgstr "TUNN"
@@ -1994,6 +2011,28 @@ msgstr "PLATS"
 
 msgid "COPY TO FREE SLOT"
 msgstr "KOPIERA TILL GRATIS SLOT"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "INMATNING"
@@ -2215,10 +2254,12 @@ msgid "CLIENT SECRET"
 msgstr "KUNDENS HEMLIGHET"
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
-"VARNING: VISSA AV DINA VALDA SYSTEM HAR INTE EN PLATTFORM INSTÄLLD. RESULTATET KAN VARA FÖR OLIKA SYSTEM!\n"
+"VARNING: VISSA AV DINA VALDA SYSTEM HAR INTE EN PLATTFORM INSTÄLLD. "
+"RESULTATET KAN VARA FÖR OLIKA SYSTEM!\n"
 "Kontinuerar du ändå?"
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
@@ -2667,6 +2708,14 @@ msgstr "FPS-GRÄNS"
 msgid "OVERSCAN"
 msgstr "ÖVERSKANNING"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ANVÄND OMX-SPELARE (HÅRDVARUACCELERERAD)"
 
@@ -2688,6 +2737,11 @@ msgstr "LOGG-NIVÅ"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "SKAPA EN SUPPORTFIL"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "SKAPA EN SUPPORTFIL? DETTA INKLUDERAR ALL DATA I DIN SYSTEMMAPP."
@@ -2772,8 +2826,7 @@ msgstr "SPARA METADATA VID AVSLUTNING"
 msgid "PARSE GAMELISTS ONLY"
 msgstr "ANALYSERAR ENDAST GAMELISTS"
 
-msgid ""
-"Debug tool: Don't check if the ROMs actually exist. Can cause problems!"
+msgid "Debug tool: Don't check if the ROMs actually exist. Can cause problems!"
 msgstr ""
 "Felsökningsverktyg: Kontrollerar inte om ROM:en verkligen existerar. Kan "
 "orsaka problem!"
@@ -2825,8 +2878,8 @@ msgid ""
 "Switches to short-press North for Savestates & long-press South button for "
 "Game Options"
 msgstr ""
-"Växlar till kort tryckning på North för Savestates & lång tryckning på "
-"South-knappen för Game Options"
+"Växlar till kort tryckning på North för Savestates & lång tryckning på South-"
+"knappen för Game Options"
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "STYR EMULERINGSSTATION MED ENDAST FÖRSTA JOYSTICKEN"
@@ -2860,8 +2913,7 @@ msgid "PRELOAD UI ELEMENTS ON BOOT"
 msgstr "FÖRLADDA UI-ELEMENT VID START"
 
 msgid ""
-"Reduces lag when entering gamelists from the system menu, increases boot "
-"time"
+"Reduces lag when entering gamelists from the system menu, increases boot time"
 msgstr ""
 "Minskar fördröjningen vid inmatning av spellistor från systemmenyn, ökar "
 "starttiden"
@@ -2880,11 +2932,11 @@ msgid "DIRECTORY DEPTH TO INDEX"
 msgstr "KATALOGDJUP FÖR INDEXERING"
 
 msgid ""
-"Maximum depth scanned inside each ROM folder, to ignore subfolders with many"
-" files."
+"Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
+"files."
 msgstr ""
-"Största djup som genomsöks i varje ROM-mapp för att ignorera undermappar med"
-" många filer."
+"Största djup som genomsöks i varje ROM-mapp för att ignorera undermappar med "
+"många filer."
 
 msgid "THREADED LOADING"
 msgstr "GÄNGAD LASTNING"
@@ -2971,8 +3023,8 @@ msgid "KEYBOARD VARIANT"
 msgstr "TANGENTBORDSVARIANT"
 
 msgid ""
-"Select the physical keyboard layout. A reboot may be required for changes to"
-" take full effect."
+"Select the physical keyboard layout. A reboot may be required for changes to "
+"take full effect."
 msgstr ""
 "Välj layout för det fysiska tangentbordet. En omstart kan krävas för att "
 "ändringarna ska få full effekt."
@@ -3015,7 +3067,8 @@ msgid ""
 msgstr ""
 "Du ändrar användargränssnittet till ett begränsat läge:\n"
 "Då döljs de flesta menyalternativen för att förhindra ändringar i systemet.\n"
-" Ange den här koden för att låsa upp och återgå till det fullständiga användargränssnittet:"
+" Ange den här koden för att låsa upp och återgå till det fullständiga "
+"användargränssnittet:"
 
 msgid "Do you want to proceed?"
 msgstr "Vill du gå vidare?"
@@ -3049,6 +3102,7 @@ msgstr "LÅNG LIVSLÄNGD"
 
 # Removed incorrect c-format flag: source contains a literal percentage, not a
 # printf placeholder.
+#, fuzzy, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr "Lång livslängd laddar till cirka 80 % för att minska batterislitaget."
 
@@ -3166,8 +3220,8 @@ msgid "CPU SECURITY MITIGATIONS"
 msgstr "SÄKERHETSÅTGÄRDER FÖR CPU"
 
 msgid ""
-"Disabling mitigations may improve performance on some systems at the cost of"
-" reduced protection against certain CPU vulnerabilities."
+"Disabling mitigations may improve performance on some systems at the cost of "
+"reduced protection against certain CPU vulnerabilities."
 msgstr ""
 "Att inaktivera säkerhetsåtgärder kan förbättra prestandan på vissa system, "
 "men minskar skyddet mot vissa CPU-sårbarheter."
@@ -3222,8 +3276,7 @@ msgstr "LÄS IN/SPARA AUTOMATISKT"
 
 msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
-"Ladda senaste sparläget vid spelstart och spara läget när du avslutar "
-"spelet."
+"Ladda senaste sparläget vid spelstart och spara läget när du avslutar spelet."
 
 msgid "INCREMENTAL SAVESTATES"
 msgstr "INKREMENTELLA SAVESTATES"
@@ -3523,6 +3576,12 @@ msgstr "MUSIK"
 msgid "FRONTEND MUSIC"
 msgstr "FRONTEND MUSIK"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "VISA LÅTTITLAR"
 
@@ -3552,6 +3611,27 @@ msgstr "AKTIVERA NAVIGATIONSLJUD"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "AKTIVERA FÖRHANDSGRANSKNING AV VIDEO LJUD"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4134,6 +4214,9 @@ msgstr "SPARA METADATA. VÄNTA…"
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "VILL DU BYTA SKÄRM?"
 
+msgid "Local files"
+msgstr ""
+
 msgid "all games"
 msgstr "alla spel"
 
@@ -4204,11 +4287,11 @@ msgid "INVALID CONTENT"
 msgstr "OGILTIGT INNEHÅLL"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
-"Ett giltigt konto krävs. Registrera ett konto på "
-"https://retroachievements.org"
+"Ett giltigt konto krävs. Registrera ett konto på https://"
+"retroachievements.org"
 
 msgid "SLOW"
 msgstr "LÅNGSAM"
@@ -4772,12 +4855,26 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund sedan"
 msgstr[1] "%d sekunder sedan"
 
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
+
 #~ msgid "up/down"
 #~ msgstr "upp/ned"
 
-#~ msgid "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
-#~ "Ladda senaste savestate vid spelstart och savestate när du avslutar spelet."
+#~ "Ladda senaste savestate vid spelstart och savestate när du avslutar "
+#~ "spelet."
 
 #~ msgid "BUILD IMAGE CACHE"
 #~ msgstr "BYGGA UPP EN BILDCACHE"

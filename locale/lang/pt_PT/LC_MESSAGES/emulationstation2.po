@@ -647,7 +647,8 @@ msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr "PERMITIR CERTIFICADO AUTOASSINADO"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr "Apenas para servidores HTTPS que utilizem um certificado criado por si."
+msgstr ""
+"Apenas para servidores HTTPS que utilizem um certificado criado por si."
 
 msgid "ACCOUNT"
 msgstr "CONTA"
@@ -725,7 +726,8 @@ msgid "DOWNLOAD ALONG WITH ROM"
 msgstr "TRANSFERIR JUNTAMENTE COM A ROM"
 
 msgid "Besides the media synced from the library"
-msgstr "Para além dos ficheiros multimédia sincronizados a partir da biblioteca"
+msgstr ""
+"Para além dos ficheiros multimédia sincronizados a partir da biblioteca"
 
 msgid "IMAGE SHOWN"
 msgstr "IMAGEM APRESENTADA"
@@ -736,7 +738,8 @@ msgstr "AUTOMÁTICA"
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
-"Automática: a capa, caso contrário, a capa grande, uma captura de ecrã, o ecrã de título..."
+"Automática: a capa, caso contrário, a capa grande, uma captura de ecrã, o "
+"ecrã de título..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
 msgstr "FAVORITOS, TEMPO DE JOGO E GRAVAÇÕES"
@@ -745,7 +748,8 @@ msgid "SYNC FAVORITES"
 msgstr "SINCRONIZAR FAVORITOS"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr "Os jogos que estão nos favoritos do RomM passam a ser favoritos do Batocera."
+msgstr ""
+"Os jogos que estão nos favoritos do RomM passam a ser favoritos do Batocera."
 
 msgid "Send the play time of RomM games to RomM."
 msgstr "Enviar para o RomM o tempo de jogo dos jogos do RomM."
@@ -763,7 +767,9 @@ msgid "SYNC SAVES"
 msgstr "SINCRONIZAR GRAVAÇÕES"
 
 msgid "Saves and save states follow you between devices through RomM."
-msgstr "As gravações e os estados de jogo acompanham-no entre dispositivos através do RomM."
+msgstr ""
+"As gravações e os estados de jogo acompanham-no entre dispositivos através "
+"do RomM."
 
 msgid "STORAGE"
 msgstr "ARMAZENAMENTO"
@@ -861,7 +867,8 @@ msgstr "SELECIONE PELO MENOS UM TIPO DE FICHEIRO MULTIMÉDIA."
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
-"PRETENDE TRANSFERIR NOVAMENTE OS FICHEIROS MULTIMÉDIA SELECIONADOS PARA TODOS OS JOGOS DO ROMM QUE NÃO ESTÃO NESTE DISPOSITIVO?"
+"PRETENDE TRANSFERIR NOVAMENTE OS FICHEIROS MULTIMÉDIA SELECIONADOS PARA "
+"TODOS OS JOGOS DO ROMM QUE NÃO ESTÃO NESTE DISPOSITIVO?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
 msgstr "A TRANSFERIR NOVAMENTE OS FICHEIROS MULTIMÉDIA"
@@ -911,8 +918,9 @@ msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
-"Este dispositivo será desemparelhado de %s e a respetiva biblioteca será removida das listas "
-"do jogo. Os jogos transferidos e os dados guardados são mantidos."
+"Este dispositivo será desemparelhado de %s e a respetiva biblioteca será "
+"removida das listas do jogo. Os jogos transferidos e os dados guardados são "
+"mantidos."
 
 msgid "CHANGE AND PAIR"
 msgstr "ALTERAR E EMPARELHAR"
@@ -1064,13 +1072,16 @@ msgid ""
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
-"O BATOCERA SERÁ INSTALADO EM CONJUNTO COM O ANDROID, NÃO O SUBSTITUIRÁ. O ANDROID "
-"A PARTIÇÃO DE DADOS DO UTILIZADOR SERÁ REDUZIDA E APAGADA: APLICAÇÕES, JOGOS, FOTOGRAFIAS E QUAISQUER "
-"OUTROS FICHEIROS ARMAZENADOS NO ANDROID SERÃO PERDIDOS. O PRÓPRIO ANDROID PERMANECERÁ INSTALADO "
-"E INICIARÁ COMO UM DISPOSITIVO REPOSTO DE FÁBRICA."
+"O BATOCERA SERÁ INSTALADO EM CONJUNTO COM O ANDROID, NÃO O SUBSTITUIRÁ. O "
+"ANDROID A PARTIÇÃO DE DADOS DO UTILIZADOR SERÁ REDUZIDA E APAGADA: "
+"APLICAÇÕES, JOGOS, FOTOGRAFIAS E QUAISQUER OUTROS FICHEIROS ARMAZENADOS NO "
+"ANDROID SERÃO PERDIDOS. O PRÓPRIO ANDROID PERMANECERÁ INSTALADO E INICIARÁ "
+"COMO UM DISPOSITIVO REPOSTO DE FÁBRICA."
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr "FAÇA UMA CÓPIA DE SEGURANÇA DE TUDO O QUE PRETENDE CONSERVAR ANTES DE CONTINUAR."
+msgstr ""
+"FAÇA UMA CÓPIA DE SEGURANÇA DE TUDO O QUE PRETENDE CONSERVAR ANTES DE "
+"CONTINUAR."
 
 msgid "CONTINUE?"
 msgstr "CONTINUAR?"
@@ -1085,7 +1096,9 @@ msgid "ANDROID STORAGE SIZE"
 msgstr "TAMANHO DO ARMAZENAMENTO DO ANDROID"
 
 msgid "Android user data is erased, Batocera uses the rest."
-msgstr "Os dados do utilizador do Android serão apagados e o Batocera utilizará o espaço restante."
+msgstr ""
+"Os dados do utilizador do Android serão apagados e o Batocera utilizará o "
+"espaço restante."
 
 msgid "DATA"
 msgstr "DADOS"
@@ -1350,8 +1363,8 @@ msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
-"Esta gravação de jogo foi criada neste dispositivo fora do modo Hardcore. Pretende jogá-la "
-"na mesma em modo Hardcore?"
+"Esta gravação de jogo foi criada neste dispositivo fora do modo Hardcore. "
+"Pretende jogá-la na mesma em modo Hardcore?"
 
 #, c-format
 msgid ""
@@ -1372,8 +1385,8 @@ msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
-"Esta sessão substituiu a gravação automática de %s sem ter sido iniciada a partir dela. "
-"Qual das gravações automáticas pretende manter?"
+"Esta sessão substituiu a gravação automática de %s sem ter sido iniciada a "
+"partir dela. Qual das gravações automáticas pretende manter?"
 
 msgid "THIS SESSION'S"
 msgstr "DESTA SESSÃO"
@@ -1554,6 +1567,12 @@ msgstr "LIGADO"
 msgid "OFF"
 msgstr "DESLIGADO"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "DEFINIÇÕES DO COMANDO"
 
@@ -1573,6 +1592,10 @@ msgstr "COMANDO #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "COMANDO DO JOGADOR %i"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "VERMELHO"
@@ -1615,15 +1638,6 @@ msgstr ""
 "SELECT. SALTE TODOS OS BOTÕES/MANIPULOS QUE NÃO TÊM PRESSIONANDO QUALQUER "
 "BOTÃO FISICO. PRESSIONE O BOTÃO SUL QUANDO TERMINAR."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "DEFINIÇÕES DA PISTOLA SINDEN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "DEFINIÇÕES DA PISTOLA WIIMOTE"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "DEFINIÇÕES RATO/PISTOLA DO STEAMDECK"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1651,12 +1665,6 @@ msgstr "MOSTRAR ATIVIDADE DO COMANDO"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "MOSTRAR NÍVEL DA BATERIA DO COMANDO"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "MOSTRAR NOTIFICAÇÕES DA ARMA"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "DESENHAR ARMA CROSSHAIR"
-
 msgid "BEHAVIOR"
 msgstr "COMPORTAMENTO"
 
@@ -1671,6 +1679,9 @@ msgstr "TECLAS DE ATALHO GLOBAIS"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS E SPINNERS"
+
+msgid "LIGHTGUNS"
+msgstr ""
 
 msgid "LED HARDWARE"
 msgstr "LED HARDWARE"
@@ -1811,6 +1822,27 @@ msgstr "TECLA DE ATALHO"
 msgid "DEFAULT"
 msgstr "PREDFINIÇÃO"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "MOSTRAR NOTIFICAÇÕES DA ARMA"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "DESENHAR ARMA CROSSHAIR"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "DEFINIÇÕES DA PISTOLA SINDEN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "DEFINIÇÕES DA PISTOLA WIIMOTE"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "DEFINIÇÕES RATO/PISTOLA DO STEAMDECK"
+
+msgid "AUTO"
+msgstr "AUTOMÁTICO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "NENHUM DISPOSITIVO ENCONTRADO (JAMMASD, IPAC…)"
 
@@ -1852,9 +1884,6 @@ msgstr "TEM 8 SEGUNDOS PARA MOVER O DISPOSITIVO O MÁXIMO POSSÍVEL"
 
 msgid "BORDER SIZE"
 msgstr "TAMANHO DA BORDA"
-
-msgid "AUTO"
-msgstr "AUTOMÁTICO"
 
 msgid "THIN"
 msgstr "FINO"
@@ -1996,6 +2025,28 @@ msgstr "SLOT"
 
 msgid "COPY TO FREE SLOT"
 msgstr "COPIAR PARA UM SLOT LIVRE"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "EDITAR"
@@ -2273,7 +2324,9 @@ msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
 msgstr "O BATOCERA FOI INSTALADO NO ARMAZENAMENTO INTERNO."
 
 msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr "DESLIGUE O DISPOSITIVO E, EM SEGUIDA, RETIRE O CARTÃO SD ANTES DE O VOLTAR A LIGAR."
+msgstr ""
+"DESLIGUE O DISPOSITIVO E, EM SEGUIDA, RETIRE O CARTÃO SD ANTES DE O VOLTAR A "
+"LIGAR."
 
 msgid "SHUT DOWN"
 msgstr "DESLIGAR"
@@ -2673,6 +2726,14 @@ msgstr "LIMITE DE FPS"
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR O LEITOR OMX (ACELERAÇÃO DE HARDWARE)"
 
@@ -2694,6 +2755,11 @@ msgstr "NÍVEL DO LOG"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "CRIAR UM FICHEIRO DE SUPORTE"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "CRIAR UM ARQUIVO DE SUPORTE? ISTO INCLUI TODOS OS DADOS DO SISTEMA."
@@ -3057,7 +3123,9 @@ msgstr "VIDA ÚTIL PROLONGADA"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
-msgstr "O modo de vida útil prolongada carrega a bateria até cerca de 80% para reduzir o seu desgaste."
+msgstr ""
+"O modo de vida útil prolongada carrega a bateria até cerca de 80% para "
+"reduzir o seu desgaste."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Defina a resolução do monitor para o emulationstation."
@@ -3532,6 +3600,12 @@ msgstr "MÚSICA"
 msgid "FRONTEND MUSIC"
 msgstr "MÚSICA DE FUNDO"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "MOSTRAR OS TÍTULOS DA MÚSICA"
 
@@ -3561,6 +3635,27 @@ msgstr "ATIVAR SOM DE NAVEGAÇÃO"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ATIVAR SOM DE VÍDEOS DE PRÉ-VISUALIZAÇÃO"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4143,6 +4238,9 @@ msgstr "A GUARDAR INFORMAÇÕES. POR FAVOR, AGUARDE…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "DESEJA TROCAR DE ECRÃ ?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "todos os jogos"
@@ -4780,6 +4878,17 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d segundo atrás"
 msgstr[1] "%d segundos atrás"
 
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid ""
 #~ "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION "

@@ -1529,6 +1529,12 @@ msgstr "PÅ"
 msgid "OFF"
 msgstr "AV"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "KONTROLLINNSTILLINGER"
 
@@ -1548,6 +1554,10 @@ msgstr "KONTROLLER #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "P%i'S KONTROLLER"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "RØD"
@@ -1590,15 +1600,6 @@ msgstr ""
 "KNAPPEN. HOPP OVER ALLE KNAPPER/PINNER DU IKKE HAR VED Å HOLDE INN EN KNAPP. "
 "TRYKK PÅ SØR-KNAPPEN FOR Å BEKREFTE NÅR FERDIG."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "SINDEN PISTOL INNSTILLINGER"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "WII KONTROLLER VÅPEN INNSTILLINGER"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "STEAMDECK MUS/PISTOL INNSTILLINGER"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1626,12 +1627,6 @@ msgstr "VIS KONTROLLER AKTIVITET"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "VIS KONTROLLER BATTERYNIVÅ"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr ""
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "DRAW GUN CROSSHAIR"
-
 msgid "BEHAVIOR"
 msgstr ""
 
@@ -1645,6 +1640,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1786,6 +1784,27 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "STANDARD"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr ""
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "DRAW GUN CROSSHAIR"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "SINDEN PISTOL INNSTILLINGER"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "WII KONTROLLER VÅPEN INNSTILLINGER"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "STEAMDECK MUS/PISTOL INNSTILLINGER"
+
+msgid "AUTO"
+msgstr "AUTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
@@ -1827,9 +1846,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "KANT STØRRELSE"
-
-msgid "AUTO"
-msgstr "AUTO"
 
 msgid "THIN"
 msgstr "TYNN"
@@ -1971,6 +1987,28 @@ msgstr "PLASS"
 
 msgid "COPY TO FREE SLOT"
 msgstr "KOPIER TIL LEDIG PLASS"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "INNDATA"
@@ -2646,6 +2684,14 @@ msgstr ""
 msgid "OVERSCAN"
 msgstr "OVERSKANN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "BRUK OMX PLAYER (HARDWARE ACCELERATED)"
 
@@ -2667,6 +2713,11 @@ msgstr "LOGGNIVÅ"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "LAG EN SUPPORT FIL"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "LAGE NY SUPPORT FIL? DETTE INKLUDERER ALL DATA I DIN SYSTEM MAPPE."
@@ -3487,6 +3538,12 @@ msgstr "MUSIKK"
 msgid "FRONTEND MUSIC"
 msgstr "BAKGRUNNSMUSIKK"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "VIS SANG TITLER"
 
@@ -3516,6 +3573,27 @@ msgstr "AKTIVER NAVIGASJONSLYDER"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "AKTIVER VIDEO FORHÅNDSVISNING LYD"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4097,6 +4175,9 @@ msgstr "LAGRER METADATA. VENNLIGST VENT…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "VIL DU BYTTE SKJERM?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "alle spill"
@@ -4735,6 +4816,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund siden"
 msgstr[1] "%d sekunder siden"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "opp/ned"

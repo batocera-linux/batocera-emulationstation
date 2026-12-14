@@ -1537,6 +1537,12 @@ msgstr "OUI"
 msgid "OFF"
 msgstr "NON"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "PARAMÈTRES DES MANETTES"
 
@@ -1556,6 +1562,10 @@ msgstr "MANETTE %i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "MANETTE J%i"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "ROUGE"
@@ -1599,15 +1609,6 @@ msgstr ""
 "VOUS N’AVEZ PAS EN MAINTENANT N’IMPORTE QUEL BOUTON. APPUYEZ SUR LE BOUTON "
 "SUD POUR CONFIRMER UNE FOIS TERMINÉ."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "PARAMÈTRES DES PISTOLETS SINDEN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "PARAMÈTRES DES PISTOLETS WIIMOTE"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "PARAMÈTRES DES SOURIS/PISTOLETS STEAMDECK"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1635,12 +1636,6 @@ msgstr "MONTRER L’ACTIVITÉ DES MANETTES"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "MONTRER LE NIVEAU DE BATTERIE DES MANETTES"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "MONTRER LES NOTIFICATIONS DU PISTOLET"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "TRACER LA MIRE DU PISTOLET"
-
 msgid "BEHAVIOR"
 msgstr "COMPORTEMENT"
 
@@ -1655,6 +1650,9 @@ msgstr "RACCOURCIS GLOBAUX"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS ET SPINNERS"
+
+msgid "LIGHTGUNS"
+msgstr ""
 
 msgid "LED HARDWARE"
 msgstr "LEDS"
@@ -1795,6 +1793,27 @@ msgstr "RACCOURCI"
 msgid "DEFAULT"
 msgstr "PAR DÉFAUT"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "MONTRER LES NOTIFICATIONS DU PISTOLET"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "TRACER LA MIRE DU PISTOLET"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "PARAMÈTRES DES PISTOLETS SINDEN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "PARAMÈTRES DES PISTOLETS WIIMOTE"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "PARAMÈTRES DES SOURIS/PISTOLETS STEAMDECK"
+
+msgid "AUTO"
+msgstr "AUTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "PÉRIPHÉRIQUE NON TROUVÉ (JAMMASD, IPAC…)"
 
@@ -1836,9 +1855,6 @@ msgstr "VOUS AVEZ 8 SECONDES POUR ACTIONNER LE PÉRIPHÉRIQUE RAPIDEMENT"
 
 msgid "BORDER SIZE"
 msgstr "ÉPAISSEUR DE LA BORDURE"
-
-msgid "AUTO"
-msgstr "AUTO"
 
 msgid "THIN"
 msgstr "FIN"
@@ -1980,6 +1996,28 @@ msgstr "EMPLACEMENT"
 
 msgid "COPY TO FREE SLOT"
 msgstr "COPIER VERS EMPLACEMENT LIBRE"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "ÉDITER"
@@ -2656,6 +2694,14 @@ msgstr "LIMITE D'IPS"
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "UTILISER OMX PLAYER (ACCÉLÉRATION MATÉRIELLE)"
 
@@ -2678,6 +2724,13 @@ msgstr "NIVEAU DE JOURNALISATION"
 msgid "CREATE A SUPPORT FILE"
 msgstr "CRÉER UN FICHIER DE SUPPORT"
 
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
+"CRÉER UN FICHIER DE SUPPORT ? IL CONTIENT LES LOGS, LES FICHIERS DE "
+"CONFIGURATION ET LES INFORMATIONS SYSTÈME (MOTS DE PASSE MASQUÉS)."
+
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
 "CRÉER UN FICHIER DE SUPPORT ? CELA CONTIENT TOUTES LES DONNÉES DE VOTRE "
@@ -2688,11 +2741,6 @@ msgstr "FICHIER DE SUPPORT CRÉÉ DANS LE DOSSIER SAVES"
 
 msgid "SUPPORT FILE CREATION FAILED"
 msgstr "ÉCHEC DE CRÉATION DU FICHIER SUPPORT"
-
-msgid "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM INFORMATION (PASSWORDS ARE MASKED)."
-msgstr ""
-"CRÉER UN FICHIER DE SUPPORT ? IL CONTIENT LES LOGS, LES FICHIERS DE "
-"CONFIGURATION ET LES INFORMATIONS SYSTÈME (MOTS DE PASSE MASQUÉS)."
 
 msgid "FORMAT A DISK"
 msgstr "FORMATER UN DISQUE"
@@ -3521,6 +3569,12 @@ msgstr "MUSIQUE"
 msgid "FRONTEND MUSIC"
 msgstr "MUSIQUE DU MENU"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "NOTIFIER LE TITRE DES MUSIQUES"
 
@@ -3550,6 +3604,27 @@ msgstr "ACTIVER LES SONS DE NAVIGATION"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ACTIVER LE SON DES VIDÉOS"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4131,6 +4206,9 @@ msgstr "ENREGISTREMENT DES MÉTADONNÉES. VEUILLEZ PATIENTER…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "VOULEZ VOUS CHANGER D’ÉCRAN ?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "tous les jeux"
@@ -4770,6 +4848,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "Il y a %d seconde"
 msgstr[1] "Il y a %d secondes"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "UNKNOWN ERROR"
 #~ msgstr "ERREUR INCONNUE"

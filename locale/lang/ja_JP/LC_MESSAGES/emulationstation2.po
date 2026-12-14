@@ -1555,6 +1555,12 @@ msgstr "オン"
 msgid "OFF"
 msgstr "オフ"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "コントローラー 設定"
 
@@ -1574,6 +1580,10 @@ msgstr "コントローラー #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "プレイヤー %i コントローラー"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "赤"
@@ -1617,15 +1627,6 @@ msgstr ""
 "使用して ください。ボタンを長押しで、割り当てられない ボタン/スティックをス"
 "キップします。 完了したら、決定（南）ボタンを押して確認してください。"
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "シンデン ライトガン 設定"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "wii リモコン 用途設定"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "STEAMDECK マウス/銃 設定"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1653,12 +1654,6 @@ msgstr "コントローラーアクティビティを表示"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "コントローラーバッテリーレベルを表示"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "銃に関する通知を表示する"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "銃のクロスへア(照準)表示"
-
 msgid "BEHAVIOR"
 msgstr "動作"
 
@@ -1673,6 +1668,9 @@ msgstr "グローバルホットキー"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "トラックボールとスピナー"
+
+msgid "LIGHTGUNS"
+msgstr ""
 
 msgid "LED HARDWARE"
 msgstr "LED ハードウェア"
@@ -1813,6 +1811,27 @@ msgstr "ホットキー"
 msgid "DEFAULT"
 msgstr "標準"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "銃に関する通知を表示する"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "銃のクロスへア(照準)表示"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "シンデン ライトガン 設定"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "wii リモコン 用途設定"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "STEAMDECK マウス/銃 設定"
+
+msgid "AUTO"
+msgstr "自動"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "デバイスが見つかりません (JAMMASD, IPAC…)"
 
@@ -1854,9 +1873,6 @@ msgstr "8秒間にできるだけデバイスを動かしてください"
 
 msgid "BORDER SIZE"
 msgstr "境界サイズ"
-
-msgid "AUTO"
-msgstr "自動"
 
 msgid "THIN"
 msgstr "超極細"
@@ -1998,6 +2014,28 @@ msgstr "スロット"
 
 msgid "COPY TO FREE SLOT"
 msgstr "空スロットにコピー"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "入力"
@@ -2673,6 +2711,14 @@ msgstr "FPS 制限"
 msgid "OVERSCAN"
 msgstr "オーバースキャン"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYERを使用(ハードウェア)"
 
@@ -2694,6 +2740,11 @@ msgstr "ログレベル"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "サポートファイルを作成"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3520,6 +3571,12 @@ msgstr "音楽"
 msgid "FRONTEND MUSIC"
 msgstr "ES-BGM 再生"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "BGM名の表示"
 
@@ -3549,6 +3606,27 @@ msgstr "操作音を有効"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "デモ動画のBGMを有効"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4131,6 +4209,9 @@ msgstr "メタ情報の保存中。 お待ちください…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "画面を切り替えますか？"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "すべてのゲーム"
@@ -4762,6 +4843,18 @@ msgstr[0] "%d 分前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "上 / 下"

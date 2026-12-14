@@ -1555,6 +1555,12 @@ msgstr "ACTIU"
 msgid "OFF"
 msgstr "INACTIU"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "AJUSTOS DE COMADAMENT"
 
@@ -1574,6 +1580,10 @@ msgstr "COMANDAMENT #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "COMANDAMENT DEL J%i"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "VERMELL"
@@ -1617,15 +1627,6 @@ msgstr ""
 "QUE NO DISPOSI MANTENINT QUALSEVOL BOTÓ. PREMI EL BOTÓ SUD PER A CONFIRMAR "
 "QUAN ACABI."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "AJUSTOS DE SINDEN GUN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "AJUSTOS DE WIIMOTE GUN"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "STEAMDECK CONFIGURACIÓ RATOLÍ/PISTOLA"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1653,12 +1654,6 @@ msgstr "MOSTRAR L'ACTIVITAT DEL COMANDAMENT"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "MOSTRAR EL NIVELL DE BATERIA DEL COMANDAMENT"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "MOSTRAR LES NOTIFICACIONS DE PISTOLA"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "MOSTRAR PUNT DE MIRA DE PISTOLA"
-
 msgid "BEHAVIOR"
 msgstr "COMPORTAMENT"
 
@@ -1673,6 +1668,9 @@ msgstr "DRECERES GLOBALS"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS I SPINNERS"
+
+msgid "LIGHTGUNS"
+msgstr ""
 
 msgid "LED HARDWARE"
 msgstr "LED DE MAQUINARI"
@@ -1813,6 +1811,27 @@ msgstr "BOTÓ DREÇERA"
 msgid "DEFAULT"
 msgstr "PER DEFECTE"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "MOSTRAR LES NOTIFICACIONS DE PISTOLA"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "MOSTRAR PUNT DE MIRA DE PISTOLA"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "AJUSTOS DE SINDEN GUN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "AJUSTOS DE WIIMOTE GUN"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "STEAMDECK CONFIGURACIÓ RATOLÍ/PISTOLA"
+
+msgid "AUTO"
+msgstr "AUTOMÀTIC"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "DISPOSITIU NO TROBAT (JAMMASD, IPAC…)"
 
@@ -1854,9 +1873,6 @@ msgstr "TENS 8 SEGONS PER A MOURE EL DISPOSITIU TANT COM PUGUIS"
 
 msgid "BORDER SIZE"
 msgstr "MIDA DE LA VORA"
-
-msgid "AUTO"
-msgstr "AUTOMÀTIC"
 
 msgid "THIN"
 msgstr "FI"
@@ -1998,6 +2014,28 @@ msgstr "RANURA"
 
 msgid "COPY TO FREE SLOT"
 msgstr "COPIAR A UNA RANURA LLIURE"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "ENTRADA"
@@ -2673,6 +2711,14 @@ msgstr "LÍMIT D’FPS"
 msgid "OVERSCAN"
 msgstr "SOBRE-EXPLORACIÓ"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR REPRODUCTOR OMX (ACCELERAT PER MAQUINARI)"
 
@@ -2694,6 +2740,11 @@ msgstr "NIVELL DE REGISTRE"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "CREAR UN ARXIU DE SUPORT"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3539,6 +3590,12 @@ msgstr "MÚSICA"
 msgid "FRONTEND MUSIC"
 msgstr "MÚSICA DEL FRONTAL"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "MOSTRAR EL TÍTOL DE LES CANÇONS"
 
@@ -3568,6 +3625,27 @@ msgstr "HABILITAR ELS SONS DE NAVEGACIÓ"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "HABILITAR L'ÀUDIO A LES PREVISUALITZACIONS DE VÍDEO"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4150,6 +4228,9 @@ msgstr "DESANT METADADES. SI US PLAU, ESPERA…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "VOL ALTERNAR LA PANTALLA?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "tots el jocs"
@@ -4789,6 +4870,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "fa %d segon"
 msgstr[1] "fa %d segons"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "amunt/avall"

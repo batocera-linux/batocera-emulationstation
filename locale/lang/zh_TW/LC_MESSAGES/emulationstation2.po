@@ -1522,6 +1522,12 @@ msgstr "開"
 msgid "OFF"
 msgstr "關"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "控制器設定"
 
@@ -1541,6 +1547,10 @@ msgstr "控制器 #%i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "玩家 %i 的控制器"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "紅色"
@@ -1582,15 +1592,6 @@ msgstr ""
 "並非它的實體標示。 如果您沒有專門的按鈕可指派為「熱鍵」， 請將它指派給「選擇"
 "鍵」。 長按任意按鈕可跳過您無法指派的按鍵。 完成時按南功能鍵確認。"
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "SINDEN 光線槍設定"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "WIIMOTE 光線槍設定"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "STEAMDECK 鼠標/槍設定"
-
 msgid "BLUETOOTH"
 msgstr "藍牙"
 
@@ -1618,12 +1619,6 @@ msgstr "顯示控制器活動狀態"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "顯示遊戲控制器的電池電量"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr ""
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "顯示光槍準星"
-
 msgid "BEHAVIOR"
 msgstr "行為"
 
@@ -1637,6 +1632,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1778,6 +1776,27 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "預設"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr ""
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "顯示光槍準星"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "SINDEN 光線槍設定"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "WIIMOTE 光線槍設定"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "STEAMDECK 鼠標/槍設定"
+
+msgid "AUTO"
+msgstr "自動"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
@@ -1819,9 +1838,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "邊框尺寸"
-
-msgid "AUTO"
-msgstr "自動"
 
 msgid "THIN"
 msgstr "窄"
@@ -1963,6 +1979,28 @@ msgstr "檔案槽"
 
 msgid "COPY TO FREE SLOT"
 msgstr "複製到空檔案槽"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "輸入"
@@ -2637,6 +2675,14 @@ msgstr ""
 msgid "OVERSCAN"
 msgstr "過掃瞄 (OVERSCAN)"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "使用 OMX 播放器（硬體加速）"
 
@@ -2658,6 +2704,11 @@ msgstr "日誌等級"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "建立支援檔案"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "要建立支援檔案嗎？這會包含您的系統資料夾中的所有資料。"
@@ -3459,6 +3510,12 @@ msgstr "音樂"
 msgid "FRONTEND MUSIC"
 msgstr "前端音樂"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "顯示音樂名稱"
 
@@ -3488,6 +3545,27 @@ msgstr "啟動導覽音效"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "啟動影片音訊"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4069,6 +4147,9 @@ msgstr "保存中繼資料。請稍等…"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "您想要切換畫面嗎？"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "所有遊戲"
@@ -4696,6 +4777,18 @@ msgstr[0] "%d 分鐘前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 幾秒前"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "上/下"

@@ -1538,6 +1538,12 @@ msgstr "ACTIVADO"
 msgid "OFF"
 msgstr "DESACTIVADO"
 
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
 msgid "CONTROLLER SETTINGS"
 msgstr "CONFIGURACIÓN DE MANDOS"
 
@@ -1557,6 +1563,10 @@ msgstr "CONTROL N.º %i"
 #, c-format
 msgid "P%i'S CONTROLLER"
 msgstr "CONTROL DEL JUGADOR %i"
+
+#, c-format
+msgid "GUN #%i"
+msgstr ""
 
 msgid "RED"
 msgstr "ROJO"
@@ -1600,15 +1610,6 @@ msgstr ""
 "OMITIR LOS BOTONES O LAS PALANCAS QUE NO TENGA TU MANDO, MANTÉN PRESIONADO "
 "CUALQUIER BOTÓN. CUANDO TERMINES, PRESIONA EL BOTÓN SUR PARA CONFIRMAR."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "CONFIGURACIÓN DE LA PISTOLA SINDEN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "CONFIGURACIÓN DE LA PISTOLA WIIMOTE"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "CONFIGURACIÓN DEL RATÓN O LA PISTOLA EN STEAM DECK"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1636,12 +1637,6 @@ msgstr "MOSTRAR LA ACTIVIDAD DEL CONTROL EN PANTALLA"
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "MOSTRAR EL NIVEL DE BATERÍA DEL CONTROL"
 
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "MOSTRAR NOTIFICACIONES DE LA PISTOLA"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "MOSTRAR LA MIRA DE LA PISTOLA"
-
 msgid "BEHAVIOR"
 msgstr "COMPORTAMIENTO"
 
@@ -1655,6 +1650,9 @@ msgid "GLOBAL HOTKEYS"
 msgstr "ATAJOS GLOBALES"
 
 msgid "TRACKBALLS AND SPINNERS"
+msgstr ""
+
+msgid "LIGHTGUNS"
 msgstr ""
 
 msgid "LED HARDWARE"
@@ -1796,6 +1794,27 @@ msgstr "TECLA DE ACCESO RÁPIDO"
 msgid "DEFAULT"
 msgstr "PREDETERMINADO"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "MOSTRAR NOTIFICACIONES DE LA PISTOLA"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "MOSTRAR LA MIRA DE LA PISTOLA"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr ""
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "CONFIGURACIÓN DE LA PISTOLA SINDEN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "CONFIGURACIÓN DE LA PISTOLA WIIMOTE"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "CONFIGURACIÓN DEL RATÓN O LA PISTOLA EN STEAM DECK"
+
+msgid "AUTO"
+msgstr "AUTOMÁTICO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "NO SE ENCONTRÓ NINGÚN DISPOSITIVO (JAMMASD, IPAC...)"
 
@@ -1837,9 +1856,6 @@ msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "TAMAÑO DEL BORDE"
-
-msgid "AUTO"
-msgstr "AUTOMÁTICO"
 
 msgid "THIN"
 msgstr "DELGADO"
@@ -1981,6 +1997,28 @@ msgstr "RANURA"
 
 msgid "COPY TO FREE SLOT"
 msgstr "COPIAR A UNA RANURA LIBRE"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
 
 msgid "INPUT"
 msgstr "ENTRADA"
@@ -2659,6 +2697,14 @@ msgstr "LÍMITE DE FPS"
 msgid "OVERSCAN"
 msgstr "SOBREESCANEO (OVERSCAN)"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR REPRODUCTOR OMX (ACELERACIÓN POR HARDWARE)"
 
@@ -2680,6 +2726,11 @@ msgstr "NIVEL DE DETALLE DEL REGISTRO"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "CREAR UN ARCHIVO DE SOPORTE"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3532,6 +3583,12 @@ msgstr "MÚSICA"
 msgid "FRONTEND MUSIC"
 msgstr "MÚSICA DE FONDO"
 
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
 msgid "DISPLAY SONG TITLES"
 msgstr "MOSTRAR LOS TÍTULOS DE LAS CANCIONES"
 
@@ -3561,6 +3618,27 @@ msgstr "ACTIVAR LOS SONIDOS DE NAVEGACIÓN"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ACTIVAR EL AUDIO DE LAS VISTAS PREVIAS DE VÍDEO"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4144,6 +4222,9 @@ msgstr "GUARDANDO METADATOS. POR FAVOR, ESPERA..."
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "¿DESEAS CAMBIAR DE PANTALLA?"
+
+msgid "Local files"
+msgstr ""
 
 msgid "all games"
 msgstr "todos los juegos"
@@ -4782,6 +4863,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "hace %d segundo"
 msgstr[1] "hace %d segundos"
+
+#, c-format
+msgid "%s IS OFFLINE"
+msgstr ""
+
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
 #~ msgid "up/down"
 #~ msgstr "arriba/abajo"
