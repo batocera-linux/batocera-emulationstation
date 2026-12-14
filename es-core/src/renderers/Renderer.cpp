@@ -117,12 +117,10 @@ namespace Renderer
 		size_t                     width   = 0;
 		size_t                     height  = 0;
 		ResourceData               resData = ResourceManager::getInstance()->getFileData(":/window_icon_256.png");
-		unsigned char*             rawData = ImageIO::loadFromMemoryRGBA32(resData.ptr.get(), resData.length, width, height);
+		auto rawData = ImageIO::loadFromMemoryRGBA32(resData.ptr.get(), resData.length, width, height);
 
 		if(rawData != nullptr)
 		{
-			ImageIO::flipPixelsVert(rawData, width, height);
-
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
 			unsigned int rmask = 0xFF000000;
 			unsigned int gmask = 0x00FF0000;
@@ -135,15 +133,13 @@ namespace Renderer
 			unsigned int amask = 0xFF000000;
 #endif
 			// try creating SDL surface from logo data
-			SDL_Surface* logoSurface = SDL_CreateRGBSurfaceFrom((void*)rawData, (int)width, (int)height, 32, (int)(width * 4), rmask, gmask, bmask, amask);
+			SDL_Surface* logoSurface = SDL_CreateRGBSurfaceFrom(rawData.get(), (int)width, (int)height, 32, (int)(width * 4), rmask, gmask, bmask, amask);
 			
 			if(logoSurface != nullptr)
 			{
 				SDL_SetWindowIcon(sdlWindow, logoSurface);
 				SDL_FreeSurface(logoSurface);
 			}
-
-			delete[] rawData;
 		}
 
 	} // setIcon

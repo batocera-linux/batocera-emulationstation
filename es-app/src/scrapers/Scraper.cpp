@@ -7,7 +7,16 @@
 #include "Log.h"
 #include "Settings.h"
 #include "SystemData.h"
-#include <FreeImage.h>
+#include "ImageIO.h"
+#include "resources/ResourceManager.h"
+
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#define STBI_WRITE_NO_STDIO
+#include "utils/stb_image_write.h"
+#include <cstring>
+#include <climits>
+#include <filesystem>
+#include <memory>
 #include <fstream>
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
@@ -678,7 +687,7 @@ void ImageDownloadHandle::update()
 		}
 
 		// It's an image ?
-		if (mSavePath.find("-fanart") == std::string::npos && mSavePath.find("-bezel") == std::string::npos && mSavePath.find("-map") == std::string::npos && (ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".bmp" || ext == ".gif"))
+		if (mSavePath.find("-fanart") == std::string::npos && mSavePath.find("-bezel") == std::string::npos && mSavePath.find("-map") == std::string::npos && (ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".bmp"))
 		{
 			try { resizeImage(mSavePath, mMaxWidth, mMaxHeight); }
 			catch(...) { }
@@ -688,91 +697,44 @@ void ImageDownloadHandle::update()
 	setStatus(ASYNC_DONE);
 }
 
-//you can pass 0 for width or height to keep aspect ratio
 bool resizeImage(const std::string& path, int maxWidth, int maxHeight)
 {
-	// nothing to do
-	if(maxWidth == 0 && maxHeight == 0)
-		return true;
+	if (!maxWidth && !maxHeight) return true;
+	auto source = ResourceManager::getInstance()->getFileData(path);
+	if (!source.ptr || source.length < 8 || source.length > INT_MAX) return false;
+	auto bytes = source.ptr.get();
+	bool jpeg = bytes[0] == 0xff && bytes[1] == 0xd8;
+	bool png = std::memcmp(bytes, "\x89PNG\r\n\x1a\n", 8) == 0;
+	// A mislabeled GIF must also keep its original frames.
+	if (!std::memcmp(bytes, "GIF87a", 6) || !std::memcmp(bytes, "GIF89a", 6)) return true;
+	bool bmp = bytes[0] == 'B' && bytes[1] == 'M';
+	if (!jpeg && !png && !bmp) return false;
 
-	FREE_IMAGE_FORMAT format = FIF_UNKNOWN;
-	FIBITMAP* image = NULL;
-	
-	//detect the filetype
-#if WIN32
-	format = FreeImage_GetFileTypeU(Utils::String::convertToWideString(path).c_str(), 0);
-	if(format == FIF_UNKNOWN)
-		format = FreeImage_GetFIFFromFilenameU(Utils::String::convertToWideString(path).c_str());
-#else
-	format = FreeImage_GetFileType(path.c_str(), 0);
-	if(format == FIF_UNKNOWN)
-		format = FreeImage_GetFIFFromFilename(path.c_str());
-#endif
-	if(format == FIF_UNKNOWN)
-	{
-		LOG(LogError) << "Error - could not detect filetype for image \"" << path << "\"!";
+	std::vector<unsigned char> resized;
+	if (!ImageIO::resizeForScraper(bytes, static_cast<int>(source.length), maxWidth, maxHeight, resized))
 		return false;
-	}
+	if (resized.empty()) return true;
 
-	//make sure we can read this filetype first, then load it
-	if(FreeImage_FIFSupportsReading(format))
-	{
-#if WIN32
-		image = FreeImage_LoadU(format, Utils::String::convertToWideString(path).c_str());
-#else
-		image = FreeImage_Load(format, path.c_str());
-#endif
-	}else{
-		LOG(LogError) << "Error - file format reading not supported for image \"" << path << "\"!";
-		return false;
-	}
-
-	float width = (float)FreeImage_GetWidth(image);
-	float height = (float)FreeImage_GetHeight(image);
-
-	if (width == 0 || height == 0)
-	{
-		FreeImage_Unload(image);
-		return true;
-	}
-
-	if(maxWidth == 0)
-		maxWidth = (int)((maxHeight / height) * width);
-	else if(maxHeight == 0)
-		maxHeight = (int)((maxWidth / width) * height);
-	
-	if (width <= maxWidth && height <= maxHeight)
-	{
-		FreeImage_Unload(image);
-		return true;
-	}
-		
-	FIBITMAP* imageRescaled = FreeImage_Rescale(image, maxWidth, maxHeight, FILTER_BILINEAR);
-	FreeImage_Unload(image);
-
-	if(imageRescaled == NULL)
-	{
-		LOG(LogError) << "Could not resize image! (not enough memory? invalid bitdepth?)";
-		return false;
-	}
-
-	bool saved = false;
-	
-	try
-	{
-#if WIN32
-		saved = (FreeImage_SaveU(format, imageRescaled, Utils::String::convertToWideString(path).c_str()) != 0);
-#else
-		saved = (FreeImage_Save(format, imageRescaled, path.c_str()) != 0);
-#endif
-	}
-	catch(...) { }
-
-	FreeImage_Unload(imageRescaled);
-
-	if(!saved)
-		LOG(LogError) << "Failed to save resized image!";
-
+	namespace fs = std::filesystem;
+	auto destination = fs::u8path(path);
+	auto temp = destination;
+	temp += ".resize";
+	std::error_code error;
+	std::ofstream output(temp, std::ios::binary);
+	if (!output) return false;
+	auto write = [](void* stream, void* data, int size) { static_cast<std::ofstream*>(stream)->write(static_cast<const char*>(data), size); };
+	bool saved;
+	if (jpeg)
+		saved = stbi_write_jpg_to_func(write, &output, maxWidth, maxHeight, 4, resized.data(), 80);
+	else if (png)
+		saved = stbi_write_png_to_func(write, &output, maxWidth, maxHeight, 4, resized.data(), 0);
+	else
+		saved = stbi_write_bmp_to_func(write, &output, maxWidth, maxHeight, 4, resized.data());
+	output.close();
+	saved = saved && output.good();
+	if (saved) fs::rename(temp, destination, error);
+	saved = saved && !error;
+	fs::remove(temp, error);
 	return saved;
 }
 

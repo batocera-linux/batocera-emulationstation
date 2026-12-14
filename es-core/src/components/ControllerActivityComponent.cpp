@@ -591,10 +591,10 @@ int ControllerActivityComponent::renderTexture(float x, float w, std::shared_ptr
 
 	Renderer::Vertex vertices[4];
 
-	vertices[0] = { { left, top },{ 0.0f, 1.0f }, clr };
-	vertices[1] = { { left, sz.y() },{ 0.0f, 0.0f }, clr };
-	vertices[2] = { { left + sz.x(), top },{ 1.0f, 1.0f }, clr };
-	vertices[3] = { { left + sz.x(), sz.y() },{ 1.0f, 0.0f }, clr };
+	vertices[0] = { { left, top },{ 0.0f, 0.0f }, clr };
+	vertices[1] = { { left, sz.y() },{ 0.0f, 1.0f }, clr };
+	vertices[2] = { { left + sz.x(), top },{ 1.0f, 0.0f }, clr };
+	vertices[3] = { { left + sz.x(), sz.y() },{ 1.0f, 1.0f }, clr };
 
 	Renderer::drawTriangleStrips(&vertices[0], 4);
 	Renderer::bindTexture(0);
