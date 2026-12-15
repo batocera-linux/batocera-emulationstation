@@ -232,6 +232,32 @@ public:
 		return mCursor;
 	}
 
+	virtual std::vector<T> getObjects() override
+	{
+		if (mEntriesReordered)
+		{
+			using Entry = typename IList<ImageGridData, T>::Entry;
+
+			std::vector<const Entry*> sortedEntries; // ou auto / type de mEntries::value_type
+			sortedEntries.reserve(mEntries.size());
+
+			for (const auto& entry : mEntries)
+				sortedEntries.push_back(&entry);
+
+			std::sort(sortedEntries.begin(), sortedEntries.end(), [](const auto* a, const auto* b) { return a->data.sourceIndex < b->data.sourceIndex; });
+
+			std::vector<T> objects;
+			objects.reserve(sortedEntries.size());
+
+			for (const auto* entry : sortedEntries)
+				objects.push_back(entry->object);
+
+			return objects;
+		}
+
+		return IList<ImageGridData, T>::getObjects();
+	}
+
 	virtual void setCursorIndex(int index, bool force = false) override
 	{
 		if (mEntriesReordered && index >= 0 && index < (int)mEntries.size())
