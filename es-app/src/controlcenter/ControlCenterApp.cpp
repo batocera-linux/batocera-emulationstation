@@ -5,6 +5,7 @@
 #include "ApiSystem.h"
 #include "guis/GuiControlCenter.h"
 #include "renderers/Renderer.h"
+#include "services/HttpServerThread.h"
 #include "resources/Font.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
@@ -165,8 +166,8 @@ static void ungrabJoysticks(std::set<int>& grabbed)
 
 static bool isGameRunning()
 {
-	std::string state = CcShell::capture("curl -s --max-time 1 http://127.0.0.1:1234/runningGame", 2000);
-	return !state.empty() && state.find("NO GAME RUNNING") == std::string::npos;
+	std::string body, etag;
+	return HttpServerThread::localGet("/runningGame", body, etag) == 200;
 }
 
 static time_t fileTime(const std::string& path)

@@ -2,8 +2,10 @@
 
 #include "Window.h"
 #include "Log.h"
+#include "services/HttpServerThread.h"
 #include "utils/StringUtil.h"
 
+#include <rapidjson/document.h>
 #include <SDL_timer.h>
 #include <fcntl.h>
 #include <poll.h>
@@ -243,7 +245,7 @@ std::string CcShell::resolve(const std::string& cmd, int ttlMs)
 		return pending->value;
 	}
 
-	std::string value = capture(cmd);
+	std::string value = Utils::String::startsWith(cmd, "es:") ? query(cmd.substr(3), ttlMs) : capture(cmd);
 
 	{
 		std::unique_lock<std::mutex> lock(mCacheLock);
@@ -258,6 +260,93 @@ std::string CcShell::resolve(const std::string& cmd, int ttlMs)
 	}
 	pending->cond.notify_all();
 	return value;
+}
+
+std::string CcShell::fetch(const std::string& path, int ttlMs)
+{
+	std::shared_ptr<std::mutex> busy;
+	{
+		std::unique_lock<std::mutex> lock(mApiLock);
+		busy = mApi[path].busy;
+	}
+
+	std::unique_lock<std::mutex> fetching(*busy);
+
+	ApiEntry entry;
+	{
+		std::unique_lock<std::mutex> lock(mApiLock);
+		entry = mApi[path];
+	}
+
+	if (ttlMs > 0 && entry.time != 0 && SDL_GetTicks() - entry.time < (unsigned int)ttlMs)
+		return entry.body;
+
+	std::string body;
+	std::string etag = entry.etag;
+	int status = HttpServerThread::localGet(path, body, etag);
+	if (status == 200)
+	{
+		entry.body = body;
+		entry.etag = etag;
+	}
+	else if (status != 304)
+	{
+		entry.body.clear();
+		entry.etag.clear();
+	}
+
+	std::unique_lock<std::mutex> lock(mApiLock);
+	auto& held = mApi[path];
+	held.body = entry.body;
+	held.etag = entry.etag;
+	held.time = SDL_GetTicks();
+	return entry.body;
+}
+
+static std::string jsonText(const rapidjson::Value& value)
+{
+	if (value.IsString())
+		return value.GetString();
+	if (value.IsTrue())
+		return "true";
+	if (value.IsInt64())
+		return std::to_string(value.GetInt64());
+	if (value.IsNumber())
+		return Utils::String::format("%g", value.GetDouble());
+
+	return "";
+}
+
+std::string CcShell::query(const std::string& expr, int ttlMs)
+{
+	std::string path = expr;
+	std::string field;
+
+	size_t space = expr.find(' ');
+	if (space != std::string::npos)
+	{
+		path = expr.substr(0, space);
+		field = Utils::String::trim(expr.substr(space + 1));
+		if (Utils::String::startsWith(field, "."))
+			field = field.substr(1);
+	}
+
+	std::string body = fetch(path, ttlMs);
+
+	rapidjson::Document doc;
+	doc.Parse(body.c_str());
+	if (doc.HasParseError())
+		return field.empty() ? body : "";
+
+	if (!field.empty())
+		return doc.IsObject() && doc.HasMember(field.c_str()) ? jsonText(doc[field.c_str()]) : "";
+
+	if (doc.IsArray())
+		return doc.Empty() ? "" : body;
+	if (doc.IsObject())
+		return doc.ObjectEmpty() ? "" : body;
+
+	return jsonText(doc);
 }
 
 std::string CcShell::expandNow(const std::string& tmpl, int ttlMs)
@@ -351,5 +440,13 @@ void CcShell::invalidate(const std::string& tmpl)
 {
 	std::unique_lock<std::mutex> lock(mCacheLock);
 	for (auto& cmd : extractCommands(tmpl))
+	{
 		mCache.erase(cmd);
+
+		if (Utils::String::startsWith(cmd, "es:"))
+		{
+			std::unique_lock<std::mutex> api(mApiLock);
+			mApi[cmd.substr(3, cmd.find(' ') - 3)].time = 0;
+		}
+	}
 }
