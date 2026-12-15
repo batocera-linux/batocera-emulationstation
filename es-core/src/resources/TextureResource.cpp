@@ -297,17 +297,8 @@ size_t TextureResource::getMemoryUsage(MemoryUsageType type)
 
 bool TextureResource::unload()
 {
-	// Release the texture's resources
 	auto data = mTextureData ? mTextureData : sTextureDataManager.get(this, TextureLoadMode::NOLOAD);
-	if (data != nullptr && data->isLoaded())
-	{
-		data->releaseVRAM();
-		data->releaseRAM();
-
-		return true;
-	}
-
-	return false;
+	return data && data->unload();
 }
 
 void TextureResource::reload(TextureLoadMode mode)

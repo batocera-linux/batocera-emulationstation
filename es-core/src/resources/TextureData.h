@@ -41,6 +41,7 @@ public:
 	bool loadFromVideo();
 
 	bool isLoaded();
+	bool unload();
 
 	// Upload the texture to VRAM if necessary and bind. Returns true if bound ok or
 	// false if either not loaded
@@ -58,6 +59,8 @@ public:
 #else
 	size_t getMemoryUsage(MemoryUsageType type = MemoryUsageType::Allocated)
 	{
+		std::unique_lock<std::mutex> lock(mMutex);
+
 		if (type == MemoryUsageType::RAM)
 			return mDataRGBA != nullptr ? mSize.x() * mSize.y() * 4 : 0;
 
@@ -71,8 +74,17 @@ public:
 	}
 #endif
 
-	const 	Vector2i& getSize() const { return mSize; }
-	const 	Vector2f& getPhysicalSize() const { return mPhysicalSize; }
+	Vector2i getSize() const
+	{
+		std::unique_lock<std::mutex> lock(mMutex);
+		return mSize;
+	}
+
+	Vector2f getPhysicalSize() const
+	{
+		std::unique_lock<std::mutex> lock(mMutex);
+		return mPhysicalSize;
+	}
 
 	bool rasterizeAt(float width, float height);
 
@@ -95,13 +107,23 @@ public:
 
 	inline bool isReloadable() { return mReloadable; };
 	
-	inline bool isScalable() { return mScalable; }
-	void setScalable(bool value) { mScalable = value; };
+	bool isScalable()
+	{
+		std::unique_lock<std::mutex> lock(mMutex);
+		return mScalable;
+	}
+
+	void setScalable(bool value)
+	{
+		std::unique_lock<std::mutex> lock(mMutex);
+		mScalable = value;
+	}
 
 private:
 	bool			mRequired;
 
-	std::mutex		mMutex;
+	mutable std::mutex	mMutex;
+	std::mutex		mSvgLoadMutex;
 	bool			mTile;
 	bool			mLinear;
 	std::string		mPath;
