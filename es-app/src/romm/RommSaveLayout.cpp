@@ -10,6 +10,9 @@
 #include "utils/ZipFile.h"
 #include "utils/md5.h"
 
+#include <zlib.h>
+#include <zstd.h>
+
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
@@ -29,9 +32,11 @@ namespace Romm
 	struct SaveRule
 	{
 		const char* emulator;
+		const char* core;                       // nullptr: any
 		const char* folder;                     // under the saves path
 		std::vector<std::string> extensions;    // <rom stem><ext>
 		bool folderSave;                        // <folder>/<rom stem>/
+		const char* hiscores;                   // MAME's hiscore plugin: <hiscores>/<rom stem>.hi
 	};
 
 	static const std::vector<SaveRule>& saveRules()
@@ -39,12 +44,30 @@ namespace Romm
 		static const std::vector<SaveRule> rules =
 		{
 			// RetroArch: /userdata/saves/<system>
-			{ "libretro", "{{system}}", { ".srm", ".sav", ".rtc", ".dsv", ".eep", ".sra", ".fla", ".mpk", ".mcr", ".brm", ".bkr", ".bcr" }, false },
-			{ "melonds", "nds", { ".sav" }, false },
-			{ "mame", "mame/nvram", { }, true },
+			{ "libretro", "mame", "{{system}}/mame/nvram", { }, true, "mame/plugins/hiscore" },
+			{ "libretro", nullptr, "{{system}}", { ".srm", ".sav", ".rtc", ".dsv", ".eep", ".sra", ".fla", ".mpk", ".mcr", ".brm", ".bkr", ".bcr" }, false, nullptr },
+			{ "melonds", nullptr, "nds", { ".sav" }, false, nullptr },
+			{ "mame", nullptr, "mame/nvram", { }, true, "mame/plugins/hiscore" },
 		};
 
 		return rules;
+	}
+
+	void RommSaveLayout::applyRule(SaveLayout& layout, const std::string& system, const std::string& path, const std::string& savesPath)
+	{
+		for (auto& rule : saveRules())
+		{
+			if (layout.emulator != rule.emulator || (rule.core != nullptr && layout.core != rule.core))
+				continue;
+
+			layout.saveDir = Utils::FileSystem::combine(savesPath, Utils::String::replace(rule.folder, "{{system}}", system));
+			layout.saveStem = Utils::FileSystem::getStem(path);
+			layout.saveExtensions = rule.extensions;
+			layout.saveIsFolder = rule.folderSave;
+			if (rule.hiscores != nullptr)
+				layout.saveExtras.push_back(std::make_pair("hiscore/" + layout.saveStem + ".hi", Utils::FileSystem::combine(Utils::FileSystem::combine(savesPath, rule.hiscores), layout.saveStem + ".hi")));
+			break;
+		}
 	}
 #endif
 
@@ -86,15 +109,184 @@ namespace Romm
 		return Utils::String::toLower(Utils::FileSystem::getFileMd5(path));
 	}
 
+
+	static uint16_t le16(const std::string& d, size_t at) { return (uint8_t)d[at] | ((uint8_t)d[at + 1] << 8); }
+	static uint32_t le32(const std::string& d, size_t at) { return le16(d, at) | ((uint32_t)le16(d, at + 2) << 16); }
+
+	struct ZipEntry { std::string name; uint16_t method = 0; uint16_t flags = 0; uint32_t size = 0, usize = 0; long long offset = 0; };
+
+	static bool readZipDirectory(const std::string& d, std::vector<ZipEntry>& entries, long long& startDir)
+	{
+		if (d.size() < 22)
+			return false;
+
+		static const std::string eocdSig("PK\x05\x06", 4);
+		size_t eocd = std::string::npos;
+		if (d.compare(d.size() - 22, 4, eocdSig) == 0 && le16(d, d.size() - 2) == 0)
+			eocd = d.size() - 22;
+		else
+		{
+			size_t from = d.size() > 65535 + 22 ? d.size() - (65535 + 22) : 0;
+			size_t at = d.rfind(eocdSig);
+			if (at != std::string::npos && at >= from && at + 22 <= d.size())
+				eocd = at;
+		}
+
+		if (eocd == std::string::npos)
+			return false;
+
+		if (eocd >= 20 && d.compare(eocd - 20, 4, std::string("PK\x06\x07", 4)) == 0)
+			return false;
+
+		uint16_t count = le16(d, eocd + 10);
+		uint32_t cdSize = le32(d, eocd + 12), cdOffset = le32(d, eocd + 16);
+		long long concat = (long long)eocd - cdSize - cdOffset;
+		startDir = cdOffset + concat;
+
+		size_t p = (size_t)startDir;
+		for (uint16_t i = 0; i < count; i++)
+		{
+			if (startDir < 0 || p + 46 > d.size() || d.compare(p, 4, std::string("PK\x01\x02", 4)) != 0)
+				return false;
+
+			ZipEntry e;
+			e.flags = le16(d, p + 8);
+			e.method = le16(d, p + 10);
+			e.size = le32(d, p + 20);
+			e.usize = le32(d, p + 24);
+			uint16_t nameLen = le16(d, p + 28), extraLen = le16(d, p + 30), commentLen = le16(d, p + 32);
+			e.offset = (long long)le32(d, p + 42) + concat;
+			if (p + 46 + nameLen > d.size())
+				return false;
+
+			e.name = d.substr(p + 46, nameLen);
+			entries.push_back(e);
+			p += 46 + nameLen + extraLen + commentLen;
+		}
+		return true;
+	}
+
+	static bool entryMd5(const std::string& d, const ZipEntry& e, std::string& md5)
+	{
+		if (e.offset < 0 || (size_t)e.offset + 30 > d.size() || d.compare((size_t)e.offset, 4, std::string("PK\x03\x04", 4)) != 0 || (e.flags & 1))
+			return false;
+
+		size_t data = (size_t)e.offset + 30 + le16(d, (size_t)e.offset + 26) + le16(d, (size_t)e.offset + 28);
+		if (data + e.size > d.size())
+			return false;
+
+		MD5 sum;
+		const unsigned char* in = (const unsigned char*)d.data() + data;
+		std::vector<unsigned char> out(256 * 1024);
+
+		if (e.method == 0)
+			sum.update((const char*)in, e.size);
+		else if (e.method == 8)
+		{
+			z_stream z;
+			memset(&z, 0, sizeof(z));
+			if (inflateInit2(&z, -15) != Z_OK)
+				return false;
+			z.next_in = (Bytef*)in;
+			z.avail_in = e.size;
+			int rc = Z_OK;
+			while (rc == Z_OK)
+			{
+				z.next_out = out.data();
+				z.avail_out = (uInt)out.size();
+				rc = inflate(&z, Z_NO_FLUSH);
+				sum.update((const char*)out.data(), out.size() - z.avail_out);
+				if (rc == Z_BUF_ERROR && z.avail_in == 0)
+					break;
+			}
+			inflateEnd(&z);
+			if (rc != Z_STREAM_END)
+				return false;
+		}
+		else if (e.method == 93)
+		{
+			ZSTD_DStream* z = ZSTD_createDStream();
+			ZSTD_inBuffer input = { in, e.size, 0 };
+			size_t rc = ZSTD_initDStream(z);
+			while (!ZSTD_isError(rc) && input.pos < input.size)
+			{
+				ZSTD_outBuffer output = { out.data(), out.size(), 0 };
+				rc = ZSTD_decompressStream(z, &output, &input);
+				sum.update((const char*)out.data(), output.pos);
+			}
+			bool ended = !ZSTD_isError(rc) && rc == 0;
+			ZSTD_freeDStream(z);
+			if (!ended)
+				return false;
+		}
+		else
+			return false;
+
+		md5 = sum.finalize().hexdigest();
+		return true;
+	}
+
+	std::string RommSaveLayout::contentHash(const std::string& path)
+	{
+		std::string d = readBinaryFile(path);
+
+		std::vector<ZipEntry> entries;
+		long long startDir = 0;
+		if (!readZipDirectory(d, entries, startDir))
+			return MD5(d).hexdigest();
+
+		long long first = entries.empty() ? startDir : entries[0].offset;
+		for (auto& e : entries)
+			first = std::min(first, e.offset);
+		if (first != 0)
+			return MD5(d).hexdigest();
+
+		std::map<std::string, const ZipEntry*> byName;
+		std::vector<std::string> names;
+		unsigned long long total = 0;
+		for (auto& e : entries)
+		{
+			bool ascii = std::all_of(e.name.cbegin(), e.name.cend(), [](char c) { return (unsigned char)c < 0x80; });
+			if (!ascii && !(e.flags & 0x800))
+			{
+				LOG(LogWarning) << "RomM: " << path << " holds a name RomM reads as cp437, hashed as bytes";
+				return MD5(d).hexdigest();
+			}
+
+			byName[e.name] = &e;
+			if (!Utils::String::endsWith(e.name, "/"))
+				names.push_back(e.name);
+			total += e.usize;
+		}
+		std::sort(names.begin(), names.end());
+
+		if (total > 512ULL * 1024 * 1024)
+			LOG(LogWarning) << "RomM: " << path << " expands past what RomM hashes (512 MB), it will refuse it";
+
+		std::string lines;
+		for (auto& name : names)
+		{
+			std::string md5;
+			if (!entryMd5(d, *byName[name], md5))
+			{
+				LOG(LogWarning) << "RomM: " << path << ": " << name << " not readable (method " << byName[name]->method << "), hashed as bytes";
+				return MD5(d).hexdigest();
+			}
+			lines += (lines.empty() ? "" : "\n") + name + ":" + md5;
+		}
+
+		return MD5(lines).hexdigest();
+	}
+
 	// Other sync tools' leftovers
 	static bool isForeignCopy(const std::string& fileName)
 	{
 		return fileName.find(".sync-conflict-") != std::string::npos || Utils::String::endsWith(fileName, ".tmp") || Utils::String::endsWith(fileName, ".romm-part");
 	}
 
-	std::string LocalSaveUnit::fingerprint() const
+	std::string LocalSaveUnit::fingerprint(bool content) const
 	{
-		std::string text = "save:" + saveHash;
+		std::string text = "save:" + (content || saveIdentity.empty() ? saveHash : saveIdentity);
 		for (auto& state : states)
 			text += "|" + state.first + ":" + state.second.hash;
 
@@ -129,16 +321,13 @@ namespace Romm
 		const std::string path = source->getPath();
 		const std::string savesPath = Paths::getSavesPath();
 
-		for (auto& rule : saveRules())
-		{
-			if (layout.emulator != rule.emulator)
-				continue;
+		applyRule(layout, system->getName(), path, savesPath);
 
-			layout.saveDir = Utils::FileSystem::combine(savesPath, Utils::String::replace(rule.folder, "{{system}}", system->getName()));
+		layout.sigil = RommSigil::target(system->getName(), layout.emulator, layout.core, path, savesPath);
+		if (layout.sigil.valid() && layout.saveDir.empty())
+		{
+			layout.saveDir = layout.sigil.root;
 			layout.saveStem = Utils::FileSystem::getStem(path);
-			layout.saveExtensions = rule.extensions;
-			layout.saveIsFolder = rule.folderSave;
-			break;
 		}
 
 		// es_savestates.cfg: this emulator and core, else the emulator
@@ -263,6 +452,13 @@ namespace Romm
 		std::vector<std::pair<std::string, std::string>> members;
 		for (auto& file : unit.saveFiles)
 		{
+			auto extra = std::find_if(layout.saveExtras.cbegin(), layout.saveExtras.cend(), [&](const std::pair<std::string, std::string>& e) { return e.second == file; });
+			if (extra != layout.saveExtras.cend())
+			{
+				members.push_back(std::make_pair(extra->first, file));
+				continue;
+			}
+
 			std::string relative = Utils::FileSystem::createRelativePath(file, root, false);
 			if (Utils::String::startsWith(relative, "./"))
 				relative = relative.substr(2);
@@ -282,12 +478,38 @@ namespace Romm
 		return MD5(lines).hexdigest();
 	}
 
-	LocalSaveUnit RommSaveLayout::readLocal(const SaveLayout& layout)
+	LocalSaveUnit RommSaveLayout::readLocal(const SaveLayout& layout, bool rules)
 	{
 		LocalSaveUnit unit;
 
-		if (layout.hasSave())
+		if (layout.sigil.valid() && !rules)
 		{
+			SigilUnit s = RommSigil::collect(layout.sigil);
+			if (!s.ok)
+			{
+				unit.saveError = s.error;
+				LOG(LogWarning) << "RomM: save of " << layout.sigil.romPath << " not read (" << layout.sigil.layout << "): " << s.error;
+			}
+			else if (!s.bytes.empty())
+			{
+				unit.saveBytes = s.bytes;
+				unit.saveArtifact = s.artifact;
+				unit.saveShape = s.shape;
+				unit.saveHash = s.contentHash;
+				unit.saveIdentity = s.identityHash;
+				unit.saveFiles = s.files;
+			}
+
+			unit.sigilState = s.state;
+			if (s.unowned > 0)
+				LOG(LogInfo) << "RomM: " << s.unowned << " save(s) beside " << layout.sigil.romPath << " belong to no known game, not sent";
+		}
+		else if (layout.hasSave() && (!layout.saveExtensions.empty() || layout.saveIsFolder))
+		{
+			for (auto& extra : layout.saveExtras)
+				if (Utils::FileSystem::isRegularFile(extra.second) && Utils::FileSystem::getFileSize(extra.second) > 0)
+					unit.saveFiles.push_back(extra.second);
+
 			if (layout.saveIsFolder)
 			{
 				std::string folder = Utils::FileSystem::combine(layout.saveDir, layout.saveStem);
@@ -311,7 +533,7 @@ namespace Romm
 			if (unit.saveFiles.size() == 1 && !layout.saveIsFolder)
 			{
 				unit.saveShape = "SINGLE";
-				unit.saveHash = md5OfFile(unit.saveFiles[0]);
+				unit.saveHash = contentHash(unit.saveFiles[0]);
 			}
 			else if (!unit.saveFiles.empty())
 			{
@@ -347,7 +569,7 @@ namespace Romm
 				LocalState state;
 				state.slot = slotName;
 				state.path = file.path;
-				state.hash = md5OfFile(file.path);
+				state.hash = contentHash(file.path);
 
 				std::string screenshot = stateScreenshot(layout, slotName);
 				if (Utils::FileSystem::exists(screenshot))
@@ -416,6 +638,12 @@ namespace Romm
 		if (!unit.hasSave())
 			return false;
 
+		if (!unit.saveBytes.empty())
+		{
+			bytes = unit.saveBytes;
+			return true;
+		}
+
 		if (unit.saveFiles.size() == 1 && !layout.saveIsFolder)
 		{
 			bytes = readBinaryFile(unit.saveFiles[0]);
@@ -435,6 +663,16 @@ namespace Romm
 	{
 		if (!layout.hasSave())
 			return false;
+
+		if (layout.sigil.valid())
+		{
+			std::string error;
+			if (RommSigil::restore(layout.sigil, readBinaryFile(downloaded), error))
+				return true;
+
+			LOG(LogError) << "RomM: save of " << layout.sigil.romPath << " not written (" << layout.sigil.layout << "): " << error;
+			return false;
+		}
 
 		Utils::FileSystem::createDirectory(layout.saveDir);
 
@@ -463,6 +701,15 @@ namespace Romm
 		{
 			if (Utils::String::endsWith(name, "/") || !safeMember(name))
 				continue;
+
+			auto extra = std::find_if(layout.saveExtras.cbegin(), layout.saveExtras.cend(), [&](const std::pair<std::string, std::string>& e) { return e.first == name; });
+			if (extra != layout.saveExtras.cend())
+			{
+				Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(extra->second));
+				if (!zip.extract(name, extra->second, true))
+					return false;
+				continue;
+			}
 
 			// Renamed after this rom
 			std::string target = name;
@@ -502,5 +749,8 @@ namespace Romm
 
 		for (auto& file : files)
 			Utils::FileSystem::copyFile(file, Utils::FileSystem::combine(dir, Utils::FileSystem::getFileName(file)));
+
+		if (!unit.saveBytes.empty() && !unit.saveArtifact.empty())
+			writeBinaryFile(Utils::FileSystem::combine(dir, "unit-" + unit.saveArtifact), unit.saveBytes);
 	}
 }

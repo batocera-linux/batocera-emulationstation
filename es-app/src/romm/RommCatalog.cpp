@@ -107,6 +107,9 @@ namespace Romm
 			if (!r.cheevosHash.empty())
 				rom.append_attribute("cheevosHash").set_value(r.cheevosHash.c_str());
 
+			if (!r.titleId.empty())
+				rom.append_attribute("titleId").set_value(r.titleId.c_str());
+
 			addText(rom, "name", r.name);
 			addText(rom, "desc", r.desc);
 			addText(rom, "releasedate", r.releaseDate);
@@ -185,6 +188,7 @@ namespace Romm
 			}
 			r.cheevosId = rom.attribute("cheevosId").as_int();
 			r.cheevosHash = rom.attribute("cheevosHash").as_string();
+			r.titleId = rom.attribute("titleId").as_string();
 			r.system = system;
 
 			r.name = rom.child("name").text().as_string();
@@ -470,6 +474,7 @@ namespace Romm
 			remote.folderName = r.folderName;
 			remote.parts = r.parts;
 			remote.discs = r.discs;
+			remote.titleId = r.titleId;
 
 			auto existing = fileMap.find(path);
 			if (existing != fileMap.cend())

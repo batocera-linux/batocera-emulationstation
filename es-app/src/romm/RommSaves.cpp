@@ -41,7 +41,7 @@ namespace Romm
 	// --- The decide table ---------------------------------------------------------------------
 
 	SaveAction decideSave(long long held, const std::string& heldPrint, bool heldByChoice,
-		long long current, const std::string& currentPrint, bool localEmpty, const std::string& localPrint)
+		long long current, const std::string& currentPrint, bool localEmpty, const std::string& localPrint, const std::string& localContentPrint)
 	{
 		// No local save is not a change: refilled, never pushed empty
 		if (current == 0)
@@ -52,7 +52,7 @@ namespace Romm
 			if (localEmpty)
 				return SaveAction::Download;
 
-			return localPrint == currentPrint ? SaveAction::Adopt : SaveAction::Conflict;
+			return (localContentPrint.empty() ? localPrint : localContentPrint) == currentPrint ? SaveAction::Adopt : SaveAction::Conflict;
 		}
 
 		bool dirty = !localEmpty && localPrint != heldPrint;
@@ -90,6 +90,8 @@ namespace Romm
 		bool heldHardcore = false;
 		bool heldSave = false;
 		std::string heldDevice;
+
+		bool sigilPrint = false;
 	};
 
 	void RommSaves::setLedgerPath(const std::string& path)
@@ -143,6 +145,7 @@ namespace Romm
 			e.heldHardcore = Json::boolean(v, "heldHardcore");
 			e.heldSave = Json::boolean(v, "heldSave");
 			e.heldDevice = Json::str(v, "heldDevice");
+			e.sigilPrint = Json::boolean(v, "sigilPrint");
 
 			auto c = v.FindMember("conflict");
 			if (c != v.MemberEnd() && c->value.IsObject())
@@ -187,6 +190,7 @@ namespace Romm
 			w.Key("heldHardcore"); w.Bool(e.heldHardcore);
 			w.Key("heldSave"); w.Bool(e.heldSave);
 			w.Key("heldDevice"); w.String(e.heldDevice.c_str());
+			if (e.sigilPrint) { w.Key("sigilPrint"); w.Bool(true); }
 			if (e.hasConflict)
 			{
 				w.Key("conflict");
@@ -407,6 +411,7 @@ namespace Romm
 		long long snapshotId = 0;
 		ServerSnapshot current;   // when Branched
 		std::string error;
+		bool saveRefused = false;
 	};
 
 	static std::string fileTime(const std::string& path)
@@ -430,48 +435,53 @@ namespace Romm
 		bool withStates = !job.hardcore && layout.hasStates() && (!unit.states.empty() || (current != nullptr && !current->states.empty()));
 
 		// A field left out is carried from the parent
-		rapidjson::StringBuffer buffer;
-		rapidjson::Writer<rapidjson::StringBuffer> w(buffer);
-		w.StartObject();
-		w.Key("rom_file_id"); w.Int(job.romFileId);
-		if (!channelId.empty()) { w.Key("channel_id"); w.String(channelId.c_str()); }
-		else { w.Key("label"); w.String(label.c_str()); }
-		w.Key("expected_current_id"); if (expected > 0) w.Int64(expected); else w.Null();
-		w.Key("parent_snapshot_id"); if (parent > 0) w.Int64(parent); else w.Null();
-		if (withSave)
+		auto buildManifest = [&]()
 		{
-			w.Key("save");
+			rapidjson::StringBuffer buffer;
+			rapidjson::Writer<rapidjson::StringBuffer> w(buffer);
 			w.StartObject();
-			w.Key("hash"); w.String(unit.saveHash.c_str());
-			w.Key("shape"); w.String(unit.saveShape.c_str());
-			w.Key("format"); w.String("native");
-			w.EndObject();
-		}
-		if (withStates)
-		{
-			// Replaces the core's bank
-			w.Key("states");
-			w.StartObject();
-			w.Key(layout.bankCore.c_str());
-			w.StartObject();
-			for (auto& state : unit.states)
+			w.Key("rom_file_id"); w.Int(job.romFileId);
+			if (!channelId.empty()) { w.Key("channel_id"); w.String(channelId.c_str()); }
+			else { w.Key("label"); w.String(label.c_str()); }
+			w.Key("expected_current_id"); if (expected > 0) w.Int64(expected); else w.Null();
+			w.Key("parent_snapshot_id"); if (parent > 0) w.Int64(parent); else w.Null();
+			if (withSave)
 			{
-				w.Key(state.first.c_str());
-				w.String(state.second.hash.c_str());
+				w.Key("save");
+				w.StartObject();
+				w.Key("hash"); w.String(unit.saveHash.c_str());
+				w.Key("shape"); w.String(unit.saveShape.c_str());
+				w.Key("format"); w.String("native");
+				w.EndObject();
 			}
+			if (withStates)
+			{
+				// Replaces the core's bank
+				w.Key("states");
+				w.StartObject();
+				w.Key(layout.bankCore.c_str());
+				w.StartObject();
+				for (auto& state : unit.states)
+				{
+					w.Key(state.first.c_str());
+					w.String(state.second.hash.c_str());
+				}
+				w.EndObject();
+				w.EndObject();
+			}
+			w.Key("is_hardcore"); w.Bool(job.hardcore);
+			w.Key("approve_hardcore_downgrade"); w.Bool(approveHardcore);
+			w.Key("emulator"); w.String(layout.emulator.c_str());
+			if (!layout.core.empty()) { w.Key("core"); w.String(layout.emulator == "libretro" ? layout.bankCore.c_str() : layout.core.c_str()); }
 			w.EndObject();
-			w.EndObject();
-		}
-		w.Key("is_hardcore"); w.Bool(job.hardcore);
-		w.Key("approve_hardcore_downgrade"); w.Bool(approveHardcore);
-		w.Key("emulator"); w.String(layout.emulator.c_str());
-		if (!layout.core.empty()) { w.Key("core"); w.String(layout.emulator == "libretro" ? layout.bankCore.c_str() : layout.core.c_str()); }
-		w.EndObject();
+			return std::string(buffer.GetString());
+		};
 
-		std::string manifest = buffer.GetString();
+		std::string manifest = buildManifest();
+		bool saveRefused = false;
 
 		// Only what RomM lacks (it asks with a 400)
-		for (int attempt = 0; attempt < 2; attempt++)
+		for (int attempt = 0; attempt < 3; attempt++)
 		{
 			bool all = attempt > 0 || current == nullptr;
 
@@ -480,7 +490,8 @@ namespace Romm
 
 			if (withSave && (all || !current->hasSave || current->save.hash != unit.saveHash))
 			{
-				std::string name = unit.saveShape == "SINGLE" ? Utils::FileSystem::getFileName(unit.saveFiles[0]) : layout.saveStem + ".zip";
+				std::string name = !unit.saveArtifact.empty() ? unit.saveArtifact :
+					unit.saveShape == "SINGLE" ? Utils::FileSystem::getFileName(unit.saveFiles[0]) : layout.saveStem + ".zip";
 				body.addFile("save", name, saveBytes);
 			}
 
@@ -506,6 +517,7 @@ namespace Romm
 			if (r.status == 200 || r.status == 201)
 			{
 				result.outcome = PushOutcome::Pushed;
+				result.saveRefused = saveRefused;
 				result.snapshotId = json ? Json::integer(doc, "id") : 0;
 				if (result.snapshotId <= 0)
 				{
@@ -517,6 +529,28 @@ namespace Romm
 
 			if (r.status == 400 && json && doc.HasMember("missing") && attempt == 0)
 				continue;
+
+			if (r.status == 422 && withSave && !saveRefused && r.body.find("save does not hash") != std::string::npos)
+			{
+				std::string dir = getConfigDirectory() + "/rejected-saves";
+				Utils::FileSystem::createDirectory(dir);
+				std::string kept = dir + "/" + Utils::FileSystem::getFileName(job.path) + "." + unit.saveShape + ".bin";
+				writeBinaryFile(kept, saveBytes);
+				LOG(LogError) << "RomM: save of " << job.path << " refused by RomM (sent hash " << unit.saveHash << ", " << saveBytes.size()
+					<< " bytes, " << unit.saveShape << (unit.saveArtifact.empty() ? "" : ", " + unit.saveArtifact) << "), kept in " << kept;
+
+				saveRefused = true;
+				withSave = false;
+				if (!withStates)
+				{
+					result.error = errorDetail(r);
+					return result;
+				}
+
+				manifest = buildManifest();
+				attempt = 0;
+				continue;
+			}
 
 			if (r.status == 409 && json && Json::boolean(doc, "hardcore_downgrade"))
 			{
@@ -694,6 +728,7 @@ namespace Romm
 
 		entry.held = s.id;
 		entry.heldPrint = after.fingerprint();
+		entry.sigilPrint = layout.sigil.valid();
 		entry.heldHardcore = s.hardcore;
 		entry.heldSave = s.hasSave;
 		entry.heldDevice = s.device;
@@ -705,17 +740,31 @@ namespace Romm
 	}
 
 	// This device's save is now the held one
-	static void heldOwn(LedgerEntry& entry, long long id, const LocalSaveUnit& unit, bool hardcore)
+	static void heldOwn(const SaveJob& job, LedgerEntry& entry, long long id, const LocalSaveUnit& unit, bool hardcore, bool saveRefused = false)
 	{
+		RommSigil::keepState(job.layout.sigil, unit.sigilState);
+		entry.sigilPrint = job.layout.sigil.valid();
 		entry.heldHardcore = hardcore;
 		entry.heldSave = unit.hasSave();
 		entry.heldDevice.clear();
 		entry.held = id;
-		entry.heldPrint = unit.fingerprint();
+		entry.heldPrint = saveRefused ? "" : unit.fingerprint(); // refused: sent again
 		entry.byChoice = false;
 		entry.autoHash = autoHashOf(unit);
 		entry.autoFromCloud = false;
 		entry.autoDevice.clear();
+	}
+
+	static void adoptSigilPrint(const SaveJob& job, LedgerEntry& entry, const LocalSaveUnit& unit)
+	{
+		if (!job.layout.sigil.valid() || entry.sigilPrint || entry.held <= 0 || !unit.saveError.empty())
+			return;
+
+		LocalSaveUnit before = RommSaveLayout::readLocal(job.layout, true);
+		if (before.hasSave() && before.fingerprint() == entry.heldPrint)
+			entry.heldPrint = unit.fingerprint();
+
+		entry.sigilPrint = true;
 	}
 
 	static void storeConflict(LedgerEntry& entry, const ServerSnapshot& current, bool afterPlay, bool hardcore)
@@ -768,6 +817,7 @@ namespace Romm
 		}
 
 		job.layout = RommSaveLayout::forGame(source);
+		job.layout.sigil.titleId = remote.titleId;
 		if (!job.layout.valid)
 		{
 			LOG(LogInfo) << "RomM: saves of " << source->getPath() << " not synced: no save layout for emulator "
@@ -789,6 +839,14 @@ namespace Romm
 
 		LedgerEntry entry = getEntry(job.path);
 		LocalSaveUnit unit = RommSaveLayout::readLocal(job.layout);
+
+		if (!unit.saveError.empty())
+		{
+			message = unit.saveError;
+			return SaveCheck::Failed;
+		}
+
+		adoptSigilPrint(job, entry, unit);
 
 		if (entry.hasConflict)
 		{
@@ -826,7 +884,7 @@ namespace Romm
 			entry.channel = channel.id;
 
 		const ServerSnapshot& current = channel.current;
-		SaveAction action = decideSave(entry.held, entry.heldPrint, entry.byChoice, current.id, snapshotPrint(current, job.layout), unit.empty(), unit.fingerprint());
+		SaveAction action = decideSave(entry.held, entry.heldPrint, entry.byChoice, current.id, snapshotPrint(current, job.layout), unit.empty(), unit.fingerprint(), unit.fingerprint(true));
 
 		switch (action)
 		{
@@ -836,7 +894,7 @@ namespace Romm
 		case SaveAction::Adopt:
 			// Identical: held, nothing moves
 			client.get("/api/snapshots/" + std::to_string(current.id) + "?hold=true");
-			heldOwn(entry, current.id, unit, current.hardcore);
+			heldOwn(job, entry, current.id, unit, current.hardcore);
 			break;
 
 		case SaveAction::Download:
@@ -855,7 +913,7 @@ namespace Romm
 			PushResult p = push(client, job, unit, entry.channel, entry.label, current.id, entry.held, false, current.id > 0 ? &current : nullptr);
 			if (p.outcome == PushOutcome::Pushed)
 			{
-				heldOwn(entry, p.snapshotId, unit, job.hardcore);
+				heldOwn(job, entry, p.snapshotId, unit, job.hardcore, p.saveRefused);
 				entry.dirty = false;
 			}
 			else if (p.outcome == PushOutcome::Branched || p.outcome == PushOutcome::Hardcore)
@@ -893,9 +951,26 @@ namespace Romm
 		LedgerEntry entry = getEntry(job.path);
 		LocalSaveUnit unit = RommSaveLayout::readLocal(job.layout);
 
+		if (!unit.saveError.empty())
+		{
+			message = unit.saveError;
+			entry.launched = false;
+			putEntry(job.path, entry);
+			return false;
+		}
+
+		adoptSigilPrint(job, entry, unit);
+
 		bool changed = !unit.empty() && unit.fingerprint() != entry.heldPrint;
 		if (!changed)
 		{
+			if (unit.empty())
+				LOG(LogInfo) << "RomM: no save or state of " << job.path << " found (" << job.layout.emulator << "/" << job.layout.core << ", "
+					<< (job.layout.saveIsFolder ? Utils::FileSystem::combine(job.layout.saveDir, job.layout.saveStem) : job.layout.saveDir)
+					<< (job.layout.saveExtras.empty() ? "" : ", " + job.layout.saveExtras[0].second) << ")";
+			else
+				LOG(LogInfo) << "RomM: save of " << job.path << " unchanged, not sent";
+
 			entry.launched = false;
 			entry.dirty = false;
 			putEntry(job.path, entry);
@@ -928,7 +1003,7 @@ namespace Romm
 		switch (p.outcome)
 		{
 		case PushOutcome::Pushed:
-			heldOwn(entry, p.snapshotId, unit, job.hardcore);
+			heldOwn(job, entry, p.snapshotId, unit, job.hardcore, p.saveRefused);
 			entry.launched = false;
 			entry.dirty = false;
 			LOG(LogInfo) << "RomM: save of " << job.path << " sent (snapshot " << p.snapshotId << ")";
@@ -959,6 +1034,14 @@ namespace Romm
 
 		LedgerEntry entry = getEntry(job.path);
 		LocalSaveUnit unit = RommSaveLayout::readLocal(job.layout);
+
+		if (!unit.saveError.empty())
+		{
+			message = unit.saveError;
+			return false;
+		}
+
+		adoptSigilPrint(job, entry, unit);
 
 		RommClient client(RommConfig::load());
 		ServerChannel channel;
@@ -992,7 +1075,7 @@ namespace Romm
 				choice == SaveChoice::ApproveHardcore, current.id > 0 ? &current : nullptr);
 			done = p.outcome == PushOutcome::Pushed;
 			if (done)
-				heldOwn(entry, p.snapshotId, unit, job.hardcore);
+				heldOwn(job, entry, p.snapshotId, unit, job.hardcore, p.saveRefused);
 			else if (p.outcome == PushOutcome::Hardcore)
 				storeConflict(entry, current, entry.conflict.afterPlay, true);
 			else
@@ -1023,7 +1106,7 @@ namespace Romm
 			{
 				entry.channel = id;
 				entry.label = label;
-				heldOwn(entry, p.snapshotId, unit, job.hardcore);
+				heldOwn(job, entry, p.snapshotId, unit, job.hardcore, p.saveRefused);
 				LOG(LogInfo) << "RomM: save of " << job.path << " now in channel " << label;
 			}
 			else

@@ -103,6 +103,7 @@ set(ES_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommBios.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommPlaySessions.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommSaveLayout.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommSigil.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommSaves.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommMedia.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommWork.h
@@ -231,6 +232,7 @@ set(ES_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommBios.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommPlaySessions.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommSaveLayout.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommSigil.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommSaves.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommMedia.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommWork.cpp

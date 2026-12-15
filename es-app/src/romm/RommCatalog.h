@@ -47,6 +47,7 @@ namespace Romm
 		std::string mediaFile[(size_t)Media::Count];
 		int cheevosId = 0;         // RetroAchievements game id (RomM ra_id)
 		std::string cheevosHash;   // RetroAchievements hash, uppercase like ES stores it (RomM ra_hash)
+		std::string titleId;       // RomM title_id (SLUS-20152, BLUS31426)
 
 		std::string name, desc, releaseDate, developer, publisher, genre, players, rating;
 	};
@@ -66,6 +67,8 @@ namespace Romm
 		std::string folderName;
 		std::vector<CatalogRecord::Part> parts;
 		std::vector<std::string> discs;
+
+		std::string titleId;
 	};
 
 	// Snapshot files: <server cache>/library/<system>.xml

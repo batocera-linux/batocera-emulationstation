@@ -731,6 +731,7 @@ namespace Romm
 			raHash = Json::str(rom, "ra_hash");
 
 		r.cheevosHash = Utils::String::toUpper(raHash);
+		r.titleId = Json::str(rom, "title_id");
 
 		if (r.kind.empty())
 		{
@@ -1642,7 +1643,7 @@ namespace Romm
 				added++;
 			else if (old->second.updatedAt != r.second.updatedAt || old->second.system != r.second.system ||
 				old->second.fileName != r.second.fileName || mediaChanged(old->second, r.second) ||
-				old->second.cheevosId != r.second.cheevosId || old->second.cheevosHash != r.second.cheevosHash ||
+				old->second.cheevosId != r.second.cheevosId || old->second.cheevosHash != r.second.cheevosHash || old->second.titleId != r.second.titleId ||
 				old->second.inPlaylist != r.second.inPlaylist || old->second.kind != r.second.kind)
 				updated++;
 		}

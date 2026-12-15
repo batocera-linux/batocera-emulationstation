@@ -58,7 +58,8 @@ namespace Romm
 	// argosy-launcher's SnapshotDecision table
 	enum class SaveAction { Nothing, Push, Download, Adopt, Conflict };
 	SaveAction decideSave(long long held, const std::string& heldPrint, bool heldByChoice,
-		long long current, const std::string& currentPrint, bool localEmpty, const std::string& localPrint);
+		long long current, const std::string& currentPrint, bool localEmpty, const std::string& localPrint,
+		const std::string& localContentPrint = "");
 
 	class RommSaves
 	{

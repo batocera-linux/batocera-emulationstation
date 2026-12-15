@@ -2,6 +2,8 @@
 #ifndef ES_APP_ROMM_ROMM_SAVE_LAYOUT_H
 #define ES_APP_ROMM_ROMM_SAVE_LAYOUT_H
 
+#include "romm/RommSigil.h"
+
 #include <map>
 #include <memory>
 #include <string>
@@ -35,6 +37,9 @@ namespace Romm
 		std::string saveStem;
 		std::vector<std::string> saveExtensions;
 		bool saveIsFolder = false;
+		std::vector<std::pair<std::string, std::string>> saveExtras; // (name in the zip, file) outside saveDir
+
+		SigilTarget sigil;
 
 		// States
 		std::shared_ptr<SaveStateConfig> states;
@@ -53,11 +58,17 @@ namespace Romm
 		std::string saveShape;              // SINGLE, MULTI, FOLDER
 		std::map<std::string, LocalState> states; // by slot
 
-		bool hasSave() const { return !saveFiles.empty(); }
-		bool empty() const { return saveFiles.empty() && states.empty(); }
+		std::string saveBytes;
+		std::string saveArtifact;
+		std::string saveIdentity;
+		std::string sigilState;
+		std::string saveError;
 
-		// Save and state hashes
-		std::string fingerprint() const;
+		bool hasSave() const { return !saveFiles.empty() || !saveBytes.empty(); }
+		bool empty() const { return !hasSave() && states.empty(); }
+
+		// content: RomM's hash of the save rather than sigil's identity
+		std::string fingerprint(bool content = false) const;
 	};
 
 	// Binary safe; writes go through a .tmp file
@@ -68,14 +79,21 @@ namespace Romm
 	{
 	public:
 		static SaveLayout forGame(FileData* game);
+#ifdef BATOCERA
+		static void applyRule(SaveLayout& layout, const std::string& system, const std::string& path, const std::string& savesPath);
+#endif
 
-		static LocalSaveUnit readLocal(const SaveLayout& layout);
+		// rules: as read before sigil
+		static LocalSaveUnit readLocal(const SaveLayout& layout, bool rules = false);
 
 		// The file (SINGLE), else a zip of the files
 		static bool packSave(const SaveLayout& layout, const LocalSaveUnit& unit, std::string& bytes);
 
 		// serverFileName gives a single file its extension
 		static bool placeSave(const SaveLayout& layout, const std::string& downloaded, const std::string& shape, const std::string& serverFileName);
+
+		// As RomM's compute_content_hash
+		static std::string contentHash(const std::string& path);
 
 		// Slot "auto", "0", "1"...
 		static std::string stateFile(const SaveLayout& layout, const std::string& slot);
