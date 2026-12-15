@@ -332,6 +332,15 @@ namespace Renderer
 
 	} // createWindow
 
+	void toggleFullScreen()
+	{
+		const Uint32 flags = SDL_GetWindowFlags(sdlWindow);
+		const bool isFullScreen = (flags & (SDL_WINDOW_FULLSCREEN | SDL_WINDOW_FULLSCREEN_DESKTOP)) != 0;
+		const Uint32 targetFlag = isFullScreen ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP;
+
+		SDL_SetWindowFullscreen(sdlWindow, targetFlag);
+	}
+
 	static void destroyWindow()
 	{
 		if (Settings::getInstance()->getBool("Windowed") && Settings::getInstance()->getInt("WindowWidth") && Settings::getInstance()->getInt("WindowHeight"))

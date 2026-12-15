@@ -85,7 +85,7 @@ void ViewController::saveState()
 }
 
 ViewController::ViewController(Window* window)
-	: GuiComponent(window), mCurrentView(nullptr), mCamera(Transform4x4f::Identity()), mFadeOpacity(0), mLockInput(false)
+	: GuiComponent(window), mCurrentView(nullptr), mCamera(Transform4x4f::Identity()), mFadeOpacity(0), mLockInput(false), mAltPressed(false)
 {
 	mSystemListView = nullptr;
 	mState.viewing = NOTHING;	
@@ -986,10 +986,25 @@ bool ViewController::input(InputConfig* config, Input input)
 		return true;
 	}
 
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.id == SDLK_LALT)
+		mAltPressed = input.value;
+
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_RETURN && mAltPressed)
+	{
+		Renderer::toggleFullScreen();
+		return true;
+	}
+
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_F3)
+	{
+		Settings::getInstance()->setBool("TTS", TextToSpeech::getInstance()->toogle());
+		Settings::getInstance()->saveFile();
+	}
+
 	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_F5)
 	{
 		mWindow->render();
-		
+
 		FileSorts::reset();
 		ResourceManager::getInstance()->unloadAll();
 		ResourceManager::getInstance()->reloadAll();
@@ -1002,11 +1017,8 @@ bool ViewController::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_F3)
-		{
-			Settings::getInstance()->setBool("TTS", TextToSpeech::getInstance()->toogle());
-			Settings::getInstance()->saveFile();
-		}
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_F9)
+		Settings::getInstance()->setBool("DrawFramerate", !Settings::getInstance()->getBool("DrawFramerate"));
 
 	// open menu
 	if(config->isMappedTo("start", input) && input.value != 0)

@@ -255,6 +255,7 @@ namespace Renderer
 	Rect		getScreenRect(const Transform4x4f& transform, const Vector2f& size, bool viewPort = false);
 	
 	void		activateWindow();
+	void		toggleFullScreen();
 
 	Vector2i	setScreenMargin(int marginX, int marginY);
 
