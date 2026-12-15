@@ -41,9 +41,19 @@ private:
 		unsigned int time;
 	};
 
+	struct ApiEntry
+	{
+		std::string body;
+		std::string etag;
+		unsigned int time = 0;
+		std::shared_ptr<std::mutex> busy = std::make_shared<std::mutex>();
+	};
+
 	void worker();
 	void enqueue(const std::function<void()>& job);
 	std::string resolve(const std::string& cmd, int ttlMs);
+	std::string query(const std::string& expr, int ttlMs);
+	std::string fetch(const std::string& path, int ttlMs);
 	std::string expandNow(const std::string& tmpl, int ttlMs);
 	void post(const std::function<void()>& func);
 
@@ -70,6 +80,9 @@ private:
 	std::mutex mCacheLock;
 	std::map<std::string, CacheEntry> mCache;
 	std::map<std::string, std::shared_ptr<Pending>> mInflight;
+
+	std::mutex mApiLock;
+	std::map<std::string, ApiEntry> mApi;
 };
 
 #endif

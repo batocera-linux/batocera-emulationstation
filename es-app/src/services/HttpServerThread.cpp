@@ -116,6 +116,25 @@ HttpServerThread::~HttpServerThread()
 	delete mThread;
 }
 
+int HttpServerThread::localGet(const std::string& path, std::string& body, std::string& etag)
+{
+	httplib::Client client("127.0.0.1", 1234);
+	client.set_connection_timeout(1);
+	client.set_read_timeout(2);
+
+	httplib::Headers headers;
+	if (!etag.empty())
+		headers.emplace("If-None-Match", etag);
+
+	auto res = client.Get(path.c_str(), headers);
+	if (!res)
+		return 0;
+
+	body = res->body;
+	etag = res->get_header_value("ETag");
+	return res->status;
+}
+
 static std::map<std::string, std::string> mimeTypes = 
 {
 	{ "txt", "text/plain" },
@@ -162,6 +181,17 @@ static bool isAllowed(const httplib::Request& req, httplib::Response& res)
 	}
 
 	return true;
+}
+
+static void setPolledContent(const httplib::Request& req, httplib::Response& res, const std::string& content, const char* contentType)
+{
+	std::string etag = "\"" + std::to_string(std::hash<std::string>()(content)) + "\"";
+	res.set_header("ETag", etag);
+
+	if (req.get_header_value("If-None-Match") == etag)
+		res.status = 304;
+	else
+		res.set_content(content, contentType);
 }
 
 void HttpServerThread::run()
@@ -330,7 +360,7 @@ void HttpServerThread::run()
 			res.status = 201;
 		}
 		else
-			res.set_content(ret, "application/json");
+			setPolledContent(req, res, ret, "application/json");
 	});
 
 #ifdef BATOCERA
@@ -339,7 +369,7 @@ void HttpServerThread::run()
 		if (!isAllowed(req, res))
 			return;
 
-		res.set_content(HttpApi::getRunningGameSaveStates(), "application/json");
+		setPolledContent(req, res, HttpApi::getRunningGameSaveStates(), "application/json");
 	});
 
 	mHttpServer->Get("/runningGame/achievements", [](const httplib::Request& req, httplib::Response& res)
@@ -347,7 +377,7 @@ void HttpServerThread::run()
 		if (!isAllowed(req, res))
 			return;
 
-		res.set_content(HttpApi::getRunningGameAchievements(), "application/json");
+		setPolledContent(req, res, HttpApi::getRunningGameAchievements(), "application/json");
 	});
 
 	mHttpServer->Get("/runningGame/achievements/summary", [](const httplib::Request& req, httplib::Response& res)
@@ -355,7 +385,7 @@ void HttpServerThread::run()
 		if (!isAllowed(req, res))
 			return;
 
-		res.set_content(HttpApi::getRunningGameAchievementsSummary(), "text/plain");
+		setPolledContent(req, res, HttpApi::getRunningGameAchievementsSummary(), "text/plain");
 	});
 
 	// body: the slot to start again from, as listed above
@@ -391,7 +421,7 @@ void HttpServerThread::run()
 		if (!isAllowed(req, res))
 			return;
 
-		res.set_content(HttpApi::getMusicInfo(), "application/json");
+		setPolledContent(req, res, HttpApi::getMusicInfo(), "application/json");
 	});
 
 	mHttpServer->Get("/music/cover", [](const httplib::Request& req, httplib::Response& res)
@@ -542,7 +572,7 @@ void HttpServerThread::run()
 		if (!isAllowed(req, res))
 			return;
 
-		res.set_content(HttpApi::getMusicQueue(), "application/json");
+		setPolledContent(req, res, HttpApi::getMusicQueue(), "application/json");
 	});
 #endif
 

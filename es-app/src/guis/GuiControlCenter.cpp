@@ -380,17 +380,19 @@ std::shared_ptr<GuiControlCenter::Binding> GuiControlCenter::bindCondition(const
 		return nullptr;
 
 	bool negate = Utils::String::startsWith(expr, "!");
-	std::string idExpr = negate ? expr.substr(1) : expr;
-	if (Utils::String::startsWith(idExpr, "id(") && Utils::String::endsWith(idExpr, ")"))
+	std::string operand = negate ? expr.substr(1) : expr;
+	if (Utils::String::startsWith(operand, "id(") && Utils::String::endsWith(operand, ")"))
 	{
 		auto b = std::make_shared<Binding>();
-		b->idRef = idExpr.substr(3, idExpr.size() - 4);
+		b->idRef = operand.substr(3, operand.size() - 4);
 		b->negate = negate;
 		b->resolved = true;
 		return b;
 	}
 
-	return bind(expr, refresh, tab);
+	auto b = bind(operand, refresh, tab);
+	b->negate = negate;
+	return b;
 }
 
 void GuiControlCenter::registerId(const pugi::xml_node& node, Item* item)
@@ -953,7 +955,7 @@ bool GuiControlCenter::conditionsPass(const std::vector<std::shared_ptr<Binding>
 			if (rendered == c->negate)
 				return false;
 		}
-		else if (!c->resolved || Utils::String::trim(c->value).empty())
+		else if (!c->resolved || Utils::String::trim(c->value).empty() != c->negate)
 			return false;
 	}
 

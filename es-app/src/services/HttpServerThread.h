@@ -16,6 +16,8 @@ public:
 
 	static std::string getMimeType(const std::string &path);
 
+	static int localGet(const std::string& path, std::string& body, std::string& etag);
+
 private:
 	Window*			mWindow;
 	bool			mRunning;
