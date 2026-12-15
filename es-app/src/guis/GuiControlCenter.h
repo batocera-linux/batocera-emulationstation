@@ -54,6 +54,8 @@ public:
 	// the process that samples while hidden saves the monitor history for the others
 	void setSavesHistory(bool save) { mSavesHistory = save; }
 
+	void setArea(const Renderer::Rect& area);
+
 	void setOnClosed(const std::function<void()>& func) { mOnClosed = func; }
 	void setOnRescreen(const std::function<void()>& func) { mOnRescreen = func; }
 
@@ -147,6 +149,7 @@ private:
 	bool mTabChosen;
 
 	Renderer::Rect mCard;
+	Renderer::Rect mArea;
 	float mTitleH;
 	float mHeaderH, mTabsH, mFooterH, mHelpH, mHandleH;
 	float mContentH;
