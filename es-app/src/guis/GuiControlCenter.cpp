@@ -255,6 +255,7 @@ GuiControlCenter::GuiControlCenter(Window* window, const std::string& xmlPath, f
 	mShell = new CcShell(window);
 	mThemeWidth = 0;
 	mThemeHeight = 0;
+	mArea = Renderer::Rect(0, 0, 0, 0);
 
 #ifdef HAVE_INTL
 	bindtextdomain("controlcenter", "/usr/share/locale");
@@ -1030,14 +1031,24 @@ void GuiControlCenter::onSizeChanged()
 	mLayoutDirty = true;
 }
 
+void GuiControlCenter::setArea(const Renderer::Rect& area)
+{
+	if (area.x == mArea.x && area.y == mArea.y && area.w == mArea.w && area.h == mArea.h)
+		return;
+
+	mArea = area;
+	mLayoutDirty = true;
+}
+
 void GuiControlCenter::layout()
 {
 	mLayoutDirty = false;
 	mDirty = true;
 
 	const float u = mUnit;
-	const float W = mSize.x();
-	const float H = mSize.y();
+	const bool inArea = mFitContent && mArea.w > 0 && mArea.h > 0;
+	const float W = inArea ? (float)mArea.w : mSize.x();
+	const float H = inArea ? (float)mArea.h : mSize.y();
 
 	float cardW = mFitContent ? (mThemeWidth > 0 ? W * mThemeWidth : std::min(W, H * 4.0f / 3.0f)) : W;
 
@@ -1197,7 +1208,7 @@ void GuiControlCenter::layout()
 	int cardH = (int)std::ceil(mFitContent ? std::min(maxH, chrome + mContentH) : H);
 
 	bool moved = mCard.w != (int)cardW || mCard.h != cardH;
-	mCard = Renderer::Rect((int)((W - cardW) / 2), 0, (int)cardW, cardH);
+	mCard = Renderer::Rect((inArea ? mArea.x : 0) + (int)((W - cardW) / 2), inArea ? mArea.y : 0, (int)cardW, cardH);
 	if (moved)
 		updateHelpPrompts();
 	mScroll = clampf(mScroll, 0.0f, std::max(0.0f, mContentH - viewHeight()));

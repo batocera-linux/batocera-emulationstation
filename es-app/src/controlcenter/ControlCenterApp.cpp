@@ -20,6 +20,7 @@
 #include "Window.h"
 
 #include <SDL.h>
+#include <rapidjson/document.h>
 #include <pugixml/src/pugixml.hpp>
 #include <algorithm>
 #include <cstring>
@@ -162,6 +163,27 @@ static void ungrabJoysticks(std::set<int>& grabbed)
 		ioctl(fd, EVIOCGRAB, (void*)0);
 
 	grabbed.clear();
+}
+
+static const char* BEZEL_FILE = "/var/run/batocera-bezel.json";
+
+static Renderer::Rect bezelArea()
+{
+	rapidjson::Document doc;
+	doc.Parse(Utils::FileSystem::readAllText(BEZEL_FILE).c_str());
+	if (doc.HasParseError() || !doc.IsObject())
+		return Renderer::Rect(0, 0, 0, 0);
+
+	auto value = [&doc](const char* key) { return doc.HasMember(key) && doc[key].IsInt() ? doc[key].GetInt() : 0; };
+
+	int screenW = Renderer::getScreenWidth();
+	int screenH = Renderer::getScreenHeight();
+	int w = value("width");
+	int h = value("height");
+	if (value("screenWidth") != screenW || value("screenHeight") != screenH || w < screenW / 2 || h < screenH / 2)
+		return Renderer::Rect(0, 0, 0, 0);
+
+	return Renderer::Rect(value("x"), value("y"), w, h);
 }
 
 static bool isGameRunning()
@@ -491,7 +513,10 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 
 	createGui();
 	if (!startHidden)
+	{
+		gui->setArea(bezelArea());
 		gui->open();
+	}
 
 	LOG(LogInfo) << "ControlCenter: ready in " << (SDL_GetTicks() - startTime) << "ms" << (startHidden ? ", hidden" : "");
 
@@ -518,6 +543,7 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 		}
 
 		showWindow();
+		gui->setArea(bezelArea());
 		gui->open();
 		hidden = false;
 		Utils::FileSystem::writeAllText(SHOWN_FILE, "");
