@@ -345,6 +345,8 @@ set(COMMON_INCLUDE_DIRS
     ${RAPIDJSON_INCLUDE_DIRS}
     ${CMAKE_CURRENT_SOURCE_DIR}/external
     ${CMAKE_CURRENT_SOURCE_DIR}/es-core/src
+	# include path for ZLIB
+	${CMAKE_CURRENT_SOURCE_DIR}/external/libcheevos/libretro-common/include
 )
 
 if(ENABLE_PULSE)
