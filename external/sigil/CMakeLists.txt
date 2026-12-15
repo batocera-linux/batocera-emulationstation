@@ -1,7 +1,8 @@
 # argosy-sigil, MPL-2.0 (see VERSION)
 project("sigil" C)
 
-find_package(ZLIB REQUIRED)
+# include path for ZLIB
+set(ZLIB_INCLUDE_DIRS ../libcheevos/libretro-common/include)
 
 set(SIGIL_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 set(LIBCHDR_DIR ${SIGIL_DIR}/third_party/libchdr)
