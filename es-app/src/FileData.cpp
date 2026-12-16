@@ -313,32 +313,11 @@ FileData* FileData::getParentGame() const
 	if (!Settings::getInstance()->getBool("GroupCloneGames"))
 		return nullptr;
 
-	std::string rawParent = getMetadata().get(MetaDataId::ParentGame, false);
-	if (!rawParent.empty())
-	{
-		std::string parentPath = getMetadata(MetaDataId::ParentGame);
-		return getSystem()->getRootFolder()->FindByPath(parentPath);
-	}
+	SystemData* system = getSystem();
+	if (system == nullptr || system->getRootFolder() == nullptr)
+		return nullptr;
 
-	// For arcade systems, derive parent from arcaderoms.xml cloneof info
-	if (mSystem && (mSystem->hasPlatformId(PlatformIds::ARCADE) || mSystem->hasPlatformId(PlatformIds::NEOGEO)))
-	{
-		std::string romName = Utils::FileSystem::getStem(getPath());
-		std::string cloneOf = MameNames::getInstance()->getCloneOf(romName);
-		if (!cloneOf.empty())
-		{
-			std::string startPath = getSystemEnvData()->mStartPath;
-			for (auto ext : getSystemEnvData()->mSearchExtensions)
-			{
-				std::string parentPath = startPath + "/" + cloneOf + ext;
-				FileData* parent = getSystem()->getRootFolder()->FindByPath(parentPath);
-				if (parent != nullptr)
-					return parent;
-			}
-		}
-	}
-
-	return nullptr;
+	return system->getRootFolder()->findParentGame(this);
 }
 
 std::vector<FileData*> FileData::getChildGames() const
@@ -346,32 +325,11 @@ std::vector<FileData*> FileData::getChildGames() const
 	if (!Settings::getInstance()->getBool("GroupCloneGames"))
 		return {};
 
-	std::vector<FileData*> result;
-	std::string myPath = getPath();
+	SystemData* system = getSystem();
+	if (system == nullptr || system->getRootFolder() == nullptr)
+		return {};
 
-	bool isArcade = mSystem && (mSystem->hasPlatformId(PlatformIds::ARCADE) || mSystem->hasPlatformId(PlatformIds::NEOGEO));
-	std::string myRomName = isArcade ? Utils::FileSystem::getStem(myPath) : "";
-
-	for (auto game : getSystem()->getRootFolder()->getFilesRecursive(GAME))
-	{
-		// Check explicit <parent> metadata first
-		if (!game->getMetadata().get(MetaDataId::ParentGame, false).empty())
-		{
-			if (game->getMetadata(MetaDataId::ParentGame) == myPath)
-				result.push_back(game);
-			continue;
-		}
-
-		// For arcade systems, check cloneof from arcaderoms.xml
-		if (isArcade)
-		{
-			std::string romName = Utils::FileSystem::getStem(game->getPath());
-			if (MameNames::getInstance()->getCloneOf(romName) == myRomName)
-				result.push_back(game);
-		}
-	}
-
-	return result;
+	return system->getRootFolder()->findChildGames(this);
 }
 
 const bool FileData::hasCheevos()
@@ -1549,6 +1507,7 @@ void FolderData::addChild(FileData* file, bool assignParent)
 #endif
 
 	mChildren.push_back(file);
+	invalidateParentChildIndex();
 
 	if (assignParent)
 		file->setParent(this);	
@@ -1567,6 +1526,7 @@ void FolderData::removeChild(FileData* file)
 		file->setParent(nullptr);
 		std::iter_swap(it, mChildren.end() - 1);
 		mChildren.pop_back();
+		invalidateParentChildIndex();
 	}
 
 	// File somehow wasn't in our children.
@@ -1593,6 +1553,111 @@ void FolderData::bulkRemoveChildren(std::vector<FileData*>& mChildren, const std
 		),
 		mChildren.end()
 	);
+
+	invalidateParentChildIndex();
+}
+
+struct ParentChildIndex
+{
+	unsigned int version = 0;
+	std::unordered_map<const FileData*, FileData*> parentOf;
+	std::unordered_map<const FileData*, std::vector<FileData*>> childrenOf;
+};
+
+// Bumped on every change that can alter parent/clone relations. An index built with an older value is rebuilt on next use.
+static std::atomic<unsigned int> sParentChildIndexVersion(1);
+static std::mutex sParentChildIndexLock;
+
+void FolderData::invalidateParentChildIndex()
+{
+	sParentChildIndexVersion++;
+}
+
+static FileData* resolveParentGame(FileData* game, const std::unordered_map<std::string, FileData*>& gamesByPath)
+{
+	// An explicit <parent> wins, even when it can't be found
+	if (!game->getMetadata().get(MetaDataId::ParentGame, false).empty())
+	{
+		auto it = gamesByPath.find(game->getMetadata(MetaDataId::ParentGame));
+		return it != gamesByPath.cend() ? it->second : nullptr;
+	}
+
+	// For arcade systems, derive parent from arcaderoms.xml cloneof info
+	SystemData* system = game->getSystem();
+	if (system == nullptr || !(system->hasPlatformId(PlatformIds::ARCADE) || system->hasPlatformId(PlatformIds::NEOGEO)))
+		return nullptr;
+
+	std::string cloneOf = MameNames::getInstance()->getCloneOf(Utils::FileSystem::getStem(game->getPath()));
+	if (cloneOf.empty())
+		return nullptr;
+
+	SystemEnvironmentData* envData = game->getSystemEnvData();
+	if (envData == nullptr)
+		return nullptr;
+
+	for (const auto& ext : envData->mSearchExtensions)
+	{
+		auto it = gamesByPath.find(envData->mStartPath + "/" + cloneOf + ext);
+		if (it != gamesByPath.cend())
+			return it->second;
+	}
+
+	return nullptr;
+}
+
+// Caller must hold sParentChildIndexLock
+ParentChildIndex* FolderData::getParentChildIndex()
+{
+	if (mParentChildIndex == nullptr)
+		mParentChildIndex = std::make_unique<ParentChildIndex>();
+
+	ParentChildIndex* index = mParentChildIndex.get();
+
+	unsigned int version = sParentChildIndexVersion;
+	if (index->version == version)
+		return index;
+
+	// One pass over the games : O(n) instead of a full tree search per game
+	std::vector<FileData*> games = getFilesRecursive(GAME);
+
+	std::unordered_map<std::string, FileData*> gamesByPath;
+	gamesByPath.reserve(games.size());
+	for (auto game : games)
+		gamesByPath.emplace(game->getPath(), game);
+
+	index->parentOf.clear();
+	index->childrenOf.clear();
+
+	for (auto game : games)
+	{
+		FileData* parent = resolveParentGame(game, gamesByPath);
+		if (parent == nullptr || parent == game)
+			continue;
+
+		index->parentOf[game] = parent;
+		index->childrenOf[parent].push_back(game);
+	}
+
+	index->version = version;
+	return index;
+}
+
+FileData* FolderData::findParentGame(const FileData* game)
+{
+	std::unique_lock<std::mutex> lock(sParentChildIndexLock);
+
+	auto index = getParentChildIndex();
+	auto it = index->parentOf.find(game);
+	return it != index->parentOf.cend() ? it->second : nullptr;
+}
+
+std::vector<FileData*> FolderData::findChildGames(const FileData* game)
+{
+	std::unique_lock<std::mutex> lock(sParentChildIndexLock);
+
+	auto index = getParentChildIndex();
+	auto it = index->childrenOf.find(game);
+	return it != index->childrenOf.cend() ? it->second : std::vector<FileData*>();
 }
 
 FileData* FolderData::FindByPath(const std::string& path)
@@ -2018,6 +2083,10 @@ void FolderData::clear() {
 			child->setParent(nullptr); // prevent each child from inefficiently removing itself from our mChildren vector, since we're about to clear it anyway
 			delete child;
 		}
+
+	if (!mChildren.empty())
+		invalidateParentChildIndex();
+
 	mChildren.clear();
 }
 
@@ -2034,6 +2103,7 @@ void FolderData::removeFromVirtualFolders(FileData* game)
 		if ((*it) == game)
 		{
 			mChildren.erase(it);
+			invalidateParentChildIndex();
 			return;
 		}
 	}

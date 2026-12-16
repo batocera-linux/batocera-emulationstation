@@ -374,6 +374,9 @@ void MetaDataList::set(MetaDataId id, const std::string& value)
 	// if (prev != mMap.cend() && prev->second == value)
 		return;
 
+	if (id == MetaDataId::ParentGame)
+		FolderData::invalidateParentChildIndex();
+
 	#define IS_TRIMCHAR(c) (c == ' ' || c == '\t' || c == '\r' || c == '\n')
 
 	if (mGameTypeMap[id] == MD_PATH && mRelativeTo != nullptr) // if it's a path, resolve relative paths	

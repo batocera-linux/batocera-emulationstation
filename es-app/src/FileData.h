@@ -16,6 +16,7 @@
 
 class Window;
 struct SystemEnvironmentData;
+struct ParentChildIndex;
 
 
 enum FileType
@@ -270,6 +271,12 @@ public:
 
 	void createChildrenByFilenameMap(std::unordered_map<std::string, FileData*>& map);
 
+	// Parent / clone grouping. Answered from an index of the whole folder tree, built in one pass
+	// on first use and rebuilt after invalidateParentChildIndex() (games added/removed, parent changed).
+	FileData* findParentGame(const FileData* game);
+	std::vector<FileData*> findChildGames(const FileData* game);
+	static void invalidateParentChildIndex();
+
 	FileData* findUniqueGameForFolder();
 
 	void clear();
@@ -280,9 +287,13 @@ private:
 	void getFilesRecursiveWithContext(std::vector<FileData*>& out, unsigned int typeMask, GetFileContext* filter, bool displayedOnly, SystemData* system, bool includeVirtualStorage) const;
 
 
+	ParentChildIndex* getParentChildIndex();
+
 	std::vector<FileData*> mChildren;
 	bool	mOwnsChildrens;
 	bool	mIsDisplayableAsVirtualFolder;
+
+	std::unique_ptr<ParentChildIndex> mParentChildIndex;
 };
 
 #endif // ES_APP_FILE_DATA_H
