@@ -25,6 +25,7 @@ private:
 
 	bool mShowManualIcon;		
 	bool mShowSaveStates;
+	bool mShowVersionsIcon;
 
 	bool mShowGunIcon;
   	bool mShowWheelIcon;

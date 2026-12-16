@@ -64,6 +64,7 @@ public:
 
 	// Plays a nice launch effect and launches the game at the end of it.
 	// Once the game terminates, plays a return effect.
+	void showVersionSelector(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize);
 	void launch(FileData* game, LaunchGameOptions options, Vector3f centerCameraOn = Vector3f(Renderer::getScreenWidth() / 2.0f, Renderer::getScreenHeight() / 2.0f, 0), Vector2f targetSize = Vector2f::Zero(), bool allowCheckLaunchOptions = true);
 	void launch(FileData* game, Vector3f centerCameraOn = Vector3f(Renderer::getScreenWidth() / 2.0f, Renderer::getScreenHeight() / 2.0f, 0), Vector2f targetSize = Vector2f::Zero()) { launch(game, LaunchGameOptions(), centerCameraOn, targetSize); }
 

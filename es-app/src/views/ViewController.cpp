@@ -535,8 +535,123 @@ void ViewController::promptMissingBios(FileData* game, LaunchGameOptions options
 // textures are dropped while a game runs and fade back in, so stay zoomed until the view is drawn again
 static const int RETURN_HOLD = 250;
 
+void ViewController::showVersionSelector(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize)
+{
+	auto getLabel = [](FileData* fd) -> std::string {
+		std::string name = fd->getMetadata().getName();
+		return name.empty() ? fd->getDisplayName() : name;
+	};
+
+	auto getBadges = [](FileData* fd) -> std::string {
+		std::string badges;
+
+		if (fd->getFavorite())
+			badges += _U("\uF006");  // star - favorite
+
+		fd->detectLanguageAndRegion(false);
+		std::string lang   = fd->getMetadata(MetaDataId::Language);
+		std::string region = fd->getMetadata(MetaDataId::Region);
+		if (!lang.empty() || !region.empty())
+		{
+			if (!badges.empty()) badges += "  ";
+			std::string flag = GameNameFormatter::getLangFlag(LangInfo::getFlag(lang, region));
+			if (!flag.empty())
+				badges += flag;
+		}
+
+		auto system = fd->getSourceFileData()->getSystem();
+		if (SaveStateRepository::isEnabled(fd) && system->getSaveStateRepository()->hasSaveStates(fd))
+		{
+			if (!badges.empty()) badges += "  ";
+			badges += _U("\uF0C7");  // floppy disk - has save states
+		}
+
+		if (fd->hasCheevos())
+		{
+			if (!badges.empty()) badges += "  ";
+			badges += _U("\uF091");  // trophy - has achievements
+		}
+
+		return badges;
+	};
+
+	// The chosen version goes through the same steps as a game launched from a gamelist : RomM sync, save state choice, launch
+	auto launchVersion = std::make_shared<std::function<void(FileData*)>>();
+	std::weak_ptr<std::function<void(FileData*)>> weakLaunchVersion = launchVersion;
+	*launchVersion = [this, options, center, targetSize, weakLaunchVersion](FileData* selectedGame)
+	{
+		LaunchGameOptions versionOptions = options;
+		versionOptions.versionSelected = true;
+		versionOptions.forceShowSaveState = false;
+
+		bool showSaveState = SaveStateRepository::isEnabled(selectedGame) &&
+			(options.forceShowSaveState ||
+			 (!Romm::RommSaves::isHardcoreSession(selectedGame) &&
+			  (selectedGame->getCurrentGameSetting("savestates") == "1" ||
+			   (selectedGame->getCurrentGameSetting("savestates") == "2" &&
+			    selectedGame->getSourceFileData()->getSystem()->getSaveStateRepository()->hasSaveStates(selectedGame)))));
+
+		if (!showSaveState)
+		{
+			launch(selectedGame, versionOptions, center, targetSize);
+			return;
+		}
+
+		// The version list may be closed when the sync ends : keep the function alive until the retry
+		auto retry = weakLaunchVersion.lock();
+		if (retry && GuiRommSaves::syncBeforeChoice(mWindow, selectedGame, [retry, selectedGame] { (*retry)(selectedGame); }))
+			return;
+
+		mWindow->pushGui(new GuiSaveState(mWindow, selectedGame, [this, selectedGame, versionOptions, center, targetSize](SaveState* state)
+		{
+			LaunchGameOptions withState = versionOptions;
+			withState.saveStateInfo = state;
+			launch(selectedGame, withState, center, targetSize);
+		}));
+	};
+
+	FileData* parent = game->getSourceFileData();
+	FileData* defaultVersion = parent->getDefaultVersion()->getSourceFileData();
+
+	GuiSettings* menu = new GuiSettings(mWindow, _("SELECT VERSION"));
+	menu->setSubTitle(getLabel(parent));
+
+	std::vector<FileData*> versions = { parent };
+	for (auto child : parent->getChildGames())
+		versions.push_back(child);
+
+	// The default version comes first, so a single press launches it
+	auto it = std::find(versions.begin(), versions.end(), defaultVersion);
+	if (it != versions.end())
+		std::rotate(versions.begin(), it, it + 1);
+
+	for (auto version : versions)
+	{
+		menu->addWithDescription(getLabel(version), getBadges(version), nullptr, [version, menu, launchVersion]
+		{
+			(*launchVersion)(version);
+			menu->close();
+		});
+	}
+
+	mWindow->pushGui(menu);
+}
+
 void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize, bool allowCheckLaunchOptions)
 {
+	// Parent / clone group : launch the default version, or ask which one when the option is enabled
+	if (allowCheckLaunchOptions && !options.versionSelected && game != nullptr && game->hasVersions())
+	{
+		if (game->askVersionAtLaunch())
+		{
+			showVersionSelector(game, options, center, targetSize);
+			return;
+		}
+
+		game = game->getDefaultVersion();
+		options.versionSelected = true;
+	}
+
 	// RomM game not downloaded yet : download it, then launch it the same way
 	if (game != nullptr && game->getType() == GAME && game->isRemote())
 	{
@@ -604,7 +719,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	{
 		auto view = dynamic_cast<IGameListView*>(mCurrentView.get());
 		auto cursor = view != nullptr ? view->getCursor() : nullptr;
-		if (cursor != nullptr && cursor->getSourceFileData() == game->getSourceFileData())
+		if (cursor != nullptr && (cursor->getSourceFileData() == game->getSourceFileData() || cursor->getSourceFileData() == game->getSourceFileData()->getParentGame()))
 			center = view->getLaunchTarget(&targetSize);
 	}
 
@@ -615,99 +730,6 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	{
 		LOG(LogError) << "tried to launch something that isn't a game";
 		return;
-	}
-
-	if (allowCheckLaunchOptions)
-	{
-		auto childGames = game->getSourceFileData()->getChildGames();
-		if (!childGames.empty())
-		{
-			auto getLabel = [](FileData* fd) -> std::string {
-				std::string name = fd->getMetadata().getName();
-				return name.empty() ? fd->getDisplayName() : name;
-			};
-
-			auto getBadges = [](FileData* fd) -> std::string {
-				std::string badges;
-
-				if (fd->getFavorite())
-					badges += _U("\uF006");  // star - favorite
-
-				fd->detectLanguageAndRegion(false);
-				std::string lang   = fd->getMetadata(MetaDataId::Language);
-				std::string region = fd->getMetadata(MetaDataId::Region);
-				if (!lang.empty() || !region.empty())
-				{
-					if (!badges.empty()) badges += "  ";
-					std::string flag = GameNameFormatter::getLangFlag(LangInfo::getFlag(lang, region));
-					if (!flag.empty())
-						badges += flag;
-				}
-
-				auto system = fd->getSourceFileData()->getSystem();
-				if (SaveStateRepository::isEnabled(fd) && system->getSaveStateRepository()->hasSaveStates(fd))
-				{
-					if (!badges.empty()) badges += "  ";
-					badges += _U("\uF0C7");  // floppy disk - has save states
-				}
-
-				if (fd->hasCheevos())
-				{
-					if (!badges.empty()) badges += "  ";
-					badges += _U("\uF091");  // trophy - has achievements
-				}
-
-				return badges;
-			};
-
-			std::function<void(FileData*)> launchVersion = [this, options, center](FileData* selectedGame)
-			{
-				bool showSaveState = SaveStateRepository::isEnabled(selectedGame) &&
-					(options.forceShowSaveState ||
-					 selectedGame->getCurrentGameSetting("savestates") == "1" ||
-					 (selectedGame->getCurrentGameSetting("savestates") == "2" &&
-					  selectedGame->getSourceFileData()->getSystem()->getSaveStateRepository()->hasSaveStates(selectedGame)));
-
-				if (showSaveState)
-				{
-					mWindow->pushGui(new GuiSaveState(mWindow, selectedGame, [this, selectedGame, options, center](SaveState* state)
-					{
-						LaunchGameOptions newOptions = options;
-						newOptions.saveStateInfo = state;
-						newOptions.forceShowSaveState = false;
-						launch(selectedGame, newOptions, center, false);
-					}));
-				}
-				else
-				{
-					launch(selectedGame, options, center, false);
-				}
-			};
-
-			GuiSettings* menu = new GuiSettings(mWindow, _("SELECT VERSION"));
-			menu->setSubTitle(getLabel(game->getSourceFileData()));
-
-			{
-				auto src = game->getSourceFileData();
-				menu->addWithDescription(getLabel(src), getBadges(src), nullptr, [game, menu, launchVersion]
-				{
-					launchVersion(game);
-					menu->close();
-				});
-			}
-
-			for (auto child : childGames)
-			{
-				menu->addWithDescription(getLabel(child), getBadges(child), nullptr, [child, menu, launchVersion]
-				{
-					launchVersion(child);
-					menu->close();
-				});
-			}
-
-			mWindow->pushGui(menu);
-			return;
-		}
 	}
 
 	if (game->getSourceFileData()->getSystem()->hasPlatformId(PlatformIds::IMAGEVIEWER))

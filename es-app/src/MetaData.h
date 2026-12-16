@@ -79,6 +79,7 @@ enum MetaDataId
 	Tags = 42,
 	MultiDisk = 43,
 	ParentGame = 44,
+	DefaultVersion = 45,
 
 	// Important : Control value
 	MetaDataIdCount

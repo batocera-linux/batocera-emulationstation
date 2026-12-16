@@ -58,6 +58,7 @@ struct LaunchGameOptions
 		saveStateInfo = nullptr;
 		isSaveStateInfoTemporary = false;
 		forceShowSaveState = false;
+		versionSelected = false;
 	}
 
 	int netPlayMode;
@@ -71,6 +72,7 @@ struct LaunchGameOptions
 	SaveState*	saveStateInfo;
 	bool isSaveStateInfoTemporary;
 	bool forceShowSaveState;
+	bool versionSelected; // parent / clone group : the version to launch is already chosen
 };
 
 class FolderData;
@@ -121,6 +123,12 @@ public:
 
 	FileData* getParentGame() const;
 	std::vector<FileData*> getChildGames() const;
+
+	// Parent / clone groups : the gamelist shows the parent, the group's other versions are its child games
+	bool hasVersions();
+	FileData* getDefaultVersion();               // version launched and edited for this entry : stored in the parent, or this entry
+	void setDefaultVersion(FileData* version);   // to be called on the parent
+	bool askVersionAtLaunch();                   // show the version list at launch instead of launching the default version
 	virtual const bool hasCheevos();
 
 	bool hasAnyMedia();

@@ -104,16 +104,25 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 
 		if (!childGames.empty())
 		{
-			auto versionList = std::make_shared<OptionListComponent<FileData*>>(mWindow, _("VERSION"), false);
-			versionList->addEx(getVersionLabel(rootParent), getVersionBadges(rootParent), rootParent, sourceGame == rootParent, false, false);
-			for (auto child : childGames)
-				versionList->addEx(getVersionLabel(child), getVersionBadges(child), child, sourceGame == child, false, false);
+			// Choosing a version makes it the default one : launched by a single press, and edited by this menu
+			auto versionList = std::make_shared<OptionListComponent<FileData*>>(mWindow, _("DEFAULT VERSION"), false);
+			std::vector<FileData*> versions = { rootParent };
+			versions.insert(versions.end(), childGames.cbegin(), childGames.cend());
 
-			auto versionEntry = std::make_shared<MultiLineMenuEntry>(mWindow, _("VERSION"), getVersionLabel(sourceGame), true);
+			// The default version comes first
+			auto defaultIt = std::find(versions.begin(), versions.end(), rootParent->getDefaultVersion()->getSourceFileData());
+			if (defaultIt != versions.end())
+				std::rotate(versions.begin(), defaultIt, defaultIt + 1);
 
-			versionList->setSelectedChangedCallback([this, versionEntry, getVersionLabel](FileData* selected)
+			for (auto version : versions)
+				versionList->addEx(getVersionLabel(version), getVersionBadges(version), version, sourceGame == version, false, false);
+
+			auto versionEntry = std::make_shared<MultiLineMenuEntry>(mWindow, _("DEFAULT VERSION"), getVersionLabel(sourceGame), true);
+
+			versionList->setSelectedChangedCallback([this, versionEntry, getVersionLabel, rootParent](FileData* selected)
 			{
 				versionEntry->setDescription(getVersionLabel(selected));
+				rootParent->setDefaultVersion(selected);
 
 				if (selected != mGame->getSourceFileData())
 				{

@@ -17,6 +17,7 @@
 #define CHEEVOSICON _U("\uF091")
 #define SAVESTATE	_U("\uF0C7")
 #define MANUAL		_U("\uF02D")
+#define VERSIONS	_U("\uF0C5") // copies : entry groups several versions of the game
 
 #define GUN			_U("\uF05B")
 #define WHEEL			_U("\uF1B9")
@@ -72,6 +73,7 @@ GameNameFormatter::GameNameFormatter(SystemData* system)
 
 	mShowManualIcon = system->getBoolSetting("ShowManualIcon");
 	mShowSaveStates = system->getBoolSetting("ShowSaveStates");
+	mShowVersionsIcon = Settings::getInstance()->getBool("GroupCloneGames") && system->getBoolSetting("ShowVersionsIcon");
 
 	mShowGunIcon = system->getName() != "lightgun" && system->getBoolSetting("ShowGunIconOnGames");
 	mShowWheelIcon = system->getName() != "wheel" && system->getBoolSetting("ShowWheelIconOnGames");
@@ -201,6 +203,10 @@ std::string GameNameFormatter::getDisplayName(FileData* fd, bool showFolderIcon,
 
 	std::vector<std::string> before;
 	std::vector<std::string> after;
+
+	// Before the name, so a grouped entry is recognized before launching it
+	if (mShowVersionsIcon && fd->hasVersions())
+		before.push_back(VERSIONS);
 
 	if (tagIcons && (mShowTags == 0 || mShowTags == 1))
 	{

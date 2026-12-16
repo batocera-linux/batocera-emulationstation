@@ -332,6 +332,45 @@ std::vector<FileData*> FileData::getChildGames() const
 	return system->getRootFolder()->findChildGames(this);
 }
 
+bool FileData::hasVersions()
+{
+	return getType() == GAME && !getSourceFileData()->getChildGames().empty();
+}
+
+FileData* FileData::getDefaultVersion()
+{
+	if (getType() != GAME)
+		return this;
+
+	FileData* parent = getSourceFileData();
+
+	std::string path = parent->getMetadata(MetaDataId::DefaultVersion);
+	if (path.empty())
+		return this;
+
+	for (auto child : parent->getChildGames())
+		if (child->getPath() == path)
+			return child;
+
+	return this;
+}
+
+void FileData::setDefaultVersion(FileData* version)
+{
+	FileData* parent = getSourceFileData();
+	FileData* source = version != nullptr ? version->getSourceFileData() : nullptr;
+
+	std::string value = source == nullptr || source == parent ? "" : source->getPath();
+	if (parent->getMetadata(MetaDataId::DefaultVersion) != value)
+		parent->setMetadata(MetaDataId::DefaultVersion, value);
+}
+
+bool FileData::askVersionAtLaunch()
+{
+	SystemData* system = getSourceFileData()->getSystem();
+	return system != nullptr && system->getBoolSetting("ShowVersionSelectorOnLaunch");
+}
+
 const bool FileData::hasCheevos()
 {
 	if (Utils::String::toInteger(getMetadata(MetaDataId::CheevosId)) > 0)
