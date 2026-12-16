@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: emulationstation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-02-03 21:47+0100\n"
+"PO-Revision-Date: 2026-12-15 18:01+0100\n"
 "Last-Translator: Albi\n"
 "Language-Team: \n"
 "Language: hu\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
 msgid "Searching"
 msgstr "Keresés"
@@ -478,10 +478,10 @@ msgid "VOLUME MUTE"
 msgstr "HANGERŐ NÉMÍTÁS"
 
 msgid "START RECORDING"
-msgstr ""
+msgstr "FELVÉTEL INDÍTÁSA"
 
 msgid "STOP RECORDING"
-msgstr ""
+msgstr "FELVÉTEL MEGÁLLÍTÁSA"
 
 msgid "KEYBOARD TOGGLE"
 msgstr ""
@@ -627,16 +627,16 @@ msgid "REBOOT TO APPLY"
 msgstr "INDÍTSA ÚJRA AZ ALKALMAZÁST"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "NINCS PÁROSÍTVA"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "PÁROSÍTVA"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "PÁROSÍTVA MINT"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SERVER"
 msgstr "SZERVER"
@@ -651,28 +651,28 @@ msgid "ACCOUNT"
 msgstr "FIÓK"
 
 msgid "STATUS"
-msgstr ""
+msgstr "ÁLLAPOT"
 
 msgid "PAIR THIS DEVICE"
 msgstr ""
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "PÁROSÍTÁSI KÓD MEGADÁSA"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "KÖNYVTÁR"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "SZÜNETELTETVE"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "SZINKRONIZÁLÁS..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "SZINKRONIZÁLÁS ÁLLAPOTA"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "SZINKRONIZÁLÁS MOST"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
 msgstr ""
@@ -687,34 +687,34 @@ msgid "SYSTEMS"
 msgstr "RENDSZEREK"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "HIÁNYZÓ BIOS LETÖLTÉSE"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "BIOS FÁJLOK ELLENŐRZÉSE"
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "BIOS A ROMM-RÓL"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "ROMM-RÓL LETÖLTÖTT BIOS FÁJLOK"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
 msgstr ""
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "SIKERTELEN LETÖLTÉSEK"
 
 msgid "LIBRARY MANAGEMENT"
 msgstr ""
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Média, kedvencek, játékidő, gyorsítótár"
 
 msgid "SERVER & ACCOUNT"
 msgstr ""
 
 msgid "MEDIA"
-msgstr ""
+msgstr "MÉDIA"
 
 msgid "SYNC FROM LIBRARY"
 msgstr ""
@@ -766,7 +766,7 @@ msgid "STORAGE"
 msgstr "TÁROLÓ"
 
 msgid "USED"
-msgstr ""
+msgstr "HASZNÁLATBAN"
 
 msgid "MEDIA CACHE SIZE"
 msgstr ""
@@ -781,10 +781,10 @@ msgid "CLEANING UP..."
 msgstr ""
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "FÁJL ELTÁVOLÍTVA"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "FELSZABADÍTVA"
 
 msgid "MAINTENANCE"
 msgstr ""
@@ -823,7 +823,7 @@ msgid "ROMM SYSTEMS"
 msgstr ""
 
 msgid "GAMES"
-msgstr ""
+msgstr "JÁTÉKOK"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
 msgstr ""
@@ -891,13 +891,13 @@ msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
 msgstr ""
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "LETÖLTÉS"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "OKOS GYŰJTEMÉNY"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "SZERVER CÍME"
 
 msgid "CHANGE THE ROMM SERVER?"
 msgstr ""
@@ -920,16 +920,16 @@ msgid ""
 msgstr ""
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "TELEPÍTÉS"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "SZINKRONIZÁLÁS A ROMM-MAL"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "JÁTÉK LETÖLTVE"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "LETÖLTÉS MEGSZAKÍTVA"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "CSATLAKOZÁS NETPLAY-HEZ"
@@ -1061,13 +1061,13 @@ msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
 msgstr ""
 
 msgid "CONTINUE?"
-msgstr ""
+msgstr "FOLYTATÁS?"
 
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
 msgstr ""
@@ -1076,19 +1076,19 @@ msgid "Android user data is erased, Batocera uses the rest."
 msgstr ""
 
 msgid "DATA"
-msgstr ""
+msgstr "ADAT"
 
 msgid "COPY FROM THE SD CARD"
-msgstr ""
+msgstr "MÁSOLÁS AZ SD KÁRTYÁRÓL"
 
 msgid "EVERYTHING"
-msgstr ""
+msgstr "MINDENT"
 
 msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
+msgstr "CSAK A BEÁLLÍTÁSOK ÉS A BIOSOK"
 
 msgid "NOTHING"
-msgstr ""
+msgstr "SEMMIT"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
@@ -1097,7 +1097,7 @@ msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr ""
 
 msgid "START THE INSTALL?"
-msgstr ""
+msgstr "TELEPÍTÉS INDÍTÁSA?"
 
 msgid "VIEW OPTIONS"
 msgstr "BEÁLLÍTÁSOK MEGTEKINTÉSE"
@@ -1248,10 +1248,10 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "HASONLÓ JÁTÉKOK KERESÉSE…"
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "LETÖLTÉS A ROMM-RÓL"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "JÁTÉK LETÖLTVE"
 
 msgid "DELETE ITEM"
 msgstr "TÉTEL TÖRLÉSE"
@@ -1345,10 +1345,10 @@ msgid ""
 msgstr ""
 
 msgid "PLAY"
-msgstr ""
+msgstr "JÁTÉK"
 
 msgid "another device"
-msgstr ""
+msgstr "másik eszköz"
 
 #, c-format
 msgid ""
@@ -1394,7 +1394,7 @@ msgid "It becomes the latest; the other one stays in history."
 msgstr ""
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "MINDKETTŐT MEGTART"
 
 msgid "This device's save goes on in a channel of its own."
 msgstr ""
@@ -1525,7 +1525,7 @@ msgid "Unable to download"
 msgstr ""
 
 msgid "File not found"
-msgstr ""
+msgstr "Fájl nem található"
 
 msgid "Unsupported document"
 msgstr ""
@@ -1537,10 +1537,10 @@ msgid "OFF"
 msgstr "KI"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Nincs lejátszás"
 
 msgid "LIVE"
-msgstr ""
+msgstr "ÉLŐ"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "VEZÉRLŐ BEÁLLÍTÁSAI"
@@ -1570,25 +1570,25 @@ msgid "RED"
 msgstr "PIROS"
 
 msgid "ORANGE"
-msgstr ""
+msgstr "NARANCS"
 
 msgid "YELLOW"
-msgstr ""
+msgstr "SÁRGA"
 
 msgid "GREEN"
 msgstr "ZÖLD"
 
 msgid "CYAN"
-msgstr ""
+msgstr "CIÁN"
 
 msgid "BLUE"
 msgstr "KÉK"
 
 msgid "PURPLE"
-msgstr ""
+msgstr "LILA"
 
 msgid "PINK"
-msgstr ""
+msgstr "RÓZSASZÍN"
 
 msgid "WHITE"
 msgstr "FEHÉR"
@@ -1651,7 +1651,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "FÉNYPISZTOLY"
 
 msgid "LED HARDWARE"
 msgstr "LED HARDWARE"
@@ -1669,13 +1669,13 @@ msgid "RAINBOW"
 msgstr ""
 
 msgid "CHROMA"
-msgstr ""
+msgstr "CHROMA"
 
 msgid "PULSE"
 msgstr ""
 
 msgid "BATTERY"
-msgstr ""
+msgstr "AKKUMULÁTOR"
 
 msgid "BATTERY LEVELS"
 msgstr ""
@@ -1699,20 +1699,20 @@ msgid "NOT CONNECTED"
 msgstr "NINCS CSATLAKOZVA"
 
 msgid "NUMBER OF LEVELS"
-msgstr ""
+msgstr "SZINTEK SZÁMA"
 
 #, c-format
 msgid "LEVEL %i"
-msgstr ""
+msgstr "%i SZINT"
 
 msgid "FROM BATTERY LEVEL"
 msgstr ""
 
 msgid "COLOR"
-msgstr ""
+msgstr "SZÍN"
 
 msgid "EFFECT"
-msgstr ""
+msgstr "HATÁS"
 
 msgid "FIXED"
 msgstr ""
@@ -1721,7 +1721,7 @@ msgid "BLINK"
 msgstr ""
 
 msgid "CHARGER PLUGGED IN"
-msgstr ""
+msgstr "TÖLTŐ CSATLAKOZTATVA"
 
 msgid "PULSE LEVEL COLOR"
 msgstr ""
@@ -1839,7 +1839,7 @@ msgid "TRACKBALLS"
 msgstr ""
 
 msgid "USER DEFINED"
-msgstr ""
+msgstr "FELHASZNÁLÓI BEÁLLÍTÁS"
 
 msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
 msgstr ""
@@ -2014,10 +2014,10 @@ msgid "AND ENTER THE CODE"
 msgstr ""
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "FIÓK ÖSSZEKAPCSOLVA"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "SIKERTELEN ÖSSZEKAPCSOLÁS"
 
 msgid "INPUT"
 msgstr "BEMENET"
@@ -2032,7 +2032,7 @@ msgid "CONNECTED"
 msgstr "CSATLAKOZVA"
 
 msgid "ALREADY CONNECTED"
-msgstr ""
+msgstr "MÁR CSATLAKOZTATVA"
 
 msgid "SEARCHING WI-FI NETWORKS"
 msgstr "WI-FI HÁLÓZAT KERESÉSE"
@@ -2284,10 +2284,10 @@ msgid "DO NOT TURN OFF THIS DEVICE"
 msgstr ""
 
 msgid "MIGRATION IN PROGRESS"
-msgstr ""
+msgstr "MIGRÁLÁS FOLYAMATBAN"
 
 msgid "STARTING..."
-msgstr ""
+msgstr "INDÍTÁS..."
 
 msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
 msgstr ""
@@ -2296,13 +2296,13 @@ msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
 msgstr ""
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "LEÁLLÍTÁS"
 
 msgid "LATER"
-msgstr ""
+msgstr "KÉSŐBB"
 
 msgid "check the system/logs directory"
-msgstr ""
+msgstr "ellenőrizd a naplófájlok könyvtárát"
 
 msgid "dim"
 msgstr "sötétítés"
@@ -2685,16 +2685,16 @@ msgid "VSYNC"
 msgstr "VSYNC"
 
 msgid "ANTI-ALIASING (MSAA)"
-msgstr ""
+msgstr "ANTI-ALIASING (MSAA)"
 
 msgid "FPS LIMIT"
-msgstr ""
+msgstr "FPS LIMIT"
 
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "GRAFIKUS KÁRTYA"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
@@ -4422,7 +4422,7 @@ msgid "SYNCHRONIZATION CANCELLED"
 msgstr ""
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "NINCS KONFIGURÁLVA"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
 msgstr ""
@@ -4434,19 +4434,19 @@ msgid "INVALID SERVER RESPONSE"
 msgstr ""
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "SIKERTELEN SZINKORNIZÁLÁS"
 
 msgid "SYNCHRONIZING GAMES"
 msgstr ""
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "JÁTÉKOK FRISSÍTÉSE"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
 msgstr ""
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "BEFEJEZETLEN SZINKRONIZÁLÁS"
 
 msgid "ROMM LIBRARY UPDATED"
 msgstr ""
@@ -4467,10 +4467,10 @@ msgid "A FILE WITH THIS NAME ALREADY EXISTS"
 msgstr ""
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "SIKERTELEN LETÖLTÉS"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "SIKERTELEN TELEPÍTÉS"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
 msgstr ""
@@ -4479,13 +4479,13 @@ msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
 msgstr ""
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "KÖNYVTÁR NEM HOZHATÓ LÉTRE"
 
 msgid "THIS GAME IS NOT IN ROMM"
 msgstr ""
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM NINCS BEÁLLÍTVA"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
 msgstr "RETROACHIEVEMENTS KERESÉS"
@@ -4848,7 +4848,7 @@ msgstr[1] "%d másodperce"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s OFFLINE"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
@@ -4856,7 +4856,7 @@ msgstr ""
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s NEM VÁLASZOL"
 
 #~ msgid "up/down"
 #~ msgstr "fel/le"

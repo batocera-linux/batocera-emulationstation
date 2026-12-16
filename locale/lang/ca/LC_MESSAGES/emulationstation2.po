@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: emulationstation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-12-08 23:44+0100\n"
+"PO-Revision-Date: 2026-12-15 15:22+0100\n"
 "Last-Translator: pedrobarbosa\n"
 "Language-Team: \n"
 "Language: ca\n"
@@ -1556,10 +1556,10 @@ msgid "OFF"
 msgstr "INACTIU"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Res a reproduïr"
 
 msgid "LIVE"
-msgstr ""
+msgstr "EN VIU"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "AJUSTOS DE COMADAMENT"
@@ -1583,7 +1583,7 @@ msgstr "COMANDAMENT DEL J%i"
 
 #, c-format
 msgid "GUN #%i"
-msgstr ""
+msgstr "PISTOLA #%i"
 
 msgid "RED"
 msgstr "VERMELL"
@@ -1670,7 +1670,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS I SPINNERS"
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "PISTOLES DE LLUM"
 
 msgid "LED HARDWARE"
 msgstr "LED DE MAQUINARI"
@@ -1818,7 +1818,7 @@ msgid "DRAW GUN CROSSHAIR"
 msgstr "MOSTRAR PUNT DE MIRA DE PISTOLA"
 
 msgid "SPECIFIC GUNS OPTIONS"
-msgstr ""
+msgstr "OPCIONS ESPECÍFIQUES DE PISTOLA"
 
 msgid "SINDEN GUN SETTINGS"
 msgstr "AJUSTOS DE SINDEN GUN"
@@ -2017,25 +2017,25 @@ msgstr "COPIAR A UNA RANURA LLIURE"
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "VINCULAR EL COMPTE %s"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "INICIANT EL SERVEI…"
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "INTRODUÏR DETALLS"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "EL SERVEI NO HA RESPOST"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "I INTRODUEIX EL CODI"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "COMPTE VINCULAT"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "VINCLE FALLIT"
 
 msgid "INPUT"
 msgstr "ENTRADA"
@@ -2712,12 +2712,14 @@ msgid "OVERSCAN"
 msgstr "SOBRE-EXPLORACIÓ"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "TARGETA GRÀFICA"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"La targeta que es mostrarà a EmulationStation i als jocs. La pantalla es "
+"queda amb la targeta connectada."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR REPRODUCTOR OMX (ACCELERAT PER MAQUINARI)"
@@ -2745,6 +2747,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"VOLS CREAR UN ARXIU DE SUPORT? INCLOU REGISTRES, ARXIUS DE CONFIGURACIÓ I "
+"INFORMACIÓ DE SISTEMA (LES CONTRASENYES SERAN OFUSCADES)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3591,10 +3595,10 @@ msgid "FRONTEND MUSIC"
 msgstr "MÚSICA DEL FRONTAL"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "ARXIUS LOCALS"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "FONT DE MÚSICA"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "MOSTRAR EL TÍTOL DE LES CANÇONS"
@@ -3627,25 +3631,25 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "HABILITAR L'ÀUDIO A LES PREVISUALITZACIONS DE VÍDEO"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "VINCULAR COMPTE"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "VINCULAT COM A"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "COMPTE DESVINCULAT"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "DESVICULAR AQUEST COMPTE?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "REPRODUÏR"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "LLISTA DE PREPRODUCCIÓ"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "SEGÜENT CANÇÓ"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4230,7 +4234,7 @@ msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "VOL ALTERNAR LA PANTALLA?"
 
 msgid "Local files"
-msgstr ""
+msgstr "Axius locals"
 
 msgid "all games"
 msgstr "tots el jocs"
@@ -4260,7 +4264,7 @@ msgid "vertical arcade"
 msgstr "arcade vertical"
 
 msgid "lightgun games"
-msgstr "jocs de pistola lightgun"
+msgstr "jocs de pistola de llum"
 
 # Maybe Wheel is like "roulette"?
 msgid "wheel games"
@@ -4873,15 +4877,15 @@ msgstr[1] "fa %d segons"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s DESCONNECTAT"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s: RES A REPRODUÏR EN AQUESTA LLISTA"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s NO RESPON"
 
 #~ msgid "up/down"
 #~ msgstr "amunt/avall"
