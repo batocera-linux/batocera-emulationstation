@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: batocera-es v45b(2026/11/29)\n"
+"Project-Id-Version: batocera-es v45b(2026/12/16)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-11-29 15:49+0900\n"
+"PO-Revision-Date: 2026-12-16 10:40+0900\n"
 "Last-Translator: mikakunin\n"
 "Language-Team: mikakunin\n"
 "Language: ja\n"
@@ -1556,10 +1556,10 @@ msgid "OFF"
 msgstr "オフ"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "再生中のコンテンツはありません"
 
 msgid "LIVE"
-msgstr ""
+msgstr "ライブ"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "コントローラー 設定"
@@ -1583,7 +1583,7 @@ msgstr "プレイヤー %i コントローラー"
 
 #, c-format
 msgid "GUN #%i"
-msgstr ""
+msgstr "銃 #%i"
 
 msgid "RED"
 msgstr "赤"
@@ -1670,7 +1670,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr "トラックボールとスピナー"
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "ライトガン"
 
 msgid "LED HARDWARE"
 msgstr "LED ハードウェア"
@@ -1818,7 +1818,7 @@ msgid "DRAW GUN CROSSHAIR"
 msgstr "銃のクロスへア(照準)表示"
 
 msgid "SPECIFIC GUNS OPTIONS"
-msgstr ""
+msgstr "ライトガンの機種別設定"
 
 msgid "SINDEN GUN SETTINGS"
 msgstr "シンデン ライトガン 設定"
@@ -2017,25 +2017,25 @@ msgstr "空スロットにコピー"
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "リンク %s アカウント"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "サービス開始中..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "情報を入力"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "サーバーからの応答がありません"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "次にコードを入力します"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "アカウントがリンクされました"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "リンクに失敗しました"
 
 msgid "INPUT"
 msgstr "入力"
@@ -2712,12 +2712,14 @@ msgid "OVERSCAN"
 msgstr "オーバースキャン"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "グラフィックボード"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"EmulationStationやゲームの描画に使うGPU。画面出力はケーブルを接続したカードか"
+"ら変わりません"
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYERを使用(ハードウェア)"
@@ -2745,6 +2747,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"サポートファイルを作成しますか？ログ・設定ファイル・システム情報が含まれます"
+"（パスワードは伏せ字処理されます）"
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3572,10 +3576,10 @@ msgid "FRONTEND MUSIC"
 msgstr "ES-BGM 再生"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "ローカルファイル"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "音楽の再生元"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "BGM名の表示"
@@ -3608,25 +3612,25 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "デモ動画のBGMを有効"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "アカウントをリンク"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "リンク中のアカウント"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "アカウントのリンクを解除"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "このアカウントのリンクを解除しますか？"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "再生"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "プレイリスト"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "次の曲"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4211,7 +4215,7 @@ msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "画面を切り替えますか？"
 
 msgid "Local files"
-msgstr ""
+msgstr "ローカルファイル"
 
 msgid "all games"
 msgstr "すべてのゲーム"
@@ -4846,15 +4850,15 @@ msgstr[0] "%d 秒前"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s はオフラインです"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s：このプレイリストには再生できる項目がありません"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s からの応答がありません"
 
 #~ msgid "up/down"
 #~ msgstr "上 / 下"

@@ -1565,10 +1565,10 @@ msgid "OFF"
 msgstr "WYŁ."
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Nic nie gra"
 
 msgid "LIVE"
-msgstr ""
+msgstr "NA ŻYWO"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "USTAWIENIA KONTROLERÓW"
@@ -1592,7 +1592,7 @@ msgstr "KONTROLER P%i"
 
 #, c-format
 msgid "GUN #%i"
-msgstr ""
+msgstr "BROŃ nr %i"
 
 msgid "RED"
 msgstr "CZERWONY"
@@ -1679,7 +1679,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLE I SPINERY"
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "PISTOLETY"
 
 msgid "LED HARDWARE"
 msgstr "TWORZYWO DIODY"
@@ -1827,7 +1827,7 @@ msgid "DRAW GUN CROSSHAIR"
 msgstr "RYSUJ CELOWNIK BRONI"
 
 msgid "SPECIFIC GUNS OPTIONS"
-msgstr ""
+msgstr "OPCJE KONKRETNYCH BRONI"
 
 msgid "SINDEN GUN SETTINGS"
 msgstr "USTAWIENIA PISTOLETU SINDEN"
@@ -2026,25 +2026,25 @@ msgstr "KOPIUJ W DOSTĘPNE MIEJSCE"
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "POŁĄCZ KONTO %s"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "URUCHAMIANIE USŁUGI..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "PODAJ SZCZEGÓŁY"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "USŁUGA NIE ODPOWIEDZIAŁA"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "I WPROWADŹ KOD"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "KONTO POWIĄZANE"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "NIEUDANE POŁĄCZENIE"
 
 msgid "INPUT"
 msgstr "WEJŚCIE"
@@ -2722,12 +2722,14 @@ msgid "OVERSCAN"
 msgstr "PRZESKALOWANIE"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "KARTA GRAFICZNA"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"Karta, na której renderowane są EmulationStation oraz gry. Ekran pozostaje "
+"na karcie, do której jest podłączony."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "UŻYWAJ ODTWARZACZA OMX (WSPOMAGANY SPRZĘTOWO)"
@@ -2755,6 +2757,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"UTWORZYĆ PLIK WSPARCIA? ZAWIERA ON DZIENNIKI, PLIKI KONFIGURACYJNE ORAZ "
+"INFORMACJE O SYSTEMIE (HASŁA SĄ ZAMASKOWANE)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3598,10 +3602,10 @@ msgid "FRONTEND MUSIC"
 msgstr "MUZYKA INTERFEJSU"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "PLIKI LOKALNE"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "ŹRÓDŁO MUZYKI"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "WYŚWIETL TYTUŁY UTWORÓW"
@@ -3634,25 +3638,25 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "WŁĄCZ DŹWIĘK WIDEO"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "LINK ACCOUNT"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "POWIĄZANE JAKO"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "ODŁĄCZ KONTO"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "ODŁĄCZYĆ TO KONTO?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "ODTWARZANIE"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "PLAYLISTA"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "NASTĘPNY UTWÓR"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4236,7 +4240,7 @@ msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "CHCESZ PRZEŁĄCZYĆ EKRAN?"
 
 msgid "Local files"
-msgstr ""
+msgstr "Pliki lokalne"
 
 msgid "all games"
 msgstr "wszystkie gry"
@@ -4886,15 +4890,15 @@ msgstr[2] "%d sekund temu"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s JEST OFFLINE"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s: NA TEJ LIŚCIE NIE MA ŻADNYCH UTWORÓW"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s NIE ODPOWIADA"
 
 #~ msgid "up/down"
 #~ msgstr "góra/dół"

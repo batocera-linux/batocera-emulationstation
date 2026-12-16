@@ -1559,10 +1559,10 @@ msgid "OFF"
 msgstr "KAPALI"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Hiçbir şey oynanmıyor"
 
 msgid "LIVE"
-msgstr ""
+msgstr "CANLI"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "KONTROLCÜ AYARLARI"
@@ -1586,7 +1586,7 @@ msgstr "P%i KONTROLCÜ"
 
 #, c-format
 msgid "GUN #%i"
-msgstr ""
+msgstr "SİLAH #%i"
 
 msgid "RED"
 msgstr "KIRMIZI"
@@ -1672,7 +1672,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr "İZ TOPLARI VE KAYDIRMA TEKERLEKLERİ"
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "IŞIK TABANCALARI"
 
 msgid "LED HARDWARE"
 msgstr "LED DONANIM"
@@ -1820,7 +1820,7 @@ msgid "DRAW GUN CROSSHAIR"
 msgstr "SİLAH NİŞANGAHINI GÖSTER"
 
 msgid "SPECIFIC GUNS OPTIONS"
-msgstr ""
+msgstr "BELİRLİ SİLAH SEÇENEKLERİ"
 
 msgid "SINDEN GUN SETTINGS"
 msgstr "SINDEN SİLAH AYARLARI"
@@ -2019,25 +2019,25 @@ msgstr "BOŞ YUVAYA KOPYALA"
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "%s HESABINI BAĞLA"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "HİZMET BAŞLATILIYOR..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "AYRINTILARI GİRİN"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "HİZMET CEVAP VERMEDİ"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "VE KODU GİRİN"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "HESAP BAĞLANDI"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "BAĞLAMA BAŞARISIZ OLDU"
 
 msgid "INPUT"
 msgstr "GİRDİ"
@@ -2717,12 +2717,14 @@ msgid "OVERSCAN"
 msgstr "AŞIRI TARAMA"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "EKRAN KARTI"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"EmulationStation ve oyunların görüntü işlemeyi gerçekleştirdiği kart."
+"Ekran, takılı olduğu kart üzerinde kalır."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYER KULLAN (DONANIM HIZLANDIRMALI)"
@@ -2750,6 +2752,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"DESTEK DOSYASI OLUŞTURULSUN MU? BU DOSYADA KAYITLAR, YAPILANDIRMA DOSYALARI "
+"VE SİSTEM BİLGİLERİ BULUNMAKTADIR (ŞİFRELER GİZLENMİŞTİR)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "DESTEK DOSYASI OLUŞTUR? BU SİSTEM KLASÖRÜNDEKİ TÜM VERİLERİ İÇERİR."
@@ -3593,10 +3597,10 @@ msgid "FRONTEND MUSIC"
 msgstr "ARABİRİM MÜZİĞİ"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "YEREL DOSYALAR"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "MÜZİK KAYNAĞI"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "ŞARKI ADLARINI GÖSTER"
@@ -3614,7 +3618,7 @@ msgid "LOWER MUSIC WHEN PLAYING VIDEO"
 msgstr "VİDEO OYNATIRKEN MÜZİĞİ KIS"
 
 msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "SADECE FAVORİ OYNATMA LİSTENİZDEKİ ŞARKILARI OYNAT"
+msgstr "SADECE FAVORİ OYNATMA LİSTENİZDEKİ ŞARKILARI ÇAL"
 
 msgid "SELECTION OF FAVORITE SONGS"
 msgstr "FAVORİ ŞARKILARDAN SEÇMELER"
@@ -3629,25 +3633,25 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VİDEO ÖNİZLEME SESİNİ ETKİNLEŞTİR"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "HESABI BAĞLA"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "OLARAK BAĞLANDI"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "HESAP BAĞLANTISINI KALDIR"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "BU HESABIN BAĞLANTISINI KES"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "ÇAL"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "ÇALMA LİSTESİ"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "SONRAKİ PARÇA"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -3709,10 +3713,10 @@ msgid "NOW PLAYING"
 msgstr "ŞİMDİ OYNATILIYOR"
 
 msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
-msgstr "MEVCUT ŞARKIYI FAVORİLER OYNATMA LİSTESİNDEN KALDIR"
+msgstr "MEVCUT ŞARKIYI FAVORİLER ÇALMA LİSTESİNDEN KALDIR"
 
 msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
-msgstr "MEVCUT ŞARKIYI FAVORİLER OYNATMA LİSTESİNE KAYDET"
+msgstr "MEVCUT ŞARKIYI FAVORİLER ÇALMA LİSTESİNE KAYDET"
 
 msgid "LAUNCH SCREENSAVER"
 msgstr "EKRAN KORUYUCUYU ÇALIŞTIR"
@@ -4231,7 +4235,7 @@ msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "EKRANI DEĞİŞTİRMEK İSTİYOR MUSUN ?"
 
 msgid "Local files"
-msgstr ""
+msgstr "Yerel dosyalar"
 
 msgid "all games"
 msgstr "TÜM OYUNLAR"
@@ -4266,7 +4270,7 @@ msgstr "DİKEY ARCADE"
 
 # Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "lightgun games"
-msgstr "SİLAH OYUNLARI"
+msgstr "IŞIK TABANCALI OYUNLAR"
 
 # Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "wheel games"
@@ -4418,7 +4422,7 @@ msgid "VERTICAL"
 msgstr "DİKEY"
 
 msgid "LIGHTGUN"
-msgstr "HAFİF SİLAH"
+msgstr "IŞIK TABANCASI"
 
 msgid "STEERING WHEEL"
 msgstr "DİREKSİYON"
@@ -4884,15 +4888,15 @@ msgstr[1] "%d saniye önce"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s ÇEVRİM DIŞI"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : BU ÇALMA LİSTESİNDE ÇALINACAK BİR ŞEY YOK"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s YANIT VERMİYOR"
 
 #~ msgid "up/down"
 #~ msgstr "yukarı/aşağı"
