@@ -123,7 +123,7 @@ private:
 	bool			mRequired;
 
 	mutable std::mutex	mMutex;
-	std::mutex		mSvgLoadMutex;
+	std::mutex		mImageLoadMutex;
 	bool			mTile;
 	bool			mLinear;
 	std::string		mPath;
