@@ -178,6 +178,7 @@ public:
 	void			enableStoryboardProperty(const std::string& name, bool enable);
 	bool			currentStoryBoardHasProperty(const std::string& propertyName);
 	virtual bool	storyBoardExists(const std::string& name = "", const std::string& propertyName = "");
+	bool			updatePendingStoryboards(int deltaTime, bool alreadyUpdated);
 	bool			isStoryBoardRunning(const std::string& name = "");
 
 	// Clipping

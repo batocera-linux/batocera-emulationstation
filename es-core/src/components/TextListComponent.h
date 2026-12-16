@@ -129,6 +129,7 @@ protected:
 
 private:
 	void  updateCameraOffset();
+	void getRowRange(float rowHeight, int& first, int& end) const;
 	float getRowHeight() const;
 	float getTotalRowHeight() const;
 
@@ -260,25 +261,12 @@ void TextListComponent<T>::render(const Transform4x4f& parentTrans)
 	float opacity = getOpacity() / 255.0;
 	
 	float entrySize = getRowHeight();
-	int startEntry = mCameraOffset / entrySize;
-	int screenCount = mLineCount > 0 ? mLineCount : (int)(mSize.y() / entrySize);
-	int lastEntry = Math::min((int) mEntries.size(), startEntry + screenCount + 1);
-	
-	int listCutoff = startEntry + screenCount;
-	if (listCutoff > size())
-		listCutoff = size();
+	int startEntry, lastEntry;
+	getRowRange(entrySize, startEntry, lastEntry);
 
-	int loopStart = startEntry;
-	int loopEnd = lastEntry;
-
-	if (!mItemTemplate.type.empty())
-	{
-		startEntry = Math::max(0, startEntry - 2);
-		lastEntry = Math::min((int) mEntries.size(), lastEntry + 2);
-
-		loopStart = 0;
-		loopEnd = mEntries.size();
-	}
+	// Visit old templates too so they still receive onHide().
+	int loopStart = mItemTemplate.type.empty() ? startEntry : 0;
+	int loopEnd = mItemTemplate.type.empty() ? lastEntry : (int)mEntries.size();
 
 	Renderer::pushClipRect(rect);
 
@@ -515,9 +503,11 @@ void TextListComponent<T>::update(int deltaTime)
 
 	mScrollbar.update(deltaTime);
 
-	if (!mItemTemplate.type.empty())
+	if (!mItemTemplate.type.empty() && !mEntries.empty())
 	{
-		for (unsigned int i = 0; i < mEntries.size(); i++)
+		int first, end;
+		getRowRange(getRowHeight(), first, end);
+		for (int i = first; i < end; i++)
 		{
 			auto& entry = mEntries.at(i);
 			if (entry.data.itemTemplate && entry.data.itemTemplate->isShowing())
@@ -605,6 +595,21 @@ void TextListComponent<T>::updateCameraOffset()
 	}
 	else
 		mCameraOffset = 0;
+}
+
+template <typename T>
+void TextListComponent<T>::getRowRange(float rowHeight, int& first, int& end) const
+{
+	first = end = 0;
+	if (rowHeight <= 0)
+		return;
+
+	// Include the partial row and keep two extra template rows on either side.
+	const int start = (int)(mCameraOffset / rowHeight);
+	const int rows = mLineCount > 0 ? mLineCount : (int)(mSize.y() / rowHeight);
+	const int padding = mItemTemplate.type.empty() ? 0 : 2;
+	first = Math::max(0, start - padding);
+	end = Math::min((int)mEntries.size(), start + rows + 1 + padding);
 }
 
 template <typename T>

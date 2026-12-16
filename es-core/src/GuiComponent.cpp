@@ -622,6 +622,19 @@ bool GuiComponent::currentStoryBoardHasProperty(const std::string& propertyName)
 	return storyBoardExists(mStoryboardAnimator->getName(), propertyName);
 }
 
+// Finish pending storyboards without updating offscreen media.
+bool GuiComponent::updatePendingStoryboards(int deltaTime, bool alreadyUpdated)
+{
+	bool running = false;
+	if (mStoryboardAnimator && mStoryboardAnimator->hasPendingAnimations())
+		running = alreadyUpdated || mStoryboardAnimator->update(deltaTime);
+
+	for (auto child : mChildren)
+		running |= child->updatePendingStoryboards(deltaTime, alreadyUpdated);
+
+	return running;
+}
+
 bool GuiComponent::isStoryBoardRunning(const std::string& name)
 {
 	if (!name.empty())
