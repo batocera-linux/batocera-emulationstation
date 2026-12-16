@@ -19,6 +19,7 @@
 #include <pugixml/src/pugixml.hpp>
 #include <qrcodegen/qrcodegen.hpp>
 #include <rapidjson/document.h>
+#include <SDL_timer.h>
 #include <cstdio>
 #include <deque>
 #include <fstream>
@@ -153,8 +154,8 @@ struct GuiControlCenter::Tab
 	std::vector<Item*> items;
 };
 
-static const float SLIDE_IN_MS = 230.0f;
-static const float SLIDE_OUT_MS = 170.0f;
+static const float SLIDE_IN_MS = 320.0f;
+static const float SLIDE_OUT_MS = 260.0f;
 static const int CYCLER_APPLY_MS = 900;
 static const float BARS_FADE_MS = 250.0f;
 static const float BARS_RISE_MS = 40.0f;
@@ -247,7 +248,7 @@ GuiControlCenter::GuiControlCenter(Window* window, const std::string& xmlPath, f
 	: GuiComponent(window), mRefHeight(refHeight), mFitContent(fitContent),
 	mTab(0), mFocus(nullptr), mFocusTabs(false), mFocusHeader(-1), mShowFocus(true), mLayoutDirty(true), mDirty(true), mTabChosen(false),
 	mTitleH(0), mHeaderH(0), mTabsH(0), mFooterH(0), mHelpH(0), mHandleH(0), mContentH(0), mScroll(0),
-	mShown(0), mClosing(true), mClosed(true), mDragOffset(0),
+	mShown(0), mCloseFrom(0), mCloseFlung(false), mClosing(true), mClosed(true), mDragOffset(0), mDragVelocity(0), mLastMoveY(0), mLastMoveTime(0),
 	mDrag(Drag::None), mDownScroll(0), mDownSheetScroll(0), mDownItem(nullptr),
 	mRepeatDir(0), mRepeatTime(0),
 	mSheetItem(nullptr), mSheetCursor(0), mSheetScroll(0), mSheetLoading(false)
@@ -1407,6 +1408,7 @@ void GuiControlCenter::open()
 	mClosing = false;
 	mClosed = false;
 	mDragOffset = 0;
+	mDragVelocity = 0;
 	mDrag = Drag::None;
 	mScroll = 0;
 	mFocus = nullptr;
@@ -1443,11 +1445,16 @@ std::string GuiControlCenter::defaultXmlPath()
 	return "";
 }
 
-void GuiControlCenter::close()
+void GuiControlCenter::close(bool flung)
 {
 	if (mClosing)
 		return;
 
+	// slide away from wherever the card is, a dragged card included
+	mCloseFrom = clampf(1.0f + cardOffset() / (mCard.y + mCard.h + mUnit), 0.0f, 1.0f);
+	mCloseFlung = flung;
+	mDragOffset = 0;
+	mShown = 1.0f;
 	mClosing = true;
 	mSheetItem = nullptr;
 	updateHelpPrompts();
@@ -2151,9 +2158,12 @@ void GuiControlCenter::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 
+	// the first frame after a hidden card is shown carries the whole hidden wait
+	float animMs = (float)std::min(deltaTime, 33);
+
 	if (mClosing)
 	{
-		mShown = std::max(0.0f, mShown - deltaTime / SLIDE_OUT_MS);
+		mShown = std::max(0.0f, mShown - animMs / SLIDE_OUT_MS);
 		if (mShown <= 0 && !mClosed)
 		{
 			mClosed = true;
@@ -2164,16 +2174,19 @@ void GuiControlCenter::update(int deltaTime)
 	}
 	else if (mShown < 1.0f)
 	{
-		mShown = std::min(1.0f, mShown + deltaTime / SLIDE_IN_MS);
+		mShown = std::min(1.0f, mShown + animMs / SLIDE_IN_MS);
 		if (mShown >= 1.0f)
 			updateHelpPrompts();
 	}
 
-	if (mDrag != Drag::Dismiss && mDragOffset < 0 && !mClosing)
+	if (mDrag == Drag::None && mDragOffset < 0 && !mClosing)
 	{
 		mDragOffset *= std::pow(0.7f, deltaTime / 16.0f);
 		if (mDragOffset > -1)
+		{
 			mDragOffset = 0;
+			updateHelpPrompts();
+		}
 	}
 
 	sampleHiddenGraphs(deltaTime);
@@ -2814,15 +2827,14 @@ void GuiControlCenter::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = parentTrans * getTransform();
 
 	const float u = mUnit;
-	float ease = 1.0f - std::pow(1.0f - mShown, 3.0f);
+	float offY = cardOffset();
 
 	if (mFitContent)
 	{
+		float shade = clampf(1.0f + offY / (mCard.y + mCard.h + u), 0.0f, 1.0f);
 		Renderer::setMatrix(trans);
-		Renderer::drawRect(0, 0, mSize.x(), mSize.y(), (unsigned int)(0xA0 * ease));
+		Renderer::drawRect(0, 0, mSize.x(), mSize.y(), (unsigned int)(0xA0 * shade));
 	}
-
-	float offY = -(mCard.y + mCard.h + u) * (1.0f - ease) + std::min(0.0f, mDragOffset);
 
 	Transform4x4f card = trans;
 	card.translate(Vector3f((float)mCard.x, mCard.y + offY, 0));
@@ -3055,11 +3067,32 @@ void GuiControlCenter::render(const Transform4x4f& parentTrans)
 }
 
 
+float GuiControlCenter::visibility()
+{
+	if (!mClosing)
+		return 1.0f - std::pow(1.0f - mShown, 3.0f);
+
+	// a flung card keeps its speed and slows, a button press accelerates it away
+	float t = 1.0f - mShown;
+	return mCloseFrom * (mCloseFlung ? (1.0f - t) * (1.0f - t) : 1.0f - t * t);
+}
+
+float GuiControlCenter::cardOffset()
+{
+	return -(mCard.y + mCard.h + mUnit) * (1.0f - visibility()) + std::min(0.0f, mDragOffset);
+}
+
+bool GuiControlCenter::dismissReleased()
+{
+	if (SDL_GetTicks() - mLastMoveTime > 80)
+		mDragVelocity = 0;
+
+	return mDragOffset < -0.2f * mCard.h || (mDragOffset < -0.5f * mUnit && mDragVelocity < -0.015f * mUnit);
+}
+
 Vector2f GuiControlCenter::toLocal(int x, int y)
 {
-	float ease = 1.0f - std::pow(1.0f - mShown, 3.0f);
-	float offY = -(mCard.y + mCard.h + mUnit) * (1.0f - ease) + std::min(0.0f, mDragOffset);
-	return Vector2f(x - getPosition().x() - mCard.x, y - getPosition().y() - mCard.y - offY);
+	return Vector2f(x - getPosition().x() - mCard.x, y - getPosition().y() - mCard.y - cardOffset());
 }
 
 GuiControlCenter::Item* GuiControlCenter::itemAt(float x, float y)
@@ -3145,6 +3178,9 @@ bool GuiControlCenter::onMouseClick(int button, bool pressed, int x, int y)
 		mDownSheetScroll = mSheetScroll;
 		mDownItem = mSheetItem ? nullptr : itemAt(p.x(), p.y());
 		mDrag = Drag::Pending;
+		mDragVelocity = 0;
+		mLastMoveY = y;
+		mLastMoveTime = SDL_GetTicks();
 		mWindow->setMouseCapture(this);
 		return true;
 	}
@@ -3160,10 +3196,10 @@ bool GuiControlCenter::onMouseClick(int button, bool pressed, int x, int y)
 		return true;
 	}
 
-	if (drag == Drag::Dismiss)
+	if ((drag == Drag::Dismiss || drag == Drag::Scroll) && mDragOffset < 0)
 	{
-		if (mDragOffset < -0.2f * mCard.h)
-			close();
+		if (dismissReleased())
+			close(true);
 		return true;
 	}
 
@@ -3231,15 +3267,26 @@ bool GuiControlCenter::onMouseClick(int button, bool pressed, int x, int y)
 
 void GuiControlCenter::onMouseMove(int x, int y)
 {
+	bool wasDragged = mDragOffset < 0;
+
 	if (mDrag != Drag::None)
 		mDirty = true;
 
 	if (mDrag == Drag::None)
 		return;
 
+	unsigned int now = SDL_GetTicks();
+	if (now > mLastMoveTime)
+	{
+		float v = (float)(y - mLastMoveY) / (now - mLastMoveTime);
+		mDragVelocity = 0.6f * v + 0.4f * mDragVelocity;
+		mLastMoveY = y;
+		mLastMoveTime = now;
+	}
+
+	// the card follows the finger, keep the drag in the coordinates it started in
 	Vector2f p = toLocal(x, y);
-	if (mDrag == Drag::Dismiss)
-		p.y() -= std::min(0.0f, mDragOffset);
+	p.y() += std::min(0.0f, mDragOffset);
 
 	Vector2f d = p - mDownPos;
 	const float u = mUnit;
@@ -3276,8 +3323,11 @@ void GuiControlCenter::onMouseMove(int x, int y)
 			mSheetScroll = std::max(0.0f, mDownSheetScroll - d.y());
 		else
 		{
-			float viewH = viewHeight();
-			mScroll = clampf(mDownScroll - d.y(), 0.0f, std::max(0.0f, mContentH - viewH));
+			// past the end of the content the card itself moves up
+			float maxScroll = std::max(0.0f, mContentH - viewHeight());
+			float want = mDownScroll - d.y();
+			mScroll = clampf(want, 0.0f, maxScroll);
+			mDragOffset = std::min(0.0f, maxScroll - want);
 		}
 	}
 	else if (mDrag == Drag::Slider && mDownItem)
@@ -3290,6 +3340,9 @@ void GuiControlCenter::onMouseMove(int x, int y)
 	}
 	else if (mDrag == Drag::Dismiss)
 		mDragOffset = std::min(0.0f, d.y());
+
+	if ((mDragOffset < 0) != wasDragged)
+		updateHelpPrompts();
 }
 
 bool GuiControlCenter::onMouseWheel(int delta)
@@ -3319,7 +3372,7 @@ HelpStyle GuiControlCenter::getHelpStyle()
 std::vector<HelpPrompt> GuiControlCenter::getHelpPrompts()
 {
 	// the window draws the help bar, keep it away while the card moves
-	if (mShown < 1.0f || mClosing)
+	if (mShown < 1.0f || mClosing || mDragOffset < 0)
 		return {};
 
 	return { HelpPrompt("up/down/left/right", _("CHOOSE")), HelpPrompt(BUTTON_OK, _("SELECT")), HelpPrompt(BUTTON_BACK, _("CLOSE")) };
