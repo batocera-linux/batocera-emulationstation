@@ -95,7 +95,7 @@ void TextureData::initFromPath(const std::string& path)
 bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length)
 {
 	// Use a separate load lock so VRAM cleanup can still run.
-	std::lock_guard<std::mutex> svgLoadLock(mSvgLoadMutex);
+	std::lock_guard<std::mutex> imageLoadLock(mImageLoadMutex);
 
 	if (isLoaded())
 		return true;
@@ -244,35 +244,60 @@ bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t leng
 	if (!animation && length == 0)
 		return false;
 
-	// If already initialised then don't read again
-	if (isLoaded())
-		return true;
+	// Use a separate load lock so VRAM cleanup can still run.
+	std::lock_guard<std::mutex> imageLoadLock(mImageLoadMutex);
 
-	// Don't load images greater than screen resolution
-	MaxSizeInfo maxSize(Renderer::getScreenWidth(), Renderer::getScreenHeight(), false);
-	if (OPTIMIZEVRAM && !mMaxSize.empty() && mMaxSize.x() < maxSize.x() && mMaxSize.y() < maxSize.y())
-		maxSize = mMaxSize;
-		
-	auto oldSize = mSize;
-
-	size_t width, height;
-	Vector2i size;
-	Vector2i physicalSize;
-	auto imageRGBA = animation
-		? animation->renderFrame(subImageIndex, &maxSize, width, height, &physicalSize, &size)
-		: ImageIO::loadFromMemoryRGBA32(fileData, length, width, height, &maxSize, &physicalSize, &size, subImageIndex);
-	
-	mPhysicalSize = Vector2f(physicalSize.x(), physicalSize.y());
-	mSize = size.empty() ? physicalSize : size;
-	setScalable(false);
-
-	if (imageRGBA == nullptr)
+	// Retry if the requested bitmap size or screen size changes.
+	for (;;)
 	{
-		LOG(LogError) << "Could not initialize texture from memory, invalid data!  (file path: " << mPath << ", data ptr: " << (size_t)fileData << ", reported size: " << length << ")";
-		return false;
-	}
+		// Don't load images greater than screen resolution
+		const Vector2i screenSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
+		const bool optimizeVRAM = OPTIMIZEVRAM;
+		auto getDecodeSize = [&]() -> MaxSizeInfo
+		{
+			if (optimizeVRAM && !mMaxSize.empty() && mMaxSize.x() < screenSize.x() && mMaxSize.y() < screenSize.y())
+				return mMaxSize;
+			return MaxSizeInfo(screenSize.x(), screenSize.y(), false);
+		};
 
-	return initFromRGBA(imageRGBA.release(), width, height, false);
+		MaxSizeInfo maxSize = MaxSizeInfo::Empty;
+		{
+			std::lock_guard<std::mutex> lock(mMutex);
+			if (mDataRGBA || mTextureID != 0)
+				return true;
+
+			maxSize = getDecodeSize();
+		}
+
+		size_t width, height;
+		Vector2i physicalSize;
+		auto dataRGBA = animation
+			? animation->renderFrame(subImageIndex, &maxSize, width, height, &physicalSize, nullptr)
+			: ImageIO::loadFromMemoryRGBA32(fileData, length, width, height, &maxSize, &physicalSize, nullptr, subImageIndex);
+
+		if (!dataRGBA)
+		{
+			LOG(LogError) << "Could not initialize texture from memory: " << mPath;
+			return false;
+		}
+
+		std::lock_guard<std::mutex> lock(mMutex);
+		if (mDataRGBA || mTextureID != 0)
+			return true;
+
+		const MaxSizeInfo currentSize = getDecodeSize();
+		if (currentSize.size() != maxSize.size() || currentSize.externalZoom() != maxSize.externalZoom() ||
+			currentSize.isExternalZoomKnown() != maxSize.isExternalZoomKnown() ||
+			screenSize.x() != Renderer::getScreenWidth() || screenSize.y() != Renderer::getScreenHeight())
+			continue;
+
+		mPhysicalSize = Vector2f(physicalSize.x(), physicalSize.y());
+		mSize = Vector2i(width, height);
+		mScalable = false;
+		mIsExternalDataRGBA = false;
+		mDataRGBA = dataRGBA.release();
+		return true;
+	}
 }
 
 bool TextureData::initFromRGBA(unsigned char* dataRGBA, size_t width, size_t height, bool copyData)
@@ -459,8 +484,12 @@ bool TextureData::loadFromPdf(int pageIndex)
 	
 	int dpi = 48;
 
-	if (OPTIMIZEVRAM && !mMaxSize.empty())
-		dpi = (int)Math::clamp(mMaxSize.y() / 6, 32, 300);
+	if (OPTIMIZEVRAM)
+	{
+		std::lock_guard<std::mutex> lock(mMutex);
+		if (!mMaxSize.empty())
+			dpi = (int)Math::clamp(mMaxSize.y() / 6, 32, 300);
+	}
 
 	auto files = PdfHandler->extractPdfImages(mPath, pageIndex, pageIndex, dpi);
 	if (files.size() > 0)
@@ -620,10 +649,8 @@ bool TextureData::uploadAndBind()
 
 bool TextureData::unload()
 {
-	// Explicit unload must observe an SVG raster already in progress.
-	std::unique_lock<std::mutex> loadLock(mSvgLoadMutex, std::defer_lock);
-	if (isScalable())
-		loadLock.lock();
+	// Wait for image decoding to finish before unloading.
+	std::lock_guard<std::mutex> loadLock(mImageLoadMutex);
 
 	if (!isLoaded())
 		return false;
@@ -666,7 +693,11 @@ void TextureData::setMaxSize(const MaxSizeInfo& maxSize)
 	//	return;
 
 	if (mPhysicalSize.empty())
-		mMaxSize = maxSize;
+	{
+		// Keep a larger pending request while the source size is unknown.
+		if (mMaxSize.empty() || maxSize.x() > mMaxSize.x() || maxSize.y() > mMaxSize.y() || maxSize.externalZoom() != mMaxSize.externalZoom())
+			mMaxSize = maxSize;
+	}
 	else
 	{
 		auto imageSize = Vector2i((int)Math::round(mPhysicalSize.x()), Math::round(mPhysicalSize.y()));
@@ -708,13 +739,10 @@ bool TextureData::rasterizeAt(float width, float height)
 {
 	std::unique_lock<std::mutex> lock(mMutex);
 
-	// An SVG can receive a resize request before its first pixels are ready.
-	if (!mScalable && mSize.empty())
-		return false;
-
 	int h = (int)Math::round(height);
 	int w = (int)Math::round(width);
 
+	// An SVG can receive a resize request before its first pixels are ready.
 	if (mScalable)
 	{
 		if ((int)Math::round(mScalableMinimumSize.y()) < h && (int)Math::round(mScalableMinimumSize.x()) != w)
@@ -737,6 +765,16 @@ bool TextureData::rasterizeAt(float width, float height)
 	}
 	else if (!mMaxSize.empty() && h < Renderer::getScreenHeight() && w < Renderer::getScreenWidth() && OPTIMIZEVRAM)
 	{
+		// Before the first decode we only know the requested bounds.
+		if (mSize.empty())
+		{
+			if (w <= mMaxSize.x() || h <= mMaxSize.y())
+				return false;
+
+			mMaxSize = MaxSizeInfo(w, h, mMaxSize.externalZoom());
+			return true;
+		}
+
 		if (mSize.y() < h && mSize.x() < w && (int)Math::round(mPhysicalSize.y()) >= h && (int)Math::round(mPhysicalSize.x()) > w)
 		{
 			LOG(LogDebug) << "Requested PNG/JPG image size too small. Reloading image from (" << mSize.x() << ", " << mSize.y() << ") to (" << width << ", " << height << ")";
