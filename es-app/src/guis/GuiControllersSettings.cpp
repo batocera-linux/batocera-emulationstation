@@ -1299,24 +1299,37 @@ void GuiControllersSettings::openControllersSpecificSettings_sindengun()
 	cameraexposure_set->add(_("Other (-9)"), "-9", "-9" == selectedCameraExposure);
 	s->addWithLabel(_("CAMERA EXPOSURE"), cameraexposure_set);
 
-	std::string baseMode = SystemConf::getInstance()->get("controllers.guns.recoil");
-	auto sindenmode_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("RECOIL"), false);
-	sindenmode_choices->add(_("AUTO"), "auto", baseMode.empty() || baseMode == "auto");
-	sindenmode_choices->add(_("DISABLED"), "disabled", baseMode == "disabled");
-	sindenmode_choices->add(_("GUN"), "gun", baseMode == "gun");
-	sindenmode_choices->add(_("MACHINE GUN"), "machinegun", baseMode == "machinegun");
-	sindenmode_choices->add(_("QUIET GUN"), "gun-quiet", baseMode == "gun-quiet");
-	sindenmode_choices->add(_("QUIET MACHINE GUN"), "machinegun-quiet", baseMode == "machinegun-quiet");
-	s->addWithLabel(_("RECOIL"), sindenmode_choices);
+	const bool enabled = SystemConf::getInstance()->get("controllers.guns.sinden.recoil") != "0";
 
-	s->addSaveFunc([sindenmode_choices, bordersratio_set, cameracontrast_set, camerabrightness_set, cameraexposure_set] {
-		if (sindenmode_choices->getSelected() != SystemConf::getInstance()->get("controllers.guns.recoil") ||
-		        bordersratio_set->getSelected() != SystemConf::getInstance()->get("controllers.guns.bordersratio") ||
+	int strength;
+	if (!(std::istringstream(SystemConf::getInstance()->get("controllers.guns.sinden.recoilstrength")) >> strength) || strength < 10 || strength > 100) strength = 100;
+
+	int delay;
+	if (!(std::istringstream(SystemConf::getInstance()->get("controllers.guns.sinden.rapidfiredelay")) >> delay) || delay < 0 || delay > 200) delay = 150;
+
+	auto recoil = std::make_shared<SwitchComponent>(mWindow);
+	recoil->setState(enabled);
+	auto recoilStrength = std::make_shared<SliderComponent>(mWindow, 10, 100, 10, "%");
+	auto rapidFireDelay = std::make_shared<SliderComponent>(mWindow, 0, 200, 5);
+	recoilStrength->setValue(strength);
+	rapidFireDelay->setValue(delay);
+	s->addWithLabel(_("ENABLE RECOIL"), recoil);
+	s->addWithLabel(_("RECOIL STRENGTH"), recoilStrength);
+	s->addWithLabel(_("RAPID FIRE DELAY"), rapidFireDelay);
+
+	s->addSaveFunc([recoil, recoilStrength, rapidFireDelay, enabled, strength, delay,
+		bordersratio_set, cameracontrast_set, camerabrightness_set, cameraexposure_set] {
+		const int selectedStrength = static_cast<int>(Math::round(recoilStrength->getValue()));
+		const int selectedDelay = static_cast<int>(Math::round(rapidFireDelay->getValue()));
+		if (recoil->getState() != enabled || selectedStrength != strength || selectedDelay != delay ||
+			bordersratio_set->getSelected() != SystemConf::getInstance()->get("controllers.guns.bordersratio") ||
 			cameracontrast_set->getSelected() != SystemConf::getInstance()->get("controllers.guns.sinden.contrast") ||
 			camerabrightness_set->getSelected() != SystemConf::getInstance()->get("controllers.guns.sinden.brightness") ||
 			cameraexposure_set->getSelected() != SystemConf::getInstance()->get("controllers.guns.sinden.exposure")
 			) {
-			SystemConf::getInstance()->set("controllers.guns.recoil", sindenmode_choices->getSelected());
+			SystemConf::getInstance()->set("controllers.guns.sinden.recoil", recoil->getState() ? "1" : "0");
+			SystemConf::getInstance()->set("controllers.guns.sinden.recoilstrength", std::to_string(selectedStrength));
+			SystemConf::getInstance()->set("controllers.guns.sinden.rapidfiredelay", std::to_string(selectedDelay));
 			SystemConf::getInstance()->set("controllers.guns.bordersratio", bordersratio_set->getSelected());
 			SystemConf::getInstance()->set("controllers.guns.sinden.contrast", cameracontrast_set->getSelected());
 			SystemConf::getInstance()->set("controllers.guns.sinden.brightness", camerabrightness_set->getSelected());
