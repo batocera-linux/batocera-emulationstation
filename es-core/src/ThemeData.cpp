@@ -722,36 +722,24 @@ ThemeData::ThemeData(bool temporary)
 	mLanguage = Utils::String::toLower(language);
 }
 
-ThemeFileCache* ThemeFileCache::_instance;
-
-std::string& ThemeFileCache::getXmlDocument(const std::string& path)
+std::shared_ptr<const pugi::xml_document> ThemeFileCache::getParsedXmlDocument(const std::string& path)
 {
-	std::unique_lock<std::mutex> lock(_lock);
+	std::lock_guard<std::mutex> lock(_lock);
+	auto cached = _cache.find(path);
+	if (cached != _cache.end())
+		return cached->second;
 
-	auto it = _cache.find(path);
-	if (it != _cache.cend())
-		return it->second;
-	/*
-	pugi::xml_document* doc = new pugi::xml_document();
-	pugi::xml_parse_result res = doc->load_file(WINSTRINGW(path).c_str());
-	if (!res)
-	{
-		ThemeException error;
-		throw error << "XML parsing error: \n    " << res.description();
-	}
-	*/
-	_cache[path] = Utils::FileSystem::readAllText(path);
-	std::string& buffer = _cache[path];	
-	return buffer;
+	const auto xml = Utils::FileSystem::readAllText(path);
+	auto document = std::make_shared<pugi::xml_document>();
+	if (document->load_buffer(xml.data(), xml.size()))
+		_cache.emplace(path, document);
+
+	return document;
 }
 
 void ThemeFileCache::clear()
 {
-	std::unique_lock<std::mutex> lock(_lock);
-	
-//	for (auto& item : _cache)
-//		delete item.second;
-
+	std::lock_guard<std::mutex> lock(_lock);
 	_cache.clear();
 }
 
@@ -816,20 +804,17 @@ void ThemeData::loadFile(const std::string& system, const std::map<std::string, 
 	}
 
 	pugi::xml_document doc;
-	
+	std::shared_ptr<const pugi::xml_document> sharedDoc;
 	if (fromFile)
-	{
-		const std::string& xmlData = ThemeFileCache::getInstance().getXmlDocument(path);
-		doc.load_buffer(xmlData.c_str(), xmlData.size());
-	}
+		sharedDoc = ThemeFileCache::getInstance().getParsedXmlDocument(path);
 	else
 	{
-		pugi::xml_parse_result res = fromFile ? doc.load_file(WINSTRINGW(path).c_str()) : doc.load_string(path.c_str());
+		pugi::xml_parse_result res = doc.load_string(path.c_str());
 		if (!res)
 			throw error << "XML parsing error: \n    " << res.description();
 	}
 
-	pugi::xml_node root = doc.child("theme");
+	pugi::xml_node root = (sharedDoc ? *sharedDoc : doc).child("theme");
 	if(!root)
 		throw error << "Missing <theme> tag!";
 
@@ -1541,8 +1526,12 @@ void ThemeData::parseSubsetElement(const pugi::xml_node& root)
 	const std::string displayName = resolvePlaceholders(root.attribute("displayName").as_string());
 	const std::string appliesTo = root.attribute("appliesTo").as_string();
 
-	for (pugi::xml_node node = root.child("include"); node; node = node.next_sibling("include"))
+	for (pugi::xml_node source = root.child("include"); source; source = source.next_sibling("include"))
 	{
+		// Copy the include node before modifying its attributes to avoid changing the shared DOM.
+		pugi::xml_document includeDocument;
+		pugi::xml_node node = includeDocument.append_copy(source);
+
 		node.remove_attribute("subset");
 		node.append_attribute("subset") = name.c_str();
 
@@ -2794,12 +2783,10 @@ bool ThemeData::appendFile(const std::string& path, bool perGameOverride)
 	mPaths.push_back(path);
 	mVariables["currentPath"] = Utils::FileSystem::getParent(mPaths.back());
 
-	pugi::xml_document includeDoc;
-
+	std::shared_ptr<const pugi::xml_document> includeDoc;
 	try
 	{
-		const std::string& xmlData = ThemeFileCache::getInstance().getXmlDocument(path);
-		includeDoc.load_buffer(xmlData.c_str(), xmlData.size());
+		includeDoc = ThemeFileCache::getInstance().getParsedXmlDocument(path);
 	}
 	catch (ThemeException& e)
 	{
@@ -2812,21 +2799,7 @@ bool ThemeData::appendFile(const std::string& path, bool perGameOverride)
 		return false;
 	}
 
-	/*
-	pugi::xml_parse_result result = includeDoc.load_file(WINSTRINGW(path).c_str());	
-	if (!result)
-	{
-		mPaths.pop_back();
-
-		if (mPaths.size())
-			mVariables["currentPath"] = Utils::FileSystem::getParent(mPaths.back());
-
-		LOG(LogWarning) << "Error parsing file: \n    " << result.description() << "    from included file \"" << path << "\":\n    ";
-		return false;
-	}
-	*/
-
-	pugi::xml_node theme = includeDoc.child("theme");
+	pugi::xml_node theme = includeDoc->child("theme");
 	if (!theme)
 	{
 		mPaths.pop_back();
