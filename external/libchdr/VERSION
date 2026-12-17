@@ -1,0 +1,4 @@
+libchdr  https://github.com/rtissera/libchdr  72db197125ab29f1ef3bec4066884ec0e10851c8  (2026-11-28)
+         deps: lzma-26.02 (LzmaDec only, symbols prefixed CHDR_ by libchdr), zstd-1.6.0 (decompressor)
+
+Copied by update.sh, unmodified except CRLF line endings made LF. Shared by libcheevos (chd_stream) and sigil.

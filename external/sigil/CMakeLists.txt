@@ -5,12 +5,7 @@ project("sigil" C)
 set(ZLIB_INCLUDE_DIRS ../libcheevos/libretro-common/include)
 
 set(SIGIL_DIR ${CMAKE_CURRENT_SOURCE_DIR})
-set(LIBCHDR_DIR ${SIGIL_DIR}/third_party/libchdr)
-set(ZSTD_DIR ${LIBCHDR_DIR}/deps/zstd/lib)
-set(LZMA_DIR ${LIBCHDR_DIR}/deps/lzma)
 set(TINY_AES_DIR ${SIGIL_DIR}/third_party/tiny-AES-c)
-
-file(GLOB SIGIL_ZSTD_SOURCES ${ZSTD_DIR}/common/*.c ${ZSTD_DIR}/decompress/*.c)
 
 set(SIGIL_SOURCES
 	${SIGIL_DIR}/src/sigil.c
@@ -95,23 +90,9 @@ set(SIGIL_SOURCES
 	${SIGIL_DIR}/src/fatx.c
 	${SIGIL_DIR}/src/sync_xbox.c)
 
+# libchdr, its LZMA and zstd: external/libchdr, shared with libcheevos
 add_library(sigil STATIC
 	${SIGIL_SOURCES}
-	${SIGIL_ZSTD_SOURCES}
-	${LZMA_DIR}/src/Alloc.c
-	${LZMA_DIR}/src/Bra86.c
-	${LZMA_DIR}/src/BraIA64.c
-	${LZMA_DIR}/src/CpuArch.c
-	${LZMA_DIR}/src/Delta.c
-	${LZMA_DIR}/src/LzFind.c
-	${LZMA_DIR}/src/Lzma86Dec.c
-	${LZMA_DIR}/src/LzmaDec.c
-	${LZMA_DIR}/src/Sort.c
-	${LIBCHDR_DIR}/src/libchdr_bitstream.c
-	${LIBCHDR_DIR}/src/libchdr_cdrom.c
-	${LIBCHDR_DIR}/src/libchdr_chd.c
-	${LIBCHDR_DIR}/src/libchdr_flac.c
-	${LIBCHDR_DIR}/src/libchdr_huffman.c
 	${TINY_AES_DIR}/aes.c
 )
 
@@ -124,18 +105,15 @@ endif()
 
 target_compile_definitions(sigil PRIVATE
 	SIGIL_VERSION_STRING="1.0.0"
-	ZSTD_DISABLE_ASM=1 _7ZIP_ST FLAC__NO_DLL FLAC__HAS_OGG=0
 	AES128=1 CBC=0 CTR=1 ECB=1
-	ZSTDLIB_VISIBLE= ZSTDERRORLIB_VISIBLE= ZDICTLIB_VISIBLE=
 	# libcheevos links its own tiny-AES
 	AES_init_ctx=sigil_AES_init_ctx AES_init_ctx_iv=sigil_AES_init_ctx_iv AES_ctx_set_iv=sigil_AES_ctx_set_iv
 	AES_ECB_encrypt=sigil_AES_ECB_encrypt AES_ECB_decrypt=sigil_AES_ECB_decrypt AES_CBC_encrypt_buffer=sigil_AES_CBC_encrypt_buffer
 	AES_CBC_decrypt_buffer=sigil_AES_CBC_decrypt_buffer AES_CTR_xcrypt_buffer=sigil_AES_CTR_xcrypt_buffer)
 
 target_include_directories(sigil PUBLIC ${SIGIL_DIR}/include)
-target_include_directories(sigil INTERFACE ${ZSTD_DIR})
-target_include_directories(sigil PRIVATE ${ZSTD_DIR} ${ZSTD_DIR}/common ${LZMA_DIR}/include ${LIBCHDR_DIR}/include ${TINY_AES_DIR} ${ZLIB_INCLUDE_DIRS})
-target_link_libraries(sigil PUBLIC ${ZLIB_LIBRARIES})
+target_include_directories(sigil PRIVATE ${CHDR_LZMA_INCLUDE_DIR} ${TINY_AES_DIR} ${ZLIB_INCLUDE_DIRS})
+target_link_libraries(sigil PUBLIC chdr ${ZLIB_LIBRARIES})
 
 if(MSVC)
 	target_compile_options(sigil PRIVATE /w /FI${SIGIL_DIR}/src/sigil_compat.h)

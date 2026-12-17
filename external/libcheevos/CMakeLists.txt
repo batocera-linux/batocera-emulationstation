@@ -77,13 +77,6 @@ set(LIBRETRO_COMMON_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/streams/rzip_stream.h
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/streams/stdin_stream.h
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/streams/trans_stream.h
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/libchdr/bitstream.h
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/libchdr/cdrom.h
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/libchdr/chd.h
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/libchdr/chdconfig.h
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/libchdr/coretypes.h
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/libchdr/flac.h		
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/libchdr/huffman.h
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/file/file_path.h	
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/dr_libs/dr_flac.h	
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/include/string/stdstring.h	
@@ -116,11 +109,6 @@ set(LIBRETRO_COMMON_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/memmap/memalign.c	
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/memmap/memmap.c		
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/formats/cdfs/cdfs.c
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/formats/libchdr/libchdr_bitstream.c
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/formats/libchdr/libchdr_cdrom.c
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/formats/libchdr/libchdr_chd.c
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/formats/libchdr/libchdr_huffman.c
-	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/formats/libchdr/libchdr_flac.c
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/formats/m3u/m3u_file.c
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/streams/chd_stream.c
 	${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/streams/file_stream.c
@@ -226,3 +214,7 @@ include_directories(${COMMON_INCLUDE_DIRS} ${CMAKE_CURRENT_SOURCE_DIR}/libretro-
 include_directories(${COMMON_INCLUDE_DIRS} ${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/7zip)
 
 add_library(libcheevos STATIC ${CHEEVOS_SOURCES} ${CHEEVOS_HEADERS} ${LIBRETRO_COMMON_HEADERS} ${LIBRETRO_COMMON_SOURCES})
+
+# libchdr: external/libchdr, shared with sigil
+target_include_directories(libcheevos PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../libchdr/include)
+target_link_libraries(libcheevos chdr)
