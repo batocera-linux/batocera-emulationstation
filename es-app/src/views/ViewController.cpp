@@ -535,6 +535,26 @@ void ViewController::promptMissingBios(FileData* game, LaunchGameOptions options
 // textures are dropped while a game runs and fade back in, so stay zoomed until the view is drawn again
 static const int RETURN_HOLD = 250;
 
+void ViewController::onDefaultVersionChanged(FileData* newEntry)
+{
+	// The group's entry changes : repopulate the gamelist and keep the cursor on the group
+	auto view = dynamic_cast<IGameListView*>(mCurrentView.get());
+	if (view == nullptr)
+		return;
+
+	view->repopulate();
+
+	FileData* group = newEntry->getVersionGroupParent();
+	for (auto entry : view->getFileDataEntries())
+	{
+		if (entry->getType() == GAME && entry->getVersionGroupParent() == group)
+		{
+			view->setCursor(entry);
+			break;
+		}
+	}
+}
+
 void ViewController::showVersionSelector(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize)
 {
 	auto getLabel = [](FileData* fd) -> std::string {
@@ -610,8 +630,8 @@ void ViewController::showVersionSelector(FileData* game, LaunchGameOptions optio
 		}));
 	};
 
-	FileData* parent = game->getSourceFileData();
-	FileData* defaultVersion = parent->getDefaultVersion()->getSourceFileData();
+	FileData* parent = game->getVersionGroupParent();
+	FileData* defaultVersion = game->getDefaultVersion()->getSourceFileData();
 
 	GuiSettings* menu = new GuiSettings(mWindow, _("SELECT VERSION"));
 	menu->setSubTitle(getLabel(parent));
@@ -719,7 +739,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	{
 		auto view = dynamic_cast<IGameListView*>(mCurrentView.get());
 		auto cursor = view != nullptr ? view->getCursor() : nullptr;
-		if (cursor != nullptr && (cursor->getSourceFileData() == game->getSourceFileData() || cursor->getSourceFileData() == game->getSourceFileData()->getParentGame()))
+		if (cursor != nullptr && (cursor->getSourceFileData() == game->getSourceFileData() || (cursor->hasVersions() && cursor->getVersionGroupParent() == game->getVersionGroupParent())))
 			center = view->getLaunchTarget(&targetSize);
 	}
 

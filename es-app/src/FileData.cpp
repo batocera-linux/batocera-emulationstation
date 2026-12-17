@@ -249,6 +249,15 @@ std::string FileData::findLocalArt(const std::string& type, std::vector<std::str
 	return "";
 }
 
+// Parent of a grouped version, whose media are used when the version has none
+FileData* FileData::getMediaParentGame() const
+{
+	if (getType() != GAME)
+		return nullptr;
+
+	return const_cast<FileData*>(this)->getSourceFileData()->getParentGame();
+}
+
 const std::string FileData::getThumbnailPath(bool fallbackWithImage)
 {
 	std::string thumbnail = getMetadata(MetaDataId::Thumbnail);
@@ -288,6 +297,9 @@ const std::string FileData::getThumbnailPath(bool fallbackWithImage)
 		}
 
 	}
+
+	if (thumbnail.empty() && getMediaParentGame() != nullptr)
+		return getMediaParentGame()->getThumbnailPath(fallbackWithImage);
 
 	return thumbnail;
 }
@@ -332,36 +344,61 @@ std::vector<FileData*> FileData::getChildGames() const
 	return system->getRootFolder()->findChildGames(this);
 }
 
+FileData* FileData::getVersionGroupParent()
+{
+	FileData* source = getSourceFileData();
+	FileData* parent = source->getParentGame();
+	return parent != nullptr ? parent : source;
+}
+
+// Default version of a group, from its parent : nullptr when the parent has no other version
+static FileData* findGroupDefaultVersion(FileData* parent)
+{
+	auto children = parent->getChildGames();
+	if (children.empty())
+		return nullptr;
+
+	std::string path = parent->getMetadata().get(MetaDataId::DefaultVersion);
+	if (!path.empty())
+		for (auto child : children)
+			if (child->getPath() == path)
+				return child;
+
+	return parent;
+}
+
 bool FileData::hasVersions()
 {
-	return getType() == GAME && !getSourceFileData()->getChildGames().empty();
+	if (getType() != GAME)
+		return false;
+
+	FileData* source = getSourceFileData();
+	FileData* parent = getVersionGroupParent();
+	FileData* defaultVersion = findGroupDefaultVersion(parent);
+
+	// The parent, or the version shown in its place
+	return defaultVersion != nullptr && (source == parent || source == defaultVersion);
 }
 
 FileData* FileData::getDefaultVersion()
 {
-	if (getType() != GAME)
+	if (!hasVersions())
 		return this;
 
-	FileData* parent = getSourceFileData();
-
-	std::string path = parent->getMetadata(MetaDataId::DefaultVersion);
-	if (path.empty())
+	FileData* defaultVersion = findGroupDefaultVersion(getVersionGroupParent());
+	if (defaultVersion == nullptr || defaultVersion == getSourceFileData())
 		return this;
 
-	for (auto child : parent->getChildGames())
-		if (child->getPath() == path)
-			return child;
-
-	return this;
+	return defaultVersion;
 }
 
 void FileData::setDefaultVersion(FileData* version)
 {
-	FileData* parent = getSourceFileData();
+	FileData* parent = getVersionGroupParent();
 	FileData* source = version != nullptr ? version->getSourceFileData() : nullptr;
 
 	std::string value = source == nullptr || source == parent ? "" : source->getPath();
-	if (parent->getMetadata(MetaDataId::DefaultVersion) != value)
+	if (parent->getMetadata().get(MetaDataId::DefaultVersion) != value)
 		parent->setMetadata(MetaDataId::DefaultVersion, value);
 }
 
@@ -480,6 +517,9 @@ const std::string FileData::getVideoPath()
 		}
 	}
 
+	if (video.empty() && getMediaParentGame() != nullptr)
+		return getMediaParentGame()->getVideoPath();
+
 	return video;
 }
 
@@ -494,7 +534,10 @@ const std::string FileData::getMarqueePath()
 		if (!marquee.empty())
 			setMetadata(MetaDataId::Marquee, marquee);
 	}
-	
+
+	if (marquee.empty() && getMediaParentGame() != nullptr)
+		return getMediaParentGame()->getMarqueePath();
+
 	return marquee;
 }
 
@@ -545,6 +588,9 @@ const std::string FileData::getImagePath()
 			}
 		}
 	}
+
+	if (image.empty() && getMediaParentGame() != nullptr)
+		return getMediaParentGame()->getImagePath();
 
 	return image;
 }
@@ -1282,6 +1328,13 @@ const std::vector<FileData*> FolderData::getChildrenListToDisplay()
 
 	std::map<FileData*, int> scoringBoard;
 
+	// Parent / clone groups : one entry per group, its default version when it is in this list, else the parent
+	std::unordered_set<FileData*> listedSources;
+	if (Settings::getInstance()->getBool("GroupCloneGames"))
+		for (auto item : *items)
+			if (item->getType() == GAME)
+				listedSources.insert(item->getSourceFileData());
+
 	bool refactorUniqueGameFolders = (showFoldersMode == "having multiple games");
 
 	for (auto it = items->cbegin(); it != items->cend(); it++)
@@ -1289,8 +1342,24 @@ const std::vector<FileData*> FolderData::getChildrenListToDisplay()
 		if (!showHiddenFiles && (*it)->getHidden())
 			continue;
 
-		if ((*it)->getType() == GAME && (*it)->getParentGame() != nullptr)
-			continue;
+		if ((*it)->getType() == GAME && !listedSources.empty())
+		{
+			FileData* parent = (*it)->getParentGame();
+			FileData* groupParent = parent != nullptr ? parent : *it;
+
+			if (!listedSources.count(groupParent->getSourceFileData()))
+			{
+				if (parent != nullptr) // a version listed away from its parent stays hidden
+					continue;
+			}
+			else
+			{
+				FileData* defaultVersion = groupParent->getDefaultVersion()->getSourceFileData();
+				FileData* shown = listedSources.count(defaultVersion) ? defaultVersion : groupParent->getSourceFileData();
+				if ((*it)->getSourceFileData() != shown)
+					continue;
+			}
+		}
 
 		if (filterKidGame && (*it)->getType() == GAME && !(*it)->getKidGame())
 			continue;

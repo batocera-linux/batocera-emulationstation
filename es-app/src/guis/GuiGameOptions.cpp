@@ -123,6 +123,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 			{
 				versionEntry->setDescription(getVersionLabel(selected));
 				rootParent->setDefaultVersion(selected);
+				ViewController::get()->onDefaultVersionChanged(selected);
 
 				if (selected != mGame->getSourceFileData())
 				{

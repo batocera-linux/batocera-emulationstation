@@ -123,11 +123,13 @@ public:
 
 	FileData* getParentGame() const;
 	std::vector<FileData*> getChildGames() const;
+	FileData* getVersionGroupParent();          // parent of the group this game belongs to, or itself
+	FileData* getMediaParentGame() const;
 
 	// Parent / clone groups : the gamelist shows the parent, the group's other versions are its child games
-	bool hasVersions();
+	bool hasVersions();                          // the gamelist entry of a group : its default version
 	FileData* getDefaultVersion();               // version launched and edited for this entry : stored in the parent, or this entry
-	void setDefaultVersion(FileData* version);   // to be called on the parent
+	void setDefaultVersion(FileData* version);
 	bool askVersionAtLaunch();                   // show the version list at launch instead of launching the default version
 	virtual const bool hasCheevos();
 
