@@ -33,7 +33,7 @@ namespace Romm
 		// quietErrors: HTTP errors that are an expected answer (device pairing polls) are logged at debug level only
 		HttpResult postJson(const std::string& path, const std::string& json, const std::atomic<bool>* cancel = nullptr, bool quietErrors = false);
 
-		HttpResult postMultipart(const std::string& path, const std::string& body, const std::string& boundary, const std::atomic<bool>* cancel = nullptr);
+		HttpResult postMultipart(const std::string& path, const std::string& body, const std::string& boundary, const std::atomic<bool>* cancel = nullptr, bool quietErrors = false);
 
 		// Streams to destFile (HttpReq writes destFile.tmp then renames it on success).
 		HttpResult download(const std::string& pathAndQuery, const std::string& destFile,

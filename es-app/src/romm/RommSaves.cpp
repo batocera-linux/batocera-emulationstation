@@ -22,6 +22,7 @@
 #include <ctime>
 #include <map>
 #include <mutex>
+#include <atomic>
 #include <set>
 #include <thread>
 
@@ -37,6 +38,7 @@ namespace Romm
 	static std::map<std::string, time_t> sChecked;   // path -> when
 	static const int CHECKED_SECONDS = 10;
 	static std::string sLedgerOverride;
+	static std::atomic<bool> sRecovering(false); // recoverAsync running
 
 	// --- The decide table ---------------------------------------------------------------------
 
@@ -58,7 +60,7 @@ namespace Romm
 		bool dirty = !localEmpty && localPrint != heldPrint;
 
 		if (held == current)
-			return dirty ? SaveAction::Push : SaveAction::Nothing;
+			return localEmpty ? SaveAction::Download : dirty ? SaveAction::Push : SaveAction::Nothing;
 
 		// Restored by the player: kept until played
 		if (heldByChoice)
@@ -92,6 +94,7 @@ namespace Romm
 		std::string heldDevice;
 
 		bool sigilPrint = false;
+		bool localHardcore = false; // mode of the local changes not sent yet
 	};
 
 	void RommSaves::setLedgerPath(const std::string& path)
@@ -146,6 +149,7 @@ namespace Romm
 			e.heldSave = Json::boolean(v, "heldSave");
 			e.heldDevice = Json::str(v, "heldDevice");
 			e.sigilPrint = Json::boolean(v, "sigilPrint");
+			e.localHardcore = Json::boolean(v, "localHardcore");
 
 			auto c = v.FindMember("conflict");
 			if (c != v.MemberEnd() && c->value.IsObject())
@@ -191,6 +195,7 @@ namespace Romm
 			w.Key("heldSave"); w.Bool(e.heldSave);
 			w.Key("heldDevice"); w.String(e.heldDevice.c_str());
 			if (e.sigilPrint) { w.Key("sigilPrint"); w.Bool(true); }
+			if (e.localHardcore) { w.Key("localHardcore"); w.Bool(true); }
 			if (e.hasConflict)
 			{
 				w.Key("conflict");
@@ -424,7 +429,7 @@ namespace Romm
 
 	// expected: the current it builds on (0: empty channel)
 	static PushResult push(RommClient& client, const SaveJob& job, const LocalSaveUnit& unit, const std::string& channelId,
-		const std::string& label, long long expected, long long parent, bool approveHardcore, const ServerSnapshot* current)
+		const std::string& label, long long expected, long long parent, bool hardcore, bool approveHardcore, const ServerSnapshot* current)
 	{
 		PushResult result;
 		const SaveLayout& layout = job.layout;
@@ -432,7 +437,7 @@ namespace Romm
 		std::string saveBytes;
 		bool withSave = layout.hasSave() && unit.hasSave() && RommSaveLayout::packSave(layout, unit, saveBytes);
 
-		bool withStates = !job.hardcore && layout.hasStates() && (!unit.states.empty() || (current != nullptr && !current->states.empty()));
+		bool withStates = !hardcore && layout.hasStates() && (!unit.states.empty() || (current != nullptr && !current->states.empty()));
 
 		// A field left out is carried from the parent
 		auto buildManifest = [&]()
@@ -469,7 +474,7 @@ namespace Romm
 				w.EndObject();
 				w.EndObject();
 			}
-			w.Key("is_hardcore"); w.Bool(job.hardcore);
+			w.Key("is_hardcore"); w.Bool(hardcore);
 			w.Key("approve_hardcore_downgrade"); w.Bool(approveHardcore);
 			w.Key("emulator"); w.String(layout.emulator.c_str());
 			if (!layout.core.empty()) { w.Key("core"); w.String(layout.emulator == "libretro" ? layout.bankCore.c_str() : layout.core.c_str()); }
@@ -509,7 +514,8 @@ namespace Romm
 				}
 			}
 
-			HttpResult r = client.postMultipart("/api/snapshots", body.finish(), body.boundary());
+			// 409 is RomM's answer for a branch: the callers log the outcome
+			HttpResult r = client.postMultipart("/api/snapshots", body.finish(), body.boundary(), nullptr, true);
 
 			rapidjson::Document doc;
 			bool json = !r.body.empty() && !doc.Parse(r.body.c_str()).HasParseError() && doc.IsObject();
@@ -730,6 +736,7 @@ namespace Romm
 		entry.heldPrint = after.fingerprint();
 		entry.sigilPrint = layout.sigil.valid();
 		entry.heldHardcore = s.hardcore;
+		entry.localHardcore = false;
 		entry.heldSave = s.hasSave;
 		entry.heldDevice = s.device;
 		entry.byChoice = false;
@@ -753,6 +760,7 @@ namespace Romm
 		entry.autoHash = autoHashOf(unit);
 		entry.autoFromCloud = false;
 		entry.autoDevice.clear();
+		entry.localHardcore = false;
 	}
 
 	static void adoptSigilPrint(const SaveJob& job, LedgerEntry& entry, const LocalSaveUnit& unit)
@@ -833,12 +841,46 @@ namespace Romm
 		return true;
 	}
 
+	// A hardcore snapshot is the save alone
+	static bool sendable(const SaveJob& job, const LocalSaveUnit& unit, bool hardcore)
+	{
+		return !hardcore || (job.layout.hasSave() && unit.hasSave());
+	}
+
+	// sigil's state at launch: saves of no known game written while it ran are taken as its own
+	static std::map<std::string, std::string> sLaunchState;
+
+	static void claimNewSaves(const SaveJob& job, LocalSaveUnit& unit)
+	{
+		auto it = sLaunchState.find(job.path);
+		if (it == sLaunchState.cend())
+			return;
+
+		std::string launchState = it->second;
+		sLaunchState.erase(it);
+		if (unit.unowned.empty())
+			return;
+
+		SaveLayout layout = job.layout;
+		layout.sigil.sessionState = launchState;
+		LocalSaveUnit since = RommSaveLayout::readLocal(layout);
+		if (since.unownedChanged == 0)
+			return;
+
+		std::vector<std::string> names(since.unowned.cbegin(), since.unowned.cbegin() + since.unownedChanged);
+		RommSigil::claim(job.layout.sigil, names);
+		LOG(LogInfo) << "RomM: " << Utils::String::join(names, ", ") << " written while " << job.path << " ran, now synced as its save";
+		unit = RommSaveLayout::readLocal(job.layout);
+	}
+
 	SaveCheck RommSaves::beforeLaunch(const SaveJob& job, SaveConflict& conflict, std::string& message)
 	{
 		std::unique_lock<std::mutex> op(sOpMutex);
 
 		LedgerEntry entry = getEntry(job.path);
 		LocalSaveUnit unit = RommSaveLayout::readLocal(job.layout);
+		if (job.layout.sigil.valid())
+			sLaunchState[job.path] = unit.sigilState;
 
 		if (!unit.saveError.empty())
 		{
@@ -909,11 +951,18 @@ namespace Romm
 
 		case SaveAction::Push:
 		{
-			// Changed here since the last sync
-			PushResult p = push(client, job, unit, entry.channel, entry.label, current.id, entry.held, false, current.id > 0 ? &current : nullptr);
+			// Changed here since the last sync, in the mode it was played in
+			if (!sendable(job, unit, entry.localHardcore))
+			{
+				LOG(LogInfo) << "RomM: hardcore changes of " << job.path << " hold no in-game save, nothing sent";
+				break;
+			}
+
+			PushResult p = push(client, job, unit, entry.channel, entry.label, current.id, entry.held, entry.localHardcore, false, current.id > 0 ? &current : nullptr);
 			if (p.outcome == PushOutcome::Pushed)
 			{
-				heldOwn(job, entry, p.snapshotId, unit, job.hardcore, p.saveRefused);
+				LOG(LogInfo) << "RomM: save of " << job.path << " sent before launch (snapshot " << p.snapshotId << (entry.localHardcore ? ", hardcore" : "") << ")";
+				heldOwn(job, entry, p.snapshotId, unit, entry.localHardcore, p.saveRefused);
 				entry.dirty = false;
 			}
 			else if (p.outcome == PushOutcome::Branched || p.outcome == PushOutcome::Hardcore)
@@ -950,6 +999,7 @@ namespace Romm
 
 		LedgerEntry entry = getEntry(job.path);
 		LocalSaveUnit unit = RommSaveLayout::readLocal(job.layout);
+		claimNewSaves(job, unit);
 
 		if (!unit.saveError.empty())
 		{
@@ -977,8 +1027,7 @@ namespace Romm
 			return true;
 		}
 
-		// A hardcore snapshot is the save alone
-		if (job.hardcore && !(job.layout.hasSave() && unit.hasSave()))
+		if (!sendable(job, unit, job.hardcore))
 		{
 			LOG(LogInfo) << "RomM: hardcore session of " << job.path << " left no in-game save, nothing sent";
 			entry.launched = false;
@@ -997,7 +1046,7 @@ namespace Romm
 			entry.channel = channel.id;
 
 		// Another device pushed meanwhile: RomM keeps this as a branch (409), asked at the next launch
-		PushResult p = push(client, job, unit, entry.channel, entry.label, entry.held, entry.held, false,
+		PushResult p = push(client, job, unit, entry.channel, entry.label, entry.held, entry.held, job.hardcore, false,
 			fetched && channel.current.id > 0 ? &channel.current : nullptr);
 
 		switch (p.outcome)
@@ -1012,6 +1061,7 @@ namespace Romm
 		case PushOutcome::Branched:
 		case PushOutcome::Hardcore:
 			storeConflict(entry, p.outcome == PushOutcome::Branched ? p.current : channel.current, true, p.outcome == PushOutcome::Hardcore);
+			entry.localHardcore = job.hardcore;
 			entry.launched = false;
 			entry.dirty = false;
 			LOG(LogWarning) << "RomM: save of " << job.path << " kept by RomM beside the current one (conflict, asked at the next launch)";
@@ -1019,6 +1069,7 @@ namespace Romm
 
 		default:
 			entry.dirty = true;
+			entry.localHardcore = job.hardcore;
 			message = p.error;
 			LOG(LogWarning) << "RomM: save of " << job.path << " not sent, retried later: " << p.error;
 			break;
@@ -1063,7 +1114,13 @@ namespace Romm
 		case SaveChoice::UseServer:
 			// The local save goes to RomM first, as a branch
 			if (!entry.conflict.afterPlay && !unit.empty() && unit.fingerprint() != entry.heldPrint && current.id > 0)
-				push(client, job, unit, entry.channel, entry.label, entry.held, entry.held, false, &current);
+			{
+				PushResult p = push(client, job, unit, entry.channel, entry.label, entry.held, entry.held, entry.localHardcore, false, &current);
+				if (p.outcome == PushOutcome::Branched || p.outcome == PushOutcome::Pushed)
+					LOG(LogInfo) << "RomM: this device's save of " << job.path << " kept in RomM's history (snapshot " << p.snapshotId << ")";
+				else
+					LOG(LogWarning) << "RomM: this device's save of " << job.path << " not kept in RomM: " << p.error;
+			}
 
 			done = current.id > 0 && download(client, job, current.id, entry, message);
 			break;
@@ -1071,11 +1128,11 @@ namespace Romm
 		case SaveChoice::KeepLocal:
 		case SaveChoice::ApproveHardcore:
 		{
-			PushResult p = push(client, job, unit, entry.channel, entry.label, current.id, entry.held,
+			PushResult p = push(client, job, unit, entry.channel, entry.label, current.id, entry.held, entry.localHardcore,
 				choice == SaveChoice::ApproveHardcore, current.id > 0 ? &current : nullptr);
 			done = p.outcome == PushOutcome::Pushed;
 			if (done)
-				heldOwn(job, entry, p.snapshotId, unit, job.hardcore, p.saveRefused);
+				heldOwn(job, entry, p.snapshotId, unit, entry.localHardcore, p.saveRefused);
 			else if (p.outcome == PushOutcome::Hardcore)
 				storeConflict(entry, current, entry.conflict.afterPlay, true);
 			else
@@ -1100,13 +1157,13 @@ namespace Romm
 				break;
 			}
 
-			PushResult p = push(client, job, unit, id, label, 0, entry.held, false, nullptr);
+			PushResult p = push(client, job, unit, id, label, 0, entry.held, entry.localHardcore, false, nullptr);
 			done = p.outcome == PushOutcome::Pushed;
 			if (done)
 			{
 				entry.channel = id;
 				entry.label = label;
-				heldOwn(job, entry, p.snapshotId, unit, job.hardcore, p.saveRefused);
+				heldOwn(job, entry, p.snapshotId, unit, entry.localHardcore, p.saveRefused);
 				LOG(LogInfo) << "RomM: save of " << job.path << " now in channel " << label;
 			}
 			else
@@ -1252,11 +1309,12 @@ namespace Romm
 
 	void RommSaves::recoverAsync(Window* window)
 	{
-		if (window == nullptr || !isEnabled())
+		if (window == nullptr || !isEnabled() || sRecovering.exchange(true))
 			return;
 
 		std::thread([window]
 		{
+
 			std::vector<std::string> paths;
 			{
 				std::unique_lock<std::mutex> lock(sLedgerMutex);
@@ -1266,7 +1324,10 @@ namespace Romm
 			}
 
 			if (paths.empty())
+			{
+				sRecovering = false;
 				return;
+			}
 
 			LOG(LogInfo) << "RomM: " << paths.size() << " game(s) played and not synced yet, sending their saves";
 
@@ -1298,6 +1359,8 @@ namespace Romm
 						std::string message;
 						afterGame(job, message);
 					}
+
+					sRecovering = false;
 				}).detach();
 			});
 		}).detach();

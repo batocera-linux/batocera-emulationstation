@@ -51,7 +51,7 @@ namespace Romm
 	// Increment when the snapshot gains or changes a field, or when the rules deciding which games are
 	// kept change: a different format makes the next synchronization a full one (an incremental one
 	// only fetches the games RomM reports changed, so existing games would keep the old data).
-	static const int SNAPSHOT_FORMAT = 18;
+	static const int SNAPSHOT_FORMAT = 19;
 	static const int WATERMARK_OVERLAP_SECONDS = 120;
 
 	// RomM file categories that come with a game but are not a version of it (as in Grout)

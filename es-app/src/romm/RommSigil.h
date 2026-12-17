@@ -18,6 +18,7 @@ namespace Romm
 		std::string romPath;
 		bool ids = false;
 		std::string titleId; // RomM's, for discs sigil can't read
+		std::string sessionState; // collect against this state instead of the kept one
 
 		bool valid() const { return !layout.empty(); }
 	};
@@ -33,7 +34,8 @@ namespace Romm
 		std::string identityHash;
 		std::string state;
 		std::vector<std::string> files;
-		size_t unowned = 0;
+		std::vector<std::string> unowned; // changed since the state first
+		size_t unownedChanged = 0;
 	};
 
 	class RommSigil
@@ -46,6 +48,9 @@ namespace Romm
 		static bool restore(const SigilTarget& target, const std::string& unit, std::string& error);
 
 		static void keepState(const SigilTarget& target, const std::string& state);
+
+		// Saves with no known owner taken as this game's, by the names collect reported
+		static void claim(const SigilTarget& target, const std::vector<std::string>& names);
 
 		static std::string absolutePath(const SigilTarget& target, const std::string& relative);
 

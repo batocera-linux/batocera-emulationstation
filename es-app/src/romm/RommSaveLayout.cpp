@@ -45,7 +45,7 @@ namespace Romm
 		{
 			// RetroArch: /userdata/saves/<system>
 			{ "libretro", "mame", "{{system}}/mame/nvram", { }, true, "mame/plugins/hiscore" },
-			{ "libretro", nullptr, "{{system}}", { ".srm", ".sav", ".rtc", ".dsv", ".eep", ".sra", ".fla", ".mpk", ".mcr", ".brm", ".bkr", ".bcr" }, false, nullptr },
+			{ "libretro", nullptr, "{{system}}", { ".srm", ".sav", ".rtc", ".dsv", ".eep", ".sra", ".fla", ".mpk", ".mcr", ".brm", ".bkr", ".bcr", ".flash" }, false, nullptr },
 			{ "melonds", nullptr, "nds", { ".sav" }, false, nullptr },
 			{ "mame", nullptr, "mame/nvram", { }, true, "mame/plugins/hiscore" },
 		};
@@ -501,8 +501,10 @@ namespace Romm
 			}
 
 			unit.sigilState = s.state;
-			if (s.unowned > 0)
-				LOG(LogInfo) << "RomM: " << s.unowned << " save(s) beside " << layout.sigil.romPath << " belong to no known game, not sent";
+			unit.unowned = s.unowned;
+			unit.unownedChanged = s.unownedChanged;
+			if (!s.unowned.empty() && layout.sigil.sessionState.empty())
+				LOG(LogInfo) << "RomM: " << Utils::String::join(s.unowned, ", ") << " beside " << layout.sigil.romPath << " belong to no known game, not sent";
 		}
 		else if (layout.hasSave() && (!layout.saveExtensions.empty() || layout.saveIsFolder))
 		{

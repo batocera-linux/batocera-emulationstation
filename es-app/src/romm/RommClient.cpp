@@ -45,9 +45,9 @@ namespace Romm
 		return perform(pathAndQuery, nullptr, "", nullptr, cancel, timeoutSeconds > 0 ? timeoutSeconds : API_TIMEOUT_SECONDS, false);
 	}
 
-	HttpResult RommClient::postMultipart(const std::string& path, const std::string& body, const std::string& boundary, const std::atomic<bool>* cancel)
+	HttpResult RommClient::postMultipart(const std::string& path, const std::string& body, const std::string& boundary, const std::atomic<bool>* cancel, bool quietErrors)
 	{
-		return perform(path, &body, "", nullptr, cancel, API_TIMEOUT_SECONDS, false, false, "multipart/form-data; boundary=" + boundary);
+		return perform(path, &body, "", nullptr, cancel, API_TIMEOUT_SECONDS, false, quietErrors, "multipart/form-data; boundary=" + boundary);
 	}
 
 	MultipartBody::MultipartBody()
