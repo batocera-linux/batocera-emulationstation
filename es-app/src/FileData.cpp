@@ -1328,12 +1328,50 @@ const std::vector<FileData*> FolderData::getChildrenListToDisplay()
 
 	std::map<FileData*, int> scoringBoard;
 
-	// Parent / clone groups : one entry per group, its default version when it is in this list, else the parent
-	std::unordered_set<FileData*> listedSources;
+	// Parent / clone groups : one entry per group, its default version when it is listed, else its parent.
+	// Groups are resolved on the games' own systems, so collections group them too. A collection may hold
+	// any versions of a group : when neither the default version nor the parent is there, the first listed one is shown.
+	std::unordered_set<FileData*> hiddenVersions;
 	if (Settings::getInstance()->getBool("GroupCloneGames"))
+	{
+		bool isCollection = mSystem != nullptr && mSystem->isCollection();
+
+		std::unordered_map<FileData*, std::vector<FileData*>> listedVersions; // group parent -> its listed versions
 		for (auto item : *items)
-			if (item->getType() == GAME)
-				listedSources.insert(item->getSourceFileData());
+		{
+			if (item->getType() != GAME)
+				continue;
+
+			FileData* source = item->getSourceFileData();
+			FileData* parent = source->getVersionGroupParent();
+			if (parent == source && source->getChildGames().empty())
+				continue; // not grouped
+
+			listedVersions[parent].push_back(source);
+		}
+
+		for (auto& group : listedVersions)
+		{
+			FileData* parent = group.first;
+			auto& listed = group.second;
+			auto isListed = [&listed](FileData* version) { return std::find(listed.cbegin(), listed.cend(), version) != listed.cend(); };
+
+			FileData* defaultVersion = parent->getDefaultVersion()->getSourceFileData();
+
+			// In a game system, versions listed away from the parent (another folder) stay hidden : the parent's folder shows the group
+			FileData* shown = nullptr;
+			if (isListed(defaultVersion) && (isCollection || isListed(parent)))
+				shown = defaultVersion;
+			else if (isListed(parent))
+				shown = parent;
+			else if (isCollection)
+				shown = listed.front();
+
+			for (auto version : listed)
+				if (version != shown)
+					hiddenVersions.insert(version);
+		}
+	}
 
 	bool refactorUniqueGameFolders = (showFoldersMode == "having multiple games");
 
@@ -1342,24 +1380,8 @@ const std::vector<FileData*> FolderData::getChildrenListToDisplay()
 		if (!showHiddenFiles && (*it)->getHidden())
 			continue;
 
-		if ((*it)->getType() == GAME && !listedSources.empty())
-		{
-			FileData* parent = (*it)->getParentGame();
-			FileData* groupParent = parent != nullptr ? parent : *it;
-
-			if (!listedSources.count(groupParent->getSourceFileData()))
-			{
-				if (parent != nullptr) // a version listed away from its parent stays hidden
-					continue;
-			}
-			else
-			{
-				FileData* defaultVersion = groupParent->getDefaultVersion()->getSourceFileData();
-				FileData* shown = listedSources.count(defaultVersion) ? defaultVersion : groupParent->getSourceFileData();
-				if ((*it)->getSourceFileData() != shown)
-					continue;
-			}
-		}
+		if ((*it)->getType() == GAME && hiddenVersions.count((*it)->getSourceFileData()))
+			continue;
 
 		if (filterKidGame && (*it)->getType() == GAME && !(*it)->getKidGame())
 			continue;

@@ -537,12 +537,19 @@ static const int RETURN_HOLD = 250;
 
 void ViewController::onDefaultVersionChanged(FileData* newEntry)
 {
-	// The group's entry changes : repopulate the gamelist and keep the cursor on the group
+	// The group's entry changes in its system and in the collections : repopulate them, and keep the cursor on the group
+	for (auto& gameListView : mGameListViews)
+	{
+		FileData* cursor = gameListView.second->getCursor();
+		gameListView.second->repopulate();
+
+		if (cursor != nullptr && !cursor->isPlaceHolder())
+			gameListView.second->setCursor(cursor);
+	}
+
 	auto view = dynamic_cast<IGameListView*>(mCurrentView.get());
 	if (view == nullptr)
 		return;
-
-	view->repopulate();
 
 	FileData* group = newEntry->getVersionGroupParent();
 	for (auto entry : view->getFileDataEntries())
