@@ -10,6 +10,7 @@
 #include "watchers/BatteryLevelWatcher.h"
 #include "watchers/NetworkStateWatcher.h"
 #include "RetroAchievements.h"
+#include "romm/RommSaves.h"
 
 NetworkThread::NetworkThread(Window* window) : mWindow(window)
 {
@@ -169,4 +170,9 @@ void NetworkThread::OnWatcherChanged(IWatcher* component)
 
 		return;
 	}
+
+	// Back online: saves not sent yet go now
+	NetworkStateWatcher* network = dynamic_cast<NetworkStateWatcher*>(component);
+	if (network != nullptr && network->isConnected() && !network->isPlaneMode())
+		Romm::RommSaves::recoverAsync(mWindow);
 }

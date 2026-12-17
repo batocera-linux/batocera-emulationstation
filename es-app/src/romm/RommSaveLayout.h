@@ -63,6 +63,8 @@ namespace Romm
 		std::string saveIdentity;
 		std::string sigilState;
 		std::string saveError;
+		std::vector<std::string> unowned; // sigil: saves of no known game beside it, changed ones first
+		size_t unownedChanged = 0;
 
 		bool hasSave() const { return !saveFiles.empty() || !saveBytes.empty(); }
 		bool empty() const { return !hasSave() && states.empty(); }

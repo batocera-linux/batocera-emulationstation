@@ -219,10 +219,7 @@ namespace Romm
 			settingsFile = configsPath() + "/PCSX2/inis/PCSX2.ini";
 		}
 		else if (emulator == "ppsspp" && platform->second == "psp")
-		{
 			layout = "ppsspp_standalone";
-			root = Utils::FileSystem::combine(configsPath(), "ppsspp");
-		}
 		else if (emulator == "azahar" && platform->second == "3ds")
 		{
 			layout = "azahar";
@@ -563,6 +560,35 @@ namespace Romm
 		writeBinaryFile(stateFile(target), state);
 	}
 
+	static std::string claimsFile(const SigilTarget& target)
+	{
+		return statePath() + "/" + MD5(target.romPath + "|" + target.layout).hexdigest() + ".claimed";
+	}
+
+	static std::vector<std::string> claims(const SigilTarget& target)
+	{
+		std::vector<std::string> names;
+		for (auto& line : Utils::String::split(readBinaryFile(claimsFile(target)), '\n', true))
+			if (!line.empty())
+				names.push_back(line);
+
+		return names;
+	}
+
+	void RommSigil::claim(const SigilTarget& target, const std::vector<std::string>& names)
+	{
+		if (!target.valid() || names.empty())
+			return;
+
+		std::vector<std::string> all = claims(target);
+		for (auto& name : names)
+			if (std::find(all.cbegin(), all.cend(), name) == all.cend())
+				all.push_back(name);
+
+		Utils::FileSystem::createDirectory(statePath());
+		writeBinaryFile(claimsFile(target), Utils::String::join(all, "\n"));
+	}
+
 	static std::string failure(int rc, const sigil_sync_result* result)
 	{
 		std::string text = sigil_strerror(rc);
@@ -578,6 +604,8 @@ namespace Romm
 		std::vector<const char*> listingPtrs;
 		std::vector<sigil_save_option> options;
 		std::vector<const char*> ids;
+		std::vector<std::string> claimed;
+		std::vector<const char*> claimedPtrs;
 		std::string state;
 		sigil_sync_request req;
 	};
@@ -603,7 +631,11 @@ namespace Romm
 		for (auto& id : r.id.ids)
 			r.ids.push_back(id.c_str());
 
-		r.state = readBinaryFile(stateFile(target));
+		r.state = target.sessionState.empty() ? readBinaryFile(stateFile(target)) : target.sessionState;
+
+		r.claimed = claims(target);
+		for (auto& name : r.claimed)
+			r.claimedPtrs.push_back(name.c_str());
 
 		memset(&r.req, 0, sizeof(r.req));
 		r.req.struct_version = SIGIL_SYNC_REQUEST_V1;
@@ -625,6 +657,8 @@ namespace Romm
 		r.req.mode = SIGIL_SYNC_UNMANAGED;
 		r.req.state = r.state.empty() ? nullptr : (const uint8_t*)r.state.data();
 		r.req.state_len = r.state.size();
+		r.req.claimed = r.claimedPtrs.empty() ? nullptr : r.claimedPtrs.data();
+		r.req.claimed_count = r.claimedPtrs.size();
 	}
 
 	static std::vector<std::string> unitFiles(const SigilTarget& target, Request& r)
@@ -706,7 +740,9 @@ namespace Romm
 		if (result->state != nullptr)
 			u.state.assign((const char*)result->state, result->state_len);
 
-		u.unowned = result->unowned_count;
+		for (size_t i = 0; i < result->unowned_count; i++)
+			u.unowned.push_back(result->unowned[i]);
+		u.unownedChanged = result->unowned_changed;
 		if (result->restore_again)
 			LOG(LogWarning) << "RomM: the save restored for " << target.romPath << " was overwritten by the emulator";
 
