@@ -41,7 +41,7 @@ public:
 	HelpStyle getHelpStyle() override;
 
 	void open();
-	void close();
+	void close() { close(false); }
 	bool isClosed() const { return mClosed; }
 	// the afterclick="bcc_close" actions, run once the card is gone so their keys reach the game
 	std::string takeCloseActions();
@@ -65,6 +65,11 @@ public:
 
 private:
 	enum class Drag { None, Pending, Scroll, Slider, Dismiss };
+
+	void close(bool flung);
+	float visibility();
+	float cardOffset();
+	bool dismissReleased();
 
 	void load(const std::string& xmlPath);
 	void buildContainer(const pugi::xml_node& node, int tab, std::vector<Item*>& target, std::vector<std::shared_ptr<Binding>> conds);
@@ -156,8 +161,10 @@ private:
 	float mScroll;
 	std::vector<Renderer::Rect> mTabRects;
 
-	// 0 hidden, 1 fully shown
+	// 0 hidden, 1 fully shown; counts back down to 0 while closing
 	float mShown;
+	float mCloseFrom;
+	bool mCloseFlung;
 	bool mClosing;
 	bool mClosed;
 	std::vector<std::string> mCloseActions;
@@ -172,6 +179,9 @@ private:
 	int mHistoryMs;
 	int mHistorySaveMs;
 	float mDragOffset;
+	float mDragVelocity;
+	int mLastMoveY;
+	unsigned int mLastMoveTime;
 
 	Drag mDrag;
 	Vector2f mDownPos;
