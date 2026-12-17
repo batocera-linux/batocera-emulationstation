@@ -120,117 +120,113 @@ bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length
 	if (svgImage->width == 0 || svgImage->height == 0)
 		return false;
 
-	// Retry if the requested SVG size or max size changes.
-	for (;;)
+	Vector2f scalableMinimumSize;
+	MaxSizeInfo maxSize = MaxSizeInfo::Empty;
 	{
-		Vector2f scalableMinimumSize;
-		MaxSizeInfo maxSize = MaxSizeInfo::Empty;
-		{
-			std::lock_guard<std::mutex> lock(mMutex);
-			if (mDataRGBA || mTextureID != 0)
-				return true;
-
-			scalableMinimumSize = mScalableMinimumSize;
-			maxSize = mMaxSize;
-		}
-
-		float sourceWidth = svgImage->width;
-		float sourceHeight = svgImage->height;
-
-		if (scalableMinimumSize.empty())
-		{
-			if (!maxSize.empty() && sourceWidth < maxSize.x() && sourceHeight < maxSize.y())
-			{
-				auto sz = ImageIO::adjustPictureSizeF(sourceWidth, sourceHeight, maxSize.x(), maxSize.y(), maxSize.externalZoom());
-
-				sourceHeight = sz.y();
-				sourceWidth = (sourceHeight * svgImage->width) / svgImage->height;
-			}
-		}
-		else
-		{
-			sourceHeight = scalableMinimumSize.y();
-			sourceWidth = (sourceHeight * svgImage->width) / svgImage->height;
-		}
-
-		size_t width = (size_t)Math::round(sourceWidth);
-		size_t height = (size_t)Math::round(sourceHeight);
-
-		if (width == 0)
-		{
-			width = (size_t)Math::round(((float)height / svgImage->height) * svgImage->width);
-		}
-		else if (height == 0)
-		{
-			height = (size_t)Math::round(((float)width / svgImage->width) * svgImage->height);
-		}
-
-		if (!maxSize.empty() && (width > maxSize.x() || height > maxSize.y()))
-		{
-			auto imageSize = Vector2i(width, height);
-			auto displaySize = Vector2i((int)Math::round(maxSize.x()), (int)Math::round(maxSize.y()));
-
-			Vector2i sz = ImageIO::adjustPictureSize(imageSize, displaySize, maxSize.externalZoom());
-
-			if (sz.x() == displaySize.x())
-			{
-				width = sz.x();
-				height = Math::round((width * svgImage->height) / svgImage->width);
-			}
-			else
-			{
-				height = sz.y();
-				width = Math::round((height * svgImage->width) / svgImage->height);
-			}
-		}
-
-		// Never rasterize an SVG larger than the screen
-		const int screenWidth = Renderer::getScreenWidth();
-		const int screenHeight = Renderer::getScreenHeight();
-
-		if (screenWidth > 0 && screenHeight > 0 && (width > (size_t)screenWidth || height > (size_t)screenHeight))
-		{
-			const double ratio = std::min((double)screenWidth / (double)width, (double)screenHeight / (double)height);
-
-			width = std::max<size_t>(1, (size_t)Math::round((float)(width * ratio)));
-			height = std::max<size_t>(1, (size_t)Math::round((float)(height * ratio)));
-		}
-
-		if (width == 0 || height == 0)
-		{
-			LOG(LogError) << "Error parsing SVG image size.";
-			return false;
-		}
-
-		auto dataRGBA = allocateImagePixels(width * height * 4);
-		if (!dataRGBA) return false;
-
-		double scale = ((float)((int)height)) / svgImage->height;
-		double scaleV = ((float)((int)width)) / svgImage->width;
-		if (scaleV < scale)
-			scale = scaleV;
-
-		std::unique_ptr<NSVGrasterizer, decltype(&nsvgDeleteRasterizer)> rast(nsvgCreateRasterizer(), nsvgDeleteRasterizer);
-		if (!rast)
-			return false;
-
-		nsvgRasterize(rast.get(), svgImage.get(), 0, 0, scale, dataRGBA.get(), (int)width, (int)height, (int)width * 4);
-
-		rast.reset();
-
 		std::lock_guard<std::mutex> lock(mMutex);
 		if (mDataRGBA || mTextureID != 0)
 			return true;
 
-		if (mScalableMinimumSize != scalableMinimumSize || mMaxSize.size() != maxSize.size() || mMaxSize.externalZoom() != maxSize.externalZoom())
-			continue;
-
-		mScalableMinimumSize = Vector2f(sourceWidth, sourceHeight);
-		mPhysicalSize = Vector2f(sourceWidth, sourceHeight);
-		mSize = Vector2i(width, height);
-		mDataRGBA = dataRGBA.release();
-		return true;
+		scalableMinimumSize = mScalableMinimumSize;
+		maxSize = mMaxSize;
 	}
+
+	float sourceWidth = svgImage->width;
+	float sourceHeight = svgImage->height;
+
+	if (scalableMinimumSize.empty())
+	{
+		if (!maxSize.empty() && sourceWidth < maxSize.x() && sourceHeight < maxSize.y())
+		{
+			auto sz = ImageIO::adjustPictureSizeF(sourceWidth, sourceHeight, maxSize.x(), maxSize.y(), maxSize.externalZoom());
+
+			sourceHeight = sz.y();
+			sourceWidth = (sourceHeight * svgImage->width) / svgImage->height;
+		}
+	}
+	else
+	{
+		sourceHeight = scalableMinimumSize.y();
+		sourceWidth = (sourceHeight * svgImage->width) / svgImage->height;
+	}
+
+	size_t width = (size_t)Math::round(sourceWidth);
+	size_t height = (size_t)Math::round(sourceHeight);
+
+	if (width == 0)
+	{
+		width = (size_t)Math::round(((float)height / svgImage->height) * svgImage->width);
+	}
+	else if (height == 0)
+	{
+		height = (size_t)Math::round(((float)width / svgImage->width) * svgImage->height);
+	}
+
+	if (!maxSize.empty() && (width > maxSize.x() || height > maxSize.y()))
+	{
+		auto imageSize = Vector2i(width, height);
+		auto displaySize = Vector2i((int)Math::round(maxSize.x()), (int)Math::round(maxSize.y()));
+
+		Vector2i sz = ImageIO::adjustPictureSize(imageSize, displaySize, maxSize.externalZoom());
+
+		if (sz.x() == displaySize.x())
+		{
+			width = sz.x();
+			height = Math::round((width * svgImage->height) / svgImage->width);
+		}
+		else
+		{
+			height = sz.y();
+			width = Math::round((height * svgImage->width) / svgImage->height);
+		}
+	}
+
+	// Never rasterize an SVG larger than the screen
+	const int screenWidth = Renderer::getScreenWidth();
+	const int screenHeight = Renderer::getScreenHeight();
+
+	if (screenWidth > 0 && screenHeight > 0 && (width > (size_t)screenWidth || height > (size_t)screenHeight))
+	{
+		const double ratio = std::min((double)screenWidth / (double)width, (double)screenHeight / (double)height);
+
+		width = std::max<size_t>(1, (size_t)Math::round((float)(width * ratio)));
+		height = std::max<size_t>(1, (size_t)Math::round((float)(height * ratio)));
+	}
+
+	if (width == 0 || height == 0)
+	{
+		LOG(LogError) << "Error parsing SVG image size.";
+		return false;
+	}
+
+	auto dataRGBA = allocateImagePixels(width * height * 4);
+	if (!dataRGBA) return false;
+
+	double scale = ((float)((int)height)) / svgImage->height;
+	double scaleV = ((float)((int)width)) / svgImage->width;
+	if (scaleV < scale)
+		scale = scaleV;
+
+	std::unique_ptr<NSVGrasterizer, decltype(&nsvgDeleteRasterizer)> rast(nsvgCreateRasterizer(), nsvgDeleteRasterizer);
+	if (!rast)
+		return false;
+
+	nsvgRasterize(rast.get(), svgImage.get(), 0, 0, scale, dataRGBA.get(), (int)width, (int)height, (int)width * 4);
+
+	rast.reset();
+
+	std::lock_guard<std::mutex> lock(mMutex);
+	if (mDataRGBA || mTextureID != 0)
+		return true;
+
+	// Keep a newer rasterizeAt request for the next load.
+	mPhysicalSize = Vector2f(sourceWidth, sourceHeight);
+	if (mScalableMinimumSize == scalableMinimumSize && mMaxSize.size() == maxSize.size() &&
+		mMaxSize.externalZoom() == maxSize.externalZoom())
+		mScalableMinimumSize = mPhysicalSize;
+	mSize = Vector2i(width, height);
+	mDataRGBA = dataRGBA.release();
+	return true;
 }
 
 bool TextureData::initAnimatedFrame(AnimatedImage& animation)
@@ -247,57 +243,40 @@ bool TextureData::initImageFromMemory(const unsigned char* fileData, size_t leng
 	// Use a separate load lock so VRAM cleanup can still run.
 	std::lock_guard<std::mutex> imageLoadLock(mImageLoadMutex);
 
-	// Retry if the requested bitmap size or screen size changes.
-	for (;;)
+	// Snapshot the requested bounds once. Later requests use the normal reload path.
+	MaxSizeInfo maxSize(Renderer::getScreenWidth(), Renderer::getScreenHeight(), false);
+	const bool optimizeVRAM = OPTIMIZEVRAM;
 	{
-		// Don't load images greater than screen resolution
-		const Vector2i screenSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-		const bool optimizeVRAM = OPTIMIZEVRAM;
-		auto getDecodeSize = [&]() -> MaxSizeInfo
-		{
-			if (optimizeVRAM && !mMaxSize.empty() && mMaxSize.x() < screenSize.x() && mMaxSize.y() < screenSize.y())
-				return mMaxSize;
-			return MaxSizeInfo(screenSize.x(), screenSize.y(), false);
-		};
-
-		MaxSizeInfo maxSize = MaxSizeInfo::Empty;
-		{
-			std::lock_guard<std::mutex> lock(mMutex);
-			if (mDataRGBA || mTextureID != 0)
-				return true;
-
-			maxSize = getDecodeSize();
-		}
-
-		size_t width, height;
-		Vector2i physicalSize;
-		auto dataRGBA = animation
-			? animation->renderFrame(subImageIndex, &maxSize, width, height, &physicalSize, nullptr)
-			: ImageIO::loadFromMemoryRGBA32(fileData, length, width, height, &maxSize, &physicalSize, nullptr, subImageIndex);
-
-		if (!dataRGBA)
-		{
-			LOG(LogError) << "Could not initialize texture from memory: " << mPath;
-			return false;
-		}
-
 		std::lock_guard<std::mutex> lock(mMutex);
 		if (mDataRGBA || mTextureID != 0)
 			return true;
 
-		const MaxSizeInfo currentSize = getDecodeSize();
-		if (currentSize.size() != maxSize.size() || currentSize.externalZoom() != maxSize.externalZoom() ||
-			currentSize.isExternalZoomKnown() != maxSize.isExternalZoomKnown() ||
-			screenSize.x() != Renderer::getScreenWidth() || screenSize.y() != Renderer::getScreenHeight())
-			continue;
-
-		mPhysicalSize = Vector2f(physicalSize.x(), physicalSize.y());
-		mSize = Vector2i(width, height);
-		mScalable = false;
-		mIsExternalDataRGBA = false;
-		mDataRGBA = dataRGBA.release();
-		return true;
+		if (optimizeVRAM && !mMaxSize.empty() && mMaxSize.x() < maxSize.x() && mMaxSize.y() < maxSize.y())
+			maxSize = mMaxSize;
 	}
+
+	size_t width, height;
+	Vector2i physicalSize;
+	auto dataRGBA = animation
+		? animation->renderFrame(subImageIndex, &maxSize, width, height, &physicalSize, nullptr)
+		: ImageIO::loadFromMemoryRGBA32(fileData, length, width, height, &maxSize, &physicalSize, nullptr, subImageIndex);
+
+	if (!dataRGBA)
+	{
+		LOG(LogError) << "Could not initialize texture from memory: " << mPath;
+		return false;
+	}
+
+	std::lock_guard<std::mutex> lock(mMutex);
+	if (mDataRGBA || mTextureID != 0)
+		return true;
+
+	mPhysicalSize = Vector2f(physicalSize.x(), physicalSize.y());
+	mSize = Vector2i(width, height);
+	mScalable = false;
+	mIsExternalDataRGBA = false;
+	mDataRGBA = dataRGBA.release();
+	return true;
 }
 
 bool TextureData::initFromRGBA(unsigned char* dataRGBA, size_t width, size_t height, bool copyData)
@@ -745,15 +724,18 @@ bool TextureData::rasterizeAt(float width, float height)
 	// An SVG can receive a resize request before its first pixels are ready.
 	if (mScalable)
 	{
-		if ((int)Math::round(mScalableMinimumSize.y()) < h && (int)Math::round(mScalableMinimumSize.x()) != w)
+		// A pending request can be larger than the SVG we actually loaded.
+		const bool loaded = mDataRGBA || mTextureID != 0;
+		const auto& size = loaded ? mPhysicalSize : mScalableMinimumSize;
+		if ((int)Math::round(size.y()) < h && (int)Math::round(size.x()) != w)
 		{
-			LOG(LogDebug) << "Requested SVG image size too small. Reloading image from (" << mScalableMinimumSize.x() << ", " << mScalableMinimumSize.y() << ") to (" << width << ", " << height << ")";
+			if (height >= mScalableMinimumSize.y())
+				mScalableMinimumSize = Vector2f(width, height);
 
-			mScalableMinimumSize.x() = width;
-			mScalableMinimumSize.y() = height;
-
-			if (!mDataRGBA && mTextureID == 0)
+			if (!loaded)
 				return true;
+
+			LOG(LogDebug) << "Requested SVG image size too small. Reloading image from (" << size.x() << ", " << size.y() << ") to (" << width << ", " << height << ")";
 
 			lock.unlock();
 			releaseVRAM();
