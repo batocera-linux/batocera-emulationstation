@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-10-30 11:48+0200\n"
+"PO-Revision-Date: 2026-12-17 19:50+0200\n"
 "Last-Translator: Mihai Vasiliu <mihai.vasiliu.93@gmail.com>\n"
 "Language-Team: \n"
 "Language: ro_RO\n"
@@ -634,309 +634,319 @@ msgid "REBOOT TO APPLY"
 msgstr "REPORNEȘTE PENTRU A APLICA"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "NEASOCIAT"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "ASOCIAT"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "ASOCIAT CA"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SERVER"
 msgstr "SERVER"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "PERMITE CERTIFICAT AUTOSEMNAT"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
 msgstr ""
+"Doar pentru serverele HTTPS care folosesc un certificat create de tine."
 
 msgid "ACCOUNT"
 msgstr "CONT"
 
 msgid "STATUS"
-msgstr ""
+msgstr "STARE"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "ASOCIAZĂ ACEST DISPOZITIV"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "INTRODU UN COD DE ASOCIERE"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "BIBLIOTECĂ"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "ÎN PAUZĂ"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "SE SINCRONIZEAZĂ..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "STARE SINCRONIZARE"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "SINCRONIZEAZĂ ACUM"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "S-A ÎNCEPUT SINCRONIZAREA ROMM"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "SINCRONIZAREA ROMM DEJA RULEAZĂ"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "APLICĂ SCHIMBĂRILE DIN BIBLIOTECĂ"
 
 msgid "SYSTEMS"
 msgstr "SISTEME"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "DESCARCĂ BIOS LIPSĂ"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "SE VERIFICĂ FIȘIERELE BIOS..."
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "BIOS DIN ROMM"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "FIȘIERE BIOS DESCĂRCATE DIN ROMM"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "FIȘIERE BIOS LIPSĂ CARE NU SUNT ÎN ROMM"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "DESCĂRCĂRI EȘUATE"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "ADMINISTRARE BIBLIOTECĂ"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Media, favorite, timp jucat, cache"
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "SERVER ȘI CONT"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "MEDIA"
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "SINCRONIZEAZĂ DIN BIBLIOTECĂ"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "DESCARCĂ ÎMPREUNĂ CU ROM-UL"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "Pe lângă media sincronizată din bibliotecă"
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "IMAGINEA AFIȘATĂ"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "AUTOMAT"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
+"Automat: coperta, altfel coperta mare, o captură de ecran, ecranul de "
+"titlu..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "FAVORITE, TIMP JUCAT ȘI SALVĂRI"
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "SINCRONIZEAZĂ FAVORITELE"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "Jocurile din favoritele RomM sunt favorite în Batocera."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "Trimite timpul jucat al jocurilor din RomM la RomM."
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "Asociază acest dispozitiv din nou pentru a permite."
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "Refuzat de RomM: asociază acest dispozitiv din nou."
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "SINCRONIZEAZĂ TIMPUL JUCAT"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "SINCRONIZEAZĂ SALVĂRILE"
 
 msgid "Saves and save states follow you between devices through RomM."
-msgstr ""
+msgstr "Salvările și stările salvate te urmează între dispozitive prin RomM."
 
 msgid "STORAGE"
 msgstr "STOCARE"
 
 msgid "USED"
-msgstr ""
+msgstr "FOLOSIT"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "DIMENSIUNE CACHE MEDIA"
 
 msgid "UNLIMITED"
 msgstr "NELIMITATĂ"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "GOLEȘTE CACHE-UL LOCAL"
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "SE GOLEȘTE..."
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "FIȘIERELE AU FOST ȘTERSE"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "SPAȚIU ELIBERAT"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "MENTENANȚĂ"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "RESINCRONIZARE COMPLETĂ"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "DEZASOCIAZĂ ACEST DISPOZITIV"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "INTRODU ADRESA SERVERULUI MAI ÎNTÂI."
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "SE CONTACTEAZĂ SERVERUL..."
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "NU SE POATE AJUNGE LA SERVERUL ROMM"
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "COD DE ASOCIERE ROMM"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "SE ASOCIAZĂ..."
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "ASOCIEREA A EȘUAT"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "ASOCIAT CU ROMM"
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "NICIUN JOC PE ROMM ÎNCĂ. SINCRONIZEAZĂ MAI ÎNTÂI."
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "SISTEME ROMM"
 
 msgid "GAMES"
-msgstr ""
+msgstr "JOCURI"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "NICIO SINCRONIZARE ÎN CURS"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "SE ANULEAZĂ..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "SINCRONIZAREA ESTE SISTATĂ"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "REIA SINCRONIZAREA"
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "ANULEAZĂ SINCRONIZAREA"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "SINCRONIZARE ÎN CURS"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "SISTEAZĂ SINCRONIZAREA"
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "DESCARCĂ MEDIA DIN NOU"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
 msgstr ""
+"O SINCRONIZARE DEJA RULEAZĂ. ÎNCEARCĂ DIN NOU DUPĂ CE ACEASTA S-A TERMINAT."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "ALEGE CEL PUȚIN UN TIP DE MEDIA."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"DESCARCI MEDIA ALEASE DIN NOU PENTRU TOATE JOCURILE CARE NU SUNT PE ACEST "
+"DISPOZITIV?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "SE DESCARCĂ MEDIA DIN NOU"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "NICIUN JOC DESCĂRCAT ÎNCĂ DE PE ROMM PE ACEST DISPOZITIV."
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "DESCARCĂ DIN NOU"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "PENTRU %d JOCURI DESCĂRCATE DIN ROMM?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "SE DESCARCĂ MEDIA DIN NOU ÎN FUNDAL"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "NICIO COLECȚIE ROMM ÎNCĂ. SINCRONIZEAZĂ MAI ÎNTÂI."
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "COLECȚII ROMM"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "DESCARCĂ COLECȚIILE ALESE"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "ALEGE CEL PUȚIN O COLECȚIE."
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
+msgstr "TOATE JOCURILE DIN ACESTE COLECȚII SUNT DEJA PE ACEST DISPOZITIV."
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "DESCARCĂ"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "COLECȚIE INTELIGENTĂ"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "ADRESĂ SERVER"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "SCHIMBI SERVERUL ROMM?"
 
 #, c-format
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"Acest dispozitiv va fi dezasociat de la %s și biblioteca acestuia eliminată "
+"din listele de jocuri. Jocurile descărcate și salvările sunt păstrate."
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "SCHIMBĂ ȘI ASOCIAZĂ"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "SE ELIMINĂ BIBLIOTECA ANTERIOARĂ..."
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"DEZASOCIEZI ACEST DISPOZITIV DIN ROMM?\n"
+"JOCURILE DESCĂRCATE SUNT PĂSTRATE."
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "SE INSTALEAZĂ"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "SE SINCRONIZEAZĂ CU ROMM"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "JOCURILE AU FOST DESCĂRCATE"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "DESCĂRCAREA A FOST ANULATĂ"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "CONECTEAZĂ-TE LA NETPLAY"
@@ -1052,10 +1062,10 @@ msgid "INVALID PARAMETERS"
 msgstr "PARAMETRII INVALIZI"
 
 msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
+msgstr "NU SE POATE INSTALA ÎN STOCAREA INTERNĂ"
 
 msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
+msgstr "ACEST DISC CONȚINE ANDROID"
 
 msgid ""
 "BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
@@ -1063,48 +1073,56 @@ msgid ""
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
+"BATOCERA VA FI INSTALAT PE LÂNGĂ ANDROID, FĂRĂ SĂ-L ÎNLOCUIASCĂ. PARTIȚIA "
+"USERDATA DIN ANDROID VA FI MICȘORATĂ ȘI ȘTEARSĂ: APLICAȚIILE, JOCURILE, "
+"FOTOGRAFIILE ȘI ORICE ALTE FIȘIERE STOCATE ÎN ANDROID VOR FI PIERDUTE. "
+"ANDROID VA RĂMÂNE INSTALAT ȘI VA PORNI CA DUPĂ O RESTABILIRE A SETĂRILOR DIN "
+"FABRICĂ."
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr ""
+msgstr "FĂ BACKUP LA ORICE DOREȘTI SĂ PĂSTREZI ÎNAINTE SĂ CONTINUI."
 
 msgid "CONTINUE?"
-msgstr ""
+msgstr "CONTINUI?"
 
 msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
+msgstr "INSTALEAZĂ PE UNITATEA DE STOCARE INTERNĂ"
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
-msgstr ""
+msgstr "DIMENSIUNE STOCARE ANDROID"
 
 msgid "Android user data is erased, Batocera uses the rest."
 msgstr ""
+"Partiția cu datele utilizatorului din Android va fi ștearsă, Batocera va "
+"folosi restul."
 
 msgid "DATA"
-msgstr ""
+msgstr "DATE"
 
 msgid "COPY FROM THE SD CARD"
-msgstr ""
+msgstr "COPIAZĂ DIN CARDUL SD"
 
 msgid "EVERYTHING"
-msgstr ""
+msgstr "TOTUL"
 
 msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
+msgstr "NUMAI SETĂRILE ȘI BIOS-URILE"
 
 msgid "NOTHING"
-msgstr ""
+msgstr "NIMIC"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
+"CONECTEAZĂ ÎNCĂRCĂTORUL ÎNAINTE SĂ INSTALEZI PE MEDIUL DE STOCARE INTERN."
 
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
+msgstr "DATELE SELECTATE NU ÎNCAP ÎN MEDIUL DE STOCARE INTERN."
 
 msgid "START THE INSTALL?"
-msgstr ""
+msgstr "ÎNCEPI INSTALAREA?"
 
 msgid "VIEW OPTIONS"
 msgstr "SETĂRI VIZUALIZARE"
@@ -1255,10 +1273,10 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "GĂSEȘTE JOCURI SIMILARE…"
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "DESCARCĂ DIN ROMM"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "JOCUL A FOST DESCĂRCAT"
 
 msgid "DELETE ITEM"
 msgstr "ȘTERGE ELEMENT"
@@ -1331,86 +1349,92 @@ msgid "EDIT THIS GAME'S METADATA"
 msgstr "EDITEAZĂ METADATELE ACESTUI JOC"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "SE SINCRONIZEAZĂ SALVĂRILE CU ROMM..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "NU SE POATE AJUNGE LA ROMM: S-A FOLOSIT SALVAREA LOCALĂ"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "SALVĂRILE NU AU FOST SINCRONIZATE CU ROMM"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
+"Această salvare în-joc a fost făcută în afara modului hardcore pe acest "
+"dispozitiv. Joci în modul hardcore oricum?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
+"Această salvare în-joc a fost făcută în afara modului hardcore pe %s. Joci "
+"în modul hardcore oricum?"
 
 msgid "PLAY"
-msgstr ""
+msgstr "JOACĂ"
 
 msgid "another device"
-msgstr ""
+msgstr "alt dispozitiv"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"Această sesiune a înlocuit salvarea automată din %s fără să pornească de la "
+"ea. Ce salvare automată dorești să păstrezi?"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "A ACESTEI SESIUNI"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "CEALALTĂ"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "SALVAREA NU A PUTUT FI SINCRONIZATĂ CU ROMM."
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "JOACĂ ORICUM"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "ÎNLOCUIEȘTI O SALVARE HARDCORE?"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "CONFLICT SALVARE"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "ÎNLOCUIEȘTE SALVAREA HARDCORE"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "Salvarea hardcore va rămâne în istoricul RomM."
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "FOLOSEȘTE SALVAREA DIN CLOUD"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr ""
+msgstr "Din %s. A ta este păstrată ca backup."
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "PĂSTREAZĂ SALVAREA DE PE ACEST DISPOZITIV"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "Va deveni ultima; cealaltă rămâne în istoric."
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "PĂSTREAZĂ-LE PE AMBELE"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "Salvarea acestui dispozitiv va merge într-un canal de-a ei."
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "Din %s."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "JOACĂ FĂRĂ SĂ SINCRONIZEZI"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "SETĂRI COLECȚIE JOCURI"
@@ -1527,13 +1551,13 @@ msgid "NO DEVICE FOUND"
 msgstr "NICIUN DISPOZITIV GĂSIT"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "Nu s-a putut descărca"
 
 msgid "File not found"
-msgstr ""
+msgstr "Fișierul nu a fost găsit"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "Document nesuportat"
 
 msgid "ON"
 msgstr "PORNIT"
@@ -1542,10 +1566,10 @@ msgid "OFF"
 msgstr "OPRIT"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Nimic jucat"
 
 msgid "LIVE"
-msgstr ""
+msgstr "LIVE"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "SETĂRI CONTROLER"
@@ -1561,7 +1585,7 @@ msgstr "ASOCIERI JUCĂTORI"
 
 #, c-format
 msgid "CONTROLLER #%i"
-msgstr "CONTROLER #%i"
+msgstr "CONTROLERUL №%i"
 
 #, c-format
 msgid "P%i'S CONTROLLER"
@@ -1569,31 +1593,31 @@ msgstr "CONTROLERUL JUCĂTORULUI %i"
 
 #, c-format
 msgid "GUN #%i"
-msgstr ""
+msgstr "PISTOLUL №%i"
 
 msgid "RED"
 msgstr "ROȘU"
 
 msgid "ORANGE"
-msgstr ""
+msgstr "PORTOCALIU"
 
 msgid "YELLOW"
-msgstr ""
+msgstr "GALBEN"
 
 msgid "GREEN"
 msgstr "VERDE"
 
 msgid "CYAN"
-msgstr ""
+msgstr "CYAN"
 
 msgid "BLUE"
 msgstr "ALBASTRU"
 
 msgid "PURPLE"
-msgstr ""
+msgstr "MOV"
 
 msgid "PINK"
-msgstr ""
+msgstr "ROZ"
 
 msgid "WHITE"
 msgstr "ALBĂ"
@@ -1653,10 +1677,10 @@ msgid "GLOBAL HOTKEYS"
 msgstr "SCURTĂTURI GLOBALE"
 
 msgid "TRACKBALLS AND SPINNERS"
-msgstr ""
+msgstr "TRACKBALLURI ȘI SPINNERE"
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "PISTOALE LUMINOASE"
 
 msgid "LED HARDWARE"
 msgstr "LED HARDWARE"
@@ -1680,16 +1704,16 @@ msgid "PULSE"
 msgstr "PULSATORIU"
 
 msgid "BATTERY"
-msgstr ""
+msgstr "BATERIE"
 
 msgid "BATTERY LEVELS"
-msgstr ""
+msgstr "NIVELURI BATERIE"
 
 msgid "EDIT BATTERY LEVELS"
-msgstr ""
+msgstr "EDITEAZĂ NIVELURILE BATERIEI"
 
 msgid "COLOR PRESET"
-msgstr ""
+msgstr "PRESETARE CULOARE"
 
 msgid "CUSTOM"
 msgstr "PERSONALIZAT"
@@ -1704,50 +1728,50 @@ msgid "NOT CONNECTED"
 msgstr "DECONECTAT"
 
 msgid "NUMBER OF LEVELS"
-msgstr ""
+msgstr "NUMĂR DE NIVELURI"
 
 #, c-format
 msgid "LEVEL %i"
-msgstr ""
+msgstr "NIVEL %i"
 
 msgid "FROM BATTERY LEVEL"
-msgstr ""
+msgstr "DIN NIVELUL BATERIEI"
 
 msgid "COLOR"
-msgstr ""
+msgstr "CULOARE"
 
 msgid "EFFECT"
-msgstr ""
+msgstr "EFECT"
 
 msgid "FIXED"
-msgstr ""
+msgstr "FIX"
 
 msgid "BLINK"
-msgstr ""
+msgstr "CLIPIRE"
 
 msgid "CHARGER PLUGGED IN"
-msgstr ""
+msgstr "ÎNCĂRCĂTOR CONECTAT"
 
 msgid "PULSE LEVEL COLOR"
-msgstr ""
+msgstr "PULSEAZĂ CULOARE NIVEL"
 
 msgid "LEVEL COLOR"
-msgstr ""
+msgstr "CULOARE NIVEL"
 
 msgid "BLINKING GREEN"
-msgstr ""
+msgstr "VERDE CLIPITOR"
 
 msgid "PULSING GREEN"
-msgstr ""
+msgstr "VERDE PULSATORIU"
 
 msgid "WHILE CHARGING"
-msgstr ""
+msgstr "ÎN TIMPUL ÎNCĂRCĂRII"
 
 msgid "WHEN FULL"
-msgstr ""
+msgstr "CÂND E PLINĂ"
 
 msgid "RESET TO DEFAULT"
-msgstr ""
+msgstr "RESETEAZĂ LA IMPLICITE"
 
 msgid "SOUTH"
 msgstr "SUD"
@@ -1804,7 +1828,7 @@ msgid "DRAW GUN CROSSHAIR"
 msgstr "DESENEAZĂ ȚINTĂ PISTOL"
 
 msgid "SPECIFIC GUNS OPTIONS"
-msgstr ""
+msgstr "OPȚIUNI SPECIFICE PISTOALE"
 
 msgid "SINDEN GUN SETTINGS"
 msgstr "SETĂRI PISTOL SINDEN"
@@ -1834,28 +1858,28 @@ msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "MAI MULT DE O SCURTĂTURĂ GLOBALĂ DETECTATĂ"
 
 msgid "DECLARE A NEW TRACKBALL"
-msgstr ""
+msgstr "DECLARĂ UN NOU TRACKBALL"
 
 msgid "DECLARE A NEW SPINNER"
-msgstr ""
+msgstr "DECLARĂ UN NOU SPINNER"
 
 msgid "TRACKBALLS"
-msgstr ""
+msgstr "TRACKBALLURI"
 
 msgid "USER DEFINED"
-msgstr ""
+msgstr "DEFINIT DE UTILIZATOR"
 
 msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr ""
+msgstr "DOREȘTI SĂ ELIMINI ACEST TRACKBALL"
 
 msgid "SPINNERS"
-msgstr ""
+msgstr "SPINNERE"
 
 msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr ""
+msgstr "DOREȘTI SĂ ELIMINI ACEST SPINNER"
 
 msgid "YOU'VE 8 SECONDS TO MOVE THE DEVICE AS MUCH AS POSSIBLE"
-msgstr ""
+msgstr "AI 8 SECUNDE SĂ MUȚI DISPOZITIVUL CÂT SE POATE DE MULT"
 
 msgid "BORDER SIZE"
 msgstr "MĂRIME CHENAR"
@@ -1966,19 +1990,19 @@ msgid "RIGHT"
 msgstr "DREAPTA"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "ASOCIAZĂ CU ROMM"
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "CEREREA DE ASOCIERE A FOST REFUZATĂ"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "CODUL DE ASOCIERE A EXPIRAT"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "SCANEAZĂ CODUL CU TELEFONUL SAU DESCHIDE"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "SE AȘTEAPTĂ APROBAREA..."
 
 msgid "FAVORITE SONGS"
 msgstr "MELODII FAVORITE"
@@ -2003,25 +2027,25 @@ msgstr "COPIAZĂ ÎNTR-UN SLOT LIBER"
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "LEAGĂ CONT %s"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "SE PORNEȘTE SERVICIUL..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "INTRODU DETALIILE"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "SERVICIUL NU A RĂSPUNS"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "ȘI INTRODU CODUL"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "CONTUL A FOST LEGAT"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "LEGAREA A EȘUAT"
 
 msgid "INPUT"
 msgstr "INTRARE"
@@ -2287,28 +2311,28 @@ msgid "BEZELS UNINSTALLED SUCCESSFULLY"
 msgstr "RAMELE AU FOST DEZINSTALATE CU SUCCES"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
+msgstr "NU OPRI ACEST DISPOZITIV"
 
 msgid "MIGRATION IN PROGRESS"
-msgstr ""
+msgstr "MIGRARE ÎN CURS"
 
 msgid "STARTING..."
-msgstr ""
+msgstr "SE PORNEȘTE..."
 
 msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
+msgstr "BATOCERA A FOST INSTALAT PE MEDIUL DE STOCARE INTERN."
 
 msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
+msgstr "OPREȘTE, APOI SCOATE CARDUL SD ÎNAINTE DE A PORNI DIN NOU."
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "OPREȘTE"
 
 msgid "LATER"
-msgstr ""
+msgstr "MAI TÂRZIU"
 
 msgid "check the system/logs directory"
-msgstr ""
+msgstr "verifică dosarul system/logs"
 
 msgid "dim"
 msgstr "întunecat"
@@ -2702,12 +2726,14 @@ msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "PLACĂ GRAFICĂ"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"Placa pe care EmulationStation rulează jocurile. Ecranul rămâne pe placa la "
+"care este conectat."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "FOLOSEȘTE OMX PLAYER (CU ACCELERARE HARDWARE)"
@@ -2735,6 +2761,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"CREEZI UN FIȘIER PENTRU SUPORT? ACESTA INCLUDE JURNALE, FIȘIERE DE "
+"CONFIGURAȚIE ȘI INFORMAȚII DE SISTEM (PAROLELE SUNT MASCATE)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3080,26 +3108,28 @@ msgid "LAUNCH KODI AT BOOT"
 msgstr "LANSEAZĂ KODI LA PORNIRE"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "ACTIVEAZĂ INTEGRAREA ROMM"
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "ÎNCĂRCARE BATERIE"
 
 msgid "FAST"
-msgstr ""
+msgstr "RAPIDĂ"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "STANDARD"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "VIAȚĂ LUNGĂ"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
+"„Viața lungă” va încărca bateria pînă la 80%% pentru a încetini uzarea "
+"bateriei."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Setează rezoluția ecranului pentru emulationstation."
@@ -3576,10 +3606,10 @@ msgid "FRONTEND MUSIC"
 msgstr "MUZICĂ DE FUNDAL"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "FIȘIERE LOCALE"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "SURSĂ MUZICĂ"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "AFIȘEAZĂ TITLUL PIESEI"
@@ -3612,25 +3642,25 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ACTIVEAZĂ PREVIZUALIZARE VIDEO CU SUNET"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "LEAGĂ CONT"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "LEGAT CA"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "DEZLEAZĂ CONT"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "DEZLEGI ACEST CONT?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "REDARE"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "LISTĂ DE REDARE"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "URMĂTOAREA PISTĂ"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4214,7 +4244,7 @@ msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "DOREȘTI SĂ COMUȚI ECRANUL?"
 
 msgid "Local files"
-msgstr ""
+msgstr "Fișiere locale"
 
 msgid "all games"
 msgstr "toate jocurile"
@@ -4309,7 +4339,7 @@ msgid "DISLIKED"
 msgstr "NEPLĂCUT"
 
 msgid "SCROLL"
-msgstr ""
+msgstr "DERULARE"
 
 msgid "UPDATE AVAILABLE"
 msgstr "ACTUALIZARE DISPONIBILĂ"
@@ -4405,7 +4435,7 @@ msgid "SPINNER"
 msgstr "SPINNER"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "DESCĂRCAT"
 
 msgid "HAVING MEDIAS"
 msgstr "CU FIȘIERE MEDIA"
@@ -4414,88 +4444,88 @@ msgid "MISSING MEDIAS"
 msgstr "FIȘIERE MEDIA LIPSĂ"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "ULTIMA SINCRONIZARE"
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "BIBLIOTECĂ ROMM"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "ANULAT"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "SINCRONIZARE ÎNTRERUPTĂ"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "MEDIA DESCĂRCATĂ DIN NOU"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "SINCRONIZARE ANULATĂ"
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "NECONFIGURAT"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "AUTORIZAREA A FOST RESPINSĂ. ASOCIAZĂ ACEST DISPOZITIV DIN NOU"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "SERVERUL ESTE INDISPONIBIL"
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "RĂSPUNS SERVER INVALID"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "SINCRONIZAREA A EȘUAT"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "SE SINCRONIZEAZĂ JOCURILE"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "SE ACTUALIZEAZĂ JOCURILE"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "NU S-A PUTUT SCRIE CACHE-UL BIBLIOTECII"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "SINCRONIZARE INCOMPLETĂ"
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "BIBLIOTECĂ ROMM ACTUALIZATĂ"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "COLECȚII ROMM ACTUALIZATE"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "SE DESCARCĂ MEDIA"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "MEDIA ROMM DESCĂRCATĂ"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "UN DOSAR CU ACEST NUME DEJA EXISTĂ"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "UN FIȘIER CU ACEST NUME DEJA EXISTĂ"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "DESCĂRCAREA A EȘUAT"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "INSTALAREA A EȘUAT"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "ACEST JOC NU ESTE DISPONIBIL PE ROMM"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "ACEST DISPOZITIV NU ESTE ASOCIAT CU ROMM"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "NU S-A PUTUT CREA DOSARUL"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "ACEST JOC NU ESTE ÎN ROMM"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM NU ESTE CONFIGURAT"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
 msgstr "SE CAUTĂ RETROREALIZĂRI"
@@ -4866,15 +4896,15 @@ msgstr[2] "acum %d de secunde"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s ESTE OFFLINE"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : NIMIC DE REDAT ÎN ACEASTĂ LISTĂ"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s NU RĂSPUNDE"
 
 #~ msgid "up/down"
 #~ msgstr "sus/jos"

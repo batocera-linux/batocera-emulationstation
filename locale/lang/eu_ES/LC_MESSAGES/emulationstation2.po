@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: emulationstation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-12-10 11:30+0100\n"
+"PO-Revision-Date: 2026-12-17 12:52+0100\n"
 "Last-Translator: Eder Etxebarria\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
@@ -1566,10 +1566,10 @@ msgid "OFF"
 msgstr "DESAKTIBATUTA"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Ez da ezer erreproduzitzen"
 
 msgid "LIVE"
-msgstr ""
+msgstr "ZUZENEAN"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "AGINTE-KONTROLEN EZARPENAK"
@@ -1593,7 +1593,7 @@ msgstr "%i. JOKALARIAREN AGINTE-KONTROLA"
 
 #, c-format
 msgid "GUN #%i"
-msgstr ""
+msgstr "%i. PISTOLA"
 
 msgid "RED"
 msgstr "GORRIA"
@@ -1680,7 +1680,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLAK ETA SPINNERRAK"
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "ARGI-PISTOLAK"
 
 msgid "LED HARDWARE"
 msgstr "LED HARDWAREA"
@@ -1828,7 +1828,7 @@ msgid "DRAW GUN CROSSHAIR"
 msgstr "MARRAZTU PISTOLAREN MIRA"
 
 msgid "SPECIFIC GUNS OPTIONS"
-msgstr ""
+msgstr "PISTOLA ZEHATZEN AUKERAK"
 
 msgid "SINDEN GUN SETTINGS"
 msgstr "SINDEN PISTOLAREN EZARPENAK"
@@ -2027,25 +2027,25 @@ msgstr "KOPIATU ZIRRIKITU LIBRE BATERA"
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "ESTEKATU %s KONTUA"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "ZERBITZUA ABIARAZTEN..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "SARTU XEHETASUNAK"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "ZERBITZUAK EZ DU ERANTZUN"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "ETA SARTU KODEA"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "KONTUA ESTEKATUTA"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "ESTEKATZEAK HUTS EGIN DU"
 
 msgid "INPUT"
 msgstr "SARRERA"
@@ -2724,12 +2724,12 @@ msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "TXARTEL GRAFIKOA"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
-msgstr ""
+msgstr "EmulationStationek eta jokoek errendatzeko erabiltzen duten txartela. Pantaila konektatuta dagoen txartelean geratzen da."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ERABILI OMX PLAYER (HARDWARE BIDEZKO AZELERAZIOA)"
@@ -2756,7 +2756,7 @@ msgstr "SORTU LAGUNTZA-FITXATEGI BAT"
 msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
-msgstr ""
+msgstr "LAGUNTZA-FITXATEGI BAT SORTU? ERREGISTROAK, KONFIGURAZIO-FITXATEGIAK ETA SISTEMAREN INFORMAZIOA BARNE HARTZEN DITU (PASAHITZAK EZKUTATUTA DAUDE)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3603,10 +3603,10 @@ msgid "FRONTEND MUSIC"
 msgstr "INTERFAZEAREN MUSIKA"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "FITXATEGI LOKALAK"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "MUSIKAREN ITURRIA"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "ERAKUTSI ABESTIEN IZENBURUAK"
@@ -3639,25 +3639,25 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "GAITU BIDEO-AURREBISTAREN AUDIOA"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "ESTEKATU KONTUA"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "HONELA ESTEKATUTA"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "DESESTEKATU KONTUA"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "KONTU HAU DESESTEKATU?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "ERREPRODUKZIOA"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "ERREPRODUKZIO-ZERRENDA"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "HURRENGO PISTA"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4242,7 +4242,7 @@ msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "PANTAILA ALDATU NAHI DUZU?"
 
 msgid "Local files"
-msgstr ""
+msgstr "Fitxategi lokalak"
 
 msgid "all games"
 msgstr "joko guztiak"
@@ -4884,15 +4884,15 @@ msgstr[1] "duela %d segundo"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s LINEAZ KANPO DAGO"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : EZ DAGO ERREPRODUZITZEKO EZER ZERRENDA HONETAN"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s EZ DA ERANTZUTEN ARI"
 
 #~ msgid "up/down"
 #~ msgstr "gora/behera"

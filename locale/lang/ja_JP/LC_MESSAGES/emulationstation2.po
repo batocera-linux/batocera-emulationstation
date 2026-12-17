@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: batocera-es v45b(2026/12/16)\n"
+"Project-Id-Version: batocera-es v45b(2026/12/17)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-12-16 10:40+0900\n"
+"PO-Revision-Date: 2026-12-17 22:30+0900\n"
 "Last-Translator: mikakunin\n"
 "Language-Team: mikakunin\n"
 "Language: ja\n"
@@ -129,13 +129,13 @@ msgid "COLLECTIONS"
 msgstr "コレクション"
 
 msgid "GO TO MANUFACTURER"
-msgstr "エミュレータに移動"
+msgstr "メーカー選択"
 
 msgid "GO TO HARDWARE"
-msgstr "ハードウェアに移動"
+msgstr "ハードウェア選択"
 
 msgid "GO TO DECADE"
-msgstr "プレイ済みに移動"
+msgstr "年代選択"
 
 msgid "Unknown"
 msgstr "---"
@@ -177,7 +177,7 @@ msgid "FILES"
 msgstr "ファイル"
 
 msgid "Last played"
-msgstr "最後にプレイした日時"
+msgstr "最終プレイ日"
 
 msgid "Times played"
 msgstr "プレイ回数"
@@ -193,13 +193,13 @@ msgid "This folder contains %i game, including: %s"
 msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] ""
 "このフォルダには、\n"
-"%i種類のゲームがあります%s"
+"%i種類のゲームがあります:%s"
 
 msgid "FILTER GAMES BY TEXT"
 msgstr "文字別ゲームフィルタ"
 
 msgid "Games similar to"
-msgstr "類似ゲーム→"
+msgstr "類似ゲーム："
 
 msgid "SYSTEM"
 msgstr "システム"
@@ -654,7 +654,7 @@ msgid "PAIR THIS DEVICE"
 msgstr "このデバイスとペアリング"
 
 msgid "ENTER A PAIRING CODE"
-msgstr "ペアリングコードを入力してください"
+msgstr "ペアリングコードを入力"
 
 msgid "LIBRARY"
 msgstr "ライブラリー"
@@ -696,7 +696,7 @@ msgid "BIOS FILES DOWNLOADED FROM ROMM"
 msgstr "ROMMでコピーしたBIOSファイル"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr "ROMMに不足しているBIOSファイルが見つかりません"
+msgstr "不足しているBIOSファイルがROMMに見つかりません"
 
 msgid "FAILED DOWNLOADS"
 msgstr "コピー失敗"
@@ -891,8 +891,8 @@ msgstr "少なくとも1つのコレクションを選択してください"
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
 msgstr ""
-"これらのコレクションに含まれるゲームはすべて、既にこのデバイスにコピーされて"
-"います"
+"これらのコレクションに含まれるゲームはすべて、このデバイスにコピーされていま"
+"す"
 
 msgid "DOWNLOAD"
 msgstr "コピー"
@@ -1105,7 +1105,7 @@ msgid "NOTHING"
 msgstr "なし"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr "内部ストレージに取り付ける前に、充電器を接続してください"
+msgstr "内部ストレージへインストールする前に、充電器を接続してください"
 
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr "選択されたデータは内部ストレージに収まりません"
@@ -1338,13 +1338,13 @@ msgid "EDIT THIS GAME'S METADATA"
 msgstr "このゲームのメタ情報を編集"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr "ROMとのセーブデータの同期..."
+msgstr "ROMMとのセーブデータの同期..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr "ROMMに到達できませんでした：ローカルセーブデータが使用されました"
+msgstr "ROMMに接続できません：ローカルセーブを使用します"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr "セーブデータはROMと同期されていません"
+msgstr "セーブデータはROMMと同期されていません"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
@@ -1875,13 +1875,13 @@ msgid "BORDER SIZE"
 msgstr "境界サイズ"
 
 msgid "THIN"
-msgstr "超極細"
+msgstr "細"
 
 msgid "MEDIUM"
 msgstr "中"
 
 msgid "BIG"
-msgstr "大"
+msgstr "太"
 
 msgid "BORDER MODE"
 msgstr "境界モード"
@@ -1965,7 +1965,7 @@ msgid "MODE"
 msgstr "モード選択"
 
 msgid "JOYSTICK"
-msgstr "ゲームパッド"
+msgstr "ジョイスティック"
 
 msgid "MOUSE ONLY"
 msgstr "マウスのみ"
@@ -2254,7 +2254,7 @@ msgid "CLIENT ID"
 msgstr "クライアントID"
 
 msgid "CLIENT SECRET"
-msgstr "隠しクライアント"
+msgstr "クライアントシークレット"
 
 msgid ""
 "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
@@ -3293,7 +3293,7 @@ msgid "INCREMENT SLOT"
 msgstr "ゲームごとにセーブ"
 
 msgid "Increment slot on a new game."
-msgstr "違うゲームは、新しくセーブをします"
+msgstr "別のゲームは、新しくセーブをします"
 
 msgid "DO NOT INCREMENT"
 msgstr "同一スロットにセーブ"
@@ -3579,7 +3579,7 @@ msgid "LOCAL FILES"
 msgstr "ローカルファイル"
 
 msgid "MUSIC SOURCE"
-msgstr "音楽の再生元"
+msgstr "BGMの再生元"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "BGM名の表示"
@@ -3597,7 +3597,7 @@ msgid "LOWER MUSIC WHEN PLAYING VIDEO"
 msgstr "動画再生時は音量を下げる"
 
 msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "お気に入りプレイリストの曲だけを再生する"
+msgstr "お気に入りプレイリストの曲のみ再生"
 
 msgid "SELECTION OF FAVORITE SONGS"
 msgstr "お気に入りの曲の選択"
@@ -3984,13 +3984,13 @@ msgid "Name"
 msgstr "ゲーム名"
 
 msgid "this game's name"
-msgstr "このゲーム名を入力"
+msgstr "ゲーム名を入力"
 
 msgid "Description"
 msgstr "説明"
 
 msgid "this game's description"
-msgstr "このゲームの説明を入力"
+msgstr "ゲームの説明を入力"
 
 msgid "enter game genre"
 msgstr "ジャンルを入力"
@@ -3999,13 +3999,13 @@ msgid "Tags"
 msgstr "タグ"
 
 msgid "tags"
-msgstr "タグ"
+msgstr "タグ(アイコンを付加)"
 
 msgid "Sort name"
 msgstr "ソート名"
 
 msgid "enter game sort name"
-msgstr "ゲームのソート名を入力してください"
+msgstr "ゲームのソート名を入力"
 
 msgid "emulator"
 msgstr "エミュレータ"
@@ -4098,10 +4098,10 @@ msgid "enter path to wheel"
 msgstr "ホイールのパスを入力"
 
 msgid "Mix"
-msgstr "ミクス"
+msgstr "ミックス画"
 
 msgid "enter path to mix"
-msgstr "ミクスのパスを入力"
+msgstr "ミックス画のパスを入力"
 
 msgid "enter rating"
 msgstr "評価を入力"
@@ -4164,16 +4164,16 @@ msgid "enter last played date"
 msgstr "最後にプレイした日時を入力"
 
 msgid "Crc32"
-msgstr "Crc32"
+msgstr "CRC32"
 
 msgid "Crc32 checksum"
-msgstr "Crc32 チェックサム"
+msgstr "CRC32 チェックサム"
 
 msgid "Md5"
 msgstr "MD5"
 
 msgid "Md5 checksum"
-msgstr "Md5チェックサム"
+msgstr "MD5チェックサム"
 
 msgid "how long the game has been played in total (seconds)"
 msgstr "ゲームの合計プレイ時間（秒）"
@@ -4191,13 +4191,13 @@ msgid "this game's region"
 msgstr "このゲームのリージョン"
 
 msgid "Cheevos Hash"
-msgstr "Cheevos ハッシュ"
+msgstr "アチーブメント ハッシュ"
 
 msgid "Cheevos checksum"
-msgstr "Cheevos チェックサム"
+msgstr "アチーブメント チェックサム"
 
 msgid "Cheevos Game ID"
-msgstr "Cheevos ゲーム ID"
+msgstr "アチーブメント ゲーム ID"
 
 msgid "Screenscraper Game ID"
 msgstr "スクリーンスクレイパー ゲームID"
@@ -4301,7 +4301,7 @@ msgid "NOT WORKING"
 msgstr "機能していません"
 
 msgid "BUGGY"
-msgstr "BUGGY"
+msgstr "バギー"
 
 msgid "LIKED"
 msgstr "高評価"
@@ -4418,7 +4418,7 @@ msgid "LAST SYNC"
 msgstr "最終同期"
 
 msgid "ROMM LIBRARY"
-msgstr "ロム図書館"
+msgstr "ROMM ライブラリー"
 
 msgid "CANCELLED"
 msgstr "キャンセル"
@@ -4493,13 +4493,13 @@ msgid "UNABLE TO CREATE FOLDER"
 msgstr "フォルダを作成できません"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr "このゲームはROMには含まれていません"
+msgstr "このゲームはROMMには含まれていません"
 
 msgid "ROMM IS NOT CONFIGURED"
 msgstr "ROMMが設定されていません"
 
 msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr "RetroAchievements を検索する"
+msgstr "RetroAchievements を検索します"
 
 msgid "SEARCHING NETPLAY GAMES"
 msgstr "ネットプレイゲームを検索しています"
@@ -4580,7 +4580,7 @@ msgid_plural "%i GAMEPADS DETECTED"
 msgstr[0] "%i パッドが検出されました"
 
 msgid "NO GAMEPADS DETECTED"
-msgstr "ゲームパッドが検出されませんでした"
+msgstr "ゲームパッドが検出されません"
 
 msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
 msgstr "ボタンを押し続けると、 コントローラーの設定をします"

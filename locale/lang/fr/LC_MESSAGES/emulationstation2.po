@@ -648,7 +648,9 @@ msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr "AUTORISER LES CERTIFICATS AUTO-SIGNÉS"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr "Uniquement pour les serveurs HTTPS utilisant un certificat que vous avez créé vous-même."
+msgstr ""
+"Uniquement pour les serveurs HTTPS utilisant un certificat que vous avez "
+"créé vous-même."
 
 msgid "ACCOUNT"
 msgstr "COMPTE"
@@ -736,7 +738,9 @@ msgstr "AUTOMATIQUE"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
-msgstr "Automatique : la jaquette, sinon la grande jaquette, une capture d’écran, l’écran-titre…"
+msgstr ""
+"Automatique : la jaquette, sinon la grande jaquette, une capture d’écran, "
+"l’écran-titre…"
 
 msgid "FAVORITES, PLAY TIME & SAVES"
 msgstr "FAVORIS, TEMPS DE JEU ET SAUVEGARDES"
@@ -763,7 +767,9 @@ msgid "SYNC SAVES"
 msgstr "SYNCHRONISER LES SAUVEGARDES"
 
 msgid "Saves and save states follow you between devices through RomM."
-msgstr "Vos sauvegardes et états de sauvegarde vous suivent d’un appareil à l’autre grâce à RomM."
+msgstr ""
+"Vos sauvegardes et états de sauvegarde vous suivent d’un appareil à l’autre "
+"grâce à RomM."
 
 msgid "STORAGE"
 msgstr "STOCKAGE"
@@ -860,7 +866,9 @@ msgstr "SÉLECTIONNEZ AU MOINS UN TYPE DE MÉDIA."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
-msgstr "TÉLÉCHARGER À NOUVEAU LES MÉDIAS SÉLECTIONNÉS POUR TOUS LES JEUX ROMM ABSENTS DE CET APPAREIL ?"
+msgstr ""
+"TÉLÉCHARGER À NOUVEAU LES MÉDIAS SÉLECTIONNÉS POUR TOUS LES JEUX ROMM "
+"ABSENTS DE CET APPAREIL ?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
 msgstr "TÉLÉCHARGEMENT DES MÉDIAS À NOUVEAU EN COURS"
@@ -879,7 +887,8 @@ msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
 msgstr "TÉLÉCHARGEMENT DES MÉDIAS À NOUVEAU EN ARRIÈRE-PLAN"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr "AUCUNE COLLECTION ROMM POUR LE MOMENT. LANCEZ D’ABORD UNE SYNCHRONISATION."
+msgstr ""
+"AUCUNE COLLECTION ROMM POUR LE MOMENT. LANCEZ D’ABORD UNE SYNCHRONISATION."
 
 msgid "ROMM COLLECTIONS"
 msgstr "COLLECTIONS ROMM"
@@ -909,7 +918,9 @@ msgstr "CHANGER DE SERVEUR ROMM ?"
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
-msgstr "Cet appareil sera dissocié de %s et sa bibliothèque sera retirée des listes de jeux. Les jeux téléchargés et les sauvegardes seront conservés."
+msgstr ""
+"Cet appareil sera dissocié de %s et sa bibliothèque sera retirée des listes "
+"de jeux. Les jeux téléchargés et les sauvegardes seront conservés."
 
 msgid "CHANGE AND PAIR"
 msgstr "CHANGER ET ASSOCIER"
@@ -1050,7 +1061,8 @@ msgid "INVALID PARAMETERS"
 msgstr "PARAMÈTRES INVALIDES"
 
 msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr "LE STOCKAGE INTERNE NE PEUT PAS ÊTRE UTILISÉ COMME DESTINATION D’INSTALLATION"
+msgstr ""
+"LE STOCKAGE INTERNE NE PEUT PAS ÊTRE UTILISÉ COMME DESTINATION D’INSTALLATION"
 
 msgid "THIS DISK CONTAINS ANDROID"
 msgstr "CE DISQUE CONTIENT ANDROID"
@@ -1060,10 +1072,15 @@ msgid ""
 "USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
-msgstr "BATOCERA SERA INSTALLÉ À CÔTÉ D’ANDROID, SANS LE REMPLACER. LA PARTITION DE DONNÉES UTILISATEUR ANDROID SERA RÉDUITE ET EFFACÉE : LES APPLICATIONS, JEUX, PHOTOS ET TOUS LES AUTRES FICHIERS STOCKÉS SOUS ANDROID SERONT PERDUS. ANDROID RESTERA INSTALLÉ ET DÉMARRERA COMME UN APPAREIL RÉINITIALISÉ."
+msgstr ""
+"BATOCERA SERA INSTALLÉ À CÔTÉ D’ANDROID, SANS LE REMPLACER. LA PARTITION DE "
+"DONNÉES UTILISATEUR ANDROID SERA RÉDUITE ET EFFACÉE : LES APPLICATIONS, "
+"JEUX, PHOTOS ET TOUS LES AUTRES FICHIERS STOCKÉS SOUS ANDROID SERONT PERDUS. "
+"ANDROID RESTERA INSTALLÉ ET DÉMARRERA COMME UN APPAREIL RÉINITIALISÉ."
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr "VEUILLEZ SAUVEGARDER TOUT CE QUE VOUS SOUHAITEZ CONSERVER AVANT DE CONTINUER."
+msgstr ""
+"VEUILLEZ SAUVEGARDER TOUT CE QUE VOUS SOUHAITEZ CONSERVER AVANT DE CONTINUER."
 
 msgid "CONTINUE?"
 msgstr "CONTINUER ?"
@@ -1078,7 +1095,9 @@ msgid "ANDROID STORAGE SIZE"
 msgstr "TAILLE DU STOCKAGE ANDROID"
 
 msgid "Android user data is erased, Batocera uses the rest."
-msgstr "Les données utilisateur Android seront effacées ; Batocera utilisera le reste de l’espace."
+msgstr ""
+"Les données utilisateur Android seront effacées ; Batocera utilisera le "
+"reste de l’espace."
 
 msgid "DATA"
 msgstr "DONNÉES"
@@ -1340,13 +1359,17 @@ msgstr "SAUVEGARDES NON SYNCHRONISÉES AVEC ROMM"
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
-msgstr "Cette sauvegarde en jeu a été créée sur cet appareil hors du mode hardcore. Voulez-vous quand même la lancer en mode hardcore ?"
+msgstr ""
+"Cette sauvegarde en jeu a été créée sur cet appareil hors du mode hardcore. "
+"Voulez-vous quand même la lancer en mode hardcore ?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
-msgstr "Cette sauvegarde en jeu a été créée hors du mode hardcore sur %s. Voulez-vous quand même la lancer en mode hardcore ?"
+msgstr ""
+"Cette sauvegarde en jeu a été créée hors du mode hardcore sur %s. Voulez-"
+"vous quand même la lancer en mode hardcore ?"
 
 msgid "PLAY"
 msgstr "JOUER"
@@ -1358,7 +1381,9 @@ msgstr "un autre appareil"
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
-msgstr "Cette session a remplacé la sauvegarde automatique de %s sans l’avoir chargée. Quelle sauvegarde automatique souhaitez-vous conserver ?"
+msgstr ""
+"Cette session a remplacé la sauvegarde automatique de %s sans l’avoir "
+"chargée. Quelle sauvegarde automatique souhaitez-vous conserver ?"
 
 msgid "THIS SESSION'S"
 msgstr "CELLE DE CETTE SESSION"
@@ -1389,7 +1414,8 @@ msgstr "UTILISER LA SAUVEGARDE CLOUD"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr "Depuis %s. Votre sauvegarde est conservée en tant que copie de secours."
+msgstr ""
+"Depuis %s. Votre sauvegarde est conservée en tant que copie de secours."
 
 msgid "KEEP THIS DEVICE'S SAVE"
 msgstr "CONSERVER LA SAUVEGARDE DE CET APPAREIL"
@@ -1611,15 +1637,6 @@ msgstr ""
 "VOUS N’AVEZ PAS EN MAINTENANT N’IMPORTE QUEL BOUTON. APPUYEZ SUR LE BOUTON "
 "SUD POUR CONFIRMER UNE FOIS TERMINÉ."
 
-msgid "SINDEN GUN SETTINGS"
-msgstr "PARAMÈTRES DES PISTOLETS SINDEN"
-
-msgid "WIIMOTE GUN SETTINGS"
-msgstr "PARAMÈTRES DES PISTOLETS WIIMOTE"
-
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
-msgstr "PARAMÈTRES DES SOURIS/PISTOLETS STEAMDECK"
-
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
@@ -1646,15 +1663,6 @@ msgstr "MONTRER L’ACTIVITÉ DES MANETTES"
 
 msgid "SHOW CONTROLLER BATTERY LEVEL"
 msgstr "MONTRER LE NIVEAU DE BATTERIE DES MANETTES"
-
-msgid "SHOW GUN NOTIFICATIONS"
-msgstr "MONTRER LES NOTIFICATIONS DU PISTOLET"
-
-msgid "DRAW GUN CROSSHAIR"
-msgstr "TRACER LA MIRE DU PISTOLET"
-
-msgid "SPECIFIC GUNS OPTIONS"
-msgstr "OPTIONS SPÉCIFIQUES DES PISTOLETS"
 
 msgid "BEHAVIOR"
 msgstr "COMPORTEMENT"
@@ -1813,6 +1821,27 @@ msgstr "RACCOURCI"
 msgid "DEFAULT"
 msgstr "PAR DÉFAUT"
 
+msgid "SHOW GUN NOTIFICATIONS"
+msgstr "MONTRER LES NOTIFICATIONS DU PISTOLET"
+
+msgid "DRAW GUN CROSSHAIR"
+msgstr "TRACER LA MIRE DU PISTOLET"
+
+msgid "SPECIFIC GUNS OPTIONS"
+msgstr "OPTIONS SPÉCIFIQUES DES PISTOLETS"
+
+msgid "SINDEN GUN SETTINGS"
+msgstr "PARAMÈTRES DES PISTOLETS SINDEN"
+
+msgid "WIIMOTE GUN SETTINGS"
+msgstr "PARAMÈTRES DES PISTOLETS WIIMOTE"
+
+msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgstr "PARAMÈTRES DES SOURIS/PISTOLETS STEAMDECK"
+
+msgid "AUTO"
+msgstr "AUTO"
+
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "PÉRIPHÉRIQUE NON TROUVÉ (JAMMASD, IPAC…)"
 
@@ -1854,9 +1883,6 @@ msgstr "VOUS AVEZ 8 SECONDES POUR ACTIONNER LE PÉRIPHÉRIQUE RAPIDEMENT"
 
 msgid "BORDER SIZE"
 msgstr "ÉPAISSEUR DE LA BORDURE"
-
-msgid "AUTO"
-msgstr "AUTO"
 
 msgid "THIN"
 msgstr "FIN"
@@ -2728,6 +2754,13 @@ msgstr "NIVEAU DE JOURNALISATION"
 msgid "CREATE A SUPPORT FILE"
 msgstr "CRÉER UN FICHIER DE SUPPORT"
 
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
+"CRÉER UN FICHIER DE SUPPORT ? IL CONTIENT LES LOGS, LES FICHIERS DE "
+"CONFIGURATION ET LES INFORMATIONS SYSTÈME (MOTS DE PASSE MASQUÉS)."
+
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
 "CRÉER UN FICHIER DE SUPPORT ? CELA CONTIENT TOUTES LES DONNÉES DE VOTRE "
@@ -2738,11 +2771,6 @@ msgstr "FICHIER DE SUPPORT CRÉÉ DANS LE DOSSIER SAVES"
 
 msgid "SUPPORT FILE CREATION FAILED"
 msgstr "ÉCHEC DE CRÉATION DU FICHIER SUPPORT"
-
-msgid "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM INFORMATION (PASSWORDS ARE MASKED)."
-msgstr ""
-"CRÉER UN FICHIER DE SUPPORT ? IL CONTIENT LES LOGS, LES FICHIERS DE "
-"CONFIGURATION ET LES INFORMATIONS SYSTÈME (MOTS DE PASSE MASQUÉS)."
 
 msgid "FORMAT A DISK"
 msgstr "FORMATER UN DISQUE"
@@ -3095,7 +3123,9 @@ msgstr "LONGUE DURÉE"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
-msgstr "Le mode longue durée limite la charge à environ 80 % afin de ralentir l’usure de la batterie."
+msgstr ""
+"Le mode longue durée limite la charge à environ 80 % afin de ralentir "
+"l’usure de la batterie."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Définir la résolution d’écran pour EmulationStation."
