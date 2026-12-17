@@ -573,3 +573,22 @@ if(MSGFMT_EXECUTABLE AND MSGMERGE_EXECUTABLE AND XGETTEXT_EXECUTABLE AND Intl_FO
   add_subdirectory (locale)
 endif()
 
+if(MSVC)
+	set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+
+	set(GROUPED_LIBS
+		pugixml-static
+		nanosvg
+		id3v2lib
+		libcheevos
+		sigil
+		chdr
+	)
+
+	foreach(lib IN LISTS GROUPED_LIBS)
+		if(TARGET ${lib})
+			set_target_properties(${lib} PROPERTIES FOLDER "external")
+		endif()
+	endforeach()
+endif()
+
