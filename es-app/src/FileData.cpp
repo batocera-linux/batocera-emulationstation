@@ -389,6 +389,10 @@ bool FileData::hasAnyMedia()
 		if (mdd.type != MetaDataType::MD_PATH)
 			continue;
 
+		// Paths to other games of a parent / clone group, not media
+		if (mdd.id == MetaDataId::ParentGame || mdd.id == MetaDataId::DefaultVersion)
+			continue;
+
 		std::string path = mMetadata.get(mdd.key);
 		if (path.empty())
 			continue;
@@ -1165,6 +1169,10 @@ void FileData::deleteGameFiles()
 	for (auto mdd : mMetadata.getMDD())
 	{
 		if (mMetadata.getType(mdd.id) != MetaDataType::MD_PATH)
+			continue;
+
+		// Paths to other games of a parent / clone group, not files of this game
+		if (mdd.id == MetaDataId::ParentGame || mdd.id == MetaDataId::DefaultVersion)
 			continue;
 
 		std::string path = mMetadata.get(mdd.id);
