@@ -435,6 +435,7 @@ set(COMMON_LIBRARIES
     id3v2lib	
 	libcheevos	
     sigil
+    chdr
 )
   
 if(UDEV_FOUND)
