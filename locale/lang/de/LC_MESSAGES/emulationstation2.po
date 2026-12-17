@@ -3,17 +3,17 @@ msgstr ""
 "Project-Id-Version: emulationstation\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-12-15 23:48+0100\n"
-"PO-Revision-Date: 2026-11-30 20:33+0000\n"
+"PO-Revision-Date: 2026-12-17 18:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Loco-Source-Locale: de_DE\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Parser: loco_parse_po\n"
+"X-Loco-Parser: loco_parse_po"
 
 msgid "Searching"
 msgstr "Suche"
@@ -1568,10 +1568,10 @@ msgid "OFF"
 msgstr "AUS"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Keine Wiedergabe"
 
 msgid "LIVE"
-msgstr ""
+msgstr "LIVE"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "CONTROLLER EINSTELLUNGEN"
@@ -1595,7 +1595,7 @@ msgstr "P%i'S CONTROLLER"
 
 #, c-format
 msgid "GUN #%i"
-msgstr ""
+msgstr "LICHTPISTOLE #%i"
 
 msgid "RED"
 msgstr "ROT"
@@ -1630,8 +1630,8 @@ msgstr "CONTROLLER TASTENBELEGUNG"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 "SIE FÜHREN NUN DIE TASTENZUORDNUNG EINES CONTROLLERS DURCH. WEISEN SIE DIE "
 "TASTEN NICHT AUFGRUND IHRER BEZEICHNUNG ZU SONDERN ENTSPRECHEND IHRER "
@@ -1683,7 +1683,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS UND SPINNER"
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "LICHTPISTOLEN"
 
 msgid "LED HARDWARE"
 msgstr "LED-HARDWARE"
@@ -1831,7 +1831,7 @@ msgid "DRAW GUN CROSSHAIR"
 msgstr "FADENKREUZ ANZEIGEN"
 
 msgid "SPECIFIC GUNS OPTIONS"
-msgstr ""
+msgstr "PISTOLENSPEZIFISCHE EINSTELLUNGEN"
 
 msgid "SINDEN GUN SETTINGS"
 msgstr "SINDEN GUN EINSTELLUNGEN"
@@ -2030,25 +2030,25 @@ msgstr "ZU FREIEM SLOT KOPIEREN"
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "%s-KONTO VERKNÜPFEN"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "DIENST WIRD GESTARTET..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "DATEN EINGEBEN"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "DER DIENST HAT NICHT GEANTWORTET"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "UND GIB DEN CODE EIN"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "KONTO VERKNÜPFT"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "VERKNÜPFUNG FEHLGESCHLAGEN"
 
 msgid "INPUT"
 msgstr "EINGABE"
@@ -2729,12 +2729,15 @@ msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "GRAFIKKARTE"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"Grafikkarte, die EmulationStation und Spiele zum Rendern verwenden. Die "
+"Bildausgabe erfolgt weiterhin über die Grafikkarte, an der der Bildschirm "
+"angeschlossen ist."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYER VERWENDEN (HARDWARE-BESCHLEUNIGT)"
@@ -2762,6 +2765,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"SUPPORT-DATEI ERSTELLEN? SIE ENTHÄLT PROTOKOLLE, KONFIGURATIONSDATEIEN UND "
+"SYSTEMINFORMATIONEN (PASSWÖRTER WERDEN UNKENNTLICH GEMACHT)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -2941,8 +2946,8 @@ msgstr "UI-ELEMENTE BEIM BOOTEN VORLADEN"
 msgid ""
 "Reduces lag when entering gamelists from the system menu, increases boot time"
 msgstr ""
-"Reduziert Verzögerungen bei der Eingabe von Spielelisten aus dem System-"
-"Menü, verlängert Boot-Zeit"
+"Reduziert Verzögerungen bei der Eingabe von Spielelisten aus dem System-Menü,"
+" verlängert Boot-Zeit"
 
 msgid "PRELOAD METADATA MEDIA ON BOOT"
 msgstr "MEDIEN-METADATEN BEIM BOOTEN VORLADEN"
@@ -3613,10 +3618,10 @@ msgid "FRONTEND MUSIC"
 msgstr "FRONTEND-MUSIK"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "LOKALE DATEIEN"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "MUSIKQUELLE"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "MUSIKTITEL ANZEIGEN"
@@ -3649,25 +3654,25 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "TON IN VIDEOVORSCHAU AKTIVIEREN"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "KONTO VERKNÜPFEN"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "VERKNÜPFT ALS"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "KONTOVERKNÜPFUNG AUFHEBEN"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "VERKNÜPFUNG DIESES KONTOS AUFHEBEN?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "WIEDERGABE"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "WIEDERGABELISTE"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "NÄCHSTER TITEL"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4252,7 +4257,7 @@ msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "MÖCHTEN SIE DIE ANZEIGE WECHSELN ?"
 
 msgid "Local files"
-msgstr ""
+msgstr "Lokale Dateien"
 
 msgid "all games"
 msgstr "alle Spiele"
@@ -4324,11 +4329,11 @@ msgid "INVALID CONTENT"
 msgstr "UNGÜLTIGER INHALT"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on https:"
+"//retroachievements.org"
 msgstr ""
-"Ein gültiger Zugang wird benötigt. Bitte registriere dich auf https://"
-"retroachievements.org"
+"Ein gültiger Zugang wird benötigt. Bitte registriere dich auf https:"
+"//retroachievements.org"
 
 msgid "SLOW"
 msgstr "LANGSAM"
@@ -4896,12 +4901,12 @@ msgstr[1] "%d Sekunden her"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s IST OFFLINE"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s: KEINE ABSPIELBAREN TITEL IN DIESER WIEDERGABELISTE"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s ANTWORTET NICHT"
