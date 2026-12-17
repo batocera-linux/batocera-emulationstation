@@ -122,6 +122,8 @@ private:
 
 	void getCarouselFromTheme(const ThemeData::ThemeElement* elem);
 
+	void startLogoStoryboard(GuiComponent& logo);
+	void getLogoRange(int& first, int& last);
 	void renderCarousel(const Transform4x4f& parentTrans);	
 	
 	void ensureLogo(IList<CarouselComponentData, IBindable*>::Entry& entry);
@@ -134,6 +136,7 @@ private:
 	bool mScreensaverActive;
 
 	bool mWasRendered;
+	bool mLogoStoryboardsRunning = false;
 
 	std::function<void(CursorState state)> mCursorChangedCallback;
 

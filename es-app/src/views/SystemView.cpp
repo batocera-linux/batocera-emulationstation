@@ -632,9 +632,35 @@ void SystemView::update(int deltaTime)
 	for (auto sb : mStaticBackgrounds)
 		sb->update(deltaTime);
 
-	for (auto& entry : mEntries)
-		for (auto extra : entry.backgroundExtras)
-			extra->update(deltaTime);
+	// Keep the selected system and both sides of a slide or fade updating.
+	const int count = (int)mEntries.size();
+	if (count > 0)
+	{
+		auto wrap = [count](int index)
+		{
+			index %= count;
+			return index < 0 ? index + count : index;
+		};
+
+		const int first = wrap((int)mExtrasCamOffset);
+		const int last = wrap((int)(mExtrasCamOffset + 0.99999f));
+		const int cursor = mCarousel.getCursorIndex();
+
+		auto updateExtrasAt = [this, deltaTime](int index)
+		{
+			for (auto extra : mEntries[index].backgroundExtras)
+				extra->update(deltaTime);
+		};
+
+		updateExtrasAt(first);
+		if (last != first)
+			updateExtrasAt(last);
+		if (cursor >= 0 && cursor < count && cursor != first && cursor != last)
+			updateExtrasAt(cursor);
+		if (mExtrasFadeOldCursor >= 0 && mExtrasFadeOldCursor < count &&
+			mExtrasFadeOldCursor != first && mExtrasFadeOldCursor != last && mExtrasFadeOldCursor != cursor)
+			updateExtrasAt(mExtrasFadeOldCursor);
+	}
 
 	GuiComponent::update(deltaTime);
 
