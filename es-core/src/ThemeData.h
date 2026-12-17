@@ -579,21 +579,16 @@ class ThemeFileCache
 public:
 	static ThemeFileCache& getInstance()
 	{
-		if (_instance == nullptr)
-			_instance = new ThemeFileCache();
-
-		return *_instance;
+		static ThemeFileCache instance;
+		return instance;
 	}
 
-public:
-	std::string& getXmlDocument(const std::string& path);
+	std::shared_ptr<const pugi::xml_document> getParsedXmlDocument(const std::string& path);
 	void clear();
 
 private:
-	std::unordered_map<std::string, std::string> _cache;
+	std::unordered_map<std::string, std::shared_ptr<const pugi::xml_document>> _cache;
 	std::mutex _lock;
-
-	static ThemeFileCache* _instance;
 };
 
 #endif // ES_CORE_THEME_DATA_H
