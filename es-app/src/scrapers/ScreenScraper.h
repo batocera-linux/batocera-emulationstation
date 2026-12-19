@@ -53,11 +53,12 @@ class ScreenScraperRequest : public ScraperHttpRequest
 public:
 	// ctor for a GetGameList request
 	ScreenScraperRequest(
-		std::queue< std::unique_ptr<ScraperRequest> >& requestsWrite, 
-		std::vector<ScraperSearchResult>& resultsWrite, 
-		const std::string& url, 
-		const std::string& fileName) 
-		: ScraperHttpRequest(resultsWrite, url), mRequestQueue(&requestsWrite) 
+		std::queue< std::unique_ptr<ScraperRequest> >& requestsWrite,
+		std::vector<ScraperSearchResult>& resultsWrite,
+		const std::string& url,
+		const std::string& fileName,
+		bool isManualScrape)
+		: ScraperHttpRequest(resultsWrite, url, nullptr, isManualScrape), mRequestQueue(&requestsWrite)
 	{
 		mFileName = fileName;
 	}
