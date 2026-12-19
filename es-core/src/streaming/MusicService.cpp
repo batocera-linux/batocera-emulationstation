@@ -19,7 +19,8 @@ std::vector<MusicService*> MusicService::getAll()
 	{
 		new RestMusicService("radio", "Internet Radio", 3679, LoginType::NONE),
 		new RestMusicService("plex", "Plex", 3680),
-		new RestMusicService("jellyfin", "Jellyfin", 3681)
+		new RestMusicService("jellyfin", "Jellyfin", 3681),
+		new RestMusicService("audius", "Audius", 3682, LoginType::NONE)
 	};
 #else
 	static std::vector<MusicService*> services;
