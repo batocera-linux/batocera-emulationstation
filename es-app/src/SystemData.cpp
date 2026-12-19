@@ -832,14 +832,15 @@ void SystemData::loadAdditionnalConfig(pugi::xml_node& srcSystems)
 			if (!res)
 			{
 				LOG(LogError) << "Could not parse " << Utils::FileSystem::getFileName(customPath) << " file!";
-				return;
+				LOG(LogError) << res.description();
+				continue;
 			}
 
 			pugi::xml_node systemList = doc.child("systemList");
 			if (!systemList)
 			{
 				LOG(LogError) << Utils::FileSystem::getFileName(customPath) << " is missing the <systemList> tag !";
-				return;
+				continue;
 			}
 
 			for (pugi::xml_node system = systemList.child("system"); system; system = system.next_sibling("system"))
