@@ -17,6 +17,7 @@ public:
 		std::vector<ScraperSearchResult>& results) override;
 
 	bool isSupportedPlatform(SystemData* system) override;
+	int getThreadCount(std::string& result) override;
 
 	const std::set<ScraperMediaSource>& getSupportedMedias() override;
 };
@@ -25,14 +26,13 @@ class ArcadeDBJSONRequest : public ScraperHttpRequest
 {
   public:
 	// ctor for a GetGameList request
-	ArcadeDBJSONRequest(std::queue<std::unique_ptr<ScraperRequest>>& requestsWrite,
-		std::vector<ScraperSearchResult>& resultsWrite, const std::string& url)
-		: ScraperHttpRequest(resultsWrite, url), mRequestQueue(&requestsWrite)
+	ArcadeDBJSONRequest(std::queue<std::unique_ptr<ScraperRequest>>& requestsWrite, std::vector<ScraperSearchResult>& resultsWrite, const std::string& url, bool isManualScrape)
+		: ScraperHttpRequest(resultsWrite, url, nullptr, isManualScrape), mRequestQueue(&requestsWrite)
 	{
 	}
 	// ctor for a GetGame request
-	ArcadeDBJSONRequest(std::vector<ScraperSearchResult>& resultsWrite, const std::string& url)
-		: ScraperHttpRequest(resultsWrite, url), mRequestQueue(nullptr)
+	ArcadeDBJSONRequest(std::vector<ScraperSearchResult>& resultsWrite, const std::string& url, bool isManualScrape)
+		: ScraperHttpRequest(resultsWrite, url, nullptr, isManualScrape), mRequestQueue(nullptr)
 	{
 	}
 

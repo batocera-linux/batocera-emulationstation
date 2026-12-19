@@ -322,7 +322,7 @@ void ScreenScraperScraper::generateRequests(const ScraperSearchParams& params,
 		{
 			LOG(LogWarning) << "ScreenScraper: no support for platform " << getPlatformName(*platformIt);
 			// Add the scrape request without a platform/system ID
-			requests.push(std::unique_ptr<ScraperRequest>(new ScreenScraperRequest(requests, results, path, params.game->getFileName())));
+			requests.push(std::unique_ptr<ScraperRequest>(new ScreenScraperRequest(requests, results, path, params.game->getFileName(), params.isManualScrape)));
 		}
 	}
 
@@ -335,7 +335,7 @@ void ScreenScraperScraper::generateRequests(const ScraperSearchParams& params,
 	{
 		path += "&systemeid=";
 		path += HttpReq::urlEncode(std::to_string(*platform));
-		requests.push(std::unique_ptr<ScraperRequest>(new ScreenScraperRequest(requests, results, path, params.game->getFileName())));
+		requests.push(std::unique_ptr<ScraperRequest>(new ScreenScraperRequest(requests, results, path, params.game->getFileName(), params.isManualScrape)));
 	}
 }
 

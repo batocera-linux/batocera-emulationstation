@@ -23,6 +23,8 @@
 using namespace PlatformIds;
 using namespace rapidjson;
 
+int ArcadeDBScraper::getThreadCount(std::string& result) { return 4; }
+
 void ArcadeDBScraper::generateRequests(const ScraperSearchParams& params,
 	std::queue<std::unique_ptr<ScraperRequest>>& requests, std::vector<ScraperSearchResult>& results)
 {
@@ -45,7 +47,7 @@ void ArcadeDBScraper::generateRequests(const ScraperSearchParams& params,
 		path += "/service_scraper.php?ajax=query_mame&lang=en&use_parent=1&game_name=" + HttpReq::urlEncode(cleanName);
 	}
 
-	requests.push(std::unique_ptr<ScraperRequest>(new ArcadeDBJSONRequest(results, path)));
+	requests.push(std::unique_ptr<ScraperRequest>(new ArcadeDBJSONRequest(results, path, params.isManualScrape)));
 }
 
 bool ArcadeDBScraper::isSupportedPlatform(SystemData* system)

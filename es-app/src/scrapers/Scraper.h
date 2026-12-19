@@ -87,13 +87,13 @@ protected:
 class ScraperHttpRequest : public ScraperRequest
 {
 public:
-	ScraperHttpRequest(std::vector<ScraperSearchResult>& resultsWrite, const std::string& url, HttpReqOptions* options = nullptr);
+	ScraperHttpRequest(std::vector<ScraperSearchResult>& resultsWrite, const std::string& url, HttpReqOptions* options, bool isManualScrape);
 	~ScraperHttpRequest();
 
 	std::string getDependencyResponse(const std::string& id) const;
 
 	virtual void update() override;
-	virtual bool retryOn249() { return true; }
+	virtual bool retryOn249() { return !mIsManualScrape; }
 	virtual bool isNotFound(HttpReq::Status status) { return status == HttpReq::REQ_404_NOTFOUND; }
 
 protected:
@@ -108,6 +108,7 @@ private:
 	int mOverQuotaPendingTime;
 	int mOverQuotaRetryDelay;
 	int mOverQuotaRetryCount;
+	bool mIsManualScrape;
 
 	std::map<std::string, std::string> mResponses;
 	std::string mDependencyId;

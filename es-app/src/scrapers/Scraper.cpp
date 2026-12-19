@@ -265,7 +265,7 @@ void ScraperSearchHandle::update()
 }
 
 // ScraperHttpRequest
-ScraperHttpRequest::ScraperHttpRequest(std::vector<ScraperSearchResult>& resultsWrite, const std::string& url, HttpReqOptions* options)
+ScraperHttpRequest::ScraperHttpRequest(std::vector<ScraperSearchResult>& resultsWrite, const std::string& url, HttpReqOptions* options, bool isManualScrape)
 	: ScraperRequest(resultsWrite)
 {
 	setStatus(ASYNC_IN_PROGRESS);
@@ -273,6 +273,7 @@ ScraperHttpRequest::ScraperHttpRequest(std::vector<ScraperSearchResult>& results
 	if (options != nullptr)
 		mOptions = *options;
 	
+	mIsManualScrape = isManualScrape;
 	mRequest = new HttpReq(url, &mOptions);
 	mUrl = url;
 	mRetryCount = 0;
@@ -350,25 +351,15 @@ void ScraperHttpRequest::update()
 	if (status == HttpReq::REQ_429_TOOMANYREQUESTS)
 	{
 		mRetryCount++;
-		if (mRetryCount >= mOverQuotaRetryCount)
+		if (mRetryCount >= mOverQuotaRetryCount || !retryOn249())
 		{
 			setStatus(ASYNC_DONE); // Ignore error
 			return;
 		}
 
-
 		auto retryDelay = mRequest->getResponseHeader("Retry-After");
 		if (!retryDelay.empty())
-		{
-			mOverQuotaRetryCount = 1;
-			mOverQuotaRetryDelay = Utils::String::toInteger(retryDelay) * 1000;
-
-			if (!retryOn249() && mOverQuotaRetryDelay > 5000)
-			{
-				setStatus(ASYNC_DONE); // Ignore error if delay > 5 seconds
-				return;
-			}
-		}
+			mOverQuotaRetryDelay = Utils::String::toInteger(retryDelay) * 1000;		
 
 		setStatus(ASYNC_IN_PROGRESS);
 

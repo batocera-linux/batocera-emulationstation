@@ -148,8 +148,12 @@ void VideoComponent::setImage(std::string path, bool tile, const MaxSizeInfo& ma
 	// Check that the image has changed
 	if (!path.empty() && path == mStaticImagePath)
 		return;
-
+		
+	// Workaround, to avoid ImageComponent uses mLoadingTexture, when mDefaultPath was loaded first
+	mStaticImage.setAllowFading(true);
 	mStaticImage.setImage(path, tile, maxSize);
+	mStaticImage.setAllowFading(false);
+
 	mFadeIn = 0.0f;
 	mStaticImagePath = path;
 }

@@ -226,7 +226,7 @@ void TheGamesDBScraper::generateRequests(const ScraperSearchParams& params,
 	if (usingGameID)
 	{
 		// if we have the ID already, we don't need the GetGameList request
-		requests.push(std::unique_ptr<ScraperRequest>(new TheGamesDBJSONRequest(results, path)));
+		requests.push(std::unique_ptr<ScraperRequest>(new TheGamesDBJSONRequest(results, path, params.isManualScrape)));
 	} 
 	else
 	{
@@ -256,7 +256,7 @@ void TheGamesDBScraper::generateRequests(const ScraperSearchParams& params,
 			path += platformQueryParam;
 		}
 
-		requests.push(std::unique_ptr<ScraperRequest>(new TheGamesDBJSONRequest(requests, results, path)));
+		requests.push(std::unique_ptr<ScraperRequest>(new TheGamesDBJSONRequest(requests, results, path, params.isManualScrape)));
 	}
 }
 
