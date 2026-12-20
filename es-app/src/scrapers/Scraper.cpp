@@ -9,6 +9,7 @@
 #include "SystemData.h"
 #include "ImageIO.h"
 #include "resources/ResourceManager.h"
+#include "LocaleES.h"
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #define STBI_WRITE_NO_STDIO
@@ -351,15 +352,21 @@ void ScraperHttpRequest::update()
 	if (status == HttpReq::REQ_429_TOOMANYREQUESTS)
 	{
 		mRetryCount++;
-		if (mRetryCount >= mOverQuotaRetryCount || !retryOn249())
+		if (mRetryCount >= mOverQuotaRetryCount)
 		{
 			setStatus(ASYNC_DONE); // Ignore error
 			return;
 		}
 
 		auto retryDelay = mRequest->getResponseHeader("Retry-After");
-		if (!retryDelay.empty())
-			mOverQuotaRetryDelay = Utils::String::toInteger(retryDelay) * 1000;		
+		if (!retryDelay.empty())		
+			mOverQuotaRetryDelay = Utils::String::toInteger(retryDelay) * 1000;
+		
+		if (!retryOn249() && mOverQuotaRetryDelay > 2000) // Error if remaining delay > 2 seconds
+		{
+			setError(429, _("Requests limit exceeded"));
+			return;
+		}
 
 		setStatus(ASYNC_IN_PROGRESS);
 
