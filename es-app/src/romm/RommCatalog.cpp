@@ -441,6 +441,29 @@ namespace Romm
 			if (changed)
 				md.resetChangedFlag();
 		};
+		// Media cached from the library; IMAGE SHOWN: the chosen media is the ES image when the game has it (else the cover).
+		// stale: only where the value is empty or another file of RomM's cache (a gamelist.xml entry, ParseGamelistOnly)
+		auto applyMedia = [&](MetaDataList& md, const CatalogRecord& r, bool stale)
+		{
+			std::string cache = getCacheRoot() + "/";
+			auto setMedia = [&](MetaDataId id, size_t i)
+			{
+				if (r.mediaFile[i].empty() || sCachedMedia[i].find(r.mediaFile[i]) == sCachedMedia[i].cend())
+					return;
+
+				std::string current = md.get(id);
+				if (!stale || current.empty() || Utils::String::startsWith(current, cache))
+					md.set(id, sMediaDir[i] + "/" + r.mediaFile[i]);
+			};
+
+			for (auto& m : allMedia())
+				if (!m.imageOnly)
+					setMedia(m.metadata, mediaIndex(m.type));
+
+			if (sImageMedia >= 0)
+				setMedia(MetaDataId::Image, (size_t)sImageMedia);
+		};
+
 		std::unordered_map<std::string, RemoteGame> registered;
 		std::unordered_map<std::string, int> romIds;
 		std::unordered_map<std::string, RemoteGame> known;
@@ -486,6 +509,12 @@ namespace Romm
 				{
 					existing->second->setRemote(true);
 					registered[path] = remote;
+
+					MetaDataList& md = existing->second->getMetadata();
+					bool changed = md.wasChanged();
+					applyMedia(md, r, true);
+					if (!changed)
+						md.resetChangedFlag();
 				}
 
 				if (existing->second->getType() == GAME)
@@ -529,24 +558,7 @@ namespace Romm
 			if (r.cheevosId > 0)        md.set(MetaDataId::CheevosId, std::to_string(r.cheevosId));
 			if (!r.cheevosHash.empty()) md.set(MetaDataId::CheevosHash, r.cheevosHash);
 
-			// Media cached from the library
-			for (auto& m : allMedia())
-			{
-				size_t i = mediaIndex(m.type);
-				if (m.imageOnly)
-					continue; // only as the image shown, below
-
-				if (!r.mediaFile[i].empty() && sCachedMedia[i].find(r.mediaFile[i]) != sCachedMedia[i].cend())
-					md.set(m.metadata, sMediaDir[i] + "/" + r.mediaFile[i]);
-			}
-
-			// IMAGE SHOWN: the chosen media is the ES image when the game has it (else the cover)
-			if (sImageMedia >= 0)
-			{
-				size_t i = (size_t)sImageMedia;
-				if (!r.mediaFile[i].empty() && sCachedMedia[i].find(r.mediaFile[i]) != sCachedMedia[i].cend())
-					md.set(MetaDataId::Image, sMediaDir[i] + "/" + r.mediaFile[i]);
-			}
+			applyMedia(md, r, false);
 
 			applyExtras(game, r, fileName);
 
