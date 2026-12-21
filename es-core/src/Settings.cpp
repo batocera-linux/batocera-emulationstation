@@ -25,6 +25,7 @@ IMPLEMENT_STATIC_BOOL_SETTING(ClockMode12, false)
 IMPLEMENT_STATIC_BOOL_SETTING(DrawFramerate, false)
 IMPLEMENT_STATIC_BOOL_SETTING(UseFileCache, true)
 IMPLEMENT_STATIC_BOOL_SETTING(VolumePopup, true)
+IMPLEMENT_STATIC_BOOL_SETTING(BrightnessPopup, true)
 IMPLEMENT_STATIC_BOOL_SETTING(BackgroundMusic, true)
 IMPLEMENT_STATIC_BOOL_SETTING(VSync, true)
 IMPLEMENT_STATIC_BOOL_SETTING(PreloadMedias, false)
@@ -56,6 +57,7 @@ void Settings::updateCachedSetting(const std::string& name)
 	UPDATE_STATIC_BOOL_SETTING(UseFileCache)
 	UPDATE_STATIC_BOOL_SETTING(ScrollLoadMedias)
 	UPDATE_STATIC_BOOL_SETTING(VolumePopup)
+	UPDATE_STATIC_BOOL_SETTING(BrightnessPopup)
 	UPDATE_STATIC_BOOL_SETTING(VSync)
 	UPDATE_STATIC_BOOL_SETTING(PreloadMedias)
 	UPDATE_STATIC_BOOL_SETTING(IgnoreLeadingArticles)		
@@ -300,6 +302,7 @@ void Settings::setDefaults()
 	mBoolMap["ScreenSaverVideoMute"] = false;
 	mBoolMap["VideoLowersMusic"] = true;
 	mBoolMap["VolumePopup"] = Settings::_VolumePopup;
+	mBoolMap["BrightnessPopup"] = Settings::_BrightnessPopup;
 	mBoolMap["RightStickVolume"] = true;
 
 	mIntMap["MusicVolume"] = 128;

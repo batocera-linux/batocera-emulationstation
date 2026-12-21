@@ -414,6 +414,8 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 	settings->setBool("ShowHelpPrompts", true);
 	settings->setBool("DrawClock", false);
 	settings->setBool("ShowControllerActivity", false);
+	settings->setBool("VolumePopup", false);
+	settings->setBool("BrightnessPopup", false);
 	settings->setString("ShowBattery", "");
 	settings->setInt("ScreenSaverTime", 0);
 	settings->setInt("ScreenWidth", 0);
