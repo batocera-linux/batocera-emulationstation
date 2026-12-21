@@ -57,10 +57,12 @@ public:
 		std::vector<ScraperSearchResult>& resultsWrite,
 		const std::string& url,
 		const std::string& fileName,
-		bool isManualScrape)
+		bool isManualScrape,
+		bool isArcade = false)
 		: ScraperHttpRequest(resultsWrite, url, nullptr, isManualScrape), mRequestQueue(&requestsWrite)
 	{
 		mFileName = fileName;
+		mIsArcade = isArcade;
 	}
 
 	// Settings for the scraper
@@ -94,6 +96,7 @@ private:
 	pugi::xml_node				findMedia(pugi::xml_node media_list, std::string mediaName, const std::string& language, const std::string& region);
 
 	std::string mFileName;
+	bool        mIsArcade = false;
 };
 #endif
 
