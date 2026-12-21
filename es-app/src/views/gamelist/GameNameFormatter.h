@@ -25,6 +25,7 @@ private:
 
 	bool mShowManualIcon;		
 	bool mShowSaveStates;
+	bool mShowVersionsIcon;
 
 	bool mShowGunIcon;
   	bool mShowWheelIcon;
@@ -33,4 +34,7 @@ private:
 
 	int mShowFlags;
 	int mShowTags;
+
+public:
+	static std::string getLangFlag(const std::string& lang);
 };
