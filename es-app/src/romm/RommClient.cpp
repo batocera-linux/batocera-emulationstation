@@ -40,9 +40,9 @@ namespace Romm
 		return mBaseUrl + path;
 	}
 
-	HttpResult RommClient::get(const std::string& pathAndQuery, const std::atomic<bool>* cancel, int timeoutSeconds)
+	HttpResult RommClient::get(const std::string& pathAndQuery, const std::atomic<bool>* cancel, int timeoutSeconds, bool quietErrors)
 	{
-		return perform(pathAndQuery, nullptr, "", nullptr, cancel, timeoutSeconds > 0 ? timeoutSeconds : API_TIMEOUT_SECONDS, false);
+		return perform(pathAndQuery, nullptr, "", nullptr, cancel, timeoutSeconds > 0 ? timeoutSeconds : API_TIMEOUT_SECONDS, false, quietErrors);
 	}
 
 	HttpResult RommClient::postMultipart(const std::string& path, const std::string& body, const std::string& boundary, const std::atomic<bool>* cancel, bool quietErrors)
