@@ -45,6 +45,7 @@ namespace Romm
 		// endpoint for documents uploaded to RomM), and its file name in that media's cache folder
 		std::string mediaUrl[(size_t)Media::Count];
 		std::string mediaFile[(size_t)Media::Count];
+		long long mediaSize[(size_t)Media::Count] = {}; // on the server, 0: unknown (RomM without /api/roms/media)
 		int cheevosId = 0;         // RetroAchievements game id (RomM ra_id)
 		std::string cheevosHash;   // RetroAchievements hash, uppercase like ES stores it (RomM ra_hash)
 		std::string titleId;       // RomM title_id (SLUS-20152, BLUS31426)

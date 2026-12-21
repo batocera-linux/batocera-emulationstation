@@ -99,6 +99,9 @@ namespace Romm
 
 				if (!r.mediaFile[i].empty())
 					rom.append_attribute((std::string(m.key) + "File").c_str()).set_value(r.mediaFile[i].c_str());
+
+				if (r.mediaSize[i] > 0)
+					rom.append_attribute((std::string(m.key) + "Size").c_str()).set_value(r.mediaSize[i]);
 			}
 
 			if (r.cheevosId > 0)
@@ -185,6 +188,7 @@ namespace Romm
 				size_t i = mediaIndex(m.type);
 				r.mediaUrl[i] = rom.attribute(m.key).as_string();
 				r.mediaFile[i] = rom.attribute((std::string(m.key) + "File").c_str()).as_string();
+				r.mediaSize[i] = rom.attribute((std::string(m.key) + "Size").c_str()).as_llong();
 			}
 			r.cheevosId = rom.attribute("cheevosId").as_int();
 			r.cheevosHash = rom.attribute("cheevosHash").as_string();

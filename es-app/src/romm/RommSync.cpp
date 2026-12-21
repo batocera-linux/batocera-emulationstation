@@ -662,7 +662,28 @@ namespace Romm
 		return false;
 	}
 
-	static bool toRecord(const rapidjson::Value& rom, const std::map<int, std::string>& mapping, CatalogRecord& r, long long& updatedEpoch)
+	// The media RomM stores for a game (GET /api/roms/media): resource path -> size
+	typedef std::unordered_map<std::string, long long> StoredMedia;
+
+	// A resource path as the media endpoint gives it: no /assets/romm/resources prefix, no query
+	static std::string resourceKey(const std::string& url)
+	{
+		static const std::string prefix = "/assets/romm/resources/";
+
+		std::string path = url.substr(0, url.find('?'));
+		size_t at = path.find(prefix);
+		if (at != std::string::npos)
+			path = path.substr(at + prefix.size());
+
+		while (!path.empty() && path[0] == '/')
+			path = path.substr(1);
+
+		return path;
+	}
+
+	// stored: the game's media on the server, when known; a path it lacks is never fetched (404)
+	static bool toRecord(const rapidjson::Value& rom, const std::map<int, std::string>& mapping, CatalogRecord& r, long long& updatedEpoch,
+		const StoredMedia* stored = nullptr)
 	{
 		r.romId = (int)Json::integer(rom, "id", 0);
 		r.platformId = (int)Json::integer(rom, "platform_id", 0);
@@ -821,14 +842,25 @@ namespace Romm
 		}
 
 		// Static resources of RomM (/assets/romm/resources/...): file named <rom id><extension> in the cache
-		auto setResource = [&r](Media type, const std::string& url, const std::string& defaultExt)
+		auto setResource = [&r, stored](Media type, const std::string& url, const std::string& defaultExt)
 		{
 			size_t i = mediaIndex(type);
 			if (!r.mediaUrl[i].empty() || coverPath(url).empty())
 				return;
 
+			long long size = 0;
+			if (stored != nullptr)
+			{
+				auto file = stored->find(resourceKey(url));
+				if (file == stored->cend())
+					return; // recorded, but not on the server's disk: the next candidate
+
+				size = file->second;
+			}
+
 			r.mediaUrl[i] = url;
 			r.mediaFile[i] = std::to_string(r.romId) + mediaExtension(url, defaultExt);
+			r.mediaSize[i] = size;
 		};
 
 		std::string manual = Json::str(rom, "path_manual");
@@ -1325,17 +1357,89 @@ namespace Romm
 		int received = 0;
 		std::mutex recordsMutex; // platforms are fetched in parallel
 
+		// The media RomM stores, for the games of a page (servers with GET /api/roms/media): sizes for the
+		// media cache, and no request for a file RomM records but doesn't have. Unknown: as before.
+		std::atomic<bool> mediaEndpoint(true);
+		std::atomic<int> mediaFailures(0);
+
+		auto storedMedia = [&](const rapidjson::Value& items, std::unordered_map<int, StoredMedia>& stored) -> bool
+		{
+			if (!mediaEndpoint || items.Size() == 0)
+				return false;
+
+			std::vector<int> ids;
+			for (auto& rom : items.GetArray())
+			{
+				int id = (int)Json::integer(rom, "id", 0);
+				if (id > 0)
+					ids.push_back(id);
+			}
+
+			const size_t BATCH = 100; // ids in the query string
+			for (size_t start = 0; start < ids.size() && !sCancel; start += BATCH)
+			{
+				size_t end = std::min(ids.size(), start + BATCH);
+				std::string query = "/api/roms/media?include_shadowed=true&limit=" + std::to_string(end - start);
+				for (size_t k = start; k < end; k++)
+					query += "&rom_ids=" + std::to_string(ids[k]);
+
+				HttpResult res = client.get(query, &sCancel, 0, true); // an older RomM answers 404 or 422
+				if (!res.ok())
+				{
+					// Older RomM: no such route (or /api/roms/{id} rejecting "media")
+					if (res.status == 404 || res.status == 405 || res.status == 422)
+					{
+						if (mediaEndpoint.exchange(false))
+							LOG(LogInfo) << "RomM: server without /api/roms/media, media taken as recorded";
+					}
+					else if (!res.cancelled && ++mediaFailures >= 3 && mediaEndpoint.exchange(false))
+						LOG(LogWarning) << "RomM: /api/roms/media failing (" << errorDetail(res) << "), media taken as recorded for this sync";
+
+					return false;
+				}
+
+				rapidjson::Document doc;
+				doc.Parse(res.body.c_str());
+				if (doc.HasParseError() || !doc.IsObject() || !doc.HasMember("items") || !doc["items"].IsArray())
+					return false;
+
+				for (auto& game : doc["items"].GetArray())
+				{
+					StoredMedia& files = stored[(int)Json::integer(game, "rom_id", 0)];
+					auto media = game.FindMember("media");
+					if (media == game.MemberEnd() || !media->value.IsArray())
+						continue;
+
+					for (auto& file : media->value.GetArray())
+						files[resourceKey(Json::str(file, "path"))] = Json::integer(file, "size_bytes", 0);
+				}
+			}
+
+			return !sCancel;
+		};
+
 		// Returns the number of games received so far
 		auto processPage = [&](const rapidjson::Value& items) -> int
 		{
 			std::vector<std::pair<bool, CatalogRecord>> page; // keep?, record
 			long long pageMaxUpdated = -1;
 
+			std::unordered_map<int, StoredMedia> stored;
+			bool known = storedMedia(items, stored);
+			static const StoredMedia none;
+
 			for (auto& rom : items.GetArray())
 			{
 				CatalogRecord r;
 				long long updated = -1;
-				bool keep = toRecord(rom, mapping, r, updated);
+				const StoredMedia* media = nullptr;
+				if (known)
+				{
+					auto game = stored.find((int)Json::integer(rom, "id", 0));
+					media = game != stored.cend() ? &game->second : &none; // left out: not visible, nothing stored
+				}
+
+				bool keep = toRecord(rom, mapping, r, updated, media);
 
 				if (updated > pageMaxUpdated)
 					pageMaxUpdated = updated;
