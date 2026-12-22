@@ -226,6 +226,8 @@ public:
 
 	std::map<std::string, ThemeStoryboard*>& getStoryBoards() { return mStoryBoards; };
 
+	void			loadThemedChildren(const ThemeData::ThemeElement* elem);
+
 protected:
 	void			beginCustomClipRect();
 	void			endCustomClipRect();
@@ -233,8 +235,6 @@ protected:
 	void			renderChildren(const Transform4x4f& transform) const;
 	void			updateSelf(int deltaTime); // updates animations
 	void			updateChildren(int deltaTime); // updates animations
-
-	void			loadThemedChildren(const ThemeData::ThemeElement* elem);
 
 	virtual void	recalcChildrenLayout();
 	virtual void	recalcLayout();

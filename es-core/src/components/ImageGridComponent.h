@@ -63,6 +63,28 @@ struct ImageGridData
 	int sourceIndex = 0;						// original insertion order (restored when ungrouping)
 };
 
+class GroupBinding : public IBindable
+{
+public:
+	GroupBinding(const std::string& name, const int count)
+	{
+		_name = name;
+		_count = count;
+	}
+
+	BindableProperty getProperty(const std::string& name) override
+	{
+		if (name == "name") return _name;
+		if (name == "count") return _count;
+		return BindableProperty::Null;
+	}
+
+	std::string getBindableTypeName() override { return "group"; }
+private:
+	std::string _name;
+	int _count = 0;
+};
+
 // Group of consecutive entries sharing the same property value (see setGroupBy)
 struct ImageGridGroup
 {
@@ -70,7 +92,7 @@ struct ImageGridGroup
 	int firstIndex = 0;						 // index of the group's first entry
 	int count = 0;
 	float y = 0;								// top of the header (before padding / camera)
-	std::shared_ptr<TextComponent> text;		// created on demand, themed via <text name="gridgroup">
+	std::shared_ptr<GuiComponent> component;
 	int scrollCol = 0;						  // band mode: first visible column of the band (target)
 	float scrollX = 0;						  // band mode: current horizontal offset in px (animated)
 };
@@ -412,7 +434,7 @@ private:
 	void computeLayout();
 	float getGroupedCameraOffset();
 	int moveByRows(int rows);
-	void ensureGroupText(ImageGridGroup& group);
+	void ensureGroupText(ImageGridGroup& group);	
 
 	bool arrangeEntries(std::vector<std::string>& groupKeys, bool grouped);
 	bool restoreEntryOrder();
@@ -456,6 +478,7 @@ private:
 	int mWantedSlotCursor;					  // cursor to which mWantedSlot applies
 
 	std::string mGroupBy;
+	bool mHasGroupTemplate = false;
 	float mGroupHeaderHeight;				   // px
 	float mGroupSpacing;						// px between the end of a group and the next header
 	bool mLayoutDirty;
@@ -1150,15 +1173,42 @@ int ImageGridComponent<T>::moveByRows(int rows)
 template<typename T>
 void ImageGridComponent<T>::ensureGroupText(ImageGridGroup& group)
 {
-	group.text = std::make_shared<TextComponent>(mWindow);
-	group.text->setVerticalAlignment(ALIGN_CENTER); // default, overridable by the theme
+	if (group.component != nullptr)
+		return;
+
+	if (mHasGroupTemplate && mTheme)
+	{
+		const ThemeData::ThemeElement* grid = mTheme->getElement(mName, mName == "system" ? "imagegrid" : "gamegrid", "imagegrid");
+		if (grid != nullptr)
+		{
+			auto groupTemplate = std::find_if(grid->children.cbegin(), grid->children.cend(), [](const std::pair<std::string, ThemeData::ThemeElement>& child) { return child.first == "groupTemplate"; });
+			if (groupTemplate != grid->children.cend())
+			{
+				group.component = std::make_shared<GuiComponent>(mWindow);
+				group.component->setPosition(mPadding.x(), group.y + mPadding.y());
+				group.component->setSize(mSize.x() - mPadding.x() - mPadding.z(), mGroupHeaderHeight);
+				group.component->applyStoryboard(&groupTemplate->second);
+				group.component->loadThemedChildren(&groupTemplate->second);
+
+				GroupBinding binding(group.label, group.count);
+				group.component->updateBindings(&binding);
+				return;
+			}
+		}
+	}
+
+	auto text = std::make_shared<TextComponent>(mWindow);
+	text = std::make_shared<TextComponent>(mWindow);
+	text->setVerticalAlignment(ALIGN_CENTER);
 
 	if (mTheme)
-		group.text->applyTheme(mTheme, mName, "gridgroup", ThemeFlags::ALL & ~(ThemeFlags::POSITION | ThemeFlags::SIZE));
+		text->applyTheme(mTheme, mName, "gridgroup", ThemeFlags::ALL & ~(ThemeFlags::POSITION | ThemeFlags::SIZE));
 
-	group.text->setPosition(mPadding.x(), group.y + mPadding.y());
-	group.text->setSize(mSize.x() - mPadding.x() - mPadding.z(), mGroupHeaderHeight);
-	group.text->setText(group.label);
+	text->setPosition(mPadding.x(), group.y + mPadding.y());
+	text->setSize(mSize.x() - mPadding.x() - mPadding.z(), mGroupHeaderHeight);
+	text->setText(group.label);
+
+	group.component = text;
 }
 
 template<typename T>
@@ -1601,6 +1651,13 @@ void ImageGridComponent<T>::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 
+	// Group templates are independent components (not children of the grid), so
+	// update them explicitly to keep their animations and nested components alive.
+	if (hasGroups())
+		for (auto& group : mGroups)
+			if (group.component != nullptr)
+				group.component->update(deltaTime);
+
 	if (mTimeHoldingButton >= 0)
 	{
 		mTimeHoldingButton += deltaTime;
@@ -1781,10 +1838,11 @@ void ImageGridComponent<T>::render(const Transform4x4f& parentTrans)
 			if (groupTop + mGroupHeaderHeight < mCameraOffset || groupTop > mCameraOffset + mSize.y())
 				continue;
 
-			if (group.text == nullptr)
+			if (group.component == nullptr)
 				ensureGroupText(group);
 
-			group.text->render(tileTrans);
+			if (group.component != nullptr)
+				group.component->render(tileTrans);
 		}
 	}
 
@@ -2061,6 +2119,10 @@ void ImageGridComponent<T>::applyTheme(const std::shared_ptr<ThemeData>& theme, 
 
 		if (elem->has("groupBy"))
 			mGroupBy = elem->get<std::string>("groupBy");
+
+		mHasGroupTemplate = std::find_if(elem->children.cbegin(), elem->children.cend(),
+			[](const std::pair<std::string, ThemeData::ThemeElement>& child) { return child.first == "groupTemplate"; }) != elem->children.cend();
+		mGroups.clear(); // discard headers created with the previous theme
 
 		if (elem->has("groupHeight"))
 		{
