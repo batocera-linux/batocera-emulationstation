@@ -16,6 +16,7 @@
 
 class Window;
 struct SystemEnvironmentData;
+struct ParentChildIndex;
 
 
 enum FileType
@@ -50,12 +51,14 @@ struct GetFileContext
 
 struct LaunchGameOptions
 {
-	LaunchGameOptions() 
-	{ 
-		netPlayMode = NetPlayMode::DISABLED; 
+	LaunchGameOptions()
+	{
+		netPlayMode = NetPlayMode::DISABLED;
 		port = 0;
-		saveStateInfo = nullptr; 
-		isSaveStateInfoTemporary = false; 		  
+		saveStateInfo = nullptr;
+		isSaveStateInfoTemporary = false;
+		forceShowSaveState = false;
+		versionSelected = false;
 	}
 
 	int netPlayMode;
@@ -68,6 +71,8 @@ struct LaunchGameOptions
 
 	SaveState*	saveStateInfo;
 	bool isSaveStateInfoTemporary;
+	bool forceShowSaveState;
+	bool versionSelected; // parent / clone group : the version to launch is already chosen
 };
 
 class FolderData;
@@ -115,6 +120,17 @@ public:
 	virtual const bool getHidden() const;
 	virtual const bool getFavorite() const;
 	virtual const bool getKidGame() const;
+
+	FileData* getParentGame() const;
+	std::vector<FileData*> getChildGames() const;
+	FileData* getVersionGroupParent();          // parent of the group this game belongs to, or itself
+	FileData* getMediaParentGame() const;
+
+	// Parent / clone groups : the gamelist shows the parent, the group's other versions are its child games
+	bool hasVersions();                          // the gamelist entry of a group : its default version
+	FileData* getDefaultVersion();               // version launched and edited for this entry : stored in the parent, or this entry
+	void setDefaultVersion(FileData* version);
+	bool askVersionAtLaunch();                   // show the version list at launch instead of launching the default version
 	virtual const bool hasCheevos();
 
 	bool hasAnyMedia();
@@ -265,6 +281,12 @@ public:
 
 	void createChildrenByFilenameMap(std::unordered_map<std::string, FileData*>& map);
 
+	// Parent / clone grouping. Answered from an index of the whole folder tree, built in one pass
+	// on first use and rebuilt after invalidateParentChildIndex() (games added/removed, parent changed).
+	FileData* findParentGame(const FileData* game);
+	std::vector<FileData*> findChildGames(const FileData* game);
+	static void invalidateParentChildIndex();
+
 	FileData* findUniqueGameForFolder();
 
 	void clear();
@@ -275,9 +297,13 @@ private:
 	void getFilesRecursiveWithContext(std::vector<FileData*>& out, unsigned int typeMask, GetFileContext* filter, bool displayedOnly, SystemData* system, bool includeVirtualStorage) const;
 
 
+	ParentChildIndex* getParentChildIndex();
+
 	std::vector<FileData*> mChildren;
 	bool	mOwnsChildrens;
 	bool	mIsDisplayableAsVirtualFolder;
+
+	std::unique_ptr<ParentChildIndex> mParentChildIndex;
 };
 
 #endif // ES_APP_FILE_DATA_H

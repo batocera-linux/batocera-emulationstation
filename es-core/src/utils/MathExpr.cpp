@@ -532,49 +532,40 @@ namespace Utils
 				throw std::domain_error("Unknown method name" + method.name + "()");			
 		}
 
-		// conditionnal expression
-		if (evalxp.find('?') != std::string::npos)
+		// Conditional expressions : resolve them one by one
+		while (evalxp.find('?') != std::string::npos)
 		{
 			auto xp = parseConditionalExpression(evalxp);
-			if (xp != nullptr)
+			if (xp == nullptr)
+				break;
+
+			Expression* selected = xp;
+
+			while (selected->truePart != nullptr && selected->falsePart != nullptr)
 			{
-				static Utils::MathExpr evaluator;
+				bool isTruePart = false;
 
-				Expression* selected = xp;
-
-				std::stack<Expression*> stack;
-				stack.push(xp);
-
-				while (stack.size())
+				if (selected->expression == "1")
+					isTruePart = true;
+				else if (selected->expression != "0")
 				{
-					Expression* current = stack.top();
-					stack.pop();
-
-					if (current->truePart == nullptr || current->falsePart == nullptr)
-						continue;
-
-					bool isTruePart = false;
-					if (current->expression == "1")
-						isTruePart = true;
-					else if (current->expression == "0")
-						isTruePart = false;
-					else
+					try
 					{
-						try
-						{
-							auto ret = evaluate(current->expression.c_str(), vars);
-							isTruePart = ret.type == Utils::MathExpr::NUMBER && ret.number != 0;
-						}
-						catch (...) {}
+						auto ret = evaluate(selected->expression.c_str(), vars);
+						isTruePart = ret.type == Utils::MathExpr::NUMBER && ret.number != 0;
 					}
-
-					selected = isTruePart ? current->truePart : current->falsePart;
-					stack.push(selected);
+					catch (...) {}
 				}
 
-				evalxp = Utils::String::replace(evalxp, xp->fullExpression, selected->toString());
-				delete xp;
+				selected = isTruePart ? selected->truePart : selected->falsePart;
 			}
+
+			const std::string previous = evalxp;
+			evalxp = Utils::String::replace(evalxp, xp->fullExpression, selected->toString());
+			delete xp;
+
+			if (evalxp == previous) // nothing replaced : avoid an endless loop
+				break;
 		}
 
 		return evalxp;

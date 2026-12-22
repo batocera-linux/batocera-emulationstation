@@ -11,6 +11,7 @@
 #include "Genres.h"
 #include "Paths.h"
 #include "utils/ThreadPool.h"
+#include "romm/RommConfig.h"
 
 #ifdef WIN32
 #include <Windows.h>
@@ -215,8 +216,24 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 		if (!trustGamelist || !file->isArcadeAsset()) // arcade assets already filtered when !trustGamelist
 		{
 			MetaDataList& mdl = file->getMetadata();
+
+			// A RomM game not on the device: its media from RomM's cache are set at every load, a saved one may be gone
+			std::map<MetaDataId, std::string> rommMedia;
+			if (file->isRemote())
+				for (auto& mdd : MetaDataList::getMDD())
+					if (mdd.type == MD_PATH)
+						rommMedia[mdd.id] = mdl.get(mdd.id);
+
 			mdl.loadFromXML(type == FOLDER ? FOLDER_METADATA : GAME_METADATA, fileNode, system);
 			mdl.migrate(file, fileNode);
+
+			if (!rommMedia.empty())
+			{
+				std::string cache = Romm::getCacheRoot() + "/";
+				for (auto& media : rommMedia)
+					if (Utils::String::startsWith(mdl.get(media.first), cache))
+						mdl.set(media.first, media.second);
+			}
 
 			// Make sure name gets set if one didn't exist
 			if (mdl.getName().empty())

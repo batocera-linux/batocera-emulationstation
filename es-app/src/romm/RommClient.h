@@ -29,7 +29,7 @@ namespace Romm
 		explicit RommClient(const RommConfig& config);
 
 		// timeoutSeconds: 0 for the default
-		HttpResult get(const std::string& pathAndQuery, const std::atomic<bool>* cancel = nullptr, int timeoutSeconds = 0);
+		HttpResult get(const std::string& pathAndQuery, const std::atomic<bool>* cancel = nullptr, int timeoutSeconds = 0, bool quietErrors = false);
 		// quietErrors: HTTP errors that are an expected answer (device pairing polls) are logged at debug level only
 		HttpResult postJson(const std::string& path, const std::string& json, const std::atomic<bool>* cancel = nullptr, bool quietErrors = false);
 
