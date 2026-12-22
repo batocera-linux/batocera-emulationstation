@@ -548,7 +548,9 @@ void Window::update(int deltaTime)
 	updateAsyncNotifications(deltaTime);
 	updateNotificationPopups(deltaTime);
 
-	AudioManager::update(deltaTime);
+	// Music updates can restart a stream while the mixer is playing video audio.
+	if (!mRenderScreenSaver || !Settings::getInstance()->getBool("StopMusicOnScreenSaver"))
+		AudioManager::update(deltaTime);
 }
 
 static std::vector<unsigned int> _gunAimColors = { 0xFFFFFF00, 0xFFFF00FF, 0xFF00FFFF, 0xFF0000FF, 0xFFFF0000, 0xFF00FF00 };
