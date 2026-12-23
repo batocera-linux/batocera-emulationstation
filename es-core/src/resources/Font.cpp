@@ -112,7 +112,7 @@ Font::Font(int size, const std::string& path, bool menuScaling) : mSize(size), m
 		mGlyphCacheArray[i] = NULL;
 
 	// Determine maximum ASCII glyph height without creating textures.
-	for (unsigned int i = 32; i < 128; i++)
+	for (unsigned int i = 32; i < 127; i++)
 	{
 		FT_Face face = getFaceForChar(i);
 		if (face && !FT_Load_Char(face, i, FT_LOAD_RENDER))
