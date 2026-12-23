@@ -13,15 +13,26 @@ extern "C"
 
 namespace
 {
-	constexpr int Channels = 2;
-	constexpr int BytesPerFrame = Channels * sizeof(int16_t);
+	// Match SDL's speaker order for each output channel count.
+	const AVChannelLayout OutputLayouts[] =
+	{
+		AV_CHANNEL_LAYOUT_MONO,
+		AV_CHANNEL_LAYOUT_STEREO,
+		AV_CHANNEL_LAYOUT_2POINT1,
+		AV_CHANNEL_LAYOUT_QUAD,
+		AV_CHANNEL_LAYOUT_MASK(5, AV_CH_LAYOUT_QUAD | AV_CH_LOW_FREQUENCY),
+		AV_CHANNEL_LAYOUT_5POINT1,
+		AV_CHANNEL_LAYOUT_6POINT1,
+		AV_CHANNEL_LAYOUT_7POINT1
+	};
+
 	constexpr int BufferSeconds = 2;
 	constexpr auto MixerStallTimeout = std::chrono::milliseconds(500);
 }
 
 int FFmpegAudio::capacityFrames() const
 {
-	return static_cast<int>(mBuffer.size() / Channels);
+	return static_cast<int>(mBuffer.size() / mChannels);
 }
 
 bool FFmpegAudio::fail()
@@ -34,7 +45,7 @@ void SDLCALL FFmpegAudio::postMix(void*, Uint8* stream, int bytes)
 {
 	std::lock_guard<std::mutex> lock(sMixerMutex);
 	for (auto source : sSources)
-		source->mix(stream, bytes / BytesPerFrame);
+		source->mix(stream, bytes / source->mBytesPerFrame);
 }
 
 void FFmpegAudio::mix(Uint8* stream, int count)
@@ -51,8 +62,8 @@ void FFmpegAudio::mix(Uint8* stream, int count)
 	{
 		int offset = (mReadFrame + n) % capacityFrames();
 		int chunk = std::min(available - n, capacityFrames() - offset);
-		SDL_MixAudioFormat(stream + BytesPerFrame * n, reinterpret_cast<Uint8*>(mBuffer.data() + Channels * offset),
-			AUDIO_S16SYS, BytesPerFrame * chunk, SDL_MIX_MAXVOLUME);
+		SDL_MixAudioFormat(stream + mBytesPerFrame * n, reinterpret_cast<Uint8*>(mBuffer.data() + mChannels * offset),
+			AUDIO_S16SYS, mBytesPerFrame * chunk, SDL_MIX_MAXVOLUME);
 		n += chunk;
 	}
 	mReadFrame += count;
@@ -64,7 +75,7 @@ bool FFmpegAudio::resampleAndQueue(AVFrame* input)
 	int samples = input ? input->nb_samples : 0;
 	int limit = swr_get_out_samples(mResampler, samples);
 	if (limit < 0) return fail();
-	mResampled.resize(Channels * size_t(limit));
+	mResampled.resize(mChannels * size_t(limit));
 	uint8_t* dst = reinterpret_cast<uint8_t*>(mResampled.data());
 	int count = swr_convert(mResampler, &dst, limit, input ? const_cast<const uint8_t**>(input->extended_data) : nullptr, samples);
 	if (count < 0) return fail();
@@ -102,11 +113,11 @@ bool FFmpegAudio::resampleAndQueue(AVFrame* input)
 		const int offset = mWriteFrame % capacityFrames();
 		const int64_t stop = std::min(bufferEnd, silence ? firstFrame : endFrame);
 		const int chunk = int(std::min<int64_t>(stop - mWriteFrame, capacityFrames() - offset));
-		auto* output = mBuffer.data() + Channels * offset;
+		auto* output = mBuffer.data() + mChannels * offset;
 		if (silence)
-			std::fill_n(output, Channels * chunk, 0);
+			std::fill_n(output, mChannels * chunk, 0);
 		else
-			std::copy_n(mResampled.data() + Channels * (mWriteFrame - firstFrame), Channels * chunk, output);
+			std::copy_n(mResampled.data() + mChannels * (mWriteFrame - firstFrame), mChannels * chunk, output);
 		mWriteFrame += chunk;
 	}
 	return true;
@@ -140,11 +151,10 @@ void FFmpegAudio::open(AVFormatContext* format, int referenceStream, bool enable
 
 bool FFmpegAudio::openStream(AVFormatContext* format, int id, int referenceStream, double skipSeconds)
 {
-	int channels;
 	Uint16 type;
-	if (!Mix_QuerySpec(&mSampleRate, &type, &channels))
+	if (!Mix_QuerySpec(&mSampleRate, &type, &mChannels))
 		return false;
-	if (type != AUDIO_S16SYS || channels != Channels || mSampleRate <= 0)
+	if (type != AUDIO_S16SYS || mChannels < 1 || mChannels > static_cast<int>(SDL_arraysize(OutputLayouts)) || mSampleRate <= 0)
 		return false;
 	auto stream = format->streams[id];
 	const auto* reference = format->streams[referenceStream];
@@ -162,11 +172,12 @@ bool FFmpegAudio::openStream(AVFormatContext* format, int id, int referenceStrea
 	mCodec->pkt_timebase = mTimeBase;
 	if (avcodec_open2(mCodec, decoder, nullptr) < 0 || mCodec->sample_rate <= 0)
 		return false;
-	AVChannelLayout stereo = AV_CHANNEL_LAYOUT_STEREO;
-	if (swr_alloc_set_opts2(&mResampler, &stereo, AV_SAMPLE_FMT_S16, mSampleRate, &mCodec->ch_layout,
+	AVChannelLayout outputLayout = OutputLayouts[mChannels - 1];
+	if (swr_alloc_set_opts2(&mResampler, &outputLayout, AV_SAMPLE_FMT_S16, mSampleRate, &mCodec->ch_layout,
 		mCodec->sample_fmt, mCodec->sample_rate, 0, nullptr) < 0 || swr_init(mResampler) < 0)
 		return false;
-	mBuffer.resize(BufferSeconds * Channels * mSampleRate);
+	mBytesPerFrame = mChannels * sizeof(int16_t);
+	mBuffer.resize(size_t(BufferSeconds) * mChannels * mSampleRate);
 	mStreamIndex = id;
 	return true;
 }

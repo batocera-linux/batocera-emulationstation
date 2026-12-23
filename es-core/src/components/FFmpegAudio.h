@@ -20,7 +20,7 @@ struct SwrContext;
 }
 
 // The decoder writes audio to the buffer. SDL reads it on a separate thread.
-// Each audio frame contains a left and a right sample.
+// Each audio frame contains one sample per output channel.
 class FFmpegAudio
 {
 	using Clock = std::chrono::steady_clock;
@@ -81,6 +81,8 @@ private:
 	bool mHasTrack = false;
 	std::atomic<bool> mFailed{false};
 	int mSampleRate = 0;
+	int mChannels = 0;
+	int mBytesPerFrame = 0;
 	double mOriginSeconds = 0;
 	std::vector<int16_t> mResampled;
 	std::vector<int16_t> mBuffer;
