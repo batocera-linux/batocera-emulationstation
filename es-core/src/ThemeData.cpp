@@ -1312,8 +1312,10 @@ bool ThemeData::buildImport(const pugi::xml_node& importNode, pugi::xml_node con
 
 	const pugi::xml_node source = it->second->first_child();
 
+	container.set_name(source.attribute("type").as_string("container"));
+
 	for (pugi::xml_attribute attribute : source.attributes())
-		if (strcmp(attribute.name(), "name") != 0)
+		if (strcmp(attribute.name(), "name") != 0 && strcmp(attribute.name(), "type") != 0)
 			container.append_attribute(attribute.name()) = attribute.value();
 
 	for (pugi::xml_attribute attribute : importNode.attributes())
