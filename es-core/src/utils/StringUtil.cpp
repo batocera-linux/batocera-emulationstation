@@ -725,6 +725,7 @@ namespace Utils
 		
 		bool containsIgnoreCasePinyin(const std::string & _string, const std::string & _what)
 		{
+			const auto& s_mapPinyin = getPinyinMap();
 			std::vector<const char*> vpinyin;
 			size_t len = _string.size();
 			size_t idx = 0;

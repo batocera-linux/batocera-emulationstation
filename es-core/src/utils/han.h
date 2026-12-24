@@ -1,3 +1,4 @@
+#pragma once
 
 #include <unordered_map>
 
@@ -20910,14 +20911,20 @@ static struct {
 	{ 0x9FA5, "y"},
 };
 
-static std::unordered_map<int, const char*> s_mapPinyin;
 static char s_tblpinyin[256][2] = {0};
-static struct __haninit {
-	__haninit() {
-		for (int i=0; i<sizeof(s_unicode_pinyin)/sizeof(s_unicode_pinyin[0]); ++i) {
-			s_mapPinyin[ s_unicode_pinyin[i].code ] = s_unicode_pinyin[i].ptr;
-		}
-		for (int i=0; i<256; ++i) s_tblpinyin[i][0] = i;
-	}
-}__haniniter;
 
+static const std::unordered_map<int, const char*>& getPinyinMap()
+{
+	static const auto map = [] {
+		std::unordered_map<int, const char*> result;
+
+		for (const auto& entry : s_unicode_pinyin)
+			result[entry.code] = entry.ptr;
+
+		for (int i = 0; i < 256; ++i) s_tblpinyin[i][0] = i;
+
+		return result;
+	}();
+
+	return map;
+}
