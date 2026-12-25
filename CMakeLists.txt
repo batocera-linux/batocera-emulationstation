@@ -40,10 +40,6 @@ if(WIN32)
 	
 	MESSAGE("-- Destination platform : " ${CMAKE_GENERATOR_PLATFORM})
 
-	if(NOT VLC_VERSION)
-		set(VLC_VERSION 1.0.0)
-	endif()
-
 	if (IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../batocera-emulationstation-win32-dependencies)
 		set(CUSTOM_LIBDIR ${CMAKE_CURRENT_SOURCE_DIR}/../batocera-emulationstation-win32-dependencies)
 	elseif (IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/win32-libs) 
@@ -87,8 +83,6 @@ if(WIN32 AND CUSTOM_LIBDIR)
 	  ${CUSTOM_LIBDIR}/SDL2_mixer/${CUSTOM_PLATFORM}
 	  ${CUSTOM_LIBDIR}/SDL2
 	  ${CUSTOM_LIBDIR}/SDL2/${CUSTOM_PLATFORM}
-	  ${CUSTOM_LIBDIR}/libvlc
-	  ${CUSTOM_LIBDIR}/libvlc/${CUSTOM_PLATFORM}
 	  ${CUSTOM_LIBDIR}/curl/${CUSTOM_PLATFORM}
 	)
 endif()
@@ -196,7 +190,36 @@ find_package(SDL2MIXER REQUIRED)
 # batocera / customisations
 find_package(SDL2 REQUIRED)
 find_package(CURL REQUIRED)
-find_package(VLC REQUIRED)
+# FFmpeg 5.1+ shared libraries for playback and cached thumbnails.
+set(FFMPEG_COMPONENTS avformat avcodec swscale swresample avutil)
+set(FFMPEG_ROOT "" CACHE PATH "FFmpeg SDK prefix containing include and lib")
+if(FFMPEG_ROOT)
+    set(FFMPEG_SEARCH PATHS "${FFMPEG_ROOT}" NO_DEFAULT_PATH)
+elseif(WIN32)
+    set(FFMPEG_SEARCH HINTS "${CUSTOM_LIBDIR}/ffmpeg/${CUSTOM_PLATFORM}" "${CUSTOM_LIBDIR}/ffmpeg")
+endif()
+
+# Search again when switching SDKs in an existing build directory.
+if(NOT "${FFMPEG_ROOT}" STREQUAL "${FFMPEG_PREVIOUS_ROOT}")
+    unset(FFMPEG_INCLUDE_DIR CACHE)
+    foreach(component ${FFMPEG_COMPONENTS})
+        unset(FFMPEG_${component}_LIBRARY CACHE)
+    endforeach()
+    set(FFMPEG_PREVIOUS_ROOT "${FFMPEG_ROOT}" CACHE INTERNAL "Last FFmpeg SDK prefix")
+endif()
+
+find_path(FFMPEG_INCLUDE_DIR libavformat/avformat.h ${FFMPEG_SEARCH} PATH_SUFFIXES include)
+set(FFMPEG_LIBRARIES "")
+foreach(component ${FFMPEG_COMPONENTS})
+    if(NOT EXISTS "${FFMPEG_INCLUDE_DIR}/lib${component}/${component}.h")
+        message(FATAL_ERROR "Missing FFmpeg header lib${component}/${component}.h. Install the development files or set FFMPEG_ROOT to the SDK directory.")
+    endif()
+    find_library(FFMPEG_${component}_LIBRARY NAMES ${component} ${FFMPEG_SEARCH} PATH_SUFFIXES lib)
+    if(NOT FFMPEG_${component}_LIBRARY)
+        message(FATAL_ERROR "Missing FFmpeg library: ${component}")
+    endif()
+    list(APPEND FFMPEG_LIBRARIES ${FFMPEG_${component}_LIBRARY})
+endforeach()
 find_package(RapidJSON REQUIRED)
 
 # FriBidi is only used to reorder right-to-left scripts (Arabic, Hebrew) at render time.
@@ -341,7 +364,7 @@ set(COMMON_INCLUDE_DIRS
     # batocera / customisations    
     ${SDL2_INCLUDE_DIR}
     ${CURL_INCLUDE_DIR}
-    ${VLC_INCLUDE_DIR}
+    ${FFMPEG_INCLUDE_DIR}
     ${RAPIDJSON_INCLUDE_DIRS}
     ${CMAKE_CURRENT_SOURCE_DIR}/external
     ${CMAKE_CURRENT_SOURCE_DIR}/es-core/src
@@ -429,7 +452,7 @@ set(COMMON_LIBRARIES
     ${SDLMIXER_LIBRARY}
     # batocera / customisations    
     ${CURL_LIBRARIES}
-    ${VLC_LIBRARIES}
+    ${FFMPEG_LIBRARIES}
     pugixml
     nanosvg 
     id3v2lib	

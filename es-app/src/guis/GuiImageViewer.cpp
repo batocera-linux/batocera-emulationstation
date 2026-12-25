@@ -701,7 +701,7 @@ void GuiImageViewer::showCbz(Window* window, const std::string imagePath)
 #include "Settings.h"
 #include "components/VideoPlayerComponent.h"
 #endif
-#include "components/VideoVlcComponent.h"
+#include "components/VideoFFmpegComponent.h"
 
 void GuiVideoViewer::playVideo(Window* window, const std::string videoPath)
 {
@@ -722,10 +722,10 @@ GuiVideoViewer::GuiVideoViewer(Window* window, const std::string& path) : GuiCom
 	else
 #endif
 	{
-		mVideo = new VideoVlcComponent(mWindow);
-
-		((VideoVlcComponent*)mVideo)->setLinearSmooth();
-		((VideoVlcComponent*)mVideo)->setEffect(VideoVlcFlags::NONE);
+		auto video = new VideoFFmpegComponent(mWindow);
+		video->setLinearSmooth();
+		video->setEffect(VideoFFmpegFlags::NONE);
+		mVideo = video;
 	}
 	
 	mVideo->setOrigin(0.5f, 0.5f);

@@ -36,7 +36,7 @@
 #include "scrapers/ThreadedScraper.h"
 #include "ThreadedHasher.h"
 #include "ImageIO.h"
-#include "components/VideoVlcComponent.h"
+#include "components/VideoFFmpegComponent.h"
 #include <csignal>
 #include "InputConfig.h"
 #include "RetroAchievements.h"
@@ -413,7 +413,8 @@ void playVideo()
 
 	bool exitLoop = false;
 
-	VideoVlcComponent vid(&window);
+	AudioManager::getInstance()->init();
+	VideoFFmpegComponent vid(&window);
 	vid.setVideo(gPlayVideo);
 	vid.setOrigin(0.5f, 0.5f);
 	vid.setPosition(Renderer::getScreenWidth() / 2.0f, Renderer::getScreenHeight() / 2.0f);
@@ -584,7 +585,6 @@ int main(int argc, char* argv[])
 
 	// Threaded initializations
 	auto threadPool = new Utils::ThreadPool("main()", -3);
-	auto vlcInit = threadPool->queueWorkItem([] { VideoVlcComponent::init(); });
 	threadPool->queueWorkItem([] { ApiSystem::getInstance()->getIpAddress(); });
 	threadPool->queueWorkItem([] { MetaDataList::initMetadata(); });
 	threadPool->queueWorkItem([] { MameNames::init(); });
@@ -623,7 +623,7 @@ int main(int argc, char* argv[])
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::PDFEXTRACTION))
 		TextureData::PdfHandler = ApiSystem::getInstance();
 	
-	threadPool->waitAllExcept(vlcInit); // Wait for what's necessary for loadSystemConfigFile
+	threadPool->wait(); // Wait for what's necessary for loadSystemConfigFile
 
 	const char* errorMsg = NULL;
 	if (!loadSystemConfigFile(splashScreen && splashScreenProgress ? &window : nullptr, &errorMsg))
@@ -658,6 +658,9 @@ int main(int argc, char* argv[])
 	}
 #endif
 
+	// Initialize audio before the first theme video can start playing
+	AudioManager::getInstance()->init();
+
 	// preload what we can right away instead of waiting for the user to select it
 	// this makes for no delays when accessing content, but a longer startup time
 	ViewController::get()->preload();
@@ -684,7 +687,6 @@ int main(int argc, char* argv[])
 		ViewController::get()->goToStart(true);
 	}
 
-	threadPool->wait();
 	delete threadPool;
 
 	window.closeSplashScreen();
@@ -693,8 +695,6 @@ int main(int argc, char* argv[])
 	ApiSystem::getInstance()->setReadyFlag();
 
 	// Play music
-	AudioManager::getInstance()->init();
-
 	if (ViewController::get()->getState().viewing == ViewController::GAME_LIST || ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT)
 		AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme());
 	else
