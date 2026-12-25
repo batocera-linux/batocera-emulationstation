@@ -572,7 +572,16 @@ void CarouselComponent::renderCarousel(const Transform4x4f& trans)
 		const std::shared_ptr<GuiComponent> &comp = mEntries.at(index).data.logo;
 		if (mType == CarouselType::VERTICAL_WHEEL || mType == CarouselType::HORIZONTAL_WHEEL)
 		{
-			comp->setRotationDegrees(mLogoRotation * distance);
+			// scaledLogoSpacing on a wheel : open an extra gap on each side of the selected logo.
+			// The value is a fraction of one rotation step, eased in over the first step so scrolling stays smooth.
+			float wheelDistance = distance;
+			if (mScaledSpacing != 0.0f)
+			{
+				float extra = mScaledSpacing * Math::min(1.0f, (float)fabs(distance));
+				wheelDistance += distance < 0 ? -extra : extra;
+			}
+
+			comp->setRotationDegrees(mLogoRotation * wheelDistance);
 			comp->setRotationOrigin(mLogoRotationOrigin);
 		}
 		
