@@ -322,6 +322,14 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>> The
 		{ "lineSpacing", FLOAT },
 		{ "lines", FLOAT },
 
+		{ "groupBy", STRING },
+		{ "groupHeight", FLOAT },
+		{ "groupSpacing", FLOAT },
+		{ "groupsAtStart", STRING },
+		{ "groupsAtEnd", STRING },
+		{ "sortBy", STRING },
+		{ "sortDescending", BOOLEAN },
+
 		{ "scrollbarColor", COLOR },
 		{ "scrollbarSize", FLOAT },
 		{ "scrollbarCorner", FLOAT },
@@ -2224,7 +2232,7 @@ void ThemeData::parseElement(const pugi::xml_node& root, const std::map<std::str
 				// Child properties of shaders are to be added dynamically. They can't be described here as they are used for uniforms arguments, except "path"
 				type = (name == "path") ? PATH : STRING;
 			}
-			else if (name == "groupTemplate" && std::string(root.name()) == "imagegrid")
+			else if (name == "groupTemplate" && (std::string(root.name()) == "imagegrid" || std::string(root.name()) == "textlist"))
 			{
 				if (!overwrite && element.properties.find(name) != element.properties.cend())
 					continue;
