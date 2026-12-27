@@ -15,6 +15,7 @@
 #include "utils/Delegate.h"
 #include "CarouselComponent.h"
 #include "BindingManager.h"
+#include "ThemeData.h"
 #include "components/ListGrouping.h"
 #include "components/TextComponent.h"
 
@@ -1315,6 +1316,16 @@ void TextListComponent<T>::ensureGroupComponent(TextListGroup& group)
 		text->setFont(mFont);
 		text->setColor(mColors[1]);
 		text->setVerticalAlignment(::ALIGN_CENTER);
+
+		auto theme = ThemeData::getMenuTheme();
+		if (theme && theme->Group.visible)
+		{
+			if (theme->Group.font != nullptr)
+				text->setFont(theme->Group.font);
+
+			if (theme->Group.color != 0)
+				text->setColor(theme->Group.color);
+		}
 
 		if (mThemeData)
 			text->applyTheme(mThemeData, mViewName, "listgroup", ThemeFlags::ALL & ~(ThemeFlags::POSITION | ThemeFlags::SIZE));

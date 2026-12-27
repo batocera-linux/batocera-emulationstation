@@ -495,10 +495,40 @@ GridTemplateBinding::GridTemplateBinding(GuiComponent* comp, const std::string& 
 	mLabel = label;
 }
 
+#define FAVORITEICON _U("\uF006 ")
+
 BindableProperty GridTemplateBinding::getProperty(const std::string& name)
 {
 	if (name == "label")
 		return mLabel;
+
+	if (name == "labelShort")
+	{
+		auto name = mLabel;
+
+		for (int i = 0; i < name.size(); i++)
+			if (name[i] == '(' || name[i] == '[')
+				return name.substr(0, i);
+
+		return name;
+	}
+
+	if (name == "labelExtra")
+	{
+		auto name = mLabel;
+
+		for (int i = 0; i < name.size(); i++)
+			if (name[i] == '(' || name[i] == '[')
+				return name.substr(i);
+
+		return "";
+	}
+
+	if (name == "labelNoIcons")
+		return Utils::String::stripUnicodeRange(mLabel, 0xF000, 0xF200);
+	
+	if (name == "labelNoFavorite")
+		return Utils::String::stripUnicodeRange(mLabel, 0xF006, 0xF006);
 
 	if (name == "h")
 	{

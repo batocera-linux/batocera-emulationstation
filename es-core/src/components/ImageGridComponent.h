@@ -997,15 +997,24 @@ void ImageGridComponent<T>::ensureGroupText(ImageGridGroup& group)
 	}
 
 	auto text = std::make_shared<TextComponent>(mWindow);
-	text = std::make_shared<TextComponent>(mWindow);
 	text->setVerticalAlignment(ALIGN_CENTER);
+
+	auto theme = ThemeData::getMenuTheme();
+	if (theme && theme->Group.visible)
+	{
+		if (theme->Group.font != nullptr)
+			text->setFont(theme->Group.font);
+
+		if (theme->Group.color != 0)
+			text->setColor(theme->Group.color);
+	}
 
 	if (mTheme)
 		text->applyTheme(mTheme, mName, "gridgroup", ThemeFlags::ALL & ~(ThemeFlags::POSITION | ThemeFlags::SIZE));
 
 	text->setPosition(mPadding.x(), group.y + mPadding.y());
 	text->setSize(mSize.x() - mPadding.x() - mPadding.z(), mGroupHeaderHeight);
-	text->setText(group.label);
+	text->setText(group.label);	
 
 	group.component = text;
 }
