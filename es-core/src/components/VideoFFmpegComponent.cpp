@@ -312,7 +312,7 @@ void VideoFFmpegComponent::setRoundCorners(float value)
 
 void VideoFFmpegComponent::updateRoundCorners()
 {
-	if (mRoundCorners <= 0 || Renderer::shaderSupportsCornerSize(mCustomShader.path))
+	if (mRoundCorners == 0 || Renderer::shaderSupportsCornerSize(mCustomShader.path))
 	{
 		mRoundCornerStencil.clear();
 		return;
@@ -323,7 +323,7 @@ void VideoFFmpegComponent::updateRoundCorners()
 	float size_x = mSize.x();
 	float size_y = mSize.y();
 
-	if (mTargetIsMin)
+	if (mTargetIsMin || mRoundCorners < 0)
 	{
 		Vector2f targetSizePos = (mTargetSize - mSize) * mOrigin * -1;
 
@@ -333,7 +333,7 @@ void VideoFFmpegComponent::updateRoundCorners()
 		size_y = mTargetSize.y();
 	}
 
-	float radius = mRoundCorners < 1 ? Math::max(size_x, size_y) * mRoundCorners : mRoundCorners;
+	float radius = abs(mRoundCorners) < 1 ? Math::max(size_x, size_y) * abs(mRoundCorners) : abs(mRoundCorners);
 	mRoundCornerStencil = Renderer::createRoundRect(x, y, size_x, size_y, radius);
 }
 
@@ -437,7 +437,7 @@ void VideoFFmpegComponent::render(const Transform4x4f& parentTrans)
 		mVertices->saturation = mSaturation;
 		mVertices->customShader = mCustomShader.path.empty() ? nullptr : &mCustomShader;
 
-		if (mRoundCorners > 0 && mRoundCornerStencil.size() > 0)
+		if (mRoundCorners != 0 && mRoundCornerStencil.size() > 0)
 		{
 			Renderer::setStencil(mRoundCornerStencil.data(), mRoundCornerStencil.size());
 			Renderer::drawTriangleStrips(&mVertices[0], 4);
@@ -445,7 +445,7 @@ void VideoFFmpegComponent::render(const Transform4x4f& parentTrans)
 		}
 		else
 		{
-			mVertices->cornerRadius = mRoundCorners < 1 ? Math::max(mSize.x(), mSize.y()) * mRoundCorners : mRoundCorners;
+			mVertices->cornerRadius = abs(mRoundCorners) < 1 ? Math::max(mSize.x(), mSize.y()) * abs(mRoundCorners) : abs(mRoundCorners);
 			Renderer::drawTriangleStrips(&mVertices[0], 4);
 		}
 
