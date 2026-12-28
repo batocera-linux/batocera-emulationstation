@@ -708,6 +708,16 @@ void ApiSystem::stopBluetoothLiveDevices()
 	executeScript("batocera-bluetooth stop_live_devices");
 }
 
+bool ApiSystem::isGyroSupported()
+{
+	return isScriptingSupported(GYRO) && executeScript("batocera-gyro status", nullptr).second == 0;
+}
+
+bool ApiSystem::calibrateGyro(const std::function<void(const std::string)>& func)
+{
+	return executeScript("batocera-gyro calibrate", func).second == 0;
+}
+
 bool ApiSystem::pairBluetoothDevice(const std::string& deviceName)
 {
 	return executeScript("batocera-bluetooth trust " + deviceName);
@@ -2348,6 +2358,9 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 		break;
 	case ApiSystem::NFC:
 		executables.push_back("batocera-nfc");
+		break;
+	case ApiSystem::GYRO:
+		executables.push_back("batocera-gyro");
 		break;
 	}
 

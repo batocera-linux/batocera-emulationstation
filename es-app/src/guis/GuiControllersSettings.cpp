@@ -266,6 +266,9 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	addEntry(_("GLOBAL HOTKEYS"), true, [this] { openGlobalHotkeys(); });
 	addEntry(_("KEYBOARDTOPADS"), true, [this] { openKeyboardtopads(); });
 	addEntry(_("TRACKBALLS AND SPINNERS"), true, [this] { openTrackballSpinners(); });
+
+	if (ApiSystem::getInstance()->isGyroSupported())
+		addEntry(_("GYRO CALIBRATION"), false, [this] { openGyroCalibration(); });
 #endif
 	addEntry(_("LIGHTGUNS"), true, [this] { openLightguns(); });
 
@@ -937,6 +940,35 @@ void GuiControllersSettings::openGlobalHotkeys()
 	initializeGlobalHotkeys(mWindow, s);
 
 	mWindow->pushGui(s);
+}
+
+void GuiControllersSettings::openGyroCalibration()
+{
+	Window* window = mWindow;
+
+	window->pushGui(new GuiMsgBox(window,
+		_("LAY THE DEVICE ON A FLAT SURFACE AND CHOOSE START, THEN DON'T TOUCH IT. "
+			"WHEN ASKED, TURN IT HALF WAY ROUND ON THE SAME SPOT AND LET GO."),
+		_("START"), [window]
+		{
+			window->pushGui(new GuiLoading<bool>(window, _("KEEP THE DEVICE FLAT AND STILL"),
+				[](IGuiLoadingHandler* gui)
+				{
+					return ApiSystem::getInstance()->calibrateGyro([gui](const std::string step)
+					{
+						if (step == "turn")
+							gui->setText(_("TURN IT HALF WAY ROUND AND LET GO"));
+					});
+				},
+				[window](bool calibrated)
+				{
+					if (calibrated)
+						window->pushGui(new GuiMsgBox(window, _("THE GYRO IS CALIBRATED."), _("OK"), nullptr, GuiMsgBoxIcon::ICON_INFORMATION));
+					else
+						window->pushGui(new GuiMsgBox(window, _("THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO LIE STILL BEFORE AND AFTER THE TURN."), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+				}));
+		},
+		_("CANCEL"), nullptr, GuiMsgBoxIcon::ICON_INFORMATION));
 }
 
 void GuiControllersSettings::openTrackballSpinners()
