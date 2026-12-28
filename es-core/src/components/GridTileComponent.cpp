@@ -11,7 +11,7 @@
 #ifdef _RPI_
 #include "components/VideoPlayerComponent.h"
 #endif
-#include "components/VideoVlcComponent.h"
+#include "components/VideoFFmpegComponent.h"
 #include "utils/FileSystemUtil.h"
 
 #include "Settings.h"
@@ -537,11 +537,11 @@ void GridTileComponent::createVideo()
 	if (mVideo != nullptr)
 		return;
 
-	auto vlc = new VideoVlcComponent(mWindow);
-	vlc->setEffect(VideoVlcFlags::SIZE);
+	auto video = new VideoFFmpegComponent(mWindow);
+	video->setEffect(VideoFFmpegFlags::SIZE);
 
 	// video
-	mVideo = vlc;
+	mVideo = video;
 	mVideo->setOrigin(0.5f, 0.5f);
 	mVideo->setStartDelay(VIDEODELAY);
 	mVideo->setDefaultZIndex(11);

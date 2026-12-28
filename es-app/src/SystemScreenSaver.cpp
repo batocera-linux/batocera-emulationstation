@@ -3,7 +3,7 @@
 #ifdef _RPI_
 #include "components/VideoPlayerComponent.h"
 #endif
-#include "components/VideoVlcComponent.h"
+#include "components/VideoFFmpegComponent.h"
 #include "utils/FileSystemUtil.h"
 #include "views/gamelist/IGameListView.h"
 #include "views/ViewController.h"
@@ -120,9 +120,14 @@ void SystemScreenSaver::startScreenSaver()
 			screensaver_behavior = "black";
 	}
 
-	if (!loadingNext && Settings::getInstance()->getBool("StopMusicOnScreenSaver")) //(Settings::getInstance()->getBool("VideoAudio") && !Settings::getInstance()->getBool("ScreenSaverVideoMute")))
-		AudioManager::getInstance()->deinit();
-
+	if (!loadingNext && Settings::getInstance()->getBool("StopMusicOnScreenSaver"))
+	{
+		// Video audio shares the SDL mixer with music.
+		if (screensaver_behavior == "random video")
+			AudioManager::getInstance()->stopMusic(false);
+		else
+			AudioManager::getInstance()->deinit();
+	}
 
 	if (screensaver_behavior == "random video")
 	{
@@ -1009,7 +1014,7 @@ void VideoScreenSaver::setVideo(const std::string path)
 			mVideo = new VideoPlayerComponent(mWindow, getTitlePath());
 		else
 #endif
-		mVideo = new VideoVlcComponent(mWindow);
+		mVideo = new VideoFFmpegComponent(mWindow);
 
 		mVideo->setRoundCorners(0);
 		mVideo->topWindow(true);

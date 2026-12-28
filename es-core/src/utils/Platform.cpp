@@ -5,6 +5,7 @@
 #if WIN32
 #include <codecvt>
 #include <windows.h>
+#pragma comment(lib, "version.lib")
 #else
 #include <sys/types.h>
 #include <unistd.h>
