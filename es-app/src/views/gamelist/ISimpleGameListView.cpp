@@ -13,6 +13,7 @@
 #include "Window.h"
 #include "LocaleES.h"
 #include "guis/GuiSettings.h"
+#include <algorithm>
 #include <set>
 #include "components/SwitchComponent.h"
 #include "ApiSystem.h"
@@ -247,11 +248,7 @@ void ISimpleGameListView::goBack()
 		}
 	}
 	else if (mPopupSelfReference)
-	{
-		ViewController::get()->setActiveView(mPopupParentView);
-		mPopupParentView->updateHelpPrompts();
-		closePopupContext();
-	}
+		exitPopup();
 	else
 	{
 		onFocusLost();
@@ -515,17 +512,21 @@ void ISimpleGameListView::showQuickSearch()
 		mWindow->pushGui(new GuiTextEditPopup(mWindow, _("FILTER GAMES BY TEXT"), searchText, updateVal, false));
 }
 
+FileData* ISimpleGameListView::pickRandomGame(bool attractMode)
+{
+	auto games = getFileDataEntries();
+	auto cursor = getCursor();
+	games.erase(std::remove_if(games.begin(), games.end(), [cursor, attractMode](FileData* file) {
+		return file == cursor || (attractMode && (!file || file->getType() != GAME));
+	}), games.end());
+
+	return games.empty() ? nullptr : games[Randomizer::random((int)games.size())];
+}
+
 void ISimpleGameListView::moveToRandomGame()
 {
-	auto list = getFileDataEntries();
-
-	unsigned int total = (int)list.size();
-	if (total == 0)
-		return;
-
-	int target = Randomizer::random(total); // (int)Math::round((std::rand() / (float)RAND_MAX) * (total - 1));
-	if (target >= 0 && target < total)
-		setCursor(list.at(target));
+	if (auto game = pickRandomGame(false))
+		setRandomGameCursor(game);
 }
 
 bool ISimpleGameListView::moveToLetter(const std::string& letter)
@@ -707,6 +708,17 @@ void ISimpleGameListView::setPopupContext(std::shared_ptr<IGameListView> pThis, 
 		addChild(&mHeaderText);
 		removeChild(&mHeaderImage);
 	}
+}
+
+bool ISimpleGameListView::exitPopup()
+{
+	if (!mPopupSelfReference || !mPopupParentView)
+		return false;
+
+	ViewController::get()->setActiveView(mPopupParentView);
+	mPopupParentView->updateHelpPrompts();
+	closePopupContext();
+	return true;
 }
 
 void ISimpleGameListView::closePopupContext()

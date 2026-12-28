@@ -15,6 +15,7 @@
 #define fake_gettext_black			_("black")
 #define fake_gettext_randomvideo	_("random video")
 #define fake_gettext_slideshow		_("slideshow")
+#define fake_gettext_attract		_("attract mode")
 #define fake_gettext_suspend		_("suspend")
 
 #define fake_gettext_always			_("always")
@@ -45,9 +46,9 @@ GuiGeneralScreensaverOptions::GuiGeneralScreensaverOptions(Window* window, int s
 	auto ctlBehavior = std::make_shared< OptionListComponent<std::string> >(mWindow, _("SCREENSAVER TYPE"), false);
 
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SUSPEND))
-		ctlBehavior->addRange({ "dim", "black", "random video", "slideshow", "suspend" }, ssBehavior);
+		ctlBehavior->addRange({ "dim", "black", "random video", "slideshow", "attract mode", "suspend" }, ssBehavior);
 	else
-		ctlBehavior->addRange({ "dim", "black", "random video", "slideshow" }, ssBehavior);
+		ctlBehavior->addRange({ "dim", "black", "random video", "slideshow", "attract mode" }, ssBehavior);
 
 	addWithLabel(_("SCREENSAVER TYPE"), ctlBehavior, selectItem == 1);
 	ctlBehavior->setSelectedChangedCallback([this](const std::string& name)
@@ -75,6 +76,20 @@ GuiGeneralScreensaverOptions::GuiGeneralScreensaverOptions(Window* window, int s
 		addVideoScreensaverOptions(selectItem);
 	else if (ssBehavior == "slideshow")
 		addSlideShowScreensaverOptions(selectItem);
+	else if (ssBehavior == "attract mode")
+	{
+		auto interval = std::make_shared<SliderComponent>(mWindow, 5.f, 60.f, 5.f, "s");
+		interval->setOnValueChanged([slider = interval.get()](float value) { slider->setValue(Math::round(value / 5.f) * 5.f); });
+		interval->setValue((float)Settings::getInstance()->getInt("AttractGameInterval"));
+		addWithLabel(_("CHANGE GAME EVERY"), interval);
+		addSaveFunc([interval] { Settings::getInstance()->setInt("AttractGameInterval", (int)interval->getValue()); });
+
+		auto count = std::make_shared<SliderComponent>(mWindow, 1.f, 10.f, 1.f);
+		count->setOnValueChanged([slider = count.get()](float value) { slider->setValue(Math::round(value)); });
+		count->setValue((float)Settings::getInstance()->getInt("AttractSystemGames"));
+		addWithLabel(_("CHANGE SYSTEM AFTER (GAMES)"), count);
+		addSaveFunc([count] { Settings::getInstance()->setInt("AttractSystemGames", (int)count->getValue()); });
+	}
 }
 
 void GuiGeneralScreensaverOptions::addVideoScreensaverOptions(int selectItem)

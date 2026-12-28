@@ -28,6 +28,7 @@ struct DecorationSetInfo
 class GuiMenu : public GuiComponent
 {
 public:
+	bool closeForScreenSaver() override { delete this; return true; }
         GuiMenu(Window* window, bool animate = true);
 
         bool input(InputConfig* config, Input input) override;        

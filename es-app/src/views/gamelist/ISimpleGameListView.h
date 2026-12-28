@@ -47,8 +47,10 @@ public:
 
 	void setPopupContext(std::shared_ptr<IGameListView> pThis, std::shared_ptr<GuiComponent> parentView, const std::string label, const std::function<void()>& onExitTemporary);
 	void closePopupContext();
+	bool exitPopup();
 	
-	virtual void moveToRandomGame();
+	FileData* pickRandomGame(bool attractMode) override;
+	void moveToRandomGame();
 	virtual bool moveToLetter(const std::string& letter);
 	virtual void moveToLetterByOffset(int offset);
 	virtual void moveToNextLetter();

@@ -13,6 +13,7 @@ class SystemData;
 class GuiGameOptions : public GuiComponent
 {
 public:
+	bool closeForScreenSaver() override { close(); return true; }
 	GuiGameOptions(Window* window, FileData* game);
 	virtual ~GuiGameOptions();
 

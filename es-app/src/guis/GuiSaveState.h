@@ -25,6 +25,7 @@ struct SaveStateItem
 class GuiSaveState : public GuiComponent
 {
 public:
+	bool closeForScreenSaver() override { delete this; return true; }
 	GuiSaveState(Window* window, FileData* game, const std::function<void(SaveState* state)>& callback);
 
 	bool input(InputConfig* config, Input input) override;

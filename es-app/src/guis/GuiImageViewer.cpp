@@ -18,6 +18,15 @@
 class ZoomableImageComponent : public ImageComponent
 {
 public:
+	bool closeForScreenSaver() override
+	{
+		if (mLocked)
+			return false;
+
+		delete this;
+		return true;
+	}
+
 	ZoomableImageComponent(Window* window, const std::string& image) : ImageComponent(window, true, false)
 	{
 		mLocked = false;
@@ -718,11 +727,11 @@ GuiVideoViewer::GuiVideoViewer(Window* window, const std::string& path) : GuiCom
 
 #ifdef _RPI_
 	if (Settings::getInstance()->getBool("VideoOmxPlayer"))
-		mVideo = new VideoPlayerComponent(mWindow, "");
+		mVideo = std::make_shared<VideoPlayerComponent>(mWindow, "");
 	else
 #endif
 	{
-		auto video = new VideoFFmpegComponent(mWindow);
+		auto video = std::make_shared<VideoFFmpegComponent>(mWindow);
 		video->setLinearSmooth();
 		video->setEffect(VideoFFmpegFlags::NONE);
 		mVideo = video;
@@ -732,23 +741,23 @@ GuiVideoViewer::GuiVideoViewer(Window* window, const std::string& path) : GuiCom
 	mVideo->setPosition(Renderer::getScreenWidth() / 2.0f, Renderer::getScreenHeight() / 2.0f);
 	mVideo->setMaxSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
 
-	mVideo->setOnVideoEnded([&]()
-	{		
-		mWindow->postToUiThread([&]() { delete this; });
+	// The screensaver may close the viewer before this runs.
+	std::weak_ptr<VideoComponent> video = mVideo;
+	mVideo->setOnVideoEnded([this, window, video]()
+	{
+		window->postToUiThread([this, video] {
+			if (!video.expired())
+				delete this;
+		});
 		return false;
 	});
 
-	addChild(mVideo);
+	addChild(mVideo.get());
 		
 	mVideo->setStartDelay(25);
 	mVideo->setVideo(path);
 
 	topWindow(true);
-}
-
-GuiVideoViewer::~GuiVideoViewer()
-{
-	delete mVideo;
 }
 
 bool GuiVideoViewer::input(InputConfig* config, Input input)

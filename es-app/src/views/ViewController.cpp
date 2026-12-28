@@ -1686,6 +1686,33 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 	}
 }
 
+bool ViewController::prepareForAttractMode(bool& dismissed)
+{
+	// Popup lists are part of the view, not the menu stack.
+	while (auto popup = std::dynamic_pointer_cast<ISimpleGameListView>(mCurrentView))
+	{
+		if (!popup->exitPopup())
+			break;
+		dismissed = true;
+	}
+
+	return isLibraryViewActive();
+}
+
+bool ViewController::isLibraryViewActive() const
+{
+	if (!mCurrentView)
+		return false;
+	if (mState.viewing == SYSTEM_SELECT)
+		return mCurrentView == mSystemListView;
+	if (mState.viewing != GAME_LIST)
+		return false;
+
+	// A popup can hide the game list without changing the view mode.
+	auto list = mGameListViews.find(mState.system);
+	return list != mGameListViews.end() && mCurrentView == list->second;
+}
+
 void ViewController::setActiveView(std::shared_ptr<GuiComponent> view)
 {
 	if (mCurrentView != nullptr)

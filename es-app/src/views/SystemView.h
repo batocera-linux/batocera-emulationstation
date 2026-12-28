@@ -38,6 +38,7 @@ public:
 	~SystemView();
 
 	void goToSystem(SystemData* system, bool animate);
+	bool isSystemTransitionPlaying() const { return isAnimationPlaying(0) || mCarousel.isAnimationPlaying(0); }
 
 	void onThemeChanged(const std::shared_ptr<ThemeData>& theme);
 	void reloadTheme(SystemData* system);
@@ -77,6 +78,7 @@ protected:
 	SystemData* getSelected();
 
 private:
+	void moveToRandomSystem();
 	void	 loadExtras(SystemData* system);
 	void	 ensureTexture(GuiComponent* extra, TextureLoadMode mode = TextureLoadMode::LOADNOMOVETOTOP);
 

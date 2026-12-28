@@ -207,6 +207,8 @@ public:
 	virtual void	onFocusLost() { };
 	virtual void	onShow();
 	virtual void	onHide();
+	// Keep this screen open unless it is safe to close.
+	virtual bool closeForScreenSaver() { return false; }
 	virtual void	onScreenSaverActivate();
 	virtual void	onScreenSaverDeactivate();
 	virtual void	onMouseLeave();

@@ -11,6 +11,7 @@ class VideoComponent;
 class GuiImageViewer : public GuiComponent
 {
 public:
+	bool closeForScreenSaver() override { delete this; return true; }
 	static void showPdf(Window* window, const std::string imagePath);
 	static void showCbz(Window* window, const std::string imagePath);
 	static void showImage(Window* window, const std::string imagePath, bool zoomSingleFile = false);
@@ -40,13 +41,13 @@ protected:
 class GuiVideoViewer : public GuiComponent
 {
 public:
+	bool closeForScreenSaver() override { delete this; return true; }
 	static void playVideo(Window* window, const std::string videoPath);
 
 	GuiVideoViewer(Window* window, const std::string& path);
-	~GuiVideoViewer();
 
 	bool input(InputConfig* config, Input input) override;
 
 protected:
-	VideoComponent*		mVideo;
+	std::shared_ptr<VideoComponent> mVideo;
 };

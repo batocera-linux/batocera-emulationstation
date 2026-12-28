@@ -14,6 +14,16 @@ class SystemData;
 class GuiGamelistFilter : public GuiComponent
 {
 public:
+	bool closeForScreenSaver() override
+	{
+		// Closing this menu can reload games or change system settings.
+		if (mOnFinalizeFunc)
+			return false;
+
+		applyFilters();
+		return true;
+	}
+
 	GuiGamelistFilter(Window* window, SystemData* system);
 	GuiGamelistFilter(Window* window, FileFilterIndex* filterIndex);
 

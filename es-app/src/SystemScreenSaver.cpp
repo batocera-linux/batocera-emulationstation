@@ -7,6 +7,7 @@
 #include "utils/FileSystemUtil.h"
 #include "views/gamelist/IGameListView.h"
 #include "views/ViewController.h"
+#include "views/SystemView.h"
 #include "FileData.h"
 #include "FileFilterIndex.h"
 #include "Log.h"
@@ -25,7 +26,10 @@
 #include "utils/Randomizer.h"
 #include "Paths.h"
 #include "ApiSystem.h"
+#include "LocaleES.h"
+#include "math/Misc.h"
 #include <algorithm>
+#include <cmath>
 
 #define FADE_TIME					(500)
 #define DATE_TIME_UPDATE_INTERVAL	(100)
@@ -63,7 +67,7 @@ SystemScreenSaver::~SystemScreenSaver()
 
 bool SystemScreenSaver::allowSleep()
 {
-	return (mVideoScreensaver == nullptr && mImageScreensaver == nullptr);
+	return !isAttractMode() && !mVideoScreensaver && !mImageScreensaver;
 }
 
 bool SystemScreenSaver::isScreenSaverActive()
@@ -94,9 +98,32 @@ int SystemScreenSaver::getNextUpdateTimeout()
 	return std::min(timeout, DATE_TIME_UPDATE_INTERVAL);
 }
 
+static constexpr int attractActionDelayMs = 750;
+
+static bool prepareAttractMode(Window* window, bool& dismissed)
+{
+	while (auto gui = window->peekGui())
+	{
+		if (gui == ViewController::get())
+			return ViewController::get()->prepareForAttractMode(dismissed);
+
+		// Stop if closing a menu opens a new one.
+		int depth = window->getGuiStackSize();
+		if (!gui->closeForScreenSaver() || window->getGuiStackSize() >= depth)
+			break;
+		dismissed = true;
+	}
+
+	return false;
+}
+
 void SystemScreenSaver::startScreenSaver()
 {
 	std::string screensaver_behavior = Settings::getInstance()->getString("ScreenSaverBehavior");
+
+	const bool attractMode = screensaver_behavior == "attract mode";
+	bool dismissed = false;
+	bool waiting = attractMode && !prepareAttractMode(mWindow, dismissed);
 
 	bool loadingNext = mLoadingNext;
 
@@ -104,7 +131,6 @@ void SystemScreenSaver::startScreenSaver()
 		Scripting::fireEvent("screensaver-start", screensaver_behavior);
 
 	stopScreenSaver();
-
 
 	if (screensaver_behavior == "suspend")
 	{
@@ -123,10 +149,34 @@ void SystemScreenSaver::startScreenSaver()
 	if (!loadingNext && Settings::getInstance()->getBool("StopMusicOnScreenSaver"))
 	{
 		// Video audio shares the SDL mixer with music.
-		if (screensaver_behavior == "random video")
+		if (screensaver_behavior == "random video" || attractMode)
 			AudioManager::getInstance()->stopMusic(false);
 		else
 			AudioManager::getInstance()->deinit();
+	}
+
+	if (attractMode)
+	{
+		mState = STATE_ATTRACT;
+		mTimer = dismissed ? attractActionDelayMs : 0;
+		mAttractGames = 0;
+		mAttractNextSystem.clear();
+		mAttractWaiting = waiting;
+
+		if (dismissed && !waiting)
+		{
+			auto controller = ViewController::get();
+			if (controller->getViewMode() == ViewController::SYSTEM_SELECT)
+			{
+				auto next = SystemData::getRandomSystem(controller->getSelectedSystem(), true);
+				if (next)
+					mAttractNextSystem = next->getName();
+			}
+		}
+
+		initAttractPrompt();
+		PowerSaver::runningScreenSaver(true);
+		return;
 	}
 
 	if (screensaver_behavior == "random video")
@@ -235,7 +285,7 @@ void SystemScreenSaver::startScreenSaver()
 void SystemScreenSaver::stopScreenSaver()
 {
 	bool isExitingScreenSaver = !mLoadingNext;
-	bool isVideoScreenSaver = (mVideoScreensaver != nullptr);
+	bool wasAttractMode = isAttractMode();
 
 	if (mLoadingNext)
 		mFadingImageScreensaver = mImageScreensaver;
@@ -264,19 +314,25 @@ void SystemScreenSaver::stopScreenSaver()
 		  Scripting::fireEvent("system-selected", ViewController::get()->getSelectedSystem()->getName());
 	}
 
+	mAttractPrompt.reset();
+
 	// we need this to loop through different videos
 	mState = STATE_INACTIVE;
 	PowerSaver::runningScreenSaver(false);
 
 	// Exiting screen saver -> Restore sound
-	if (isExitingScreenSaver && Settings::getInstance()->getBool("StopMusicOnScreenSaver")) //isVideoScreenSaver && Settings::getInstance()->getBool("VideoAudio") && !Settings::getInstance()->getBool("ScreenSaverVideoMute"))
+	if (isExitingScreenSaver && Settings::getInstance()->getBool("StopMusicOnScreenSaver"))
 	{
 		AudioManager::getInstance()->init();
 
 		if (Settings::getInstance()->getBool("audio.bgmusic"))
 		{
 			if (ViewController::get()->getState().viewing == ViewController::GAME_LIST || ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT)
-				AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme(), true);
+			{
+				auto system = wasAttractMode ? ViewController::get()->getSelectedSystem() : ViewController::get()->getState().getSystem();
+				if (system)
+					AudioManager::getInstance()->changePlaylist(system->getTheme(), true);
+			}
 			else
 				AudioManager::getInstance()->playRandomMusic();
 		}
@@ -287,7 +343,9 @@ void SystemScreenSaver::renderScreenSaver()
 {
 	Transform4x4f transform = Transform4x4f::Identity();
 	
-	if (mVideoScreensaver)
+	if (mAttractPrompt)
+		mAttractPrompt->render(transform);
+	else if (mVideoScreensaver)
 	{
 		// Render black background
 		Renderer::setMatrix(Transform4x4f::Identity());
@@ -498,8 +556,132 @@ std::string SystemScreenSaver::pickRandomCustomImage(bool video)
 	return path;
 }
 
+void SystemScreenSaver::initAttractPrompt()
+{
+	float w = Renderer::getScreenWidth(), h = Renderer::getScreenHeight();
+	int fontSize = (int)(h * 0.06f);
+	auto font = Font::get(fontSize, ThemeData::getMenuTheme()->Title.font->getPath());
+	// Size both prompts to fit the longer one.
+	float width = std::max(font->sizeText(_("ATTRACT MODE")).x(), font->sizeText(_("PRESS ANY BUTTON")).x());
+	float maxWidth = w * 0.5f;
+	if (width > maxWidth)
+		font = Font::get(std::max(1, (int)(fontSize * maxWidth / width)), font->getPath());
+	mAttractPrompt = std::make_unique<TextComponent>(mWindow, _("ATTRACT MODE"), font, 0xFFDD00FF, ALIGN_CENTER);
+	mAttractPrompt->setSize(w, 0);
+	mAttractPrompt->setOrigin(0.5f, 0.5f);
+	mAttractPrompt->setPosition(w * 0.5f, h * 0.89f);
+	mAttractPrompt->setGlowColor(0x000000FF);
+	mAttractPrompt->setGlowSize(std::max(1, (int)(h / 480)));
+	mAttractPrompt->setOpacity(0);
+	mPromptTime = 0;
+}
+
+void SystemScreenSaver::updateAttractPrompt(int deltaTime)
+{
+	constexpr int pulseMs = 2500;
+	constexpr int messageMs = pulseMs + 500;
+	int previous = mPromptTime;
+	mPromptTime = (mPromptTime + deltaTime) % (2 * messageMs);
+	if (previous / messageMs != mPromptTime / messageMs)
+		mAttractPrompt->setText(mPromptTime < messageMs ? _("ATTRACT MODE") : _("PRESS ANY BUTTON"));
+
+	int elapsed = mPromptTime % messageMs;
+	mAttractPrompt->setOpacity(elapsed < pulseMs ?
+		(unsigned char)(127.5 * (1 - std::cos(2 * ES_PI * elapsed / pulseMs))) : 0);
+}
+
+void SystemScreenSaver::updateAttractMode(int deltaTime)
+{
+	updateAttractPrompt(deltaTime);
+
+	auto controller = ViewController::get();
+	if (!controller || mWindow->peekGui() != controller || controller->isAnimationPlaying(0))
+		return;
+
+	// A loading screen can close on its own. Leave other menus alone.
+	if (mAttractWaiting)
+	{
+		if (!controller->isLibraryViewActive())
+			return;
+
+		mAttractWaiting = false;
+		mWindow->resumeGuiAfterScreenSaver();
+		mTimer = attractActionDelayMs;
+		return;
+	}
+
+	auto mode = controller->getViewMode();
+	// Start the wait when the carousel stops.
+	if (mTimer > 0 && mode == ViewController::SYSTEM_SELECT && controller->getSystemListView()->isSystemTransitionPlaying())
+		return;
+
+	mTimer = std::max(0, mTimer - deltaTime);
+	if (mTimer > 0 || !controller->isLibraryViewActive())
+		return;
+
+	auto system = controller->getSelectedSystem();
+	if (!system)
+		return;
+
+	if (mode == ViewController::SYSTEM_SELECT)
+	{
+		if (!mAttractNextSystem.empty())
+		{
+			auto next = SystemData::getSystem(mAttractNextSystem);
+			mAttractNextSystem.clear();
+			if (next && next->isVisible())
+			{
+				controller->getSystemListView()->goToSystem(next, true);
+				mTimer = attractActionDelayMs;
+				return;
+			}
+		}
+
+		controller->goToGameList(system);
+		mTimer = attractActionDelayMs;
+		return;
+	}
+
+	auto view = controller->getGameListView(system, false);
+	if (!view)
+		return;
+
+	int limit = Settings::getInstance()->getInt("AttractSystemGames");
+	mTimer = 1000 * Settings::getInstance()->getInt("AttractGameInterval");
+	const bool atLimit = mAttractGames >= limit;
+	auto game = atLimit ? nullptr : view->pickRandomGame(true);
+	auto cursor = view->getCursor();
+	const bool onGame = cursor && cursor->getType() == GAME;
+	if (atLimit || (!game && !onGame))
+	{
+		mAttractGames = 0;
+		if (auto next = SystemData::getRandomSystem(system, true))
+		{
+			mAttractNextSystem = next->getName();
+			controller->goToSystemView(system);
+			mTimer = attractActionDelayMs;
+			return;
+		}
+
+		// Keep cycling here if no other system is available.
+		if (atLimit)
+			game = view->pickRandomGame(true);
+	}
+
+	if (game)
+		view->setRandomGameCursor(game);
+	if (game || onGame)
+		mAttractGames++;
+}
+
 void SystemScreenSaver::update(int deltaTime)
 {
+	if (isAttractMode())
+	{
+		updateAttractMode(deltaTime);
+		return;
+	}
+
 	// Use this to update the fade value for the current fade stage
 	if (mState == STATE_FADE_OUT_WINDOW)
 	{

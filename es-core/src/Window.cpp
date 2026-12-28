@@ -214,6 +214,9 @@ void Window::deinit(bool deinitRenderer)
 
 void Window::textInput(const char* text)
 {
+	if (cancelAttractMode())
+		return;
+
 	if(peekGui())
 		peekGui()->textInput(text);
 }
@@ -1107,16 +1110,39 @@ void Window::startScreenSaver()
 {
 	if (mScreenSaver && !mRenderScreenSaver)
 	{
-		for (auto extra : mScreenExtras)
-			extra->onScreenSaverActivate();
+		// Close menus first so we know if the theme should keep playing.
+		bool attract = Settings::getInstance()->getString("ScreenSaverBehavior") == "attract mode";
+		if (attract)
+			mScreenSaver->startScreenSaver();
 
-		// Tell the GUI components the screensaver is starting
-		for(auto i = mGuiStack.cbegin(); i != mGuiStack.cend(); i++)
-			(*i)->onScreenSaverActivate();
+		if (!mScreenSaver->keepsGuiActive())
+		{
+			for (auto extra : mScreenExtras)
+				extra->onScreenSaverActivate();
 
-		mScreenSaver->startScreenSaver();
+			// Tell the GUI components the screensaver is starting
+			for (auto gui : mGuiStack)
+				gui->onScreenSaverActivate();
+		}
+
+		if (!attract)
+			mScreenSaver->startScreenSaver();
 		mRenderScreenSaver = true;
 	}
+}
+
+void Window::resumeGuiAfterScreenSaver()
+{
+	for (auto gui : mGuiStack)
+		gui->onScreenSaverDeactivate();
+
+	for (auto extra : mScreenExtras)
+		extra->onScreenSaverDeactivate();
+}
+
+bool Window::cancelAttractMode()
+{
+	return mScreenSaver && mScreenSaver->isAttractMode() && cancelScreenSaver();
 }
 
 bool Window::cancelScreenSaver()
@@ -1127,16 +1153,14 @@ bool Window::cancelScreenSaver()
 
 	if (mScreenSaver && mRenderScreenSaver)
 	{		
+		bool guiActive = mScreenSaver->keepsGuiActive();
 		mScreenSaver->stopScreenSaver();
 		mRenderScreenSaver = false;
 		mScreenSaver->resetCounts();
 
 		// Tell the GUI components the screensaver has stopped
-		for(auto i = mGuiStack.cbegin(); i != mGuiStack.cend(); i++)
-			(*i)->onScreenSaverDeactivate();
-
-		for (auto extra : mScreenExtras)
-			extra->onScreenSaverDeactivate();
+		if (!guiActive)
+			resumeGuiAfterScreenSaver();
 
 		ret = true;
 	}
@@ -1395,6 +1419,9 @@ std::vector<GuiComponent*> Window::hitTest(int x, int y)
 
 void Window::processMouseWheel(int delta)
 {
+	if (cancelAttractMode())
+		return;
+
 	GuiComponent* gui = peekGui();
 	if (!gui)
 		return;
@@ -1420,6 +1447,9 @@ void Window::processMouseWheel(int delta)
 
 void Window::processMouseMove(int x, int y, bool touchScreen)
 {
+	if (cancelAttractMode())
+		return;
+
 	if (!touchScreen && (mLastShowCursor != -2 || x != 0 || y != 0))
 	{
 #if WIN32
@@ -1457,6 +1487,9 @@ void Window::processMouseMove(int x, int y, bool touchScreen)
 
 bool Window::processMouseButton(int button, bool down, int x, int y)
 {
+	if (cancelAttractMode())
+		return true;
+
 	auto point = Renderer::physicalScreenToRotatedScreen(x, y);
 
 	mLastMousePoint.x() = point.x(); mLastMousePoint.y() = point.y();

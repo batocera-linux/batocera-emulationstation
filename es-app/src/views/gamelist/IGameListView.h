@@ -31,6 +31,8 @@ public:
 
 	virtual FileData* getCursor() = 0;
 	virtual void setCursor(FileData*) = 0;
+	virtual FileData* pickRandomGame(bool attractMode) = 0;
+	virtual void setRandomGameCursor(FileData* game) { setCursor(game); }
 
 	virtual void remove(FileData* game) = 0;
 

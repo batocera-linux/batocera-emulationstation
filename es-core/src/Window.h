@@ -43,6 +43,8 @@ public:
 		virtual bool allowSleep() = 0;
 		virtual void update(int deltaTime) = 0;
 		virtual bool isScreenSaverActive() = 0;
+		virtual bool isAttractMode() const { return false; }
+		virtual bool keepsGuiActive() const { return false; }
 		virtual FileData* getCurrentGame() = 0;
 		virtual void launchGame() = 0;
 		virtual void resetCounts() = 0;
@@ -87,6 +89,7 @@ public:
 
 	void startScreenSaver();
 	bool cancelScreenSaver();
+	void resumeGuiAfterScreenSaver();
 	void renderScreenSaver();
 
 	void postToUiThread(const std::function<void()>& func, void* data = nullptr);
@@ -114,6 +117,7 @@ public:
 	void setReloadGamelistsCallback(const std::function<void()>& func);
 
 private:
+	bool cancelAttractMode();
 	std::vector<GuiComponent*> hitTest(int x, int y);
 
 	void processPostedFunctions();

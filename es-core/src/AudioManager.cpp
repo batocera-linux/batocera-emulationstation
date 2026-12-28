@@ -3,6 +3,7 @@
 
 #include "Log.h"
 #include "Settings.h"
+#include "PowerSaver.h"
 #include "Sound.h"
 #include <SDL.h>
 #include "utils/FileSystemUtil.h"
@@ -712,6 +713,11 @@ void AudioManager::playSong(const std::string& song)
 
 void AudioManager::changePlaylist(const std::shared_ptr<ThemeData>& theme, bool force)
 {
+	// A new system can start the music again.
+	if (PowerSaver::isScreenSaverActive() && Settings::getInstance()->getBool("StopMusicOnScreenSaver") &&
+		Settings::getInstance()->getString("ScreenSaverBehavior") == "attract mode")
+		return;
+
 	if (theme == nullptr)
 		return;
 
