@@ -138,7 +138,7 @@ public:
 
 	SystemData* getNext() const;
 	SystemData* getPrev() const;
-	static SystemData* getRandomSystem();
+	static SystemData* getRandomSystem(SystemData* current, bool attractMode = false);
 	FileData* getRandomGame();
 
 	// Load or re-load theme.

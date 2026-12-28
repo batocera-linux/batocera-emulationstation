@@ -11,7 +11,6 @@
 #include "SystemConf.h"
 #include "guis/GuiGamelistOptions.h"
 #include "GameNameFormatter.h"
-#include "utils/Randomizer.h"
 #include "utils/FileSystemUtil.h"
 
 GridGameListView::GridGameListView(Window* window, FolderData* root, const std::shared_ptr<ThemeData>& theme, std::string themeName, Vector2f gridSize) :
@@ -346,22 +345,12 @@ void GridGameListView::update(int deltaTime)
 	ISimpleGameListView::update(deltaTime);
 }
 
-void GridGameListView::moveToRandomGame()
+void GridGameListView::setRandomGameCursor(FileData* game)
 {
-	auto list = getFileDataEntries();
-
-	unsigned int total = (int)list.size();
-	if (total == 0)
-		return;
-
-	int target = Randomizer::random(total);
-	if (target >= 0 && target < total)
-	{
-		resetLastCursor();
-		setCursor(list.at(target));
-		if (isShowing())
-			onShow();
-	}
+	resetLastCursor();
+	setCursor(game);
+	if (isShowing())
+		onShow();
 }
 
 void GridGameListView::onLongMouseClick(GuiComponent* component)

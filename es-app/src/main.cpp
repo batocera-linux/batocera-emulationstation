@@ -739,6 +739,7 @@ int main(int argc, char* argv[])
 
 		bool ps_standby =
 			!screenSaverWait &&
+			!screensaver.isAttractMode() &&
 			PowerSaver::getState() &&
 			(int)SDL_GetTicks() - ps_time > PowerSaver::getMode();
 

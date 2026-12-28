@@ -99,6 +99,7 @@ public:
 	bool onMouseWheel(int delta) { return mComp->onMouseWheel(delta); }
 	bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult) { return mComp->hitTest(x, y, parentTransform, pResult); }
 	void applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties) { mComp->applyTheme(theme, view, element, properties); }
+	bool isAnimationPlaying(unsigned char slot) const { return mComp->isAnimationPlaying(slot); }
 	bool finishAnimation(unsigned char slot) { return mComp->finishAnimation(slot); }
 	void setZIndex(float z) { return mComp->setZIndex(z); }
 	void setDefaultZIndex(float z) { return mComp->setDefaultZIndex(z); }

@@ -11,6 +11,16 @@ class SwitchComponent;
 class GuiSettings : public GuiComponent
 {
 public:
+	bool closeForScreenSaver() override
+	{
+		// Closing this menu can reload games or change system settings.
+		if (mOnFinalizeFunc)
+			return false;
+
+		close();
+		return true;
+	}
+
 	GuiSettings(Window* window, 
 		const std::string& title,
 		const std::string& customButton = "",

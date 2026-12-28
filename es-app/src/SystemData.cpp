@@ -1469,16 +1469,23 @@ unsigned int SystemData::getGameCount() const
 	return (unsigned int)mRootFolder->getFilesRecursive(GAME).size();
 }
 
-SystemData* SystemData::getRandomSystem()
+SystemData* SystemData::getRandomSystem(SystemData* current, bool attractMode)
 {
 	// Only pick among systems actually shown in the system view. Hidden systems and systems
 	// merged into a group are present in sSystemVector but not in the carousel, and setting
 	// the cursor to one of them silently does nothing (IList::setCursor returns false).
 	std::vector<SystemData*> visibleSystems;
-
 	for (auto system : sSystemVector)
-		if (system->isGameSystem() && system->isVisible())
-			visibleSystems.push_back(system);
+	{
+		if (system == current || !system->isGameSystem() || !system->isVisible())
+			continue;
+		if (attractMode && system->isCollection() && !CollectionSystemManager::get()->isCustomCollection(system->getName()))
+			continue;
+		if (attractMode && system->getGameCountInfo()->visibleGames == 0)
+			continue;
+
+		visibleSystems.push_back(system);
+	}
 
 	if (visibleSystems.empty())
 		return nullptr;

@@ -89,12 +89,24 @@ public:
 	virtual void update(int deltaTime);
 	virtual bool isScreenSaverActive();
 	int getNextUpdateTimeout();
+	bool isAttractMode() const override { return mState == STATE_ATTRACT; }
+	bool keepsGuiActive() const override { return isAttractMode() && !mAttractWaiting; }
 
 	virtual FileData* getCurrentGame();
 	virtual void launchGame();
 	inline virtual void resetCounts() { mGamesWithVideosLoaded = false; mGamesWithImagesLoaded = false; mGamesWithImages.clear(); mGamesWithVideos.clear(); };
 
 private:
+	void initAttractPrompt();
+	void updateAttractPrompt(int deltaTime);
+	void updateAttractMode(int deltaTime);
+
+	bool mAttractWaiting = false;
+	std::unique_ptr<TextComponent> mAttractPrompt;
+	int mPromptTime = 0;
+	int mAttractGames = 0;
+	std::string mAttractNextSystem;
+
 	unsigned long countGameListNodes(bool video = false);
 
 	std::string pickRandomGameMedia(bool video = false);
@@ -104,6 +116,7 @@ private:
 	
 	enum STATE {
 		STATE_INACTIVE,
+		STATE_ATTRACT,
 		STATE_FADE_OUT_WINDOW,
 		STATE_FADE_IN_VIDEO,
 		STATE_SCREENSAVER_ACTIVE

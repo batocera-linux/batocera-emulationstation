@@ -254,6 +254,12 @@ void SystemView::populate()
 		grid->preloadTiles();	
 }
 
+void SystemView::moveToRandomSystem()
+{
+	if (auto system = SystemData::getRandomSystem(getSelected()))
+		mCarousel.setCursor(system);
+}
+
 void SystemView::goToSystem(SystemData* system, bool animate)
 {
 	mLastCursor = -1;
@@ -385,7 +391,7 @@ bool SystemView::input(InputConfig* config, Input input)
 		if (SystemData::getSystem("all") != nullptr)
 			showQuickSearch();
 		else
-			mCarousel.setCursor(SystemData::getRandomSystem());
+			moveToRandomSystem();
 
 		return true;
 	}
@@ -507,7 +513,7 @@ bool SystemView::input(InputConfig* config, Input input)
 
 		if (config->isMappedTo("x", input))
 		{
-			mCarousel.setCursor(SystemData::getRandomSystem());
+			moveToRandomSystem();
 			return true;
 		}
 
@@ -668,7 +674,7 @@ void SystemView::update(int deltaTime)
 	// It used to do so only when netplay was enabled, and otherwise just repeated the quick
 	// search already bound to the short press.
 	if (mYButton.isLongPressed(deltaTime))
-		mCarousel.setCursor(SystemData::getRandomSystem());
+		moveToRandomSystem();
 }
 
 void SystemView::updateExtraTextBinding()
@@ -952,7 +958,7 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 		if (SystemData::getSystem("all") != nullptr)
 			prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM"), [&] { showQuickSearch(); })); // QUICK 
 		else
-			prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { mCarousel.setCursor(SystemData::getRandomSystem()); }));
+			prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { moveToRandomSystem(); }));
 	}
 
 	if (SystemData::IsManufacturerSupported && !mCarousel.hasGroups())
@@ -1643,7 +1649,7 @@ bool SystemView::onAction(const std::string& action)
 
 	if (action == "random")
 	{
-		mCarousel.setCursor(SystemData::getRandomSystem());
+		moveToRandomSystem();
 		return true;
 	}
 

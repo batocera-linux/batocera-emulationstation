@@ -13,6 +13,7 @@ class SystemData;
 class GuiGamelistOptions : public GuiComponent
 {
 public:
+	bool closeForScreenSaver() override { delete this; return true; }
 	GuiGamelistOptions(Window* window, IGameListView* gamelist, SystemData* system, bool showGridFeatures = false);
 	virtual ~GuiGamelistOptions();
 

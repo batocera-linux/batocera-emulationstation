@@ -26,7 +26,7 @@ public:
 	virtual int getCursorIndex() override; 
 	virtual void setCursorIndex(int index) override; 
 	virtual void resetLastCursor() override;
-	virtual void moveToRandomGame() override;
+	virtual void setRandomGameCursor(FileData* game) override;
 	virtual bool onMouseWheel(int delta) override;
 
 	virtual bool input(InputConfig* config, Input input) override;
