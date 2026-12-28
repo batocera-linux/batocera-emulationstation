@@ -81,13 +81,13 @@ GuiGeneralScreensaverOptions::GuiGeneralScreensaverOptions(Window* window, int s
 		auto interval = std::make_shared<SliderComponent>(mWindow, 5.f, 60.f, 5.f, "s");
 		interval->setOnValueChanged([slider = interval.get()](float value) { slider->setValue(Math::round(value / 5.f) * 5.f); });
 		interval->setValue((float)Settings::getInstance()->getInt("AttractGameInterval"));
-		addWithLabel(_("CHANGE GAME EVERY"), interval);
+		addWithLabel(_("GAME DURATION"), interval);
 		addSaveFunc([interval] { Settings::getInstance()->setInt("AttractGameInterval", (int)interval->getValue()); });
 
 		auto count = std::make_shared<SliderComponent>(mWindow, 1.f, 10.f, 1.f);
 		count->setOnValueChanged([slider = count.get()](float value) { slider->setValue(Math::round(value)); });
 		count->setValue((float)Settings::getInstance()->getInt("AttractSystemGames"));
-		addWithLabel(_("CHANGE SYSTEM AFTER (GAMES)"), count);
+		addWithLabel(_("GAMES PER SYSTEM"), count);
 		addSaveFunc([count] { Settings::getInstance()->setInt("AttractSystemGames", (int)count->getValue()); });
 	}
 }
