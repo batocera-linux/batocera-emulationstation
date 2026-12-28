@@ -182,6 +182,7 @@ public:
 		BACKGLASS = 31,
 		NFC = 32,
 		UPGRADEVIATORRENT = 33,
+		GYRO = 34,
 	};
 
 	virtual bool isScriptingSupported(ScriptId script);
@@ -272,6 +273,9 @@ public:
 	virtual void startBluetoothLiveDevices(const std::function<void(const std::string)>& func);
 	virtual void stopBluetoothLiveDevices();
 	virtual bool pairBluetoothDevice(const std::string& deviceName);
+
+	virtual bool isGyroSupported();
+	virtual bool calibrateGyro(const std::function<void(const std::string)>& func);
 	virtual bool connectBluetoothDevice(const std::string& deviceName);
 	virtual bool disconnectBluetoothDevice(const std::string& deviceName);
 	virtual bool removeBluetoothDevice(const std::string& deviceName);

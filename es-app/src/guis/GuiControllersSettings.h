@@ -38,6 +38,7 @@ private:
   	void openKeyboardtopads();
   	void openLightguns();
     	void openTrackballSpinners();
+	void openGyroCalibration();
   	void openLEDBatteryLevels();
   	void initializeGlobalHotkeys(Window* window, GuiSettings* s);
   	void declareGlobalHotkey(Window* window, GuiSettings* s);
