@@ -239,6 +239,35 @@ namespace Utils
 
 		} // chars2Unicode
 
+		std::string stripUnicodeRange(const std::string& mLabel, wchar_t minCp, wchar_t maxCp)
+		{
+			std::string name;
+			name.reserve(mLabel.size());
+
+			size_t i = 0;
+			while (i < mLabel.size())
+			{
+				const size_t pos = i;
+				const wchar_t character = static_cast<wchar_t>(chars2Unicode(mLabel, i));
+
+				// Garde-fou contre une boucle infinie si chars2Unicode n'avance pas
+				if (i == pos)
+				{
+					name.push_back(mLabel[i]);
+					++i;
+					continue;
+				}
+
+				const size_t charSize = i - pos;
+				if (character < minCp || character > maxCp)
+				{
+					name.append(mLabel, pos, charSize);
+				}
+			}
+
+			return name;
+		}
+
 		std::string unicode2Chars(const unsigned int _unicode)
 		{
 			std::string result;
@@ -725,6 +754,7 @@ namespace Utils
 		
 		bool containsIgnoreCasePinyin(const std::string & _string, const std::string & _what)
 		{
+			const auto& s_mapPinyin = getPinyinMap();
 			std::vector<const char*> vpinyin;
 			size_t len = _string.size();
 			size_t idx = 0;

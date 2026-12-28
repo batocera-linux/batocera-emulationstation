@@ -451,6 +451,7 @@ private:
 	bool parseFilterAttributes(const pugi::xml_node& node);
 	void parseSubsetElement(const pugi::xml_node& root);
 	void parseSubsetsDefaults(const pugi::xml_node& root);
+	void parseTemplates(const pugi::xml_node& root);
 
 	void processElement(const pugi::xml_node& root, ThemeElement& element, const std::string& name, const std::string& value, ElementPropertyType type);
 
@@ -463,6 +464,12 @@ private:
 	std::string resolveSystemVariable(const std::string& systemThemeFolder, const std::string& path);
 	std::string resolvePlaceholders(const char* in);
 
+	bool buildImport(const pugi::xml_node& importNode, pugi::xml_node container, std::vector<std::string>& importStack);
+	void expandNestedImports(pugi::xml_node parent, std::vector<std::string>& importStack);
+
+
+	std::vector<pugi::xml_node> getChildNodes(const pugi::xml_node& parent);
+
 	std::string mColorset;
 	std::string mIconset;
 	std::string mMenu;
@@ -474,6 +481,9 @@ private:
 	std::string mRegion;
 
 	ThemeVariables mVariables;
+
+	std::map<std::string, std::shared_ptr<pugi::xml_document>> mTemplates;
+	std::vector<std::shared_ptr<pugi::xml_document>> mImportedDocs;
 
 	template<typename Key, typename Value>
 	class UnsortedViewMap //: public std::vector<std::pair<std::string, ThemeView>>

@@ -1929,11 +1929,13 @@ bool ApiSystem::getLEDBrightness(int& value)
     {
         mSystemLedType = LED_TYPE_UNIFIED;
         std::string valStr = SystemConf::getInstance()->get("led.brightness");
+        // not set by the user: show the board default the LED daemon uses
         if (valStr.empty()) {
-            value = 100; // Default to 100% if not yet configured
-        } else {
-            value = Utils::String::toInteger(valStr);
+            auto res = executeEnumerationScript("batocera-settings-get-master led.brightness");
+            if (!res.empty())
+                valStr = Utils::String::trim(res[0]);
         }
+        value = valStr.empty() ? 100 : Utils::String::toInteger(valStr);
         return true;
     }
 

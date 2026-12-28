@@ -94,6 +94,7 @@ set(CORE_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/WebImageComponent.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/TextListComponent.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/CarouselComponent.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/components/ListGrouping.h	
 
 	# Guis
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDetectDevice.h

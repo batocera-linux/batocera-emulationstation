@@ -150,7 +150,7 @@ protected:
 
 	std::vector<GuiComponent*> mThemeExtras;
 
-	void createFolderGrid(Vector2f targetSize, std::vector<std::string> thumbs);
+	void createFolderGrid(Vector2f targetSize, const std::vector<std::string>& thumbs);
 	ComponentGrid* mFolderView;
 
 	std::shared_ptr<ThemeData> mTheme;
