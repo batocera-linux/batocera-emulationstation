@@ -8,6 +8,7 @@
 
 class ImageComponent;
 class Sound;
+class SystemData;
 class VideoComponent;
 class TextComponent;
 
@@ -108,6 +109,7 @@ private:
 	std::string mAttractNextSystem;
 
 	unsigned long countGameListNodes(bool video = false);
+	SystemData* getSourceCollection();
 
 	std::string pickRandomGameMedia(bool video = false);
 	std::string pickRandomCustomImage(bool video = false);
