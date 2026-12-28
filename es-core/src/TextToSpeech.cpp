@@ -1,6 +1,7 @@
 #include "TextToSpeech.h"
 #include "Log.h"
 #include "LocaleES.h"
+#include "Settings.h"
 
 #if WIN32
 #include "SystemConf.h"
@@ -52,9 +53,222 @@ void TextToSpeech::SpeakThread()
 }
 #elif defined(_ENABLE_TTS_)
 #include <espeak/speak_lib.h>
+#ifdef __linux__
+#define SDL_SPEECH_PLAYER
+#include <SDL_mixer.h>
+#include <algorithm>
+#include <condition_variable>
+#include <deque>
+#include <mutex>
+#include <thread>
+#endif
 #endif
 
 std::weak_ptr<TextToSpeech> TextToSpeech::sInstance;
+
+#ifdef SDL_SPEECH_PLAYER
+class TextToSpeech::SpeechPlayer
+{
+public:
+	explicit SpeechPlayer(int sampleRate) : mSampleRate(sampleRate), mWorker(&SpeechPlayer::run, this) {}
+
+	~SpeechPlayer()
+	{
+		{
+			std::lock_guard<std::mutex> lock(mMutex);
+			mQuit = true;
+		}
+		mChanged.notify_one();
+		mWorker.join();
+		if (mAudio)
+			SDL_FreeAudioStream(mAudio);
+	}
+
+	void setOutput(bool enabled)
+	{
+		if (!enabled)
+			Mix_SetPostMix(nullptr, nullptr);
+
+		int rate = 0;
+		int channels = 0;
+		Uint16 format = 0;
+		{
+			std::lock_guard<std::mutex> lock(mMutex);
+			if (!enabled)
+			{
+				cancelLocked();
+				if (mAudio)
+					SDL_FreeAudioStream(mAudio);
+				mAudio = nullptr;
+			}
+			else if (Mix_QuerySpec(&rate, &format, &channels))
+			{
+				mAudio = SDL_NewAudioStream(AUDIO_S16SYS, 1, mSampleRate, format, channels, rate);
+				mFormat = format;
+				mBufferLimit = rate * channels * (SDL_AUDIO_BITSIZE(format) / 8) * 70 / 1000;
+			}
+		}
+		if (enabled && mAudio != nullptr)
+			Mix_SetPostMix(&SpeechPlayer::mix, this);
+		mChanged.notify_one();
+	}
+
+	void cancel()
+	{
+		{
+			std::lock_guard<std::mutex> lock(mMutex);
+			cancelLocked();
+		}
+		mChanged.notify_one();
+	}
+
+	void setVoice(const std::string& voice)
+	{
+		if (!voice.empty())
+			mVoice = voice;
+	}
+
+	void speak(std::string text, bool expand)
+	{
+		const auto settings = Settings::getInstance();
+		const int rate = std::max<int>(MIN_RATE, std::min<int>(MAX_RATE, settings->getInt("TTSRate")));
+		const int pitch = std::max<int>(MIN_PITCH, std::min<int>(MAX_PITCH, settings->getInt("TTSPitch")));
+		const int volume = std::max<int>(MIN_VOLUME, std::min<int>(MAX_VOLUME, settings->getInt("TTSVolume")));
+		const int punctuation = settings->getInt("TTSPunctuation");
+		{
+			std::lock_guard<std::mutex> lock(mMutex);
+			if (!expand)
+				cancelLocked();
+			mQueue.push_back({std::move(text), mVoice, rate, pitch, volume, punctuation});
+		}
+		mChanged.notify_one();
+	}
+
+private:
+	struct Utterance
+	{
+		std::string text;
+		std::string voice;
+		int rate;
+		int pitch;
+		int volume;
+		int punctuation;
+	};
+
+	void cancelLocked()
+	{
+		++mGeneration;
+		mQueue.clear();
+		if (mAudio)
+			SDL_AudioStreamClear(mAudio);
+	}
+
+	static void mix(void* userdata, Uint8* output, int length)
+	{
+		auto& player = *static_cast<SpeechPlayer*>(userdata);
+		int bytesRead = 0;
+		{
+			std::lock_guard<std::mutex> lock(player.mMutex);
+			Uint8 speech[4096];
+			for (int offset = 0; player.mAudio && offset < length;)
+			{
+				const auto count = SDL_AudioStreamGet(player.mAudio, speech,
+					std::min<int>(sizeof(speech), length - offset));
+				if (count <= 0)
+					break;
+				SDL_MixAudioFormat(output + offset, speech, player.mFormat, count, SDL_MIX_MAXVOLUME);
+				offset += count;
+				bytesRead += count;
+			}
+		}
+		if (bytesRead > 0)
+			player.mChanged.notify_one();
+	}
+
+	static int synthCallback(short* pcm, int count, espeak_EVENT*)
+	{
+		if (sSynthesizer == nullptr)
+			return 1;
+		return sSynthesizer->writeSamples(pcm, count);
+	}
+
+	int writeSamples(short* pcm, int count)
+	{
+		std::unique_lock<std::mutex> lock(mMutex);
+		mChanged.wait(lock, [this]
+		{
+			return mQuit || mWriting != mGeneration || !mAudio || SDL_AudioStreamAvailable(mAudio) < mBufferLimit;
+		});
+		if (mQuit || mWriting != mGeneration || !mAudio)
+			return 1;
+		if (pcm && count > 0)
+			return SDL_AudioStreamPut(mAudio, pcm, count * sizeof(*pcm)) != 0;
+		return 0;
+	}
+
+	void synthesize(const Utterance& speech)
+	{
+		if (speech.voice != mCurrentVoice && espeak_SetVoiceByName(speech.voice.c_str()) == EE_OK)
+			mCurrentVoice = speech.voice;
+		espeak_SetParameter(espeakRATE, speech.rate, 0);
+		espeak_SetParameter(espeakPITCH, speech.pitch, 0);
+		espeak_SetParameter(espeakVOLUME, speech.volume, 0);
+		espeak_SetParameter(espeakCAPITALS, 0, 0);
+		if (speech.punctuation == PUNCT_SOME || speech.punctuation == PUNCT_MOST)
+		{
+			espeak_SetPunctuationList(speech.punctuation == PUNCT_SOME ? L"@#%&*/\\_+=<>" :
+				L"@#%&*/\\_+=<>!?.,:;()[]{}\"'-$^~\x60|\u2026\u2013\u2014\u2018\u2019\u201c\u201d");
+			espeak_SetParameter(espeakPUNCTUATION, espeakPUNCT_SOME, 0);
+		}
+		else
+			espeak_SetParameter(espeakPUNCTUATION, speech.punctuation == PUNCT_ALL ? espeakPUNCT_ALL : espeakPUNCT_NONE, 0);
+
+		espeak_Synth(speech.text.c_str(), speech.text.size() + 1, 0, POS_CHARACTER, 0, espeakCHARS_UTF8, nullptr, nullptr);
+	}
+
+	void run()
+	{
+		sSynthesizer = this;
+		espeak_SetSynthCallback(&SpeechPlayer::synthCallback);
+		std::unique_lock<std::mutex> lock(mMutex);
+		for (;;)
+		{
+			mChanged.wait(lock, [this] { return mQuit || (mAudio && !mQueue.empty()); });
+			if (mQuit)
+				break;
+			auto speech = std::move(mQueue.front());
+			mQueue.pop_front();
+			mWriting = mGeneration;
+			mSynthesizing = true;
+			lock.unlock();
+			synthesize(speech);
+			lock.lock();
+			if (mWriting == mGeneration && mAudio)
+				SDL_AudioStreamFlush(mAudio);
+			mSynthesizing = false;
+		}
+		sSynthesizer = nullptr;
+	}
+
+	static thread_local SpeechPlayer* sSynthesizer;
+	const int mSampleRate;
+	std::string mVoice = "default";
+	std::string mCurrentVoice;
+	std::deque<Utterance> mQueue;
+	std::mutex mMutex;
+	std::condition_variable mChanged;
+	SDL_AudioStream* mAudio = nullptr;
+	Uint16 mFormat = AUDIO_S16SYS;
+	int mBufferLimit = 0;
+	uint64_t mGeneration = 0;
+	uint64_t mWriting = 0;
+	bool mSynthesizing = false;
+	bool mQuit = false;
+	std::thread mWorker;
+};
+
+thread_local TextToSpeech::SpeechPlayer* TextToSpeech::SpeechPlayer::sSynthesizer = nullptr;
+#endif
 
 TextToSpeech::TextToSpeech()
 {
@@ -92,7 +306,14 @@ void TextToSpeech::init()
 	mSpeakThread = new std::thread(&TextToSpeech::SpeakThread, this);
 	m_initialized = true;
 #elif defined(_ENABLE_TTS_)	
-	m_isAvailable = espeak_Initialize(AUDIO_OUTPUT_PLAYBACK, 0, NULL, 0) != EE_INTERNAL_ERROR;
+	#ifdef SDL_SPEECH_PLAYER
+	const int sampleRate = espeak_Initialize(AUDIO_OUTPUT_SYNCHRONOUS, 20, nullptr, espeakINITIALIZE_DONT_EXIT);
+	m_isAvailable = sampleRate > 0;
+	if (m_isAvailable)
+		mSpeechPlayer.reset(new SpeechPlayer(sampleRate));
+#else
+	m_isAvailable = espeak_Initialize(AUDIO_OUTPUT_PLAYBACK, 0, nullptr, espeakINITIALIZE_DONT_EXIT) > 0;
+#endif
 	if (!m_isAvailable)
 		return;
 
@@ -135,6 +356,10 @@ void TextToSpeech::deinit()
 
 	mSpeechQueue.clear();
 
+#elif defined(SDL_SPEECH_PLAYER)
+	mSpeechPlayer->setOutput(false);
+	mSpeechPlayer.reset();
+	espeak_Terminate();
 #elif defined(_ENABLE_TTS_)
 	if (espeak_Terminate() != EE_OK) {
 		LOG(LogError) << "TTS::deinit() - Failed to terminate";
@@ -153,8 +378,28 @@ bool TextToSpeech::isEnabled()
 	return m_enabled;
 }
 
+void TextToSpeech::setAudioOutput(bool enabled)
+{
+#ifdef SDL_SPEECH_PLAYER
+	if (mSpeechPlayer)
+		mSpeechPlayer->setOutput(enabled);
+#endif
+}
+
 void TextToSpeech::enable(bool v, bool playSay)
 {
+#ifdef SDL_SPEECH_PLAYER
+	if (!m_isAvailable || v == m_enabled)
+		return;
+	if (playSay)
+	{
+		m_enabled = true;
+		say(v ? _("SCREEN READER ENABLED") : _("SCREEN READER DISABLED"));
+	}
+	else if (!v)
+		mSpeechPlayer->cancel();
+	m_enabled = v;
+#else
 	if (v == m_enabled)
 	{
 		if (!v && m_initialized)
@@ -181,6 +426,7 @@ void TextToSpeech::enable(bool v, bool playSay)
 
 	if (!v)
 		deinit();
+#endif
 }
 
 bool TextToSpeech::toogle() 
@@ -229,12 +475,17 @@ void TextToSpeech::setLanguage(const std::string language)
 	if (language_part1 == "zh_CN") voice = "Mandarin"; // or cantonese ?
 	if (language_part1 == "zh_TW") voice = "Mandarin"; // or cantonese ?
 
+#ifdef SDL_SPEECH_PLAYER
+	if (mSpeechPlayer)
+		mSpeechPlayer->setVoice(voice);
+#else
 	if (espeak_SetVoiceByName(voice.c_str()) == EE_OK) {
 		LOG(LogInfo) << "TTS::setLanguage() - set to " << language_part1 << " (" << voice << ")";
 	}
 	else {
 		LOG(LogError) << "TTS::setLanguage() - Failed with " << language_part1 << " (" << voice << ")";
 	}
+#endif
 #endif
 }
 
@@ -265,6 +516,8 @@ void TextToSpeech::say(const std::string text, bool expand, const std::string la
 
 	mEvent.notify_one();
 
+#elif defined(SDL_SPEECH_PLAYER)
+	mSpeechPlayer->speak(text, expand);
 #elif defined(_ENABLE_TTS_)
 
 	if (expand == false && espeak_IsPlaying() == 1)

@@ -1,4 +1,5 @@
 #include "Settings.h"
+#include "TextToSpeech.h"
 
 #include "utils/FileSystemUtil.h"
 #include "Log.h"
@@ -161,6 +162,10 @@ void Settings::setDefaults()
 	mBoolMap["FullscreenBorderless"] = false;
 #endif
 	mBoolMap["TTS"] = false;
+	mIntMap["TTSRate"] = TextToSpeech::DEFAULT_RATE;
+	mIntMap["TTSPitch"] = TextToSpeech::DEFAULT_PITCH;
+	mIntMap["TTSVolume"] = TextToSpeech::DEFAULT_VOLUME;
+	mIntMap["TTSPunctuation"] = TextToSpeech::PUNCT_NONE;
 
 	mIntMap["MonitorID"] = -1;
 

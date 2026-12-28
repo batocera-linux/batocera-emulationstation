@@ -3074,6 +3074,30 @@ msgstr ""
 msgid "SCREEN READER (TEXT TO SPEECH)"
 msgstr "CZYTNIK EKRANU (ZAMIANA TEKSTU NA MOWĘ)"
 
+msgid "SCREEN READER"
+msgstr "CZYTNIK EKRANU"
+
+msgid "SPEECH RATE"
+msgstr "PRĘDKOŚĆ MOWY"
+
+msgid "WPM"
+msgstr "SŁÓW NA MINUTĘ"
+
+msgid "SPEECH PITCH"
+msgstr "WYSOKOŚĆ MOWY"
+
+msgid "SPEECH VOLUME"
+msgstr "GŁOŚNOŚĆ MOWY"
+
+msgid "PUNCTUATION"
+msgstr "INTERPUNKCJA"
+
+msgid "SOME"
+msgstr "NIEKTÓRE"
+
+msgid "MOST"
+msgstr "WIĘKSZOŚĆ"
+
 msgid "USER INTERFACE MODE"
 msgstr "TRYB INTERFEJSU UŻYTKOWNIKA"
 

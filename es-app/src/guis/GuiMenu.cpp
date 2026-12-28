@@ -1663,6 +1663,41 @@ void GuiMenu::openSystemSettings()
 #if defined(_ENABLE_TTS_) || defined(WIN32)
 	if (TextToSpeech::getInstance()->isAvailable())
 	{
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+		s->addSubMenu(_("SCREEN READER (TEXT TO SPEECH)"), [this]
+		{
+			auto speech = new GuiSettings(mWindow, _("SCREEN READER (TEXT TO SPEECH)"));
+			auto reader = std::make_shared<SwitchComponent>(mWindow, TextToSpeech::getInstance()->isEnabled());
+			reader->setOnChangedCallback([control = reader.get()]
+			{
+				Settings::getInstance()->setBool("TTS", control->getState());
+				TextToSpeech::getInstance()->enable(control->getState());
+			});
+			speech->addWithLabel(_("SCREEN READER"), reader);
+
+			const auto addSlider = [this, speech](const std::string& label, const std::string& key,
+				int minimum, int maximum, int step, const std::string& unit)
+			{
+				auto slider = std::make_shared<SliderComponent>(mWindow, minimum, maximum, step, unit);
+				slider->setValue(Settings::getInstance()->getInt(key));
+				slider->setOnValueChanged([key](const float& value) { Settings::getInstance()->setInt(key, static_cast<int>(value)); });
+				speech->addWithLabel(label, slider);
+			};
+			using TTS = TextToSpeech;
+			addSlider(_("SPEECH RATE"), "TTSRate", TTS::MIN_RATE, TTS::MAX_RATE, 5, " " + _("WPM"));
+			addSlider(_("SPEECH PITCH"), "TTSPitch", TTS::MIN_PITCH, TTS::MAX_PITCH, 5, "%");
+			addSlider(_("SPEECH VOLUME"), "TTSVolume", TTS::MIN_VOLUME, TTS::MAX_VOLUME, 5, "%");
+			auto punctuation = std::make_shared<OptionListComponent<std::string>>(mWindow, _("PUNCTUATION"), false);
+			punctuation->addRange({{_("NONE"), "0"}, {_("SOME"), "1"}, {_("MOST"), "2"}, {_("ALL"), "3"}},
+				std::to_string(Settings::getInstance()->getInt("TTSPunctuation")));
+			punctuation->setSelectedChangedCallback([](const std::string& selection)
+			{
+				Settings::getInstance()->setInt("TTSPunctuation", std::stoi(selection));
+			});
+			speech->addWithLabel(_("PUNCTUATION"), punctuation);
+			mWindow->pushGui(speech);
+		});
+#else
 			// tts
 		auto tts = std::make_shared<SwitchComponent>(mWindow);
 		tts->setState(Settings::getInstance()->getBool("TTS"));
@@ -1672,6 +1707,7 @@ void GuiMenu::openSystemSettings()
 			   TextToSpeech::getInstance()->enable(tts->getState());
 			   Settings::getInstance()->setBool("TTS", tts->getState());
 			 }});
+#endif
 	}
 #endif
 
