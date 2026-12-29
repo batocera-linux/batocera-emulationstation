@@ -561,6 +561,45 @@ msgstr "ΟΙ ΣΥΣΚΕΥΕΣ BLUETOOTH ΔΙΑΓΡΑΦΗΚΑΝ."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "ΕΙΣΕ ΣΙΓΟΥΡΟΣ ΓΙΑ ΔΙΑΓΡΑΦΗ ΤΟΥ '%s'  ?"
 
+msgid "DMD"
+msgstr ""
+
+msgid "SERVER"
+msgstr "ΔΙΑΚΟΜΙΣΤΗΣ"
+
+msgid "DISABLED"
+msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΟ"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr ""
+
+msgid "SIMULATOR (for web dmd)"
+msgstr ""
+
+msgid "dmd server"
+msgstr ""
+
+msgid "FORMAT"
+msgstr "ΔΙΑΜΟΡΦΩΣΗ"
+
+msgid "AUTO"
+msgstr "ΑΥΤΟΜΑΤΟ"
+
+msgid "dmd matrix size"
+msgstr ""
+
+msgid "BRIGHTNESS"
+msgstr "ΦΩΤΕΙΝΟΤΗΤΑ"
+
+msgid "DMDSERVER stopped"
+msgstr ""
+
+msgid "DMDSERVER restarted"
+msgstr ""
+
+msgid "DMDSERVER started"
+msgstr ""
+
 msgid "NO MISSING BIOS FILES"
 msgstr "ΔΕΝ ΛΕΙΠΟΥΝ ΑΡΧΕΙΑ BIOS"
 
@@ -645,9 +684,6 @@ msgstr ""
 
 msgid "ROMM"
 msgstr ""
-
-msgid "SERVER"
-msgstr "ΔΙΑΚΟΜΙΣΤΗΣ"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr ""
@@ -927,6 +963,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr ""
+
+msgid "MERGED DRIVE"
+msgstr ""
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr ""
+
+msgid "EJECT"
+msgstr ""
+
+msgid "NO DRIVE SELECTED"
+msgstr ""
+
+msgid "Ejecting..."
+msgstr ""
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1163,6 +1217,93 @@ msgstr "ΑΥΤΗ Η ΕΠΙΛΟΓΗ ΕΙΝΑΙ ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΗ �
 
 msgid "New Collection Name"
 msgstr "Ονομα Νεας Συλλογης"
+
+msgid "SOUND SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΗΧΟΥ"
+
+msgid "VOLUME"
+msgstr "ΕΝΤΑΣΗ"
+
+msgid "SYSTEM VOLUME"
+msgstr "ΕΝΤΑΣΗ ΣΥΣΤΗΜΑΤΟΣ"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "ΕΝΤΑΣΗ ΜΟΥΣΙΚΗΣ"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "ΕΜΦΑΝΙΣΗ ΕΝΔΕΙΞΗΣ ΟΤΑΝ ΑΛΛΑΖΕΙ Η ΕΝΤΑΣΗ"
+
+msgid "SOUNDS"
+msgstr "ΗΧΟΙ"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΗΧΩΝ ΠΛΟΗΓΗΣΗΣ"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΗΧΩΝ ΒΙΝΤΕΟ"
+
+msgid "MUSIC"
+msgstr "ΜΟΥΣΙΚΗ"
+
+msgid "FRONTEND MUSIC"
+msgstr "ΜΟΥΣΙΚΗ ΠΡΟΣΚΗΝΙΟΥ"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "ΕΜΦΑΝΙΣΗ ΤΙΤΛΩΝ ΤΡΑΓΟΥΔΙΩΝ"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "ΔΙΑΡΚΕΙΑ ΔΕΥΤΕΡΟΛΕΠΤΩΝ ΓΙΑ ΤΟΥΣ ΤΙΤΛΟΥΣ ΤΡΑΓΟΥΔΙΩΝ"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "ΑΝΑΠΑΡΑΓΩΓΗ ΜΟΝΟ ΕΞΕΙΔΙΚΕΥΜΕΝΟΥ ΑΠΟ ΤΟ ΣΥΣΤΗΜΑ ΜΟΥΣΙΚΟΥ ΦΑΚΕΛΟΥ"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "ΑΝΑΠΑΡΑΓΩΓΗ ΜΟΥΣΙΚΩΝ ΘΕΜΑΤΟΣ"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "ΜΕΙΩΣΗ ΕΝΤΑΣΗΣ ΜΟΥΣΙΚΗΣ ΟΤΑΝ ΑΝΑΠΑΡΑΓΕΤΑΙ ΒΙΝΤΕΟ"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "ΑΝΑΠΑΡΑΓΩΓΗ ΜΟΝΟ ΤΡΑΓΟΥΔΙΩΝ ΑΠΟ ΤΗ ΛΙΣΤΑ ΑΓΑΠΗΜΕΝΩΝ"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "ΕΠΙΛΟΓΗ ΑΓΑΠΗΜΕΝΩΝ ΤΡΑΓΟΥΔΙΩΝ"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "ΚΑΝΕΝΑ"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "DOWNLOADER ΘΕΜΑΤΩΝ"
@@ -1464,9 +1605,6 @@ msgstr "ΤΑΞΙΝΟΜΗΣΗ ΣΥΣΤΗΜΑΤΩΝ"
 msgid "START ON SYSTEM"
 msgstr "ΕΚΚΙΝΗΣΗ ΣΕ ΣΥΣΤΗΜΑ"
 
-msgid "NONE"
-msgstr "ΚΑΝΕΝΑ"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "ΕΠΑΝΑΦΟΡΑ ΤΕΛΕΥΤΑΙΟΥ ΕΠΙΛΕΓΜΕΝΟΥ"
 
@@ -1491,6 +1629,12 @@ msgstr "ΠΡΟΒΟΛΗ ΑΔΕΙΩΝ ΣΥΣΤΗΜΑΤΩΝ"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
+msgid "UPDATE GAMELISTS"
+msgstr "ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΩΝ"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1504,9 +1648,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΩΝ"
 
 msgid "SELECT COLLECTIONS"
 msgstr "ΕΠΙΛΟΓΗ ΣΥΛΛΟΓΩΝ"
@@ -1857,9 +1998,6 @@ msgstr ""
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr ""
 
-msgid "AUTO"
-msgstr "ΑΥΤΟΜΑΤΟ"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
@@ -2018,711 +2156,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "ΑΓΑΠΗΜΕΝΑ ΤΡΑΓΟΥΔΙΑ"
-
-msgid "SAVESTATE MANAGER"
-msgstr ""
-
-msgid "START NEW GAME"
-msgstr "ΕΚΚΙΝΗΣΗ ΝΕΟΥ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "START NEW AUTO SAVE"
-msgstr "ΕΝΑΡΞΗ ΑΥΤΟΜΑΤΗΣ ΑΠΟΘΗΚΕΥΣΗΣ"
-
-msgid "AUTO SAVE"
-msgstr "ΑΥΤΟΜΑΤΗ ΑΠΟΘΗΚΕΥΣΗ"
-
-msgid "SLOT"
-msgstr ""
-
-msgid "COPY TO FREE SLOT"
-msgstr "ΑΝΤΙΓΡΑΦΗ ΣΕ ΕΛΕΥΘΕΡΟ SLOT"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "ΕΙΣΑΓΩΓΗ"
-
-msgid "INPUT MANUALLY"
-msgstr "ΕΠΙΛΟΓΗ ΧΕΙΡΟΚΙΝΗΤΑ"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "ΔΕΝ ΒΡΕΘΗΚΑΝ ΑΣΥΡΜΑΤΑ ΔΙΚΤΥΑ"
-
-msgid "CONNECTED"
-msgstr "ΣΥΝΔΕΔΕΜΕΝΟ"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "ΑΝΑΖΗΤΗΣΗ ΑΣΥΡΜΑΤΩΝ ΔΙΚΤΥΩΝ"
-
-msgid "PARIS"
-msgstr ""
-
-msgid "OSAKA"
-msgstr ""
-
-msgid "SEOUL"
-msgstr ""
-
-msgid "NETPLAY SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ NETPLAY"
-
-msgid "ENABLE NETPLAY"
-msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ NETPLAY"
-
-msgid "NICKNAME"
-msgstr "ΨΕΥΔΩΝΥΜΟ"
-
-msgid "PORT"
-msgstr "ΘΥΡΑ"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr ""
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr ""
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr ""
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr ""
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "ΠΡΟΒΟΛΗ ΜΗ ΔΙΑΘΕΣΙΜΩΝ ΠΑΙΧΝΙΔΙΩΝ"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Προβολη δωματιων παιχνιδιων μη διαθεσιμων στο συστημα."
-
-msgid "USE RELAY SERVER"
-msgstr "ΧΡΗΣΗ RELAY ΣΕΡΒΕΡ"
-
-msgid "NEW YORK"
-msgstr "ΝΕΑ ΥΟΡΚΗ"
-
-msgid "MADRID"
-msgstr "ΜΑΔΡΙΤΗ"
-
-msgid "MONTREAL"
-msgstr "ΜΟΝΤΡΕΑΛ"
-
-msgid "SAO PAULO"
-msgstr "ΣΑΟ ΠΑΟΛΟ"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr ""
-
-msgid "SCRAPER"
-msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr ""
-
-msgid "SCRAPING DATABASE"
-msgstr "Scraping βασης δεδομενων"
-
-msgid "SOURCE"
-msgstr "ΠΗΓΗ"
-
-msgid "SCRAPE FROM"
-msgstr "SCRAPE ΑΠΟ"
-
-msgid "FILTERS"
-msgstr "ΦΛΙΤΡΑ"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "ΠΑΙΧΝΙΔΙΑ ΓΙΑ SCRAPING"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "ΠΑΙΧΝΙΔΙΑ ΠΟΥ ΛΕΙΠΕΙ ΟΠΟΙΑΔΗΠΟΤΕ ΜΕΣΟ"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "ΠΑΙΧΝΙΔΙΑ ΠΟΥ ΛΕΙΠOYN ΟΛΑ ΤΑ ΜΕΣΑ"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "ΑΓΝΟΗΣΕ ΠΡΟΣΦΑΤΑ SCRAPED ΠΑΙΧΝΙΔΙΑ"
-
-msgid "LAST DAY"
-msgstr "ΤΕΛΕΥΤΑΙΑ ΗΜΕΡΑ"
-
-msgid "LAST WEEK"
-msgstr "ΤΕΛΕΥΤΑΙΑ ΕΒΔΟΜΑΔΑ"
-
-msgid "LAST 15 DAYS"
-msgstr "ΤΕΛΕΥΤΑΙΕΣ 15 ΗΜΕΡΕΣ"
-
-msgid "LAST MONTH"
-msgstr "ΤΕΛΕΥΤΑΙΟΣ ΜΗΝΑΣ"
-
-msgid "LAST 3 MONTHS"
-msgstr "ΤΕΛΕΥΤΑΙΟΙ 3 ΜΗΝΕΣ"
-
-msgid "LAST YEAR"
-msgstr "ΤΕΛΕΥΤΑΙΟΣ ΧΡΟΝΟΣ"
-
-msgid "SCRAPE NOW"
-msgstr "SCRAPE ΤΩΡΑ"
-
-msgid "IMAGE SOURCE"
-msgstr "ΠΗΓΗ ΕΙΚΟΝΑΣ"
-
-msgid "TITLE SCREENSHOT"
-msgstr "ΣΤΙΓΜΙΟΤΥΠΟ ΤΙΤΛΟΥ"
-
-msgid "MIX V1"
-msgstr ""
-
-msgid "MIX V2"
-msgstr ""
-
-msgid "BOX 2D"
-msgstr ""
-
-msgid "BOX 3D"
-msgstr ""
-
-msgid "FAN ART"
-msgstr ""
-
-msgid "BOX SOURCE"
-msgstr "ΠΗΓΗ BOX"
-
-msgid "LOGO SOURCE"
-msgstr "ΠΗΓΗ ΛΟΓΟΤΥΠΟΥ"
-
-msgid "HD WHEEL"
-msgstr ""
-
-msgid "WHEEL"
-msgstr ""
-
-msgid "MARQUEE"
-msgstr "ΛΟΓΟΤΥΠΟ"
-
-msgid "PREFERED REGION"
-msgstr "ΠΡΟΤΙΜΩΜΕΝΗ ΠΕΡΙΟΧΗ"
-
-msgid "OVERWRITE NAMES"
-msgstr "ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΟΝΟΜΑΤΩΝ"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΠΕΡΙΓΡΑΦΩΝ"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΜΕΣΩΝ"
-
-msgid "SCRAPE FOR"
-msgstr "SCRAPE ΓΙΑ"
-
-msgid "SHORT NAME"
-msgstr "ΜΙΚΡΟ ΟΝΟΜΑ"
-
-msgid "COMMUNITY RATING"
-msgstr "ΑΞΙΟΛΟΓΗΣΗ ΚΟΙΝΟΤΗΤΑΣ"
-
-msgid "VIDEO"
-msgstr "ΒΙΝΤΕΟ"
-
-msgid "BEZEL (16:9)"
-msgstr ""
-
-msgid "BOX BACKSIDE"
-msgstr ""
-
-msgid "MAP"
-msgstr ""
-
-msgid "MANUAL"
-msgstr "ΕΓΧΕΙΡΙΔΙΑ"
-
-msgid "PADTOKEY SETTINGS"
-msgstr ""
-
-msgid "MANUAL SCRAPE"
-msgstr ""
-
-msgid "INCLUDED SCRAPERS"
-msgstr ""
-
-msgid "SCREENSCRAPER"
-msgstr ""
-
-msgid "IGDB"
-msgstr ""
-
-msgid "CLIENT ID"
-msgstr ""
-
-msgid "CLIENT SECRET"
-msgstr ""
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"ΠΡΟΣΟΧΗ: ΣΕ ΜΕΡΙΚΑ ΑΠΟ ΤΑ ΕΠΙΛΕΓΜΕΝΑ ΣΥΣΤΗΜΑΤΑ ΔΕΝ ΕΧΕΙ ΟΡΙΣΤΕΙ ΠΛΑΤΦΟΡΜΑ. "
-"ΚΑΘΕ ΣΥΣΤΗΜΑ ΜΠΟΡΕΙ ΝΑ ΕΧΕΙ ΔΙΑΦΟΡΕΤΙΚΑ ΑΠΟΤΕΛΕΣΜΑΤΑ\n"
-"ΣΥΝΕΧΕΙΑ ΟΠΩΣΔΗΠΟΤΕ ?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SCRAPING ΣΕ ΕΞΕΛΙΞΗ. ΘΕΛΕΤΕ ΝΑ ΤΟ ΣΤΑΜΑΤΗΣΕΤΕ ?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "ΔΕΝ ΤΑΙΡΙΑΖΟΥΝ ΠΑΙΧΝΙΔΙΑ ΜΕ ΑΥΤΑ ΤΑ ΚΡΙΤΗΡΙΑ."
-
-msgid "INFORMATION"
-msgstr "ΠΛΗΡΟΦΟΡΙΕΣ"
-
-msgid "VERSION"
-msgstr "ΕΚΔΟΣΗ"
-
-msgid "USER DISK USAGE"
-msgstr "ΧΡΗΣΗ ΔΙΣΚΟΥ (ΑΠΟ) ΧΡΗΣΤΗ"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "ΧΡΗΣΗ ΔΙΣΚΟΥ (ΑΠΟ) ΣΥΣΤΗΜΑ"
-
-msgid "DISK USAGE"
-msgstr ""
-
-msgid "VIDEO DRIVER"
-msgstr "ΟΔΗΓΟΣ ΒΙΝΤΕΟ"
-
-msgid "THE BEZEL PROJECT"
-msgstr "THE BEZEL PROJECT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "ΕΠΙΛΕΞΤΕ BEZELS ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ/ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "ΤΑ ΠΕΡΙΘΩΡΙΑ ΑΠΕΓΚΑΤΑΣΤΑΘΗΚΑΝ ΕΠΙΤΥΧΩΣ"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr ""
-
-msgid "black"
-msgstr "μαυρο"
-
-msgid "random video"
-msgstr "τυχαιο βιντεο"
-
-msgid "slideshow"
-msgstr "παρουσιαση διαφανειων"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "αναστολη"
-
-msgid "always"
-msgstr "παντα"
-
-msgid "start & end"
-msgstr "αρχη & τελος"
-
-msgid "never"
-msgstr "ποτε"
-
-msgid "systems"
-msgstr "συστηματα"
-
-msgid "random"
-msgstr "τυχαιο"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "ΡΥΘΜΙΣΗΣ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "ΠΡΟΦΥΛΑΞΗ ΟΘΟΝΗΣ ΜΕΤΑ ΑΠΟ"
-
-msgid "SCREENSAVER TYPE"
-msgstr "ΣΥΜΠΕΡΙΦΟΡΑ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "ΔΙΑΚΟΠΗ ΜΟΥΣΙΚΗΣ ΣΤΗΝ ΠΡΟΦΥΛΑΞΗ ΟΘΟΝΗΣ"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "ΤΥΧΑΙΕΣ ΡΥΘΜΙΣΕΙΣ ΒΙΝΤΕΟ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr ""
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "ΧΡΗΣΙΜΟΠΟΙΗΣΤΕ ΤΟΝ OMX PLAYER ΓΙΑ ΠΡΟΦΥΛΑΞΗ ΟΘΟΝΗΣ"
-
-msgid "SHOW GAME INFO"
-msgstr "ΠΡΟΒΟΛΗ ΠΛΗΡΟΦΟΡΙΩΝ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "SHOW DATE TIME"
-msgstr ""
-
-msgid "DATE FORMAT"
-msgstr ""
-
-msgid "TIME FORMAT"
-msgstr ""
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "ΧΡΗΣΗ ΛΟΓΟΤΥΠΟΥ ΩΣ ΠΛΗΡΟΦΟΡΙΑ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "DECORATION SET USED"
-msgstr ""
-
-msgid "STRETCH VIDEOS"
-msgstr "ΞΕΧΕΙΛΩΜΑ ΤΩΝ ΒΙΝΤΕΟ"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "ΣΙΓΑΣΗ ΗΧΟΥ ΒΙΝΤΕΟ"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "ΕΠΙΛΟΓΕΣ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "ΧΡΗΣΗ ΕΞΑΤΟΜΙΚΕΥΜΕΝΩΝ ΒΙΝΤΕΟ"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "ΚΑΤΑΛΟΓΟΣ ΕΞΑΤΟΜΙΚΕΥΜΕΝΟΥ ΒΙΝΤΕΟ"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr ""
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr ""
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΠΡΟΒΟΛΗΣ ΔΙΑΦΑΝΕΙΩΝ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΕΙΚΟΝΑΣ ΜΕΤΑ"
-
-msgid "STRETCH IMAGES"
-msgstr "ΕΚΤΑΣΗ ΕΙΚΟΝΩΝ"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "ΧΡΗΣΗ ΕΞΑΤΟΜΙΚΕΥΜΕΝΩΝ ΕΙΚΟΝΩΝ"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "ΚΑΤΑΛΟΓΟΣ ΕΞΑΤΟΜΙΚΕΥΜΕΝΩΝ ΕΙΚΟΝΩΝ"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr ""
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr ""
-
-msgid "fade"
-msgstr "με εξασθενηση"
-
-msgid "fast fade"
-msgstr ""
-
-msgid "slide"
-msgstr "με ολισθηση"
-
-msgid "fast slide"
-msgstr ""
-
-msgid "fade & slide"
-msgstr "με εξασθενηση & ολισθηση"
-
-msgid "instant"
-msgstr "αμεσα"
-
-msgid "System"
-msgstr "Συστημα"
-
-msgid "Architecture"
-msgstr "Αρχιτεκτονικη"
-
-msgid "Disk format"
-msgstr "ΔΙΑΜΟΡΦΩΣΗ ΔΙΣΚΟΥ"
-
-msgid "Temperature"
-msgstr "ΘΕΡΜΟΚΡΑΣΙΑ"
-
-msgid "Available memory"
-msgstr "ΔΙΑΘΕΣΙΜΗ ΜΝΗΜΗ"
-
-msgid "Battery"
-msgstr "ΜΠΑΤΑΡΙΑ"
-
-msgid "Model"
-msgstr "Μοντελο"
-
-msgid "Cpu model"
-msgstr "Μοντελο επεξεργαστη"
-
-msgid "Cpu number"
-msgstr "Αριθμος επεξεργαστη"
-
-msgid "Cpu max frequency"
-msgstr "Μεγιστη συχνοτητα επεξεργαστη"
-
-msgid "Cpu feature"
-msgstr "Χαρακτηριστικο επεξεργαστη"
-
-msgid "Available Memory"
-msgstr ""
-
-msgid "Display Resolution"
-msgstr ""
-
-msgid "Display Refresh Rate"
-msgstr ""
-
-msgid "OpenGL Driver Version"
-msgstr ""
-
-msgid "Vulkan Driver Name"
-msgstr ""
-
-msgid "Vulkan Driver Version"
-msgstr ""
-
-msgid "Data Partition Format"
-msgstr ""
-
-msgid "Data Partition Available Space"
-msgstr ""
-
-msgid "Network IP Address"
-msgstr ""
-
-msgid "UEFI Boot"
-msgstr ""
-
-msgid "Secure Boot"
-msgstr ""
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr ""
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr ""
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "ΡΕΤΡΟ"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "ΕΝΙΣΧΥΜΕΝΟ"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr ""
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr ""
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr ""
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr ""
-
-msgid "VENDOR"
-msgstr "ΚΑΤΑΣΚΕΥΑΣΤΗΣ"
-
-msgid "RENDERER"
-msgstr ""
-
-msgid "SHADERS"
-msgstr "ΣΚΙΑΣΕΙΣ"
-
-msgid "INTERNAL"
-msgstr "ΕΣΩΤΕΡΙΚΟ"
-
-msgid "ANY EXTERNAL"
-msgstr "ΟΠΟΙΟΔΗΠΟΤΕ ΕΞΩΤΕΡΙΚΟ"
-
-msgid "maximum 1920x1080"
-msgstr "το πολυ 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "το πολυ 640x480"
-
-msgid "MAIN MENU"
-msgstr "ΚΕΝΤΡΙΚΟ ΜΕΝΟΥ"
-
-msgid "KODI MEDIA CENTER"
-msgstr ""
-
-msgid "GAME SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΠΑΙΧΝΙΔΙΩΝ"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΔΙΕΠΑΦΗΣ ΧΡΗΣΤΗ"
-
-msgid "SOUND SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΗΧΟΥ"
-
-msgid "NETWORK SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΔΙΚΤΥΟΥ"
-
-msgid "CONFIGURE INPUT"
-msgstr "ΡΥΘΜΙΣΗ ΕΙΣΟΔΟΥ"
-
-msgid "EMULATOR SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΕΞΟΜΟΙΩΤΗ"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "ΑΝΑΒΑΘΜΙΣΕΙΣ & ΛΗΨΕΙΣ"
-
-msgid "SYSTEM SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΣΥΣΤΗΜΑΤΟΣ"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "ΞΕΚΛΕΙΔΩΜΑ ΛΕΙΤΟΥΡΓΙΑΣ ΔΙΕΠΑΦΗΣ ΧΡΗΣΤΗ"
-
-msgid "QUIT"
-msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΕΙΣΑΓΩΓΗΣ, ΣΥΝΕΧΕΙΑ ?"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "ΠΛΗΚΤΡΟΛΟΓΗΣΤΕ ΚΩΔΙΚΟ ΓΙΑ ΞΕΚΛΕΙΔΩΜΑ"
-
-msgid "SERVICES"
-msgstr "ΥΠΗΡΕΣΙΕΣ"
-
-msgid "DMD"
-msgstr ""
-
-msgid "DISABLED"
-msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΟ"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr ""
-
-msgid "SIMULATOR (for web dmd)"
-msgstr ""
-
-msgid "dmd server"
-msgstr ""
-
-msgid "FORMAT"
-msgstr "ΔΙΑΜΟΡΦΩΣΗ"
-
-msgid "dmd matrix size"
-msgstr ""
-
-msgid "BRIGHTNESS"
-msgstr "ΦΩΤΕΙΝΟΤΗΤΑ"
-
-msgid "DMDSERVER stopped"
-msgstr ""
-
-msgid "DMDSERVER restarted"
-msgstr ""
-
-msgid "DMDSERVER started"
-msgstr ""
-
-msgid "MULTISCREENS"
-msgstr "ΠΟΛΛΑΠΛΕΣ ΟΘΟΝΕΣ"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "ΠΙΣΩ ΤΖΑΜΙ / ΟΘΟΝΗ ΠΛΗΡΟΦΟΡΙΩΝ"
-
-msgid "THEME"
-msgstr "ΘΕΜΑ"
-
-msgid "VIDEO OUTPUT"
-msgstr "ΕΞΟΔΟΣ ΒΙΝΤΕΟ"
-
-msgid "VIDEO MODE"
-msgstr "ΛΕΙΤΟΥΡΓΙΑ ΒΙΝΤΕΟ"
-
-msgid "Sets the display's resolution."
-msgstr ""
-
-msgid "ROTATION"
-msgstr "ΠΕΡΙΣΤΡΟΦΗ"
-
-msgid "0 DEGREES"
-msgstr "0 ΜΟΙΡΕΣ"
-
-msgid "90 DEGREES"
-msgstr "90 ΜΟΙΡΕΣ"
-
-msgid "180 DEGREES"
-msgstr "180 ΜΟΙΡΕΣ"
-
-msgid "270 DEGREES"
-msgstr "270 ΜΟΙΡΕΣ"
-
-msgid "SCREEN ROTATION"
-msgstr "ΠΕΡΙΣΤΡΟΦΗ ΟΘΟΝΗΣ"
-
-msgid "DMD SCREEN"
-msgstr ""
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "ΕΠΙΛΟΓΕΣ ΠΡΟΓΡΑΜΜΑΤΙΣΤΗ FRONTEND"
@@ -2989,11 +2422,338 @@ msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr ""
 "ΑΠΑΙΤΕΙΤΑΙ Η ΕΠΑΝΕΚΚΙΝΗΣΗ ΤΟΥ ΣΥΣΤΗΜΑΤΟΣ ΓΙΑ ΕΦΑΡΜΟΓΗ ΤΗΣ ΝΕΑΣ ΡΥΘΜΙΣΗΣ"
 
+msgid "SAVESTATE MANAGER"
+msgstr ""
+
+msgid "START NEW GAME"
+msgstr "ΕΚΚΙΝΗΣΗ ΝΕΟΥ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "START NEW AUTO SAVE"
+msgstr "ΕΝΑΡΞΗ ΑΥΤΟΜΑΤΗΣ ΑΠΟΘΗΚΕΥΣΗΣ"
+
+msgid "AUTO SAVE"
+msgstr "ΑΥΤΟΜΑΤΗ ΑΠΟΘΗΚΕΥΣΗ"
+
+msgid "SLOT"
+msgstr ""
+
+msgid "COPY TO FREE SLOT"
+msgstr "ΑΝΤΙΓΡΑΦΗ ΣΕ ΕΛΕΥΘΕΡΟ SLOT"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "ΕΙΣΑΓΩΓΗ"
+
+msgid "NETWORK SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΔΙΚΤΥΟΥ"
+
+msgid "INFORMATION"
+msgstr "ΠΛΗΡΟΦΟΡΙΕΣ"
+
+msgid "IP ADDRESS"
+msgstr "ΔΙΕΥΘΥΝΣΗ IP"
+
+msgid "CONNECTED"
+msgstr "ΣΥΝΔΕΔΕΜΕΝΟ"
+
+msgid "INTERNET STATUS"
+msgstr "ΚΑΤΑΣΤΑΣΗ ΙΝΤΕΡΝΕΤ"
+
+msgid "HOSTNAME"
+msgstr "ΟΝΟΜΑ ΥΠΟΛΟΓΙΣΤΗ"
+
+msgid "ENABLE WI-FI"
+msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΑΣΥΡΜΑΤΗΣ ΣΥΝΔΕΣΗΣ"
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "WI-FI COUNTRY"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "WI-FI SSID"
+msgstr "SSID ΑΣΥΡΜΑΤΟΥ ΔΙΚΤΥΟΥ"
+
+msgid "WI-FI KEY"
+msgstr "ΚΛΕΙΔΙ ΑΣΥΡΜΑΤΟΥ ΔΙΚΤΥΟΥ"
+
+msgid "WI-FI ENABLED"
+msgstr "ΑΣΥΡΜΑΤΗΣ ΣΥΝΔΕΣΗ ΕΝΕΡΓΟΠΟΙΗΘΗΚΕ"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "ΣΦΑΛΜΑ ΔΙΜΟΡΦΩΣΗΣ ΑΣΥΡΜΑΤΗΣ ΣΥΝΔΕΣΗΣ"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "FORGET"
+msgstr ""
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr ""
+
+msgid "FORMAT DEVICE"
+msgstr "ΔΙΑΜΟΡΦΩΣΗ ΣΥΣΚΕΥΗΣ"
+
+msgid "FORMAT NOW"
+msgstr "ΔΙΑΜΟΡΦΩΣΗ ΤΩΡΑ"
+
+msgid "DEVICE TO FORMAT"
+msgstr "ΣΥΣΚΕΥΗ ΠΡΟΣ ΔΙΑΜΟΡΦΩΣΗ"
+
+msgid "FILE SYSTEM"
+msgstr "ΣΥΣΤΗΜΑ ΑΡΧΕΙΩΝ"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "ΟΙ ΕΠΙΛΕΓΜΕΝΕΣ ΕΠΙΛΟΓΕΣ ΔΕΝ ΕΙΝΑΙ ΕΓΚΥΡΕΣ"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "ΕΙΣΤΕ ΣΙΓΟΥΡΟΣ ΠΩΣ ΘΕΛΕΤΕ ΝΑ ΔΙΑΜΟΡΦΩΣΕΤΕ ΑΥΤΟΝ ΤΟΝ ΔΙΣΚΟ ;"
+
+msgid "INPUT MANUALLY"
+msgstr "ΕΠΙΛΟΓΗ ΧΕΙΡΟΚΙΝΗΤΑ"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "ΔΕΝ ΒΡΕΘΗΚΑΝ ΑΣΥΡΜΑΤΑ ΔΙΚΤΥΑ"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "ΑΝΑΖΗΤΗΣΗ ΑΣΥΡΜΑΤΩΝ ΔΙΚΤΥΩΝ"
+
+msgid "PARIS"
+msgstr ""
+
+msgid "OSAKA"
+msgstr ""
+
+msgid "SEOUL"
+msgstr ""
+
+msgid "NETPLAY SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ NETPLAY"
+
+msgid "ENABLE NETPLAY"
+msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ NETPLAY"
+
+msgid "NICKNAME"
+msgstr "ΨΕΥΔΩΝΥΜΟ"
+
+msgid "PORT"
+msgstr "ΘΥΡΑ"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr ""
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr ""
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr ""
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr ""
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "ΠΡΟΒΟΛΗ ΜΗ ΔΙΑΘΕΣΙΜΩΝ ΠΑΙΧΝΙΔΙΩΝ"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Προβολη δωματιων παιχνιδιων μη διαθεσιμων στο συστημα."
+
+msgid "USE RELAY SERVER"
+msgstr "ΧΡΗΣΗ RELAY ΣΕΡΒΕΡ"
+
+msgid "NEW YORK"
+msgstr "ΝΕΑ ΥΟΡΚΗ"
+
+msgid "MADRID"
+msgstr "ΜΑΔΡΙΤΗ"
+
+msgid "MONTREAL"
+msgstr "ΜΟΝΤΡΕΑΛ"
+
+msgid "SAO PAULO"
+msgstr "ΣΑΟ ΠΑΟΛΟ"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr ""
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΔΙΕΠΑΦΗΣ ΧΡΗΣΤΗ"
+
+msgid "APPEARANCE"
+msgstr "ΕΜΦΑΝΙΣΗ"
+
+msgid "GAMELIST OPTIONS"
+msgstr "ΕΠΙΛΟΓΕΣ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "THEME SET"
+msgstr "ΟΡΙΣΜΟΣ ΘΕΜΑΤΟΣ"
+
+msgid "THEME CONFIGURATION"
+msgstr "ΤΡΟΠΟΠΟΙΗΣΗ ΘΕΜΑΤΟΣ"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "ΡΥΘΜΙΣΗΣ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
+
+msgid "LIST TRANSITION"
+msgstr "ΜΕΤΑΒΑΣΗ ΛΙΣΤΑΣ"
+
+msgid "auto"
+msgstr "αυτοματο"
+
+msgid "fade"
+msgstr "με εξασθενηση"
+
+msgid "slide"
+msgstr "με ολισθηση"
+
+msgid "fade & slide"
+msgstr "με εξασθενηση & ολισθηση"
+
+msgid "instant"
+msgstr "αμεσα"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "ΜΕΤΑΒΑΣΗ ΕΚΚΙΝΗΣΗΣ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "fast fade"
+msgstr ""
+
+msgid "fast slide"
+msgstr ""
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "ΜΕΣΩΝ ΚΑΤΑ ΤΗ ΔΙΑΡΚΕΙΑ ΓΡΗΓΟΡΗΣ ΚΥΛΙΣΗΣ"
+
+msgid "SHOW CLOCK"
+msgstr "ΕΜΦΑΝΙΣΗ ΡΟΛΟΓΙΟΥ"
+
+msgid "ON-SCREEN HELP"
+msgstr "ΕΜΦΑΝΙΣΗ ΒΟΗΘΗΤΙΚΟΥ ΚΑΤΩ ΜΕΡΟΥΣ ΟΘΟΝΗΣ"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "ΕΜΦΑΝΙΣΗ ΚΑΤΑΣΤΑΣΗΣ ΜΠΑΤΑΡΙΑΣ"
+
+msgid "ICON"
+msgstr "ΕΙΚΟΝΙΔΙΟ"
+
+msgid "ICON AND TEXT"
+msgstr "ΕΙΚΟΝΙΔΙΟ ΚΑΙ ΚΕΙΜΕΝΟ"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "ΕΜΦΑΝΙΣΗ ΑΓΑΠΗΜΕΝΩΝ ΣΤΗΝ ΚΟΡΥΦΗ"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "ΕΜΦΑΝΙΣΗ ΚΡΥΦΩΝ ΑΡΧΕΙΩΝ"
+
+msgid "SHOW FOLDERS"
+msgstr "ΕΜΦΑΝΙΣΗ ΦΑΚΕΛΩΝ"
+
+msgid "always"
+msgstr "παντα"
+
+msgid "never"
+msgstr "ποτε"
+
+msgid "having multiple games"
+msgstr "διαθεση πολλαπλων παιχνιδιων"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "ΠΡΟΒΟΛΗ ΦΑΚΕΛΩΝ ΠΡΩΤΑ"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "ΕΜΦΑΝΙΣΗ '..' ΓΟΝΙΚΟΥ ΦΑΚΕΛΟΥ"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "ΕΜΦΑΝΙΣΗ ΟΝΟΜΑΤΩΝ ΑΡΧΕΙΩΝ ΣΤΙΣ ΛΙΣΤΕΣ"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "ΑΓΝΟΗΣΗ ΚΥΡΙΩΝ ΑΡΘΡΩΝ ΚΑΤΑ ΤΗΝ ΤΑΞΙΝΟΜΗΣΗ"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "BEFORE NAME"
+msgstr "ΠΡΙΝ ΤΟ ΟΝΟΜΑ"
+
+msgid "AFTER NAME"
+msgstr "ΜΕΤΑ ΤΟ ΟΝΟΜΑ"
+
+msgid "SHOW REGION FLAG"
+msgstr "ΕΜΦΑΝΙΣΗ ΣΗΜΑΤΟΔΟΤΗ ΓΛΩΣΣΑΣ ΣΤΙΣ ΛΙΣΤΕΣ"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ΕΜΦΑΝΙΣΗ ΣΗΜΟΤΟΔΟΤΗ ΑΠΟΘΗΚΕΥΜΕΝΩΝ ΣΤΑΔΙΩΝ ΣΤΙΣ ΛΙΣΤΕΣ"
+
+msgid "SHOW MANUAL ICON"
+msgstr "ΕΜΦΑΝΙΣΗ ΕΙΚΟΝΙΔΙΟΥ ΕΓΧΕΙΡΙΔΙΟΥ ΣΤΙΣ ΛΙΣΤΕΣ"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr ""
+
+msgid "SHOW GUN ICON"
+msgstr ""
+
+msgid "SHOW WHEEL ICON"
+msgstr "ΠΡΟΒΟΛΗ ΕΙΚΟΝΙΔΙΟΥ ΤΡΟΧΟΥ"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr ""
+
+msgid "SHOW SPINNER ICON"
+msgstr ""
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "ΑΝΑΒΑΘΜΙΣΕΙΣ & ΛΗΨΕΙΣ"
+
 msgid "DOWNLOADS"
 msgstr "ΛΗΨΕΙΣ"
 
 msgid "THEMES"
 msgstr "ΘΕΜΑΤΑ"
+
+msgid "THE BEZEL PROJECT"
+msgstr "THE BEZEL PROJECT"
 
 msgid "SOFTWARE UPDATES"
 msgstr "ΑΝΑΒΑΘΜΙΣΕΙΣ ΛΟΓΙΣΜΙΚΟΥ"
@@ -3043,6 +2803,372 @@ msgstr ""
 msgid "DOWNLOAD STATUS"
 msgstr ""
 
+msgid "SCRAPER"
+msgstr "SCRAPER"
+
+msgid "ACCOUNTS"
+msgstr ""
+
+msgid "SCRAPING DATABASE"
+msgstr "Scraping βασης δεδομενων"
+
+msgid "SOURCE"
+msgstr "ΠΗΓΗ"
+
+msgid "SCRAPE FROM"
+msgstr "SCRAPE ΑΠΟ"
+
+msgid "FILTERS"
+msgstr "ΦΛΙΤΡΑ"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "ΠΑΙΧΝΙΔΙΑ ΓΙΑ SCRAPING"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "ΠΑΙΧΝΙΔΙΑ ΠΟΥ ΛΕΙΠΕΙ ΟΠΟΙΑΔΗΠΟΤΕ ΜΕΣΟ"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "ΠΑΙΧΝΙΔΙΑ ΠΟΥ ΛΕΙΠOYN ΟΛΑ ΤΑ ΜΕΣΑ"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "ΑΓΝΟΗΣΕ ΠΡΟΣΦΑΤΑ SCRAPED ΠΑΙΧΝΙΔΙΑ"
+
+msgid "LAST DAY"
+msgstr "ΤΕΛΕΥΤΑΙΑ ΗΜΕΡΑ"
+
+msgid "LAST WEEK"
+msgstr "ΤΕΛΕΥΤΑΙΑ ΕΒΔΟΜΑΔΑ"
+
+msgid "LAST 15 DAYS"
+msgstr "ΤΕΛΕΥΤΑΙΕΣ 15 ΗΜΕΡΕΣ"
+
+msgid "LAST MONTH"
+msgstr "ΤΕΛΕΥΤΑΙΟΣ ΜΗΝΑΣ"
+
+msgid "LAST 3 MONTHS"
+msgstr "ΤΕΛΕΥΤΑΙΟΙ 3 ΜΗΝΕΣ"
+
+msgid "LAST YEAR"
+msgstr "ΤΕΛΕΥΤΑΙΟΣ ΧΡΟΝΟΣ"
+
+msgid "SCRAPE NOW"
+msgstr "SCRAPE ΤΩΡΑ"
+
+msgid "IMAGE SOURCE"
+msgstr "ΠΗΓΗ ΕΙΚΟΝΑΣ"
+
+msgid "TITLE SCREENSHOT"
+msgstr "ΣΤΙΓΜΙΟΤΥΠΟ ΤΙΤΛΟΥ"
+
+msgid "MIX V1"
+msgstr ""
+
+msgid "MIX V2"
+msgstr ""
+
+msgid "BOX 2D"
+msgstr ""
+
+msgid "BOX 3D"
+msgstr ""
+
+msgid "FAN ART"
+msgstr ""
+
+msgid "BOX SOURCE"
+msgstr "ΠΗΓΗ BOX"
+
+msgid "LOGO SOURCE"
+msgstr "ΠΗΓΗ ΛΟΓΟΤΥΠΟΥ"
+
+msgid "HD WHEEL"
+msgstr ""
+
+msgid "WHEEL"
+msgstr ""
+
+msgid "MARQUEE"
+msgstr "ΛΟΓΟΤΥΠΟ"
+
+msgid "PREFERED REGION"
+msgstr "ΠΡΟΤΙΜΩΜΕΝΗ ΠΕΡΙΟΧΗ"
+
+msgid "OVERWRITE NAMES"
+msgstr "ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΟΝΟΜΑΤΩΝ"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΠΕΡΙΓΡΑΦΩΝ"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΜΕΣΩΝ"
+
+msgid "SCRAPE FOR"
+msgstr "SCRAPE ΓΙΑ"
+
+msgid "SHORT NAME"
+msgstr "ΜΙΚΡΟ ΟΝΟΜΑ"
+
+msgid "COMMUNITY RATING"
+msgstr "ΑΞΙΟΛΟΓΗΣΗ ΚΟΙΝΟΤΗΤΑΣ"
+
+msgid "VIDEO"
+msgstr "ΒΙΝΤΕΟ"
+
+msgid "BEZEL (16:9)"
+msgstr ""
+
+msgid "BOX BACKSIDE"
+msgstr ""
+
+msgid "MAP"
+msgstr ""
+
+msgid "MANUAL"
+msgstr "ΕΓΧΕΙΡΙΔΙΑ"
+
+msgid "PADTOKEY SETTINGS"
+msgstr ""
+
+msgid "MANUAL SCRAPE"
+msgstr ""
+
+msgid "INCLUDED SCRAPERS"
+msgstr ""
+
+msgid "SCREENSCRAPER"
+msgstr ""
+
+msgid "IGDB"
+msgstr ""
+
+msgid "CLIENT ID"
+msgstr ""
+
+msgid "CLIENT SECRET"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"ΠΡΟΣΟΧΗ: ΣΕ ΜΕΡΙΚΑ ΑΠΟ ΤΑ ΕΠΙΛΕΓΜΕΝΑ ΣΥΣΤΗΜΑΤΑ ΔΕΝ ΕΧΕΙ ΟΡΙΣΤΕΙ ΠΛΑΤΦΟΡΜΑ. "
+"ΚΑΘΕ ΣΥΣΤΗΜΑ ΜΠΟΡΕΙ ΝΑ ΕΧΕΙ ΔΙΑΦΟΡΕΤΙΚΑ ΑΠΟΤΕΛΕΣΜΑΤΑ\n"
+"ΣΥΝΕΧΕΙΑ ΟΠΩΣΔΗΠΟΤΕ ?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "SCRAPING ΣΕ ΕΞΕΛΙΞΗ. ΘΕΛΕΤΕ ΝΑ ΤΟ ΣΤΑΜΑΤΗΣΕΤΕ ?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "ΔΕΝ ΤΑΙΡΙΑΖΟΥΝ ΠΑΙΧΝΙΔΙΑ ΜΕ ΑΥΤΑ ΤΑ ΚΡΙΤΗΡΙΑ."
+
+msgid "VERSION"
+msgstr "ΕΚΔΟΣΗ"
+
+msgid "USER DISK USAGE"
+msgstr "ΧΡΗΣΗ ΔΙΣΚΟΥ (ΑΠΟ) ΧΡΗΣΤΗ"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "ΧΡΗΣΗ ΔΙΣΚΟΥ (ΑΠΟ) ΣΥΣΤΗΜΑ"
+
+msgid "DISK USAGE"
+msgstr ""
+
+msgid "VIDEO DRIVER"
+msgstr "ΟΔΗΓΟΣ ΒΙΝΤΕΟ"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "ΕΠΙΛΕΞΤΕ BEZELS ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ/ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "ΤΑ ΠΕΡΙΘΩΡΙΑ ΑΠΕΓΚΑΤΑΣΤΑΘΗΚΑΝ ΕΠΙΤΥΧΩΣ"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr ""
+
+msgid "black"
+msgstr "μαυρο"
+
+msgid "random video"
+msgstr "τυχαιο βιντεο"
+
+msgid "slideshow"
+msgstr "παρουσιαση διαφανειων"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "αναστολη"
+
+msgid "start & end"
+msgstr "αρχη & τελος"
+
+msgid "systems"
+msgstr "συστηματα"
+
+msgid "random"
+msgstr "τυχαιο"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "ΠΡΟΦΥΛΑΞΗ ΟΘΟΝΗΣ ΜΕΤΑ ΑΠΟ"
+
+msgid "SCREENSAVER TYPE"
+msgstr "ΣΥΜΠΕΡΙΦΟΡΑ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "ΔΙΑΚΟΠΗ ΜΟΥΣΙΚΗΣ ΣΤΗΝ ΠΡΟΦΥΛΑΞΗ ΟΘΟΝΗΣ"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "ΤΥΧΑΙΕΣ ΡΥΘΜΙΣΕΙΣ ΒΙΝΤΕΟ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr ""
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "ΧΡΗΣΙΜΟΠΟΙΗΣΤΕ ΤΟΝ OMX PLAYER ΓΙΑ ΠΡΟΦΥΛΑΞΗ ΟΘΟΝΗΣ"
+
+msgid "SHOW GAME INFO"
+msgstr "ΠΡΟΒΟΛΗ ΠΛΗΡΟΦΟΡΙΩΝ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "SHOW DATE TIME"
+msgstr ""
+
+msgid "DATE FORMAT"
+msgstr ""
+
+msgid "TIME FORMAT"
+msgstr ""
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "ΧΡΗΣΗ ΛΟΓΟΤΥΠΟΥ ΩΣ ΠΛΗΡΟΦΟΡΙΑ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "DECORATION SET USED"
+msgstr ""
+
+msgid "STRETCH VIDEOS"
+msgstr "ΞΕΧΕΙΛΩΜΑ ΤΩΝ ΒΙΝΤΕΟ"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "ΣΙΓΑΣΗ ΗΧΟΥ ΒΙΝΤΕΟ"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "ΕΠΙΛΟΓΕΣ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "ΧΡΗΣΗ ΕΞΑΤΟΜΙΚΕΥΜΕΝΩΝ ΒΙΝΤΕΟ"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "ΚΑΤΑΛΟΓΟΣ ΕΞΑΤΟΜΙΚΕΥΜΕΝΟΥ ΒΙΝΤΕΟ"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr ""
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΠΡΟΒΟΛΗΣ ΔΙΑΦΑΝΕΙΩΝ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "ΑΝΤΙΚΑΤΑΣΤΑΣΗ ΕΙΚΟΝΑΣ ΜΕΤΑ"
+
+msgid "STRETCH IMAGES"
+msgstr "ΕΚΤΑΣΗ ΕΙΚΟΝΩΝ"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "ΧΡΗΣΗ ΕΞΑΤΟΜΙΚΕΥΜΕΝΩΝ ΕΙΚΟΝΩΝ"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "ΚΑΤΑΛΟΓΟΣ ΕΞΑΤΟΜΙΚΕΥΜΕΝΩΝ ΕΙΚΟΝΩΝ"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr ""
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr ""
+
+msgid "MULTISCREENS"
+msgstr "ΠΟΛΛΑΠΛΕΣ ΟΘΟΝΕΣ"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "ΠΙΣΩ ΤΖΑΜΙ / ΟΘΟΝΗ ΠΛΗΡΟΦΟΡΙΩΝ"
+
+msgid "THEME"
+msgstr "ΘΕΜΑ"
+
+msgid "VIDEO OUTPUT"
+msgstr "ΕΞΟΔΟΣ ΒΙΝΤΕΟ"
+
+msgid "VIDEO MODE"
+msgstr "ΛΕΙΤΟΥΡΓΙΑ ΒΙΝΤΕΟ"
+
+msgid "Sets the display's resolution."
+msgstr ""
+
+msgid "ROTATION"
+msgstr "ΠΕΡΙΣΤΡΟΦΗ"
+
+msgid "0 DEGREES"
+msgstr "0 ΜΟΙΡΕΣ"
+
+msgid "90 DEGREES"
+msgstr "90 ΜΟΙΡΕΣ"
+
+msgid "180 DEGREES"
+msgstr "180 ΜΟΙΡΕΣ"
+
+msgid "270 DEGREES"
+msgstr "270 ΜΟΙΡΕΣ"
+
+msgid "SCREEN ROTATION"
+msgstr "ΠΕΡΙΣΤΡΟΦΗ ΟΘΟΝΗΣ"
+
+msgid "DMD SCREEN"
+msgstr ""
+
+msgid "SYSTEM SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΣΥΣΤΗΜΑΤΟΣ"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "ΕΜΦΑΝΙΣΗ ΔΩΔΕΚΑΩΡΗΣ ΜΟΡΦΗΣ ΡΟΛΟΓΙΟΥ"
+
 msgid "LANGUAGE"
 msgstr "ΓΛΩΣΣΑ"
 
@@ -3065,9 +3191,6 @@ msgstr "ΕΠΙΛΕΞΤΕ ΤΗΝ ΖΩΝΗ ΩΡΑΣ"
 
 msgid "TIME ZONE"
 msgstr "ΖΩΝΗ ΩΡΑΣ"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "ΕΜΦΑΝΙΣΗ ΔΩΔΕΚΑΩΡΗΣ ΜΟΡΦΗΣ ΡΟΛΟΓΙΟΥ"
 
 msgid "POWER SAVING MODE"
 msgstr "ΛΕΙΤΟΥΡΓΙΑ ΕΞΟΙΚΟΝΟΜΗΣΗΣ ΕΝΕΡΓΕΙΑΣ"
@@ -3104,14 +3227,14 @@ msgstr "Θελετε να επικυρωσετε ;"
 msgid "KODI SETTINGS"
 msgstr "ΡΥΘΜΙΣΕΙΣ KODI"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ KODI"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "KODI KATA THN EKKINΗΣΗ"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "ΥΛΙΚΟ"
@@ -3220,17 +3343,20 @@ msgstr "ενεργο"
 msgid "OVERCLOCK"
 msgstr "ΥΠΕΡΧΡΟΝΙΣΜΟΣ"
 
-msgid "STORAGE DEVICE"
-msgstr "ΣΥΣΚΕΥΗ ΑΠΟΘΗΚΕΥΣΗΣ"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr ""
+
+msgid "STORAGE DEVICE"
+msgstr "ΣΥΣΚΕΥΗ ΑΠΟΘΗΚΕΥΣΗΣ"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr ""
 
 msgid "ADVANCED"
 msgstr "ΠΡΟΧΩΡΗΜΕΝΟΣ"
+
+msgid "SERVICES"
+msgstr "ΥΠΗΡΕΣΙΕΣ"
 
 msgid "SECURITY"
 msgstr "ΑΣΦΑΛΕΙΑ"
@@ -3251,6 +3377,152 @@ msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of "
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
+
+msgid "System"
+msgstr "Συστημα"
+
+msgid "Architecture"
+msgstr "Αρχιτεκτονικη"
+
+msgid "Disk format"
+msgstr "ΔΙΑΜΟΡΦΩΣΗ ΔΙΣΚΟΥ"
+
+msgid "Temperature"
+msgstr "ΘΕΡΜΟΚΡΑΣΙΑ"
+
+msgid "Available memory"
+msgstr "ΔΙΑΘΕΣΙΜΗ ΜΝΗΜΗ"
+
+msgid "Battery"
+msgstr "ΜΠΑΤΑΡΙΑ"
+
+msgid "Model"
+msgstr "Μοντελο"
+
+msgid "Cpu model"
+msgstr "Μοντελο επεξεργαστη"
+
+msgid "Cpu number"
+msgstr "Αριθμος επεξεργαστη"
+
+msgid "Cpu max frequency"
+msgstr "Μεγιστη συχνοτητα επεξεργαστη"
+
+msgid "Cpu feature"
+msgstr "Χαρακτηριστικο επεξεργαστη"
+
+msgid "Available Memory"
+msgstr ""
+
+msgid "Display Resolution"
+msgstr ""
+
+msgid "Display Refresh Rate"
+msgstr ""
+
+msgid "OpenGL Driver Version"
+msgstr ""
+
+msgid "Vulkan Driver Name"
+msgstr ""
+
+msgid "Vulkan Driver Version"
+msgstr ""
+
+msgid "Data Partition Format"
+msgstr ""
+
+msgid "Data Partition Available Space"
+msgstr ""
+
+msgid "Network IP Address"
+msgstr ""
+
+msgid "UEFI Boot"
+msgstr ""
+
+msgid "Secure Boot"
+msgstr ""
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr ""
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr ""
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "ΡΕΤΡΟ"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "ΕΝΙΣΧΥΜΕΝΟ"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr ""
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr ""
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr ""
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr ""
+
+msgid "VENDOR"
+msgstr "ΚΑΤΑΣΚΕΥΑΣΤΗΣ"
+
+msgid "RENDERER"
+msgstr ""
+
+msgid "SHADERS"
+msgstr "ΣΚΙΑΣΕΙΣ"
+
+msgid "INTERNAL"
+msgstr "ΕΣΩΤΕΡΙΚΟ"
+
+msgid "ANY EXTERNAL"
+msgstr "ΟΠΟΙΟΔΗΠΟΤΕ ΕΞΩΤΕΡΙΚΟ"
+
+msgid "maximum 1920x1080"
+msgstr "το πολυ 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "το πολυ 640x480"
+
+msgid "MAIN MENU"
+msgstr "ΚΕΝΤΡΙΚΟ ΜΕΝΟΥ"
+
+msgid "KODI MEDIA CENTER"
+msgstr ""
+
+msgid "GAME SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΠΑΙΧΝΙΔΙΩΝ"
+
+msgid "CONFIGURE INPUT"
+msgstr "ΡΥΘΜΙΣΗ ΕΙΣΟΔΟΥ"
+
+msgid "EMULATOR SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΕΞΟΜΟΙΩΤΗ"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "ΞΕΚΛΕΙΔΩΜΑ ΛΕΙΤΟΥΡΓΙΑΣ ΔΙΕΠΑΦΗΣ ΧΡΗΣΤΗ"
+
+msgid "QUIT"
+msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΕΙΣΑΓΩΓΗΣ, ΣΥΝΕΧΕΙΑ ?"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "ΠΛΗΚΤΡΟΛΟΓΗΣΤΕ ΚΩΔΙΚΟ ΓΙΑ ΞΕΚΛΕΙΔΩΜΑ"
 
 msgid "LATENCY REDUCTION"
 msgstr "ΜΕΙΩΣΗ LATENCY"
@@ -3442,9 +3714,6 @@ msgstr "Πυρηνας"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "ΠΡΕΠΕΙ ΝΑ ΕΦΑΡΜΟΣΤΕΙ ΤΟ ΘΕΜΑ ΠΡΙΝ ΔΙΟΡΘΩΣΕΤΕ ΤΙΣ ΡΥΘΜΙΣΕΙΣ"
 
-msgid "THEME CONFIGURATION"
-msgstr "ΤΡΟΠΟΠΟΙΗΣΗ ΘΕΜΑΤΟΣ"
-
 msgid "GAMELIST STYLE"
 msgstr "ΣΤΥΛ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΩΝ"
 
@@ -3466,244 +3735,11 @@ msgstr "ΕΠΙΛΟΓΕΣ ΘΕΜΑΤΟΣ"
 msgid "DEFAULT VALUE"
 msgstr "ΠΡΟΕΠΙΛΕΓΜΕΝΗ ΤΙΜΗ"
 
-msgid "GAMELIST OPTIONS"
-msgstr "ΕΠΙΛΟΓΕΣ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "ΕΜΦΑΝΙΣΗ ΑΓΑΠΗΜΕΝΩΝ ΣΤΗΝ ΚΟΡΥΦΗ"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "ΕΜΦΑΝΙΣΗ ΚΡΥΦΩΝ ΑΡΧΕΙΩΝ"
-
-msgid "SHOW FOLDERS"
-msgstr "ΕΜΦΑΝΙΣΗ ΦΑΚΕΛΩΝ"
-
-msgid "having multiple games"
-msgstr "διαθεση πολλαπλων παιχνιδιων"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "ΕΜΦΑΝΙΣΗ '..' ΓΟΝΙΚΟΥ ΦΑΚΕΛΟΥ"
-
-msgid "ICONS"
-msgstr ""
-
-msgid "AFTER NAME"
-msgstr "ΜΕΤΑ ΤΟ ΟΝΟΜΑ"
-
-msgid "BEFORE NAME"
-msgstr "ΠΡΙΝ ΤΟ ΟΝΟΜΑ"
-
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "SHOW REGION FLAG"
-msgstr "ΕΜΦΑΝΙΣΗ ΣΗΜΑΤΟΔΟΤΗ ΓΛΩΣΣΑΣ ΣΤΙΣ ΛΙΣΤΕΣ"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ΕΜΦΑΝΙΣΗ ΣΗΜΟΤΟΔΟΤΗ ΑΠΟΘΗΚΕΥΜΕΝΩΝ ΣΤΑΔΙΩΝ ΣΤΙΣ ΛΙΣΤΕΣ"
-
-msgid "SHOW MANUAL ICON"
-msgstr "ΕΜΦΑΝΙΣΗ ΕΙΚΟΝΙΔΙΟΥ ΕΓΧΕΙΡΙΔΙΟΥ ΣΤΙΣ ΛΙΣΤΕΣ"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
-
-msgid "SHOW GUN ICON"
-msgstr ""
-
-msgid "SHOW WHEEL ICON"
-msgstr "ΠΡΟΒΟΛΗ ΕΙΚΟΝΙΔΙΟΥ ΤΡΟΧΟΥ"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr ""
-
-msgid "SHOW SPINNER ICON"
-msgstr ""
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "ΕΜΦΑΝΙΣΗ ΟΝΟΜΑΤΩΝ ΑΡΧΕΙΩΝ ΣΤΙΣ ΛΙΣΤΕΣ"
-
 msgid "FILE EXTENSIONS"
 msgstr "ΕΠΕΚΤΑΣΕΙΣ ΑΡΧΕΙΩΝ"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "ΕΠΑΝΑΦΟΡΑ ΠΡΟΣΑΡΜΟΓΩΝ"
-
-msgid "APPEARANCE"
-msgstr "ΕΜΦΑΝΙΣΗ"
-
-msgid "THEME SET"
-msgstr "ΟΡΙΣΜΟΣ ΘΕΜΑΤΟΣ"
-
-msgid "video"
-msgstr "βιντεο"
-
-msgid "grid"
-msgstr "πλεγμα"
-
-msgid "LIST TRANSITION"
-msgstr "ΜΕΤΑΒΑΣΗ ΛΙΣΤΑΣ"
-
-msgid "auto"
-msgstr "αυτοματο"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "ΜΕΤΑΒΑΣΗ ΕΚΚΙΝΗΣΗΣ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "ΜΕΣΩΝ ΚΑΤΑ ΤΗ ΔΙΑΡΚΕΙΑ ΓΡΗΓΟΡΗΣ ΚΥΛΙΣΗΣ"
-
-msgid "SHOW CLOCK"
-msgstr "ΕΜΦΑΝΙΣΗ ΡΟΛΟΓΙΟΥ"
-
-msgid "ON-SCREEN HELP"
-msgstr "ΕΜΦΑΝΙΣΗ ΒΟΗΘΗΤΙΚΟΥ ΚΑΤΩ ΜΕΡΟΥΣ ΟΘΟΝΗΣ"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "ΕΜΦΑΝΙΣΗ ΚΑΤΑΣΤΑΣΗΣ ΜΠΑΤΑΡΙΑΣ"
-
-msgid "ICON"
-msgstr "ΕΙΚΟΝΙΔΙΟ"
-
-msgid "ICON AND TEXT"
-msgstr "ΕΙΚΟΝΙΔΙΟ ΚΑΙ ΚΕΙΜΕΝΟ"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "ΠΡΟΒΟΛΗ ΦΑΚΕΛΩΝ ΠΡΩΤΑ"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "ΑΓΝΟΗΣΗ ΚΥΡΙΩΝ ΑΡΘΡΩΝ ΚΑΤΑ ΤΗΝ ΤΑΞΙΝΟΜΗΣΗ"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr ""
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "ΕΝΤΑΣΗ"
-
-msgid "SYSTEM VOLUME"
-msgstr "ΕΝΤΑΣΗ ΣΥΣΤΗΜΑΤΟΣ"
-
-msgid "MUSIC VOLUME"
-msgstr "ΕΝΤΑΣΗ ΜΟΥΣΙΚΗΣ"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "ΕΜΦΑΝΙΣΗ ΕΝΔΕΙΞΗΣ ΟΤΑΝ ΑΛΛΑΖΕΙ Η ΕΝΤΑΣΗ"
-
-msgid "MUSIC"
-msgstr "ΜΟΥΣΙΚΗ"
-
-msgid "FRONTEND MUSIC"
-msgstr "ΜΟΥΣΙΚΗ ΠΡΟΣΚΗΝΙΟΥ"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "ΕΜΦΑΝΙΣΗ ΤΙΤΛΩΝ ΤΡΑΓΟΥΔΙΩΝ"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "ΔΙΑΡΚΕΙΑ ΔΕΥΤΕΡΟΛΕΠΤΩΝ ΓΙΑ ΤΟΥΣ ΤΙΤΛΟΥΣ ΤΡΑΓΟΥΔΙΩΝ"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "ΑΝΑΠΑΡΑΓΩΓΗ ΜΟΝΟ ΕΞΕΙΔΙΚΕΥΜΕΝΟΥ ΑΠΟ ΤΟ ΣΥΣΤΗΜΑ ΜΟΥΣΙΚΟΥ ΦΑΚΕΛΟΥ"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "ΑΝΑΠΑΡΑΓΩΓΗ ΜΟΥΣΙΚΩΝ ΘΕΜΑΤΟΣ"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "ΜΕΙΩΣΗ ΕΝΤΑΣΗΣ ΜΟΥΣΙΚΗΣ ΟΤΑΝ ΑΝΑΠΑΡΑΓΕΤΑΙ ΒΙΝΤΕΟ"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "ΑΝΑΠΑΡΑΓΩΓΗ ΜΟΝΟ ΤΡΑΓΟΥΔΙΩΝ ΑΠΟ ΤΗ ΛΙΣΤΑ ΑΓΑΠΗΜΕΝΩΝ"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "ΕΠΙΛΟΓΗ ΑΓΑΠΗΜΕΝΩΝ ΤΡΑΓΟΥΔΙΩΝ"
-
-msgid "SOUNDS"
-msgstr "ΗΧΟΙ"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΗΧΩΝ ΠΛΟΗΓΗΣΗΣ"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΗΧΩΝ ΒΙΝΤΕΟ"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "SSID ΑΣΥΡΜΑΤΟΥ ΔΙΚΤΥΟΥ"
-
-msgid "WI-FI KEY"
-msgstr "ΚΛΕΙΔΙ ΑΣΥΡΜΑΤΟΥ ΔΙΚΤΥΟΥ"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr ""
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
-
-msgid "IP ADDRESS"
-msgstr "ΔΙΕΥΘΥΝΣΗ IP"
-
-msgid "INTERNET STATUS"
-msgstr "ΚΑΤΑΣΤΑΣΗ ΙΝΤΕΡΝΕΤ"
-
-msgid "HOSTNAME"
-msgstr "ΟΝΟΜΑ ΥΠΟΛΟΓΙΣΤΗ"
-
-msgid "ENABLE WI-FI"
-msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΑΣΥΡΜΑΤΗΣ ΣΥΝΔΕΣΗΣ"
-
-msgid "WI-FI COUNTRY"
-msgstr ""
-
-msgid "N/A"
-msgstr ""
-
-msgid "WI-FI ENABLED"
-msgstr "ΑΣΥΡΜΑΤΗΣ ΣΥΝΔΕΣΗ ΕΝΕΡΓΟΠΟΙΗΘΗΚΕ"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "ΣΦΑΛΜΑ ΔΙΜΟΡΦΩΣΗΣ ΑΣΥΡΜΑΤΗΣ ΣΥΝΔΕΣΗΣ"
 
 msgid "QUICK ACCESS"
 msgstr "ΓΡΗΓΟΡΗ ΠΡΟΣΒΑΣΗ"
@@ -3799,42 +3835,6 @@ msgid "INTERNAL RESOLUTION"
 msgstr "ΕΣΩΤΕΡΙΚΗ ΑΝΑΛΥΣΗ"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr ""
-
-msgid "FORMAT DEVICE"
-msgstr "ΔΙΑΜΟΡΦΩΣΗ ΣΥΣΚΕΥΗΣ"
-
-msgid "DEVICE TO FORMAT"
-msgstr "ΣΥΣΚΕΥΗ ΠΡΟΣ ΔΙΑΜΟΡΦΩΣΗ"
-
-msgid "FILE SYSTEM"
-msgstr "ΣΥΣΤΗΜΑ ΑΡΧΕΙΩΝ"
-
-msgid "FORMAT NOW"
-msgstr "ΔΙΑΜΟΡΦΩΣΗ ΤΩΡΑ"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "ΟΙ ΕΠΙΛΕΓΜΕΝΕΣ ΕΠΙΛΟΓΕΣ ΔΕΝ ΕΙΝΑΙ ΕΓΚΥΡΕΣ"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ΕΙΣΤΕ ΣΙΓΟΥΡΟΣ ΠΩΣ ΘΕΛΕΤΕ ΝΑ ΔΙΑΜΟΡΦΩΣΕΤΕ ΑΥΤΟΝ ΤΟΝ ΔΙΣΚΟ ;"
-
-msgid "SAFELY EJECT A DISK"
-msgstr ""
-
-msgid "MERGED DRIVE"
-msgstr ""
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr ""
-
-msgid "EJECT"
-msgstr ""
-
-msgid "NO DRIVE SELECTED"
-msgstr ""
-
-msgid "Ejecting..."
 msgstr ""
 
 msgid "EDIT METADATA"
@@ -4905,6 +4905,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "βιντεο"
+
+#~ msgid "grid"
+#~ msgstr "πλεγμα"
 
 #~ msgid "MACHINE GUN"
 #~ msgstr "ΠΟΛΥΒΟΛΟ"

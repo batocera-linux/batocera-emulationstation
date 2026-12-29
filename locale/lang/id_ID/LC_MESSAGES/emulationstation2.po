@@ -555,6 +555,45 @@ msgstr "PERANGKAT BLUETOOTH DIHAPUS."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "ANDA YAKIN INGIN MENGHAPUS '%s'?"
 
+msgid "DMD"
+msgstr "DMD"
+
+msgid "SERVER"
+msgstr "SERVER"
+
+msgid "DISABLED"
+msgstr "TIDAK AKTIF"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMDSERVER (untuk dmd asli)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "SIMULATOR (untuk dmd web)"
+
+msgid "dmd server"
+msgstr "server dmd"
+
+msgid "FORMAT"
+msgstr "FORMAT"
+
+msgid "AUTO"
+msgstr "OTOMATIS"
+
+msgid "dmd matrix size"
+msgstr "ukuran matrix dmd"
+
+msgid "BRIGHTNESS"
+msgstr "KECERAHAN"
+
+msgid "DMDSERVER stopped"
+msgstr "DMDSERVER terhenti"
+
+msgid "DMDSERVER restarted"
+msgstr "DMDSERVER dimulai ulang"
+
+msgid "DMDSERVER started"
+msgstr "DMDSERVER dimulai"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "TIDAK ADA FILE BIOS YANG HILANG"
 
@@ -639,9 +678,6 @@ msgstr ""
 
 msgid "ROMM"
 msgstr ""
-
-msgid "SERVER"
-msgstr "SERVER"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr ""
@@ -921,6 +957,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr "KELUARKAN DISK DENGAN AMAN"
+
+msgid "MERGED DRIVE"
+msgstr "DRIVE TERGABUNG"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "TIDAK ADA DRIVE TERGABUNG YANG DITEMUKAN"
+
+msgid "EJECT"
+msgstr "KELUARKAN (EJECT)"
+
+msgid "NO DRIVE SELECTED"
+msgstr "TIDAK ADA DRIVE YANG DIPILIH"
+
+msgid "Ejecting..."
+msgstr "Mengeluarkan…"
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1157,6 +1211,93 @@ msgstr "FUNGSI INI DINONAKTIFKAN SAAT SCRAPER BERJALAN"
 
 msgid "New Collection Name"
 msgstr "Nama Koleksi Baru"
+
+msgid "SOUND SETTINGS"
+msgstr "PENGATURAN SUARA"
+
+msgid "VOLUME"
+msgstr "VOLUME"
+
+msgid "SYSTEM VOLUME"
+msgstr "VOLUME SISTEM"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "VOLUME MUSIK"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "TAMPILKAN OVERLAY SAAT VOLUME BERUBAH"
+
+msgid "SOUNDS"
+msgstr "SUARA"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "AKTIFKAN SUARA NAVIGASI"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "AKTIFKAN AUDIO PREVIEW VIDEO"
+
+msgid "MUSIC"
+msgstr "MUSIK"
+
+msgid "FRONTEND MUSIC"
+msgstr "MUSIK DEPAN"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "TAMPILAN JUDUL LAGU"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "DURASI TAMPILAN JUDUL LAGU"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "HANYA MAINKAN FOLDER MUSIK KHUSUS SISTEM"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "MAINKAN MUSIK KHUSUS SISTEM"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "MUSIK LEBIH RENDAH SAAT MEMUTAR VIDEO"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "PUTAR HANYA LAGU DARI DAFTAR PUTAR FAVORIT ANDA"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "PILIHAN LAGU FAVORIT"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "TIDAK ADA"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "PENGUNDUH TEMA"
@@ -1461,9 +1602,6 @@ msgstr "URUT SISTEM"
 msgid "START ON SYSTEM"
 msgstr "MULAI PADA SISTEM"
 
-msgid "NONE"
-msgstr "TIDAK ADA"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "PULIHKAN TERAKHIR DIPILIH"
 
@@ -1488,6 +1626,12 @@ msgstr "TAMPILKAN SISTEM KOSONG"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "SEMBUNYIKAN GRUP DENGAN SISTEM TUNGGAL"
 
+msgid "UPDATE GAMELISTS"
+msgstr "PERBARUI LIST GAME"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1501,9 +1645,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "PERBARUI LIST GAME"
 
 msgid "SELECT COLLECTIONS"
 msgstr "PILIH KOLEKSI"
@@ -1858,9 +1999,6 @@ msgstr "PENGATURAN GUN WIIMOTE"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "PENGATURAN MOUSE/PISTOL STEAMDECK"
 
-msgid "AUTO"
-msgstr "OTOMATIS"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "PERANGKAT TIDAK DITEMUKAN (JAMMASD, IPAC…)"
 
@@ -2019,712 +2157,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "LAGU FAVORIT"
-
-msgid "SAVESTATE MANAGER"
-msgstr "MANAJER SIMPAN"
-
-msgid "START NEW GAME"
-msgstr "MULAI GAME BARU"
-
-msgid "START NEW AUTO SAVE"
-msgstr "MULAI SIMPAN OTOMATIS BARU"
-
-msgid "AUTO SAVE"
-msgstr "SIMPAN OTOMATIS"
-
-msgid "SLOT"
-msgstr "SLOT"
-
-msgid "COPY TO FREE SLOT"
-msgstr "SALIN KE SLOT BEBAS"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "MASUKAN"
-
-msgid "INPUT MANUALLY"
-msgstr "INPUT MANUAL"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "TIDAK DITEMUKAN JARINGAN WI-FI"
-
-msgid "CONNECTED"
-msgstr "TERHUBUNG"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "MENCARI JARINGAN WI-FI"
-
-msgid "PARIS"
-msgstr "PARIS"
-
-msgid "OSAKA"
-msgstr "OSAKA"
-
-msgid "SEOUL"
-msgstr "SEOUL"
-
-msgid "NETPLAY SETTINGS"
-msgstr "PENGATURAN NETPLAY"
-
-msgid "ENABLE NETPLAY"
-msgstr "AKTIFKAN NETPLAY"
-
-msgid "NICKNAME"
-msgstr "INISIAL"
-
-msgid "PORT"
-msgstr "PORT"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "BUAT LOBBY OTOMATIS"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "Otomatis membuat lobby Netplay saat memulai permainan."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "TAMPILKAN SERVER RELAY GAME SAJA"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr ""
-"Game di server relay memiliki peluang keberhasilan masuk yang lebih tinggi."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "TAMPILKAN GAME YANG TIDAK TERSEDIA"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Tampilkan ruang untuk game yang tidak ada di mesin ini."
-
-msgid "USE RELAY SERVER"
-msgstr "GUNAKAN SERVER RELAY"
-
-msgid "NEW YORK"
-msgstr "NEW YORK"
-
-msgid "MADRID"
-msgstr "MADRID"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAO PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "KUSTOM SERVER RELAY"
-
-msgid "SCRAPER"
-msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr "AKUN"
-
-msgid "SCRAPING DATABASE"
-msgstr "DATABASE SCRAPING"
-
-msgid "SOURCE"
-msgstr "SUMBER"
-
-msgid "SCRAPE FROM"
-msgstr "SCRAPE DARI"
-
-msgid "FILTERS"
-msgstr "FILTER"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "GAME UNTUK SCRAPE"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "GAME TIDAK MEMILIKI MEDIA APAPUN"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "GAME TIDAK MEMILIKI SEMUA MEDIA"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "ABAIKAN GAME YANG BARU DISCRAPE"
-
-msgid "LAST DAY"
-msgstr "HARI TERAKHIR"
-
-msgid "LAST WEEK"
-msgstr "MINGGU LALU"
-
-msgid "LAST 15 DAYS"
-msgstr "15 HARI LALU"
-
-msgid "LAST MONTH"
-msgstr "BULAN LALU"
-
-msgid "LAST 3 MONTHS"
-msgstr "3 BULAN LALU"
-
-msgid "LAST YEAR"
-msgstr "TAHUN LALU"
-
-msgid "SCRAPE NOW"
-msgstr "HIMPUN SEKARANG"
-
-msgid "IMAGE SOURCE"
-msgstr "SUMBER GAMBAR"
-
-msgid "TITLE SCREENSHOT"
-msgstr "JUDUL TANGKAPAN LAYAR"
-
-msgid "MIX V1"
-msgstr "MIX V1"
-
-msgid "MIX V2"
-msgstr "MIX V2"
-
-msgid "BOX 2D"
-msgstr "BOX 2D"
-
-msgid "BOX 3D"
-msgstr "BOX 3D"
-
-msgid "FAN ART"
-msgstr "KARYA SENI"
-
-msgid "BOX SOURCE"
-msgstr "SUMBER BOX"
-
-msgid "LOGO SOURCE"
-msgstr "SUMBER LOGO"
-
-msgid "HD WHEEL"
-msgstr "RODA HD"
-
-msgid "WHEEL"
-msgstr "WHEEL"
-
-msgid "MARQUEE"
-msgstr "MARQUEE"
-
-msgid "PREFERED REGION"
-msgstr "WILAYAH PILIHAN"
-
-msgid "OVERWRITE NAMES"
-msgstr "TIMPA NAMA"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "TIMPA DESKRIPSI"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "TIMPA MEDIA"
-
-msgid "SCRAPE FOR"
-msgstr "SCRAPE UNTUK"
-
-msgid "SHORT NAME"
-msgstr "URUTKAN NAMA"
-
-msgid "COMMUNITY RATING"
-msgstr "PERINGKAT KOMUNITAS"
-
-msgid "VIDEO"
-msgstr "VIDEO"
-
-msgid "BEZEL (16:9)"
-msgstr "RESOLUSI (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "BAGIAN BELAKANG BOX"
-
-msgid "MAP"
-msgstr "PETA"
-
-msgid "MANUAL"
-msgstr "PANDUAN"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "PENGATURAN PADTOKEY"
-
-msgid "MANUAL SCRAPE"
-msgstr "SCRAPE MANUAL"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "SCRAPER YANG TERSEDIA"
-
-msgid "SCREENSCRAPER"
-msgstr "SCREENSCRAPER"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "ID KLIEN"
-
-msgid "CLIENT SECRET"
-msgstr "RAHASIA KLIEN"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"PERINGATAN: BEBERAPA SISTEM YANG ANDA PILIH TIDAK MEMILIKI SET PLATFORM. "
-"HASIL MUNGKIN UNTUK SISTEM YANG BERBEDA!\n"
-"INGIN LANJUTKAN?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "PENGUMPULAN DATA SEDANG BERJALAN. INGIN BERHENTI?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "TIDAK ADA GAME YANG COCOK DENGAN KRITERIA ITU."
-
-msgid "INFORMATION"
-msgstr "INFORMASI"
-
-msgid "VERSION"
-msgstr "VERSI"
-
-msgid "USER DISK USAGE"
-msgstr "PENGGUNAAN DISK PEMILIK"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "PENGGUNAAN DISK SISTEM"
-
-msgid "DISK USAGE"
-msgstr "PENGGUNAAN DISK"
-
-msgid "VIDEO DRIVER"
-msgstr "DRIVER VIDEO"
-
-msgid "THE BEZEL PROJECT"
-msgstr "PROYEK BEZEL"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "PILIH BEZEL UNTUK DIINSTALL/HAPUS"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "FRAME LAYAR BERHASIL DICOPOT"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "redup"
-
-msgid "black"
-msgstr "gelap"
-
-msgid "random video"
-msgstr "video acak"
-
-msgid "slideshow"
-msgstr "tampilan slide"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "suspend"
-
-msgid "always"
-msgstr "selalu"
-
-msgid "start & end"
-msgstr "awal & akhir"
-
-msgid "never"
-msgstr "tidak pernah"
-
-msgid "systems"
-msgstr "sistem"
-
-msgid "random"
-msgstr "acak"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "PENGATURAN SCREENSAVER"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "MULAI SCREENSAVER SETELAH"
-
-msgid "SCREENSAVER TYPE"
-msgstr "JENIS SCREENSAVER"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "STOP MUSIC ON SCREENSAVER"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "PENGATURAN SCREENSAVER VIDEO ACAK"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "DURASI VIDEO (DETIK)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "GUNAKAN OMX PLAYER UNTUK SCREENSAVER"
-
-msgid "SHOW GAME INFO"
-msgstr "TAMPILKAN INFORMASI GAME"
-
-msgid "SHOW DATE TIME"
-msgstr "TAMPILKAN WAKTU TANGGAL"
-
-msgid "DATE FORMAT"
-msgstr "FORMAT TANGGAL"
-
-msgid "TIME FORMAT"
-msgstr "FORMAT WAKTU"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "GUNAKAN MARQUEE SEBAGAI INFO GAME"
-
-msgid "DECORATION SET USED"
-msgstr "SET DEKORASI YANG DIGUNAKAN"
-
-msgid "STRETCH VIDEOS"
-msgstr "RENTANG-KAN VIDEOS"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "BISUKAN SUARA VIDIO"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "KONTROL SCREENSAVER"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "GUNAKAN VIDIO KOSTOM"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "DIREKTORI VIDIO KUSTOM"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "GUNAKAN VIDEO DALAM SUBFOLDER DIREKTORI KUSTOM"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "EKSTENSI FILE VIDEO KUSTOM"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "PENGATURAN SLIDESHOW SCREENSAVER"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "DURASI GAMBAR (DETIK)"
-
-msgid "STRETCH IMAGES"
-msgstr "UKURAN GAMBAR"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "GUNAKAN GAMBAR KUSTOM"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "DIREKTORI GAMBAR KUSTOM"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "GUNAKAN GAMBAR DI SUBFOLDER DIREKTORI KUSTOM"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "EKSTENSI FILE GAMBAR KUSTOM"
-
-msgid "fade"
-msgstr "memudar"
-
-msgid "fast fade"
-msgstr "memudar cepat"
-
-msgid "slide"
-msgstr "geser"
-
-msgid "fast slide"
-msgstr "geser cepat"
-
-msgid "fade & slide"
-msgstr "memudar & geser"
-
-msgid "instant"
-msgstr "instan"
-
-msgid "System"
-msgstr "Sistem"
-
-msgid "Architecture"
-msgstr "Arsitektur"
-
-msgid "Disk format"
-msgstr "Format disk"
-
-msgid "Temperature"
-msgstr "Suhu"
-
-msgid "Available memory"
-msgstr "Memori yang tersedia"
-
-msgid "Battery"
-msgstr "Baterai"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Cpu model"
-msgstr "Model CPU"
-
-msgid "Cpu number"
-msgstr "Nomor CPU"
-
-msgid "Cpu max frequency"
-msgstr "Frekuensi maksimum CPU"
-
-msgid "Cpu feature"
-msgstr "Fitur CPU"
-
-msgid "Available Memory"
-msgstr "Memori Tersedia"
-
-msgid "Display Resolution"
-msgstr "Resolusi Layar"
-
-msgid "Display Refresh Rate"
-msgstr "Refresh Rate Layar"
-
-msgid "OpenGL Driver Version"
-msgstr "Versi Driver OpenGL"
-
-msgid "Vulkan Driver Name"
-msgstr "Nama Driver Vulkan"
-
-msgid "Vulkan Driver Version"
-msgstr "Versi Driver Vulkan"
-
-msgid "Data Partition Format"
-msgstr "Format Partisi Data"
-
-msgid "Data Partition Available Space"
-msgstr "Ruang Partisi Data Tersedia"
-
-msgid "Network IP Address"
-msgstr "Alamat IP Jaringan"
-
-msgid "UEFI Boot"
-msgstr "Boot UEFI"
-
-msgid "Secure Boot"
-msgstr "Secure Boot"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "SHARP-BILINEAR-SIMPLE"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "SCANLINES"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "RETRO"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "ENHANCED"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "CURVATURE"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "FLATTEN-GLOW"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "RGA SCALING"
-
-msgid "VENDOR"
-msgstr "VENDOR"
-
-msgid "RENDERER"
-msgstr "PERENDER"
-
-msgid "SHADERS"
-msgstr "SHADERS"
-
-msgid "INTERNAL"
-msgstr "PERANGKAT INTERNAL"
-
-msgid "ANY EXTERNAL"
-msgstr "PERANGKAT EXTERNAL"
-
-msgid "maximum 1920x1080"
-msgstr "maksimum 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "maksimum 640x480"
-
-msgid "MAIN MENU"
-msgstr "MENU UTAMA"
-
-msgid "KODI MEDIA CENTER"
-msgstr "PUSAT MEDIA KODI"
-
-msgid "GAME SETTINGS"
-msgstr "PENGATURAN GAME"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "PENGATURAN ANTARMUKA PENGGUNA"
-
-msgid "SOUND SETTINGS"
-msgstr "PENGATURAN SUARA"
-
-msgid "NETWORK SETTINGS"
-msgstr "PENGATURAN JARINGAN"
-
-msgid "CONFIGURE INPUT"
-msgstr "KONFIGURASI INPUT"
-
-msgid "EMULATOR SETTINGS"
-msgstr "PENGATURAN EMULATOR"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "PEMBARUAN & UNDUHAN"
-
-msgid "SYSTEM SETTINGS"
-msgstr "PENGATURAN SISTEM"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "BUKA MODE ANTARMUKA PENGGUNA"
-
-msgid "QUIT"
-msgstr "KELUAR"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "ANDA YAKIN INGIN MENGKONFIGURASI INPUT?"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "MASUKKAN KODE UNTUK MEMBUKA"
-
-msgid "SERVICES"
-msgstr "LAYANAN"
-
-msgid "DMD"
-msgstr "DMD"
-
-msgid "DISABLED"
-msgstr "TIDAK AKTIF"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMDSERVER (untuk dmd asli)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "SIMULATOR (untuk dmd web)"
-
-msgid "dmd server"
-msgstr "server dmd"
-
-msgid "FORMAT"
-msgstr "FORMAT"
-
-msgid "dmd matrix size"
-msgstr "ukuran matrix dmd"
-
-msgid "BRIGHTNESS"
-msgstr "KECERAHAN"
-
-msgid "DMDSERVER stopped"
-msgstr "DMDSERVER terhenti"
-
-msgid "DMDSERVER restarted"
-msgstr "DMDSERVER dimulai ulang"
-
-msgid "DMDSERVER started"
-msgstr "DMDSERVER dimulai"
-
-msgid "MULTISCREENS"
-msgstr "MULTILAYAR"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "BACKGLASS / LAYAR INFO"
-
-msgid "THEME"
-msgstr "TEMA"
-
-msgid "VIDEO OUTPUT"
-msgstr "KELUARAN VIDEO"
-
-msgid "VIDEO MODE"
-msgstr "MODE VIDEO"
-
-msgid "Sets the display's resolution."
-msgstr "Atur resolusi layer."
-
-msgid "ROTATION"
-msgstr "ROTASI"
-
-msgid "0 DEGREES"
-msgstr "0 DERAJAT"
-
-msgid "90 DEGREES"
-msgstr "90 DERAJAT"
-
-msgid "180 DEGREES"
-msgstr "180 DERAJAT"
-
-msgid "270 DEGREES"
-msgstr "270 DERAJAT"
-
-msgid "SCREEN ROTATION"
-msgstr "ROTASI LAYAR"
-
-msgid "DMD SCREEN"
-msgstr "LAYAR DMD"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "OPSI PENGEMBANG DEPAN"
@@ -2999,11 +2431,339 @@ msgstr "USE FILESYSTEM CACHE"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "REBOOT DIPERLUKAN UNTUK MENERAPKAN KONFIGURASI BARU"
 
+msgid "SAVESTATE MANAGER"
+msgstr "MANAJER SIMPAN"
+
+msgid "START NEW GAME"
+msgstr "MULAI GAME BARU"
+
+msgid "START NEW AUTO SAVE"
+msgstr "MULAI SIMPAN OTOMATIS BARU"
+
+msgid "AUTO SAVE"
+msgstr "SIMPAN OTOMATIS"
+
+msgid "SLOT"
+msgstr "SLOT"
+
+msgid "COPY TO FREE SLOT"
+msgstr "SALIN KE SLOT BEBAS"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "MASUKAN"
+
+msgid "NETWORK SETTINGS"
+msgstr "PENGATURAN JARINGAN"
+
+msgid "INFORMATION"
+msgstr "INFORMASI"
+
+msgid "IP ADDRESS"
+msgstr "ALAMAT IP"
+
+msgid "CONNECTED"
+msgstr "TERHUBUNG"
+
+msgid "INTERNET STATUS"
+msgstr "STATUS INTERNET"
+
+msgid "HOSTNAME"
+msgstr "NAMA HOST"
+
+msgid "ENABLE WI-FI"
+msgstr "AKTIFKAN WI-FI"
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "WI-FI COUNTRY"
+msgstr "NEGARA WI-FI"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "WI-FI SSID"
+msgstr "NAMA WI-FI"
+
+msgid "WI-FI KEY"
+msgstr "PASSWORD WI-FI"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI AKTIF"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "KESALAHAN KONFIGURASI WI-FI"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "FORGET"
+msgstr "LUPAKAN"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "ANDA YAKIN INGIN MELUPAKAN '%s' ?"
+
+msgid "FORMAT DEVICE"
+msgstr "FORMAT PERANGKAT"
+
+msgid "FORMAT NOW"
+msgstr "FORMAT SEKARANG"
+
+msgid "DEVICE TO FORMAT"
+msgstr "PERANGAKAT YANG AKAN DIFORMAT"
+
+msgid "FILE SYSTEM"
+msgstr "SISTEM FILE"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "PILIHAN TIDAK VALID"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "YAKIN MAU FORMAT DRIVE INI?"
+
+msgid "INPUT MANUALLY"
+msgstr "INPUT MANUAL"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "TIDAK DITEMUKAN JARINGAN WI-FI"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "MENCARI JARINGAN WI-FI"
+
+msgid "PARIS"
+msgstr "PARIS"
+
+msgid "OSAKA"
+msgstr "OSAKA"
+
+msgid "SEOUL"
+msgstr "SEOUL"
+
+msgid "NETPLAY SETTINGS"
+msgstr "PENGATURAN NETPLAY"
+
+msgid "ENABLE NETPLAY"
+msgstr "AKTIFKAN NETPLAY"
+
+msgid "NICKNAME"
+msgstr "INISIAL"
+
+msgid "PORT"
+msgstr "PORT"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "BUAT LOBBY OTOMATIS"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "Otomatis membuat lobby Netplay saat memulai permainan."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "TAMPILKAN SERVER RELAY GAME SAJA"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr ""
+"Game di server relay memiliki peluang keberhasilan masuk yang lebih tinggi."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "TAMPILKAN GAME YANG TIDAK TERSEDIA"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Tampilkan ruang untuk game yang tidak ada di mesin ini."
+
+msgid "USE RELAY SERVER"
+msgstr "GUNAKAN SERVER RELAY"
+
+msgid "NEW YORK"
+msgstr "NEW YORK"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAO PAULO"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "KUSTOM SERVER RELAY"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "PENGATURAN ANTARMUKA PENGGUNA"
+
+msgid "APPEARANCE"
+msgstr "TAMPILAN"
+
+msgid "GAMELIST OPTIONS"
+msgstr "OPSI LISTGAME"
+
+msgid "ICONS"
+msgstr "IKON"
+
+msgid "THEME SET"
+msgstr "SET TEMA"
+
+msgid "THEME CONFIGURATION"
+msgstr "KONFIGURASI TEMA"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "PENGATURAN SCREENSAVER"
+
+msgid "LIST TRANSITION"
+msgstr "DAFTAR TRANSISI"
+
+msgid "auto"
+msgstr "otomatis"
+
+msgid "fade"
+msgstr "memudar"
+
+msgid "slide"
+msgstr "geser"
+
+msgid "fade & slide"
+msgstr "memudar & geser"
+
+msgid "instant"
+msgstr "instan"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "TRANSISI PELUNCURAN GAME"
+
+msgid "fast fade"
+msgstr "memudar cepat"
+
+msgid "fast slide"
+msgstr "geser cepat"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "MEDIA GAME SELAMA GULIR SCROLL CEPAT"
+
+msgid "SHOW CLOCK"
+msgstr "TAMPILKAN JAM"
+
+msgid "ON-SCREEN HELP"
+msgstr "BANTUAN DI LAYAR"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "TAMPILKAN STATUS BATERAI"
+
+msgid "ICON"
+msgstr "IKON"
+
+msgid "ICON AND TEXT"
+msgstr "IKON DAN TEKS"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "TAMPILKAN FAVORIT DI ATAS"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "TAMPILKAN FILE TERSEMBUNYI"
+
+msgid "SHOW FOLDERS"
+msgstr "TAMPILKAN FOLDER"
+
+msgid "always"
+msgstr "selalu"
+
+msgid "never"
+msgstr "tidak pernah"
+
+msgid "having multiple games"
+msgstr "memiliki banyak permainan"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "TAMPILKAN FOLDER DULU"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "TAMPILKAN '..' FOLDER INDUK"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "TAMPILKAN NAMA FILE SEHARUSNYA"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "ABAIKAN ARTIKEL TERKEMUKA SAAT MENYORTIR"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "Abaikan 'The' dan 'A' jika di awal."
+
+msgid "SHOW TAGS ICONS"
+msgstr "TAMPILKAN IKON LABEL"
+
+msgid "BEFORE NAME"
+msgstr "NAMA SEBELUMNYA"
+
+msgid "AFTER NAME"
+msgstr "NAMA SETELAHNYA"
+
+msgid "SHOW REGION FLAG"
+msgstr "TAMPILKAN BENDERA WILAYAH"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "TAMPILKAN IKON PENYIMPANAN"
+
+msgid "SHOW MANUAL ICON"
+msgstr "TAMPILKAN IKON SECARA MANUAL"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "TAMPILKAN IKON RETROACHIEVEMENTS"
+
+msgid "SHOW GUN ICON"
+msgstr "TAMPILKAN IKON GUN"
+
+msgid "SHOW WHEEL ICON"
+msgstr "TAMPILKAN IKON WHEEL"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "TAMPILKAN IKON TRACKBALL"
+
+msgid "SHOW SPINNER ICON"
+msgstr "TAMPILKAN IKON SPINNER"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "PEMBARUAN & UNDUHAN"
+
 msgid "DOWNLOADS"
 msgstr "UNDUHAN"
 
 msgid "THEMES"
 msgstr "TEMA"
+
+msgid "THE BEZEL PROJECT"
+msgstr "PROYEK BEZEL"
 
 msgid "SOFTWARE UPDATES"
 msgstr "PEMBARUAN SOFTWARE"
@@ -3053,6 +2813,372 @@ msgstr "YAKIN INGIN MEMPERBARUI DARI FILE TORRENT?"
 msgid "DOWNLOAD STATUS"
 msgstr "STATUS PENGUNDUHAN"
 
+msgid "SCRAPER"
+msgstr "SCRAPER"
+
+msgid "ACCOUNTS"
+msgstr "AKUN"
+
+msgid "SCRAPING DATABASE"
+msgstr "DATABASE SCRAPING"
+
+msgid "SOURCE"
+msgstr "SUMBER"
+
+msgid "SCRAPE FROM"
+msgstr "SCRAPE DARI"
+
+msgid "FILTERS"
+msgstr "FILTER"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "GAME UNTUK SCRAPE"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "GAME TIDAK MEMILIKI MEDIA APAPUN"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "GAME TIDAK MEMILIKI SEMUA MEDIA"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "ABAIKAN GAME YANG BARU DISCRAPE"
+
+msgid "LAST DAY"
+msgstr "HARI TERAKHIR"
+
+msgid "LAST WEEK"
+msgstr "MINGGU LALU"
+
+msgid "LAST 15 DAYS"
+msgstr "15 HARI LALU"
+
+msgid "LAST MONTH"
+msgstr "BULAN LALU"
+
+msgid "LAST 3 MONTHS"
+msgstr "3 BULAN LALU"
+
+msgid "LAST YEAR"
+msgstr "TAHUN LALU"
+
+msgid "SCRAPE NOW"
+msgstr "HIMPUN SEKARANG"
+
+msgid "IMAGE SOURCE"
+msgstr "SUMBER GAMBAR"
+
+msgid "TITLE SCREENSHOT"
+msgstr "JUDUL TANGKAPAN LAYAR"
+
+msgid "MIX V1"
+msgstr "MIX V1"
+
+msgid "MIX V2"
+msgstr "MIX V2"
+
+msgid "BOX 2D"
+msgstr "BOX 2D"
+
+msgid "BOX 3D"
+msgstr "BOX 3D"
+
+msgid "FAN ART"
+msgstr "KARYA SENI"
+
+msgid "BOX SOURCE"
+msgstr "SUMBER BOX"
+
+msgid "LOGO SOURCE"
+msgstr "SUMBER LOGO"
+
+msgid "HD WHEEL"
+msgstr "RODA HD"
+
+msgid "WHEEL"
+msgstr "WHEEL"
+
+msgid "MARQUEE"
+msgstr "MARQUEE"
+
+msgid "PREFERED REGION"
+msgstr "WILAYAH PILIHAN"
+
+msgid "OVERWRITE NAMES"
+msgstr "TIMPA NAMA"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "TIMPA DESKRIPSI"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "TIMPA MEDIA"
+
+msgid "SCRAPE FOR"
+msgstr "SCRAPE UNTUK"
+
+msgid "SHORT NAME"
+msgstr "URUTKAN NAMA"
+
+msgid "COMMUNITY RATING"
+msgstr "PERINGKAT KOMUNITAS"
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "BEZEL (16:9)"
+msgstr "RESOLUSI (16:9)"
+
+msgid "BOX BACKSIDE"
+msgstr "BAGIAN BELAKANG BOX"
+
+msgid "MAP"
+msgstr "PETA"
+
+msgid "MANUAL"
+msgstr "PANDUAN"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "PENGATURAN PADTOKEY"
+
+msgid "MANUAL SCRAPE"
+msgstr "SCRAPE MANUAL"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "SCRAPER YANG TERSEDIA"
+
+msgid "SCREENSCRAPER"
+msgstr "SCREENSCRAPER"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "ID KLIEN"
+
+msgid "CLIENT SECRET"
+msgstr "RAHASIA KLIEN"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"PERINGATAN: BEBERAPA SISTEM YANG ANDA PILIH TIDAK MEMILIKI SET PLATFORM. "
+"HASIL MUNGKIN UNTUK SISTEM YANG BERBEDA!\n"
+"INGIN LANJUTKAN?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "PENGUMPULAN DATA SEDANG BERJALAN. INGIN BERHENTI?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "TIDAK ADA GAME YANG COCOK DENGAN KRITERIA ITU."
+
+msgid "VERSION"
+msgstr "VERSI"
+
+msgid "USER DISK USAGE"
+msgstr "PENGGUNAAN DISK PEMILIK"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "PENGGUNAAN DISK SISTEM"
+
+msgid "DISK USAGE"
+msgstr "PENGGUNAAN DISK"
+
+msgid "VIDEO DRIVER"
+msgstr "DRIVER VIDEO"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "PILIH BEZEL UNTUK DIINSTALL/HAPUS"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "FRAME LAYAR BERHASIL DICOPOT"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "redup"
+
+msgid "black"
+msgstr "gelap"
+
+msgid "random video"
+msgstr "video acak"
+
+msgid "slideshow"
+msgstr "tampilan slide"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "suspend"
+
+msgid "start & end"
+msgstr "awal & akhir"
+
+msgid "systems"
+msgstr "sistem"
+
+msgid "random"
+msgstr "acak"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "MULAI SCREENSAVER SETELAH"
+
+msgid "SCREENSAVER TYPE"
+msgstr "JENIS SCREENSAVER"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "STOP MUSIC ON SCREENSAVER"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "PENGATURAN SCREENSAVER VIDEO ACAK"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "DURASI VIDEO (DETIK)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "GUNAKAN OMX PLAYER UNTUK SCREENSAVER"
+
+msgid "SHOW GAME INFO"
+msgstr "TAMPILKAN INFORMASI GAME"
+
+msgid "SHOW DATE TIME"
+msgstr "TAMPILKAN WAKTU TANGGAL"
+
+msgid "DATE FORMAT"
+msgstr "FORMAT TANGGAL"
+
+msgid "TIME FORMAT"
+msgstr "FORMAT WAKTU"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "GUNAKAN MARQUEE SEBAGAI INFO GAME"
+
+msgid "DECORATION SET USED"
+msgstr "SET DEKORASI YANG DIGUNAKAN"
+
+msgid "STRETCH VIDEOS"
+msgstr "RENTANG-KAN VIDEOS"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "BISUKAN SUARA VIDIO"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "KONTROL SCREENSAVER"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "GUNAKAN VIDIO KOSTOM"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "DIREKTORI VIDIO KUSTOM"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "GUNAKAN VIDEO DALAM SUBFOLDER DIREKTORI KUSTOM"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "EKSTENSI FILE VIDEO KUSTOM"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "PENGATURAN SLIDESHOW SCREENSAVER"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "DURASI GAMBAR (DETIK)"
+
+msgid "STRETCH IMAGES"
+msgstr "UKURAN GAMBAR"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "GUNAKAN GAMBAR KUSTOM"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "DIREKTORI GAMBAR KUSTOM"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "GUNAKAN GAMBAR DI SUBFOLDER DIREKTORI KUSTOM"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "EKSTENSI FILE GAMBAR KUSTOM"
+
+msgid "MULTISCREENS"
+msgstr "MULTILAYAR"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "BACKGLASS / LAYAR INFO"
+
+msgid "THEME"
+msgstr "TEMA"
+
+msgid "VIDEO OUTPUT"
+msgstr "KELUARAN VIDEO"
+
+msgid "VIDEO MODE"
+msgstr "MODE VIDEO"
+
+msgid "Sets the display's resolution."
+msgstr "Atur resolusi layer."
+
+msgid "ROTATION"
+msgstr "ROTASI"
+
+msgid "0 DEGREES"
+msgstr "0 DERAJAT"
+
+msgid "90 DEGREES"
+msgstr "90 DERAJAT"
+
+msgid "180 DEGREES"
+msgstr "180 DERAJAT"
+
+msgid "270 DEGREES"
+msgstr "270 DERAJAT"
+
+msgid "SCREEN ROTATION"
+msgstr "ROTASI LAYAR"
+
+msgid "DMD SCREEN"
+msgstr "LAYAR DMD"
+
+msgid "SYSTEM SETTINGS"
+msgstr "PENGATURAN SISTEM"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "TAMPILKAN JAM DALAM FORMAT 12 JAM"
+
 msgid "LANGUAGE"
 msgstr "BAHASA"
 
@@ -3077,9 +3203,6 @@ msgstr "PILIH ZONA WAKTU ANDA"
 
 msgid "TIME ZONE"
 msgstr "ZONA WAKTU"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "TAMPILKAN JAM DALAM FORMAT 12 JAM"
 
 msgid "POWER SAVING MODE"
 msgstr "MODE HEMAT DAYA"
@@ -3118,14 +3241,14 @@ msgstr "Apakah Anda ingin melanjutkan?"
 msgid "KODI SETTINGS"
 msgstr "PENGATURAN KODI"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "AKTIFKAN KODI"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "LUNCURKAN KODI SAAT BOOT"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
@@ -3235,17 +3358,20 @@ msgstr "on"
 msgid "OVERCLOCK"
 msgstr "OVERCLOCK"
 
-msgid "STORAGE DEVICE"
-msgstr "PERANGKAT PENYIMPANAN"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "KELUARKAN DISK TAMBAHAN"
+
+msgid "STORAGE DEVICE"
+msgstr "PERANGKAT PENYIMPANAN"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "TIPE SISTEM FILE DRIVE TAMBAHAN"
 
 msgid "ADVANCED"
 msgstr "LANJUTAN"
+
+msgid "SERVICES"
+msgstr "LAYANAN"
 
 msgid "SECURITY"
 msgstr "KEAMANAN"
@@ -3268,6 +3394,152 @@ msgid ""
 msgstr ""
 "Mematikan mitigasi dapat meningkatkan kinerja pada beberapa sistem,namun "
 "mengurangi perlindungan terhadap kerentanan CPU tertentu."
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Architecture"
+msgstr "Arsitektur"
+
+msgid "Disk format"
+msgstr "Format disk"
+
+msgid "Temperature"
+msgstr "Suhu"
+
+msgid "Available memory"
+msgstr "Memori yang tersedia"
+
+msgid "Battery"
+msgstr "Baterai"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Cpu model"
+msgstr "Model CPU"
+
+msgid "Cpu number"
+msgstr "Nomor CPU"
+
+msgid "Cpu max frequency"
+msgstr "Frekuensi maksimum CPU"
+
+msgid "Cpu feature"
+msgstr "Fitur CPU"
+
+msgid "Available Memory"
+msgstr "Memori Tersedia"
+
+msgid "Display Resolution"
+msgstr "Resolusi Layar"
+
+msgid "Display Refresh Rate"
+msgstr "Refresh Rate Layar"
+
+msgid "OpenGL Driver Version"
+msgstr "Versi Driver OpenGL"
+
+msgid "Vulkan Driver Name"
+msgstr "Nama Driver Vulkan"
+
+msgid "Vulkan Driver Version"
+msgstr "Versi Driver Vulkan"
+
+msgid "Data Partition Format"
+msgstr "Format Partisi Data"
+
+msgid "Data Partition Available Space"
+msgstr "Ruang Partisi Data Tersedia"
+
+msgid "Network IP Address"
+msgstr "Alamat IP Jaringan"
+
+msgid "UEFI Boot"
+msgstr "Boot UEFI"
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "SHARP-BILINEAR-SIMPLE"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "SCANLINES"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "RETRO"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "ENHANCED"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "CURVATURE"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "FLATTEN-GLOW"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "RGA SCALING"
+
+msgid "VENDOR"
+msgstr "VENDOR"
+
+msgid "RENDERER"
+msgstr "PERENDER"
+
+msgid "SHADERS"
+msgstr "SHADERS"
+
+msgid "INTERNAL"
+msgstr "PERANGKAT INTERNAL"
+
+msgid "ANY EXTERNAL"
+msgstr "PERANGKAT EXTERNAL"
+
+msgid "maximum 1920x1080"
+msgstr "maksimum 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "maksimum 640x480"
+
+msgid "MAIN MENU"
+msgstr "MENU UTAMA"
+
+msgid "KODI MEDIA CENTER"
+msgstr "PUSAT MEDIA KODI"
+
+msgid "GAME SETTINGS"
+msgstr "PENGATURAN GAME"
+
+msgid "CONFIGURE INPUT"
+msgstr "KONFIGURASI INPUT"
+
+msgid "EMULATOR SETTINGS"
+msgstr "PENGATURAN EMULATOR"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "BUKA MODE ANTARMUKA PENGGUNA"
+
+msgid "QUIT"
+msgstr "KELUAR"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "ANDA YAKIN INGIN MENGKONFIGURASI INPUT?"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "MASUKKAN KODE UNTUK MEMBUKA"
 
 msgid "LATENCY REDUCTION"
 msgstr "KURANGI LATENSI"
@@ -3464,9 +3736,6 @@ msgstr "Inti"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "ANDA HARUS MENERAPKAN TEMA SEBELUM MENGUBAH KONFIGURASI"
 
-msgid "THEME CONFIGURATION"
-msgstr "KONFIGURASI TEMA"
-
 msgid "GAMELIST STYLE"
 msgstr "GAYA LISTGAME"
 
@@ -3488,244 +3757,11 @@ msgstr "PILIHAN TEMA"
 msgid "DEFAULT VALUE"
 msgstr "NILAI DEFAULT"
 
-msgid "GAMELIST OPTIONS"
-msgstr "OPSI LISTGAME"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "TAMPILKAN FAVORIT DI ATAS"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "TAMPILKAN FILE TERSEMBUNYI"
-
-msgid "SHOW FOLDERS"
-msgstr "TAMPILKAN FOLDER"
-
-msgid "having multiple games"
-msgstr "memiliki banyak permainan"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "TAMPILKAN '..' FOLDER INDUK"
-
-msgid "ICONS"
-msgstr "IKON"
-
-msgid "AFTER NAME"
-msgstr "NAMA SETELAHNYA"
-
-msgid "BEFORE NAME"
-msgstr "NAMA SEBELUMNYA"
-
-msgid "SHOW TAGS ICONS"
-msgstr "TAMPILKAN IKON LABEL"
-
-msgid "SHOW REGION FLAG"
-msgstr "TAMPILKAN BENDERA WILAYAH"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "TAMPILKAN IKON PENYIMPANAN"
-
-msgid "SHOW MANUAL ICON"
-msgstr "TAMPILKAN IKON SECARA MANUAL"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "TAMPILKAN IKON RETROACHIEVEMENTS"
-
-msgid "SHOW GUN ICON"
-msgstr "TAMPILKAN IKON GUN"
-
-msgid "SHOW WHEEL ICON"
-msgstr "TAMPILKAN IKON WHEEL"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "TAMPILKAN IKON TRACKBALL"
-
-msgid "SHOW SPINNER ICON"
-msgstr "TAMPILKAN IKON SPINNER"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "TAMPILKAN NAMA FILE SEHARUSNYA"
-
 msgid "FILE EXTENSIONS"
 msgstr "EKSTENSI FILE"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "RESET KUSTOMISASI"
-
-msgid "APPEARANCE"
-msgstr "TAMPILAN"
-
-msgid "THEME SET"
-msgstr "SET TEMA"
-
-msgid "video"
-msgstr "video"
-
-msgid "grid"
-msgstr "kisi"
-
-msgid "LIST TRANSITION"
-msgstr "DAFTAR TRANSISI"
-
-msgid "auto"
-msgstr "otomatis"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "TRANSISI PELUNCURAN GAME"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "MEDIA GAME SELAMA GULIR SCROLL CEPAT"
-
-msgid "SHOW CLOCK"
-msgstr "TAMPILKAN JAM"
-
-msgid "ON-SCREEN HELP"
-msgstr "BANTUAN DI LAYAR"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "TAMPILKAN STATUS BATERAI"
-
-msgid "ICON"
-msgstr "IKON"
-
-msgid "ICON AND TEXT"
-msgstr "IKON DAN TEKS"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "TAMPILKAN FOLDER DULU"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "ABAIKAN ARTIKEL TERKEMUKA SAAT MENYORTIR"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "Abaikan 'The' dan 'A' jika di awal."
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "VOLUME"
-
-msgid "SYSTEM VOLUME"
-msgstr "VOLUME SISTEM"
-
-msgid "MUSIC VOLUME"
-msgstr "VOLUME MUSIK"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "TAMPILKAN OVERLAY SAAT VOLUME BERUBAH"
-
-msgid "MUSIC"
-msgstr "MUSIK"
-
-msgid "FRONTEND MUSIC"
-msgstr "MUSIK DEPAN"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "TAMPILAN JUDUL LAGU"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "DURASI TAMPILAN JUDUL LAGU"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "HANYA MAINKAN FOLDER MUSIK KHUSUS SISTEM"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "MAINKAN MUSIK KHUSUS SISTEM"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "MUSIK LEBIH RENDAH SAAT MEMUTAR VIDEO"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "PUTAR HANYA LAGU DARI DAFTAR PUTAR FAVORIT ANDA"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "PILIHAN LAGU FAVORIT"
-
-msgid "SOUNDS"
-msgstr "SUARA"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "AKTIFKAN SUARA NAVIGASI"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "AKTIFKAN AUDIO PREVIEW VIDEO"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "NAMA WI-FI"
-
-msgid "WI-FI KEY"
-msgstr "PASSWORD WI-FI"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr "LUPAKAN"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "ANDA YAKIN INGIN MELUPAKAN '%s' ?"
-
-msgid "IP ADDRESS"
-msgstr "ALAMAT IP"
-
-msgid "INTERNET STATUS"
-msgstr "STATUS INTERNET"
-
-msgid "HOSTNAME"
-msgstr "NAMA HOST"
-
-msgid "ENABLE WI-FI"
-msgstr "AKTIFKAN WI-FI"
-
-msgid "WI-FI COUNTRY"
-msgstr "NEGARA WI-FI"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI AKTIF"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "KESALAHAN KONFIGURASI WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "AKSES CEPAT"
@@ -3822,42 +3858,6 @@ msgstr "RESOLUSI BAGIAN DALAM"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "JALANKAN GAME INI SAAT MULAI"
-
-msgid "FORMAT DEVICE"
-msgstr "FORMAT PERANGKAT"
-
-msgid "DEVICE TO FORMAT"
-msgstr "PERANGAKAT YANG AKAN DIFORMAT"
-
-msgid "FILE SYSTEM"
-msgstr "SISTEM FILE"
-
-msgid "FORMAT NOW"
-msgstr "FORMAT SEKARANG"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "PILIHAN TIDAK VALID"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "YAKIN MAU FORMAT DRIVE INI?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "KELUARKAN DISK DENGAN AMAN"
-
-msgid "MERGED DRIVE"
-msgstr "DRIVE TERGABUNG"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "TIDAK ADA DRIVE TERGABUNG YANG DITEMUKAN"
-
-msgid "EJECT"
-msgstr "KELUARKAN (EJECT)"
-
-msgid "NO DRIVE SELECTED"
-msgstr "TIDAK ADA DRIVE YANG DIPILIH"
-
-msgid "Ejecting..."
-msgstr "Mengeluarkan…"
 
 msgid "EDIT METADATA"
 msgstr "UBAH METADATA"
@@ -4918,6 +4918,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "video"
+
+#~ msgid "grid"
+#~ msgstr "kisi"
 
 #~ msgid "RECOIL"
 #~ msgstr "HILANG"

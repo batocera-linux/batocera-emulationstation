@@ -556,6 +556,45 @@ msgstr "BLUETOOTH デバイスを削除しました"
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "'%s' を削除してもよろしいですか？"
 
+msgid "DMD"
+msgstr "ドットマトリクス表示(DMD)"
+
+msgid "SERVER"
+msgstr "サーバー"
+
+msgid "DISABLED"
+msgstr "無効"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMDサーバー (実際の dmd)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "シミュレーター（web dmd）"
+
+msgid "dmd server"
+msgstr "DMDサーバー"
+
+msgid "FORMAT"
+msgstr "DMD 形式"
+
+msgid "AUTO"
+msgstr "自動"
+
+msgid "dmd matrix size"
+msgstr "DMDマトリクスサイズ"
+
+msgid "BRIGHTNESS"
+msgstr "輝度"
+
+msgid "DMDSERVER stopped"
+msgstr "DMDサーバーが停止しました"
+
+msgid "DMDSERVER restarted"
+msgstr "DMDサーバーが再起動されました"
+
+msgid "DMDSERVER started"
+msgstr "DMDサーバーが開始されました"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "BIOSファイルは全てあります"
 
@@ -643,9 +682,6 @@ msgstr "機器の機能："
 
 msgid "ROMM"
 msgstr "ROMM"
-
-msgid "SERVER"
-msgstr "サーバー"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr "自己署名証明書を許可"
@@ -936,6 +972,24 @@ msgstr ""
 "このデバイスをROMMからペアリング解除しますか？\n"
 "コピーしたゲームは保存されます"
 
+msgid "SAFELY EJECT A DISK"
+msgstr "ディスクを安全に取り出す"
+
+msgid "MERGED DRIVE"
+msgstr "マージドライブ"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "マージドライブが見つかりません"
+
+msgid "EJECT"
+msgstr "取り出し"
+
+msgid "NO DRIVE SELECTED"
+msgstr "ドライブが選択されていません"
+
+msgid "Ejecting..."
+msgstr "取り出し中…"
+
 msgid "INSTALLING"
 msgstr "インストール中"
 
@@ -1178,6 +1232,93 @@ msgstr "この機能は、スクレイプ実行中は無効になります"
 
 msgid "New Collection Name"
 msgstr "新規コレクション名"
+
+msgid "SOUND SETTINGS"
+msgstr "音声設定"
+
+msgid "VOLUME"
+msgstr "音量"
+
+msgid "SYSTEM VOLUME"
+msgstr "メイン音量"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "ES-BGM音量"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "音量変更を画面に表示"
+
+msgid "SOUNDS"
+msgstr "音響"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "操作音を有効"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "デモ動画のBGMを有効"
+
+msgid "MUSIC"
+msgstr "音楽"
+
+msgid "FRONTEND MUSIC"
+msgstr "ES-BGM 再生"
+
+msgid "LOCAL FILES"
+msgstr "ローカルファイル"
+
+msgid "MUSIC SOURCE"
+msgstr "BGMの再生元"
+
+msgid "DISPLAY SONG TITLES"
+msgstr "BGM名の表示"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "BGM名の表示秒数"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "システム固有のBGMフォルダのみ再生"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "システム固有のBGMを再生"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "動画再生時は音量を下げる"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "お気に入りプレイリストの曲のみ再生"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "お気に入りの曲の選択"
+
+msgid "LINK ACCOUNT"
+msgstr "アカウントをリンク"
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr "サーバーからの応答がありません"
+
+msgid "LINKED AS"
+msgstr "リンク中のアカウント"
+
+msgid "UNLINK ACCOUNT"
+msgstr "アカウントのリンクを解除"
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr "このアカウントのリンクを解除しますか？"
+
+msgid "PLAYBACK"
+msgstr "再生"
+
+msgid "NONE"
+msgstr "無し"
+
+msgid "PLAYLIST"
+msgstr "プレイリスト"
+
+msgid "NEXT TRACK"
+msgstr "次の曲"
 
 msgid "THEMES DOWNLOADER"
 msgstr "テーマダウンローダー"
@@ -1489,9 +1630,6 @@ msgstr "各システムの並び替え"
 msgid "START ON SYSTEM"
 msgstr "最初に表示するシステム"
 
-msgid "NONE"
-msgstr "無し"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "最終選択を復元"
 
@@ -1516,6 +1654,12 @@ msgstr "全てのシステムを表示"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "システムが1つしかないグループは表示しない"
 
+msgid "UPDATE GAMELISTS"
+msgstr "ゲームリストを更新"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1529,9 +1673,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "ゲームリストを更新"
 
 msgid "SELECT COLLECTIONS"
 msgstr "コレクションを選択"
@@ -1887,9 +2028,6 @@ msgstr "wii リモコン 用途設定"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK マウス/銃 設定"
 
-msgid "AUTO"
-msgstr "自動"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "デバイスが見つかりません (JAMMASD, IPAC…)"
 
@@ -2048,711 +2186,6 @@ msgstr "承認待ち…"
 
 msgid "FAVORITE SONGS"
 msgstr "お気に入りの曲"
-
-msgid "SAVESTATE MANAGER"
-msgstr "ステートマネージャ (西＞削除、北＞コピー)"
-
-msgid "START NEW GAME"
-msgstr "最初から開始"
-
-msgid "START NEW AUTO SAVE"
-msgstr "新しくオートセーブで開始"
-
-msgid "AUTO SAVE"
-msgstr "オートセーブから開始"
-
-msgid "SLOT"
-msgstr "スロット"
-
-msgid "COPY TO FREE SLOT"
-msgstr "空スロットにコピー"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr "リンク %s アカウント"
-
-msgid "STARTING THE SERVICE..."
-msgstr "サービス開始中..."
-
-msgid "ENTER DETAILS"
-msgstr "情報を入力"
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr "サーバーからの応答がありません"
-
-msgid "AND ENTER THE CODE"
-msgstr "次にコードを入力します"
-
-msgid "ACCOUNT LINKED"
-msgstr "アカウントがリンクされました"
-
-msgid "LINKING FAILED"
-msgstr "リンクに失敗しました"
-
-msgid "INPUT"
-msgstr "入力"
-
-msgid "INPUT MANUALLY"
-msgstr "手動 入力"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "WI-FI ネットワークが見つかりません"
-
-msgid "CONNECTED"
-msgstr "接続中"
-
-msgid "ALREADY CONNECTED"
-msgstr "すでに接続済み"
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "WI-FIネットワークの検索"
-
-msgid "PARIS"
-msgstr "パリ"
-
-msgid "OSAKA"
-msgstr "大阪"
-
-msgid "SEOUL"
-msgstr "ソウル"
-
-msgid "NETPLAY SETTINGS"
-msgstr "ネットプレイ設定"
-
-msgid "ENABLE NETPLAY"
-msgstr "ネットプレイを有効"
-
-msgid "NICKNAME"
-msgstr "ニックネーム"
-
-msgid "PORT"
-msgstr "ポート"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "ロビーを自動的に作成"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "ゲームを開始時に、自動的にネットプレイ ロビーを作成します"
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "リレーサーバーゲームのみを表示"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "リレーサーバーゲームは参加に成功する可能性が高くなります"
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "利用不可ゲームを表示"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "参加できないゲームルームも表示します"
-
-msgid "USE RELAY SERVER"
-msgstr "リレーサーバーを使用"
-
-msgid "NEW YORK"
-msgstr "ニューヨーク"
-
-msgid "MADRID"
-msgstr "マドリッド"
-
-msgid "MONTREAL"
-msgstr "モントリオール"
-
-msgid "SAO PAULO"
-msgstr "サンパウロ"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "カスタムリレーサーバー"
-
-msgid "SCRAPER"
-msgstr "スクレイプ"
-
-msgid "ACCOUNTS"
-msgstr "アカウント"
-
-msgid "SCRAPING DATABASE"
-msgstr "スクレイプ データベース選択"
-
-msgid "SOURCE"
-msgstr "ソース元"
-
-msgid "SCRAPE FROM"
-msgstr "スクレイプ元"
-
-msgid "FILTERS"
-msgstr "フィルター"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "スクレイプするゲーム"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "メディア情報が不足"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "メディア情報が無い"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "過去にスクレイプしたゲームを無視"
-
-msgid "LAST DAY"
-msgstr "昨日"
-
-msgid "LAST WEEK"
-msgstr "先週"
-
-msgid "LAST 15 DAYS"
-msgstr "15日間"
-
-msgid "LAST MONTH"
-msgstr "先月"
-
-msgid "LAST 3 MONTHS"
-msgstr "3か月"
-
-msgid "LAST YEAR"
-msgstr "去年"
-
-msgid "SCRAPE NOW"
-msgstr "取得開始"
-
-msgid "IMAGE SOURCE"
-msgstr "イメージ ソース元"
-
-msgid "TITLE SCREENSHOT"
-msgstr "タイトルＳＳ<image>"
-
-msgid "MIX V1"
-msgstr "MIX V1<image>"
-
-msgid "MIX V2"
-msgstr "MIX V2<image>"
-
-msgid "BOX 2D"
-msgstr "2D ボックス<thumbnail>"
-
-msgid "BOX 3D"
-msgstr "3D ボックス<thumbnail>"
-
-msgid "FAN ART"
-msgstr "ファンアート<fanart>"
-
-msgid "BOX SOURCE"
-msgstr "ボックス ソース元"
-
-msgid "LOGO SOURCE"
-msgstr "ロゴ(マーキー) ソース元"
-
-msgid "HD WHEEL"
-msgstr "HD ホイール"
-
-msgid "WHEEL"
-msgstr "ホイール<marquee>"
-
-msgid "MARQUEE"
-msgstr "マーキー<marquee>"
-
-msgid "PREFERED REGION"
-msgstr "ゲーム優先リージョン<region>"
-
-msgid "OVERWRITE NAMES"
-msgstr "名前を上書き"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "説明を上書き"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "メディアを上書き"
-
-msgid "SCRAPE FOR"
-msgstr "スクレイプ <gamelist項目>"
-
-msgid "SHORT NAME"
-msgstr "短名"
-
-msgid "COMMUNITY RATING"
-msgstr "コミュニティの評価<rating>"
-
-msgid "VIDEO"
-msgstr "デモ動画<video>"
-
-msgid "BEZEL (16:9)"
-msgstr "ベゼル(16:9)<bezel>(decorationsフォルダにコピー)"
-
-msgid "BOX BACKSIDE"
-msgstr "ボックス背景<boxback>"
-
-msgid "MAP"
-msgstr "マップ<map>"
-
-msgid "MANUAL"
-msgstr "マニュアル<manual>"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "パッドキー設定"
-
-msgid "MANUAL SCRAPE"
-msgstr "手動スクレイプ"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "付属スクレーパー"
-
-msgid "SCREENSCRAPER"
-msgstr "スクリーンスクレーパー"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "クライアントID"
-
-msgid "CLIENT SECRET"
-msgstr "クライアントシークレット"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"警告: 選択した いくつかの システムは プラットフォームが設定 されてないものが "
-"あります。 正確な 結果と ならない可能性が あります！ \n"
-"続けますか？"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "スクレイプが実行されています。中止しますか?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "適合する ゲームが 見つかりませんでした。"
-
-msgid "INFORMATION"
-msgstr "情報"
-
-msgid "VERSION"
-msgstr "バージョン"
-
-msgid "USER DISK USAGE"
-msgstr "データ使用量/容量"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "システムデータ使用量/容量"
-
-msgid "DISK USAGE"
-msgstr "データ使用量/容量"
-
-msgid "VIDEO DRIVER"
-msgstr "ビデオ ドライバ"
-
-msgid "THE BEZEL PROJECT"
-msgstr "ベゼルプロジェクト"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "インストール/削除するベゼルを選択"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "ベゼルは正常にアンインストールされました"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr "機器の電源を切らないでください"
-
-msgid "MIGRATION IN PROGRESS"
-msgstr "移行処理が進行中"
-
-msgid "STARTING..."
-msgstr "起動..."
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr "Batoceraを内部ストレージにインストールしました"
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr "シャットダウンしてからSDカードを取り外し、再度起動してください"
-
-msgid "SHUT DOWN"
-msgstr "シャットダウン"
-
-msgid "LATER"
-msgstr "後で"
-
-msgid "check the system/logs directory"
-msgstr "system/logs ディレクトリを確認してください"
-
-msgid "dim"
-msgstr "輝度を落とす"
-
-msgid "black"
-msgstr "暗転"
-
-msgid "random video"
-msgstr "動画再生(ゲーム動画)"
-
-msgid "slideshow"
-msgstr "スライドショー(ゲーム画像)"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "サスペンド"
-
-msgid "always"
-msgstr "全て"
-
-msgid "start & end"
-msgstr "開始＆終了"
-
-msgid "never"
-msgstr "しない"
-
-msgid "systems"
-msgstr "システム"
-
-msgid "random"
-msgstr "ランダム"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "スクリーンセーバー設定"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "スクリーンセーバー開始時間"
-
-msgid "SCREENSAVER TYPE"
-msgstr "スクリーンセーバー種類"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "スクリーンセーバー実行時音楽を停止"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "映像スクリーンセーバー設定"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "動画変更時間(秒)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "スクリーンセーバーにOMX PLAYERを使用"
-
-msgid "SHOW GAME INFO"
-msgstr "ゲーム情報を表示"
-
-msgid "SHOW DATE TIME"
-msgstr "日時を表示"
-
-msgid "DATE FORMAT"
-msgstr "日付表示形式"
-
-msgid "TIME FORMAT"
-msgstr "時刻表示形式"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "ゲーム情報としてマーキーを使用"
-
-msgid "DECORATION SET USED"
-msgstr "使用するベゼル"
-
-msgid "STRETCH VIDEOS"
-msgstr "動画を拡大"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "動画音声をミュート"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "スクリーンセーバー操作(スタートでそのゲームを開始)"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "カスタム動画を使用"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "カスタム動画ディレクトリ"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "カスタムディレクトリのサブフォルダの動画を使用"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "カスタム動画ファイル拡張子"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "スライドショーセーバー設定"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "画像変更時間(秒)"
-
-msgid "STRETCH IMAGES"
-msgstr "画像を拡大"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "カスタム画像を使用"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "カスタム画像のディレクトリ"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "カスタムディレクトリのサブフォルダの画像を使用"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "カスタム画像ファイル拡張子"
-
-msgid "fade"
-msgstr "フェード"
-
-msgid "fast fade"
-msgstr "高速フェード"
-
-msgid "slide"
-msgstr "横"
-
-msgid "fast slide"
-msgstr "高速スライド"
-
-msgid "fade & slide"
-msgstr "フェード & 横"
-
-msgid "instant"
-msgstr "瞬時"
-
-msgid "System"
-msgstr "システム"
-
-msgid "Architecture"
-msgstr "アーキテクチャ"
-
-msgid "Disk format"
-msgstr "ファイルシステム形式"
-
-msgid "Temperature"
-msgstr "システム温度"
-
-msgid "Available memory"
-msgstr "使用可能なメモリ"
-
-msgid "Battery"
-msgstr "バッテリー"
-
-msgid "Model"
-msgstr "モデル"
-
-msgid "Cpu model"
-msgstr "CPU モデル"
-
-msgid "Cpu number"
-msgstr "CPU コア数"
-
-msgid "Cpu max frequency"
-msgstr "Cpu 最大周波数"
-
-msgid "Cpu feature"
-msgstr "CPU 機能"
-
-msgid "Available Memory"
-msgstr "使用可能メモリ/全容量"
-
-msgid "Display Resolution"
-msgstr "表示解像度"
-
-msgid "Display Refresh Rate"
-msgstr "表示リフレッシュレート"
-
-msgid "OpenGL Driver Version"
-msgstr "OpenGLドライババージョン"
-
-msgid "Vulkan Driver Name"
-msgstr "Vulkan ドライバ名"
-
-msgid "Vulkan Driver Version"
-msgstr "Vulkan ドライババージョン"
-
-msgid "Data Partition Format"
-msgstr "データパーティション形式"
-
-msgid "Data Partition Available Space"
-msgstr "データパーティション空き容量"
-
-msgid "Network IP Address"
-msgstr "ネットワークIPアドレス"
-
-msgid "UEFI Boot"
-msgstr "UEFI ブート"
-
-msgid "Secure Boot"
-msgstr "セキュア ブート"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "シャープ-バイリニア-シンプル(SHARP-BILINEAR-SIMPLE)"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "スキャンライン"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "レトロ"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "拡張(ENHANCED)"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "曲率(CURVATURE)"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "フラットグロー(FLATTEN-GLOW)"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "RGAスケーリング"
-
-msgid "VENDOR"
-msgstr "ベンダー"
-
-msgid "RENDERER"
-msgstr "レンダラー"
-
-msgid "SHADERS"
-msgstr "シェーダー"
-
-msgid "INTERNAL"
-msgstr "システムと同ストレージ(通常)"
-
-msgid "ANY EXTERNAL"
-msgstr "外付けストレージ(userdata分離)"
-
-msgid "maximum 1920x1080"
-msgstr "(推奨最大) 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "(推奨最小) 640x480"
-
-msgid "MAIN MENU"
-msgstr "メインメニュー"
-
-msgid "KODI MEDIA CENTER"
-msgstr "KODI メディアセンター"
-
-msgid "GAME SETTINGS"
-msgstr "ゲーム(エミュレータ)設定"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "ユーザーインターフェイス 設定"
-
-msgid "SOUND SETTINGS"
-msgstr "音声設定"
-
-msgid "NETWORK SETTINGS"
-msgstr "ネットワーク設定"
-
-msgid "CONFIGURE INPUT"
-msgstr "ボタン設定"
-
-msgid "EMULATOR SETTINGS"
-msgstr "エミュレーター設定"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "更新とダウンロード"
-
-msgid "SYSTEM SETTINGS"
-msgstr "システム 設定"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "ユーザーインターフェイスモードのロック解除"
-
-msgid "QUIT"
-msgstr "終了"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "ボタン設定してもよろしいですか？"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "ロック解除(ボタンを順に押す)"
-
-msgid "SERVICES"
-msgstr "サービス(その他の機能)"
-
-msgid "DMD"
-msgstr "ドットマトリクス表示(DMD)"
-
-msgid "DISABLED"
-msgstr "無効"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMDサーバー (実際の dmd)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "シミュレーター（web dmd）"
-
-msgid "dmd server"
-msgstr "DMDサーバー"
-
-msgid "FORMAT"
-msgstr "DMD 形式"
-
-msgid "dmd matrix size"
-msgstr "DMDマトリクスサイズ"
-
-msgid "BRIGHTNESS"
-msgstr "輝度"
-
-msgid "DMDSERVER stopped"
-msgstr "DMDサーバーが停止しました"
-
-msgid "DMDSERVER restarted"
-msgstr "DMDサーバーが再起動されました"
-
-msgid "DMDSERVER started"
-msgstr "DMDサーバーが開始されました"
-
-msgid "MULTISCREENS"
-msgstr "マルチスクリーン"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "バックガラス / 情報画面"
-
-msgid "THEME"
-msgstr "テーマ"
-
-msgid "VIDEO OUTPUT"
-msgstr "映像出力"
-
-msgid "VIDEO MODE"
-msgstr "映像解像度"
-
-msgid "Sets the display's resolution."
-msgstr "ディスプレイの解像度を設定します"
-
-msgid "ROTATION"
-msgstr "画面の回転"
-
-msgid "0 DEGREES"
-msgstr "回転しない"
-
-msgid "90 DEGREES"
-msgstr "右90度回転"
-
-msgid "180 DEGREES"
-msgstr "180度回転"
-
-msgid "270 DEGREES"
-msgstr "右270度回転"
-
-msgid "SCREEN ROTATION"
-msgstr "画面の回転"
-
-msgid "DMD SCREEN"
-msgstr "DMD スクリーン"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "開発者オプション"
@@ -3029,11 +2462,338 @@ msgstr "ファイルシステムキャッシュを使用"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "新しい構成を適用するには、再起動が必要です"
 
+msgid "SAVESTATE MANAGER"
+msgstr "ステートマネージャ (西＞削除、北＞コピー)"
+
+msgid "START NEW GAME"
+msgstr "最初から開始"
+
+msgid "START NEW AUTO SAVE"
+msgstr "新しくオートセーブで開始"
+
+msgid "AUTO SAVE"
+msgstr "オートセーブから開始"
+
+msgid "SLOT"
+msgstr "スロット"
+
+msgid "COPY TO FREE SLOT"
+msgstr "空スロットにコピー"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr "リンク %s アカウント"
+
+msgid "STARTING THE SERVICE..."
+msgstr "サービス開始中..."
+
+msgid "ENTER DETAILS"
+msgstr "情報を入力"
+
+msgid "AND ENTER THE CODE"
+msgstr "次にコードを入力します"
+
+msgid "ACCOUNT LINKED"
+msgstr "アカウントがリンクされました"
+
+msgid "LINKING FAILED"
+msgstr "リンクに失敗しました"
+
+msgid "INPUT"
+msgstr "入力"
+
+msgid "NETWORK SETTINGS"
+msgstr "ネットワーク設定"
+
+msgid "INFORMATION"
+msgstr "情報"
+
+msgid "IP ADDRESS"
+msgstr "IP アドレス"
+
+msgid "CONNECTED"
+msgstr "接続中"
+
+msgid "INTERNET STATUS"
+msgstr "接続状態"
+
+msgid "HOSTNAME"
+msgstr "ホスト名"
+
+msgid "ENABLE WI-FI"
+msgstr "WI-FI 有効"
+
+msgid "WI-FI NETWORKS"
+msgstr "Wi-Fiネットワーク"
+
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI 使用国"
+
+msgid "N/A"
+msgstr "該当なし"
+
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
+
+msgid "WI-FI KEY"
+msgstr "WI-FI キー"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI が有効になりました"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI 設定エラー"
+
+msgid "ALREADY CONNECTED"
+msgstr "すでに接続済み"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "'%s' に接続できません"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "Wi-Fiネットワークを追加"
+
+msgid "USE"
+msgstr "使用"
+
+msgid "FORGET"
+msgstr "削除"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "'%s' を削除しますか？"
+
+msgid "FORMAT DEVICE"
+msgstr "ファイルシステムの変更とフォーマット"
+
+msgid "FORMAT NOW"
+msgstr "フォーマット 開始"
+
+msgid "DEVICE TO FORMAT"
+msgstr "対象ストレージ"
+
+msgid "FILE SYSTEM"
+msgstr "ファイルシステム"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "選択した設定は無効です"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "このストレージをフォーマットしますか？"
+
+msgid "INPUT MANUALLY"
+msgstr "手動 入力"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "WI-FI ネットワークが見つかりません"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "WI-FIネットワークの検索"
+
+msgid "PARIS"
+msgstr "パリ"
+
+msgid "OSAKA"
+msgstr "大阪"
+
+msgid "SEOUL"
+msgstr "ソウル"
+
+msgid "NETPLAY SETTINGS"
+msgstr "ネットプレイ設定"
+
+msgid "ENABLE NETPLAY"
+msgstr "ネットプレイを有効"
+
+msgid "NICKNAME"
+msgstr "ニックネーム"
+
+msgid "PORT"
+msgstr "ポート"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "ロビーを自動的に作成"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "ゲームを開始時に、自動的にネットプレイ ロビーを作成します"
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "リレーサーバーゲームのみを表示"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "リレーサーバーゲームは参加に成功する可能性が高くなります"
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "利用不可ゲームを表示"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "参加できないゲームルームも表示します"
+
+msgid "USE RELAY SERVER"
+msgstr "リレーサーバーを使用"
+
+msgid "NEW YORK"
+msgstr "ニューヨーク"
+
+msgid "MADRID"
+msgstr "マドリッド"
+
+msgid "MONTREAL"
+msgstr "モントリオール"
+
+msgid "SAO PAULO"
+msgstr "サンパウロ"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "カスタムリレーサーバー"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "ユーザーインターフェイス 設定"
+
+msgid "APPEARANCE"
+msgstr "外観"
+
+msgid "GAMELIST OPTIONS"
+msgstr "ゲームリスト設定"
+
+msgid "ICONS"
+msgstr "アイコン"
+
+msgid "THEME SET"
+msgstr "テーマ選択"
+
+msgid "THEME CONFIGURATION"
+msgstr "テーマ設定"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "スクリーンセーバー設定"
+
+msgid "LIST TRANSITION"
+msgstr "リスト画面遷移"
+
+msgid "auto"
+msgstr "自動"
+
+msgid "fade"
+msgstr "フェード"
+
+msgid "slide"
+msgstr "横"
+
+msgid "fade & slide"
+msgstr "フェード & 横"
+
+msgid "instant"
+msgstr "瞬時"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "ゲーム開始の画面遷移"
+
+msgid "fast fade"
+msgstr "高速フェード"
+
+msgid "fast slide"
+msgstr "高速スライド"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "ゲームメディアの高速スクロール表示"
+
+msgid "SHOW CLOCK"
+msgstr "時間を表示"
+
+msgid "ON-SCREEN HELP"
+msgstr "オンスクリーン ヘルプ"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "バッテリー状態を表示"
+
+msgid "ICON"
+msgstr "アイコン"
+
+msgid "ICON AND TEXT"
+msgstr "アイコンと文字"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "お気に入りを上に表示"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "非表示設定ファイルを表示"
+
+msgid "SHOW FOLDERS"
+msgstr "romサブフォルダの表示"
+
+msgid "always"
+msgstr "全て"
+
+msgid "never"
+msgstr "しない"
+
+msgid "having multiple games"
+msgstr "2個以上romがあるフォルダ"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "サブフォルダを最初に表示"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "親フォルダ'..'を表示"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "リストにファイル名を表示"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "ソート時に「The,a,an」を無視"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "「The」と「A」を無視してソートします"
+
+msgid "SHOW TAGS ICONS"
+msgstr "タグアイコンを表示"
+
+msgid "BEFORE NAME"
+msgstr "ゲーム名の前"
+
+msgid "AFTER NAME"
+msgstr "ゲーム名の後"
+
+msgid "SHOW REGION FLAG"
+msgstr "ゲームリージョンの国旗を表示"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ステートセーブアイコンを表示"
+
+msgid "SHOW MANUAL ICON"
+msgstr "マニュアルアイコンを表示"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "RetroAchievements アイコンを表示"
+
+msgid "SHOW GUN ICON"
+msgstr "銃 アイコンを表示"
+
+msgid "SHOW WHEEL ICON"
+msgstr "ホイール(車)アイコンを表示"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "トラックボールアイコンを表示"
+
+msgid "SHOW SPINNER ICON"
+msgstr "スピナーアイコンを表示"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "更新とダウンロード"
+
 msgid "DOWNLOADS"
 msgstr "ダウンロード"
 
 msgid "THEMES"
 msgstr "テーマ"
+
+msgid "THE BEZEL PROJECT"
+msgstr "ベゼルプロジェクト"
 
 msgid "SOFTWARE UPDATES"
 msgstr "更新"
@@ -3083,6 +2843,372 @@ msgstr "本当にトレントファイルから更新しますか？"
 msgid "DOWNLOAD STATUS"
 msgstr "ダウンロード状況"
 
+msgid "SCRAPER"
+msgstr "スクレイプ"
+
+msgid "ACCOUNTS"
+msgstr "アカウント"
+
+msgid "SCRAPING DATABASE"
+msgstr "スクレイプ データベース選択"
+
+msgid "SOURCE"
+msgstr "ソース元"
+
+msgid "SCRAPE FROM"
+msgstr "スクレイプ元"
+
+msgid "FILTERS"
+msgstr "フィルター"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "スクレイプするゲーム"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "メディア情報が不足"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "メディア情報が無い"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "過去にスクレイプしたゲームを無視"
+
+msgid "LAST DAY"
+msgstr "昨日"
+
+msgid "LAST WEEK"
+msgstr "先週"
+
+msgid "LAST 15 DAYS"
+msgstr "15日間"
+
+msgid "LAST MONTH"
+msgstr "先月"
+
+msgid "LAST 3 MONTHS"
+msgstr "3か月"
+
+msgid "LAST YEAR"
+msgstr "去年"
+
+msgid "SCRAPE NOW"
+msgstr "取得開始"
+
+msgid "IMAGE SOURCE"
+msgstr "イメージ ソース元"
+
+msgid "TITLE SCREENSHOT"
+msgstr "タイトルＳＳ<image>"
+
+msgid "MIX V1"
+msgstr "MIX V1<image>"
+
+msgid "MIX V2"
+msgstr "MIX V2<image>"
+
+msgid "BOX 2D"
+msgstr "2D ボックス<thumbnail>"
+
+msgid "BOX 3D"
+msgstr "3D ボックス<thumbnail>"
+
+msgid "FAN ART"
+msgstr "ファンアート<fanart>"
+
+msgid "BOX SOURCE"
+msgstr "ボックス ソース元"
+
+msgid "LOGO SOURCE"
+msgstr "ロゴ(マーキー) ソース元"
+
+msgid "HD WHEEL"
+msgstr "HD ホイール"
+
+msgid "WHEEL"
+msgstr "ホイール<marquee>"
+
+msgid "MARQUEE"
+msgstr "マーキー<marquee>"
+
+msgid "PREFERED REGION"
+msgstr "ゲーム優先リージョン<region>"
+
+msgid "OVERWRITE NAMES"
+msgstr "名前を上書き"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "説明を上書き"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "メディアを上書き"
+
+msgid "SCRAPE FOR"
+msgstr "スクレイプ <gamelist項目>"
+
+msgid "SHORT NAME"
+msgstr "短名"
+
+msgid "COMMUNITY RATING"
+msgstr "コミュニティの評価<rating>"
+
+msgid "VIDEO"
+msgstr "デモ動画<video>"
+
+msgid "BEZEL (16:9)"
+msgstr "ベゼル(16:9)<bezel>(decorationsフォルダにコピー)"
+
+msgid "BOX BACKSIDE"
+msgstr "ボックス背景<boxback>"
+
+msgid "MAP"
+msgstr "マップ<map>"
+
+msgid "MANUAL"
+msgstr "マニュアル<manual>"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "パッドキー設定"
+
+msgid "MANUAL SCRAPE"
+msgstr "手動スクレイプ"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "付属スクレーパー"
+
+msgid "SCREENSCRAPER"
+msgstr "スクリーンスクレーパー"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "クライアントID"
+
+msgid "CLIENT SECRET"
+msgstr "クライアントシークレット"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"警告: 選択した いくつかの システムは プラットフォームが設定 されてないものが "
+"あります。 正確な 結果と ならない可能性が あります！ \n"
+"続けますか？"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "スクレイプが実行されています。中止しますか?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "適合する ゲームが 見つかりませんでした。"
+
+msgid "VERSION"
+msgstr "バージョン"
+
+msgid "USER DISK USAGE"
+msgstr "データ使用量/容量"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "システムデータ使用量/容量"
+
+msgid "DISK USAGE"
+msgstr "データ使用量/容量"
+
+msgid "VIDEO DRIVER"
+msgstr "ビデオ ドライバ"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "インストール/削除するベゼルを選択"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "ベゼルは正常にアンインストールされました"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr "機器の電源を切らないでください"
+
+msgid "MIGRATION IN PROGRESS"
+msgstr "移行処理が進行中"
+
+msgid "STARTING..."
+msgstr "起動..."
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr "Batoceraを内部ストレージにインストールしました"
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr "シャットダウンしてからSDカードを取り外し、再度起動してください"
+
+msgid "SHUT DOWN"
+msgstr "シャットダウン"
+
+msgid "LATER"
+msgstr "後で"
+
+msgid "check the system/logs directory"
+msgstr "system/logs ディレクトリを確認してください"
+
+msgid "dim"
+msgstr "輝度を落とす"
+
+msgid "black"
+msgstr "暗転"
+
+msgid "random video"
+msgstr "動画再生(ゲーム動画)"
+
+msgid "slideshow"
+msgstr "スライドショー(ゲーム画像)"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "サスペンド"
+
+msgid "start & end"
+msgstr "開始＆終了"
+
+msgid "systems"
+msgstr "システム"
+
+msgid "random"
+msgstr "ランダム"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "スクリーンセーバー開始時間"
+
+msgid "SCREENSAVER TYPE"
+msgstr "スクリーンセーバー種類"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "スクリーンセーバー実行時音楽を停止"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "映像スクリーンセーバー設定"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "動画変更時間(秒)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "スクリーンセーバーにOMX PLAYERを使用"
+
+msgid "SHOW GAME INFO"
+msgstr "ゲーム情報を表示"
+
+msgid "SHOW DATE TIME"
+msgstr "日時を表示"
+
+msgid "DATE FORMAT"
+msgstr "日付表示形式"
+
+msgid "TIME FORMAT"
+msgstr "時刻表示形式"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "ゲーム情報としてマーキーを使用"
+
+msgid "DECORATION SET USED"
+msgstr "使用するベゼル"
+
+msgid "STRETCH VIDEOS"
+msgstr "動画を拡大"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "動画音声をミュート"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "スクリーンセーバー操作(スタートでそのゲームを開始)"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "カスタム動画を使用"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "カスタム動画ディレクトリ"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "カスタムディレクトリのサブフォルダの動画を使用"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "カスタム動画ファイル拡張子"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "スライドショーセーバー設定"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "画像変更時間(秒)"
+
+msgid "STRETCH IMAGES"
+msgstr "画像を拡大"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "カスタム画像を使用"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "カスタム画像のディレクトリ"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "カスタムディレクトリのサブフォルダの画像を使用"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "カスタム画像ファイル拡張子"
+
+msgid "MULTISCREENS"
+msgstr "マルチスクリーン"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "バックガラス / 情報画面"
+
+msgid "THEME"
+msgstr "テーマ"
+
+msgid "VIDEO OUTPUT"
+msgstr "映像出力"
+
+msgid "VIDEO MODE"
+msgstr "映像解像度"
+
+msgid "Sets the display's resolution."
+msgstr "ディスプレイの解像度を設定します"
+
+msgid "ROTATION"
+msgstr "画面の回転"
+
+msgid "0 DEGREES"
+msgstr "回転しない"
+
+msgid "90 DEGREES"
+msgstr "右90度回転"
+
+msgid "180 DEGREES"
+msgstr "180度回転"
+
+msgid "270 DEGREES"
+msgstr "右270度回転"
+
+msgid "SCREEN ROTATION"
+msgstr "画面の回転"
+
+msgid "DMD SCREEN"
+msgstr "DMD スクリーン"
+
+msgid "SYSTEM SETTINGS"
+msgstr "システム 設定"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "時計を12時間形式で表示"
+
 msgid "LANGUAGE"
 msgstr "言語"
 
@@ -3107,9 +3233,6 @@ msgstr "タイムゾーンを選択"
 
 msgid "TIME ZONE"
 msgstr "タイムゾーン"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "時計を12時間形式で表示"
 
 msgid "POWER SAVING MODE"
 msgstr "省電力モード(小型マシン用)"
@@ -3148,14 +3271,14 @@ msgstr "続行しますか？"
 msgid "KODI SETTINGS"
 msgstr "KODI 設定"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr "ROMM統合を有効"
+
 msgid "ENABLE KODI"
 msgstr "KODI 有効"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "起動時に KODI 実行"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr "ROMM統合を有効"
 
 msgid "HARDWARE"
 msgstr "ハードウェア"
@@ -3269,17 +3392,20 @@ msgstr "オン"
 msgid "OVERCLOCK"
 msgstr "オーバークロック"
 
-msgid "STORAGE DEVICE"
-msgstr "ストレージデバイス"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "追加ディスクを取り出す"
+
+msgid "STORAGE DEVICE"
+msgstr "ストレージデバイス"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "追加ドライブのファイルシステム種類"
 
 msgid "ADVANCED"
 msgstr "詳細項目"
+
+msgid "SERVICES"
+msgstr "サービス(その他の機能)"
 
 msgid "SECURITY"
 msgstr "セキュリティ"
@@ -3302,6 +3428,152 @@ msgid ""
 msgstr ""
 "緩和策を無効にすると、一部のシステムではパフォーマンスが向上する可能性がある"
 "一方で、特定のCPUの脆弱性に対する保護機能が低下することになります。"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+msgid "Disk format"
+msgstr "ファイルシステム形式"
+
+msgid "Temperature"
+msgstr "システム温度"
+
+msgid "Available memory"
+msgstr "使用可能なメモリ"
+
+msgid "Battery"
+msgstr "バッテリー"
+
+msgid "Model"
+msgstr "モデル"
+
+msgid "Cpu model"
+msgstr "CPU モデル"
+
+msgid "Cpu number"
+msgstr "CPU コア数"
+
+msgid "Cpu max frequency"
+msgstr "Cpu 最大周波数"
+
+msgid "Cpu feature"
+msgstr "CPU 機能"
+
+msgid "Available Memory"
+msgstr "使用可能メモリ/全容量"
+
+msgid "Display Resolution"
+msgstr "表示解像度"
+
+msgid "Display Refresh Rate"
+msgstr "表示リフレッシュレート"
+
+msgid "OpenGL Driver Version"
+msgstr "OpenGLドライババージョン"
+
+msgid "Vulkan Driver Name"
+msgstr "Vulkan ドライバ名"
+
+msgid "Vulkan Driver Version"
+msgstr "Vulkan ドライババージョン"
+
+msgid "Data Partition Format"
+msgstr "データパーティション形式"
+
+msgid "Data Partition Available Space"
+msgstr "データパーティション空き容量"
+
+msgid "Network IP Address"
+msgstr "ネットワークIPアドレス"
+
+msgid "UEFI Boot"
+msgstr "UEFI ブート"
+
+msgid "Secure Boot"
+msgstr "セキュア ブート"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "シャープ-バイリニア-シンプル(SHARP-BILINEAR-SIMPLE)"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "スキャンライン"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "レトロ"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "拡張(ENHANCED)"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "曲率(CURVATURE)"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "フラットグロー(FLATTEN-GLOW)"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "RGAスケーリング"
+
+msgid "VENDOR"
+msgstr "ベンダー"
+
+msgid "RENDERER"
+msgstr "レンダラー"
+
+msgid "SHADERS"
+msgstr "シェーダー"
+
+msgid "INTERNAL"
+msgstr "システムと同ストレージ(通常)"
+
+msgid "ANY EXTERNAL"
+msgstr "外付けストレージ(userdata分離)"
+
+msgid "maximum 1920x1080"
+msgstr "(推奨最大) 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "(推奨最小) 640x480"
+
+msgid "MAIN MENU"
+msgstr "メインメニュー"
+
+msgid "KODI MEDIA CENTER"
+msgstr "KODI メディアセンター"
+
+msgid "GAME SETTINGS"
+msgstr "ゲーム(エミュレータ)設定"
+
+msgid "CONFIGURE INPUT"
+msgstr "ボタン設定"
+
+msgid "EMULATOR SETTINGS"
+msgstr "エミュレーター設定"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "ユーザーインターフェイスモードのロック解除"
+
+msgid "QUIT"
+msgstr "終了"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "ボタン設定してもよろしいですか？"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "ロック解除(ボタンを順に押す)"
 
 msgid "LATENCY REDUCTION"
 msgstr "ちらつき軽減"
@@ -3495,9 +3767,6 @@ msgstr "コア"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "設定を編集する前にテーマを適用する必要があります"
 
-msgid "THEME CONFIGURATION"
-msgstr "テーマ設定"
-
 msgid "GAMELIST STYLE"
 msgstr "ゲームリストスタイル"
 
@@ -3519,244 +3788,11 @@ msgstr "テーマ詳細設定"
 msgid "DEFAULT VALUE"
 msgstr "初期設定"
 
-msgid "GAMELIST OPTIONS"
-msgstr "ゲームリスト設定"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "お気に入りを上に表示"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "非表示設定ファイルを表示"
-
-msgid "SHOW FOLDERS"
-msgstr "romサブフォルダの表示"
-
-msgid "having multiple games"
-msgstr "2個以上romがあるフォルダ"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "親フォルダ'..'を表示"
-
-msgid "ICONS"
-msgstr "アイコン"
-
-msgid "AFTER NAME"
-msgstr "ゲーム名の後"
-
-msgid "BEFORE NAME"
-msgstr "ゲーム名の前"
-
-msgid "SHOW TAGS ICONS"
-msgstr "タグアイコンを表示"
-
-msgid "SHOW REGION FLAG"
-msgstr "ゲームリージョンの国旗を表示"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ステートセーブアイコンを表示"
-
-msgid "SHOW MANUAL ICON"
-msgstr "マニュアルアイコンを表示"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "RetroAchievements アイコンを表示"
-
-msgid "SHOW GUN ICON"
-msgstr "銃 アイコンを表示"
-
-msgid "SHOW WHEEL ICON"
-msgstr "ホイール(車)アイコンを表示"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "トラックボールアイコンを表示"
-
-msgid "SHOW SPINNER ICON"
-msgstr "スピナーアイコンを表示"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "リストにファイル名を表示"
-
 msgid "FILE EXTENSIONS"
 msgstr "ファイル表示拡張子設定"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "カスタマイズをリセット"
-
-msgid "APPEARANCE"
-msgstr "外観"
-
-msgid "THEME SET"
-msgstr "テーマ選択"
-
-msgid "video"
-msgstr "イメージ動画"
-
-msgid "grid"
-msgstr "グリッド"
-
-msgid "LIST TRANSITION"
-msgstr "リスト画面遷移"
-
-msgid "auto"
-msgstr "自動"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "ゲーム開始の画面遷移"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "ゲームメディアの高速スクロール表示"
-
-msgid "SHOW CLOCK"
-msgstr "時間を表示"
-
-msgid "ON-SCREEN HELP"
-msgstr "オンスクリーン ヘルプ"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "バッテリー状態を表示"
-
-msgid "ICON"
-msgstr "アイコン"
-
-msgid "ICON AND TEXT"
-msgstr "アイコンと文字"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "サブフォルダを最初に表示"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "ソート時に「The,a,an」を無視"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "「The」と「A」を無視してソートします"
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "音量"
-
-msgid "SYSTEM VOLUME"
-msgstr "メイン音量"
-
-msgid "MUSIC VOLUME"
-msgstr "ES-BGM音量"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "音量変更を画面に表示"
-
-msgid "MUSIC"
-msgstr "音楽"
-
-msgid "FRONTEND MUSIC"
-msgstr "ES-BGM 再生"
-
-msgid "LOCAL FILES"
-msgstr "ローカルファイル"
-
-msgid "MUSIC SOURCE"
-msgstr "BGMの再生元"
-
-msgid "DISPLAY SONG TITLES"
-msgstr "BGM名の表示"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "BGM名の表示秒数"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "システム固有のBGMフォルダのみ再生"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "システム固有のBGMを再生"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "動画再生時は音量を下げる"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "お気に入りプレイリストの曲のみ再生"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "お気に入りの曲の選択"
-
-msgid "SOUNDS"
-msgstr "音響"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "操作音を有効"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "デモ動画のBGMを有効"
-
-msgid "LINK ACCOUNT"
-msgstr "アカウントをリンク"
-
-msgid "LINKED AS"
-msgstr "リンク中のアカウント"
-
-msgid "UNLINK ACCOUNT"
-msgstr "アカウントのリンクを解除"
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr "このアカウントのリンクを解除しますか？"
-
-msgid "PLAYBACK"
-msgstr "再生"
-
-msgid "PLAYLIST"
-msgstr "プレイリスト"
-
-msgid "NEXT TRACK"
-msgstr "次の曲"
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr "'%s' に接続できません"
-
-msgid "WI-FI NETWORKS"
-msgstr "Wi-Fiネットワーク"
-
-msgid "ADD A WI-FI NETWORK"
-msgstr "Wi-Fiネットワークを追加"
-
-msgid "WI-FI SSID"
-msgstr "WI-FI SSID"
-
-msgid "WI-FI KEY"
-msgstr "WI-FI キー"
-
-msgid "USE"
-msgstr "使用"
-
-msgid "FORGET"
-msgstr "削除"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "'%s' を削除しますか？"
-
-msgid "IP ADDRESS"
-msgstr "IP アドレス"
-
-msgid "INTERNET STATUS"
-msgstr "接続状態"
-
-msgid "HOSTNAME"
-msgstr "ホスト名"
-
-msgid "ENABLE WI-FI"
-msgstr "WI-FI 有効"
-
-msgid "WI-FI COUNTRY"
-msgstr "WI-FI 使用国"
-
-msgid "N/A"
-msgstr "該当なし"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI が有効になりました"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "WI-FI 設定エラー"
 
 msgid "QUICK ACCESS"
 msgstr "クイック アクセス"
@@ -3853,42 +3889,6 @@ msgstr "解像度"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "起動時にこのゲームを開始する"
-
-msgid "FORMAT DEVICE"
-msgstr "ファイルシステムの変更とフォーマット"
-
-msgid "DEVICE TO FORMAT"
-msgstr "対象ストレージ"
-
-msgid "FILE SYSTEM"
-msgstr "ファイルシステム"
-
-msgid "FORMAT NOW"
-msgstr "フォーマット 開始"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "選択した設定は無効です"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "このストレージをフォーマットしますか？"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "ディスクを安全に取り出す"
-
-msgid "MERGED DRIVE"
-msgstr "マージドライブ"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "マージドライブが見つかりません"
-
-msgid "EJECT"
-msgstr "取り出し"
-
-msgid "NO DRIVE SELECTED"
-msgstr "ドライブが選択されていません"
-
-msgid "Ejecting..."
-msgstr "取り出し中…"
 
 msgid "EDIT METADATA"
 msgstr "メタ情報を編集"
@@ -4950,6 +4950,12 @@ msgstr "%s：このプレイリストには再生できる項目がありませ�
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s からの応答がありません"
+
+#~ msgid "video"
+#~ msgstr "イメージ動画"
+
+#~ msgid "grid"
+#~ msgstr "グリッド"
 
 #~ msgid "RECOIL"
 #~ msgstr "トリガーの反動"

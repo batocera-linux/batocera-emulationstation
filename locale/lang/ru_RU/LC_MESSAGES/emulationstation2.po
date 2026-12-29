@@ -564,6 +564,45 @@ msgstr "BLUETOOTH УСТРОЙСТВО УДАЛЕНО."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ УДАЛИТЬ '%s'?"
 
+msgid "DMD"
+msgstr "DMD"
+
+msgid "SERVER"
+msgstr "СЕРВЕР"
+
+msgid "DISABLED"
+msgstr "ОТКЛЮЧЕНО"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMDSERVER (для настоящего dmd)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "SIMULATOR (для web dmd)"
+
+msgid "dmd server"
+msgstr "dmd сервер"
+
+msgid "FORMAT"
+msgstr "ФОРМАТ"
+
+msgid "AUTO"
+msgstr "АВТО"
+
+msgid "dmd matrix size"
+msgstr "dmd размер матрицы"
+
+msgid "BRIGHTNESS"
+msgstr "ЯРКОСТЬ"
+
+msgid "DMDSERVER stopped"
+msgstr "DMDSERVER остановлен"
+
+msgid "DMDSERVER restarted"
+msgstr "DMDSERVER перезапущен"
+
+msgid "DMDSERVER started"
+msgstr "DMDSERVER запущен"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "НЕТ ОТСУТСТВУЮЩИХ БИОСОВ"
 
@@ -648,9 +687,6 @@ msgstr "СОПРЯЖЕНО КАК"
 
 msgid "ROMM"
 msgstr "ROMM"
-
-msgid "SERVER"
-msgstr "СЕРВЕР"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr "РАЗРЕШИТЬ САМОПОДПИСАННЫЙ СЕРТИФИКАТ"
@@ -937,6 +973,24 @@ msgstr ""
 "ОТВЯЗАТЬ УСТРОЙСТВО ОТ ROMM?\n"
 "СКАЧАННЫЕ ИГРЫ ОСТАНУТСЯ."
 
+msgid "SAFELY EJECT A DISK"
+msgstr "БЕЗОПАСНО ИЗВЛЕЧЬ ДИСК"
+
+msgid "MERGED DRIVE"
+msgstr "ОБЪЕДИНЁННЫЙ НОСИТЕЛЬ"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "ОБЪЕДИНЁННЫЕ НОСИТЕЛИ НЕ НАЙДЕНЫ"
+
+msgid "EJECT"
+msgstr "ИЗВЛЕЧЬ"
+
+msgid "NO DRIVE SELECTED"
+msgstr "НОСИТЕЛЬ НЕ ВЫБРАН"
+
+msgid "Ejecting..."
+msgstr "Извлечение…"
+
 msgid "INSTALLING"
 msgstr "УСТАНОВКА"
 
@@ -1178,6 +1232,93 @@ msgstr "ЭТА ФУНКЦИЯ ОТКЛЮЧЕНА ВО ВРЕМЯ СКАНИРО�
 
 msgid "New Collection Name"
 msgstr "Название новой коллекции"
+
+msgid "SOUND SETTINGS"
+msgstr "НАСТРОЙКИ ЗВУКА"
+
+msgid "VOLUME"
+msgstr "ГРОМКОСТЬ"
+
+msgid "SYSTEM VOLUME"
+msgstr "ГРОМКОСТЬ СИСТЕМЫ"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "ГРОМКОСТЬ МУЗЫКИ"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "ПОКАЗАТЬ ОВЕРЛЕЙ ПРИ ИЗМ. ГРОМКОСТИ"
+
+msgid "SOUNDS"
+msgstr "ЗВУКИ"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "ВКЛЮЧИТЬ ЗВУКИ НАВИГАЦИИ"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "ВКЛЮЧИТЬ ЗВУК В ВИДЕО"
+
+msgid "MUSIC"
+msgstr "МУЗЫКА"
+
+msgid "FRONTEND MUSIC"
+msgstr "ФОНОВАЯ МУЗЫКА"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "ПОКАЗАТЬ НАЗВАНИЕ ПЕСНИ"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "ДЛИТЕЛЬНОСТЬ НАЗВАНИЯ ПЕСНИ"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "МУЗЫКА ТОЛЬКО ИЗ СИСТЕМНОЙ ПАПКИ"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "МУЗЫКА ИЗ ТЕМЫ"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "УМЕНЬШИТЬ ГР. МУЗЫКИ ПРИ ВОСПР. ВИДЕО"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "ВОСПРОИЗВОДИТЬ ТОЛЬКО ПЕСНИ ИЗ ВАШЕГО ПЛЕЙЛИСТА ИЗБРАННОГО"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "ВЫБОР ИЗБРАННЫХ ПЕСЕН"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "НЕТ"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "ЗАГРУЗКА ТЕМ"
@@ -1488,9 +1629,6 @@ msgstr "СОРТИРОВКА СИСТЕМ"
 msgid "START ON SYSTEM"
 msgstr "СИСТЕМА ПО УМОЛЧАНИЮ"
 
-msgid "NONE"
-msgstr "НЕТ"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "ЗАПОМНИТЬ ПОСЛЕДНЮЮ"
 
@@ -1515,6 +1653,12 @@ msgstr "ОТОБРАЖАТЬ ПУСТЫЕ СИСТЕМЫ"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "НЕ ПОКАЗЫВАТЬ ГРУППЫ С ОДНОЙ СИСТЕМОЙ"
 
+msgid "UPDATE GAMELISTS"
+msgstr "ОБНОВИТЬ СПИСОК ИГР"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1528,9 +1672,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "ОБНОВИТЬ СПИСОК ИГР"
 
 msgid "SELECT COLLECTIONS"
 msgstr "ВЫБОР КОЛЛЕКЦИИ"
@@ -1885,9 +2026,6 @@ msgstr "НАСТРОЙКИ WIIMOTE GUN"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK МЫШЬ/НАСТРОЙКИ ПИСТОЛЕТА"
 
-msgid "AUTO"
-msgstr "АВТО"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "УСТРОЙСТВО НЕ НАЙДЕНО (JAMMASD, IPAC…)"
 
@@ -2046,711 +2184,6 @@ msgstr "ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ..."
 
 msgid "FAVORITE SONGS"
 msgstr "ИЗБРАННЫЕ ПЕСНИ"
-
-msgid "SAVESTATE MANAGER"
-msgstr "МЕНЕДЖЕР БЫСТРЫХ СОХРАНЕНИЙ"
-
-msgid "START NEW GAME"
-msgstr "НАЧАТЬ НОВУЮ ИГРУ"
-
-msgid "START NEW AUTO SAVE"
-msgstr "НАЧАТЬ С АВТО СОХРАНЕНИЕМ"
-
-msgid "AUTO SAVE"
-msgstr "АВТО СОХРАНЕНИЕ"
-
-msgid "SLOT"
-msgstr "СЛОТ"
-
-msgid "COPY TO FREE SLOT"
-msgstr "КОПИРОВАТЬ В СВОБОДНЫЙ СЛОТ"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "ВВОД"
-
-msgid "INPUT MANUALLY"
-msgstr "ВВОД ВРУЧНУЮ"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "СЕТЬ WI-FI НЕ НАЙДЕНА"
-
-msgid "CONNECTED"
-msgstr "ПОДКЛЮЧЕНО"
-
-msgid "ALREADY CONNECTED"
-msgstr "УЖЕ ПОДКЛЮЧЕНО"
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "ПОИСК WI-FI СЕТИ"
-
-msgid "PARIS"
-msgstr "PARIS"
-
-msgid "OSAKA"
-msgstr "OSAKA"
-
-msgid "SEOUL"
-msgstr "SEOUL"
-
-msgid "NETPLAY SETTINGS"
-msgstr "НАСТРОЙКИ NETPLAY"
-
-msgid "ENABLE NETPLAY"
-msgstr "ВКЛЮЧИТЬ NETPLAY"
-
-msgid "NICKNAME"
-msgstr "НИКНЕЙМ"
-
-msgid "PORT"
-msgstr "ПОРТ"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "АВТОМАТИЧЕСКИ СОЗДАВАТЬ ЛОББИ"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "Автоматически создает лобби Netplay при начале игры."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "ПОКАЗАТЬ ТОЛЬКО ИГРЫ RELAY-СЕРВЕРА"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "Игры на relay-серверах имеют больше шансов на успешное подключение."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "ПОКАЗАТЬ НЕДОСТУПНЫЕ ИГРЫ"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Показать комнаты для игр, отсутствующие на данном устройстве."
-
-msgid "USE RELAY SERVER"
-msgstr "ИСПОЛЬЗОВАТЬ RELAY-СЕРВЕР"
-
-msgid "NEW YORK"
-msgstr "НЬЮ-ЙОРК"
-
-msgid "MADRID"
-msgstr "МАДРИД"
-
-msgid "MONTREAL"
-msgstr "МОНРЕАЛЬ"
-
-msgid "SAO PAULO"
-msgstr "САН-ПАУЛУ"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ RELAY-СЕРВЕР"
-
-msgid "SCRAPER"
-msgstr "СКРАПЕР"
-
-msgid "ACCOUNTS"
-msgstr "АККАУНТЫ"
-
-msgid "SCRAPING DATABASE"
-msgstr "ИСТОЧНИК ЗАГРУЗКИ"
-
-msgid "SOURCE"
-msgstr "ИСТОЧНИК"
-
-msgid "SCRAPE FROM"
-msgstr "ЗАГРУЗКА ИЗ"
-
-msgid "FILTERS"
-msgstr "ФИЛЬТРЫ"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "ЗАГРУЗКА ДЛЯ"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "ИГРЫ С НЕДОСТАЮЩИМ МЕДИА"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "ИГРЫ С ОТСУТВУЮЩИМ МЕДИА"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "ИГНОРИРОВАТЬ НЕДАВНО ЗАСКРАПЛЕНЫЕ ИГРЫ"
-
-msgid "LAST DAY"
-msgstr "ПОСЛЕДНИЙ ДЕНЬ"
-
-msgid "LAST WEEK"
-msgstr "ПРОШЛУЮ НЕДЕЛЮ"
-
-msgid "LAST 15 DAYS"
-msgstr "ПРОШЛЫЕ 15 ДНЕЙ"
-
-msgid "LAST MONTH"
-msgstr "ПРОШЛЫЙ МЕСЯЦ"
-
-msgid "LAST 3 MONTHS"
-msgstr "ПРОШЛЫЕ 3 МЕСЯЦА"
-
-msgid "LAST YEAR"
-msgstr "ПРОШЛЫЙ ГОД"
-
-msgid "SCRAPE NOW"
-msgstr "ЗАГРУЗИТЬ ДАННЫЕ"
-
-msgid "IMAGE SOURCE"
-msgstr "СТИЛЬ ИЗОБРАЖЕНИЯ"
-
-msgid "TITLE SCREENSHOT"
-msgstr "СКРИНШОТ ГЛАВНОГО МЕНЮ"
-
-msgid "MIX V1"
-msgstr "МИКС V1"
-
-msgid "MIX V2"
-msgstr "МИКС V2"
-
-msgid "BOX 2D"
-msgstr "ОБЛОЖКИ 2D"
-
-msgid "BOX 3D"
-msgstr "ОБЛОЖКИ 3D"
-
-msgid "FAN ART"
-msgstr "ФАН-АРТ"
-
-msgid "BOX SOURCE"
-msgstr "СТИЛЬ ОБЛОЖКИ"
-
-msgid "LOGO SOURCE"
-msgstr "СТИЛЬ ЛОГОТИПА"
-
-msgid "HD WHEEL"
-msgstr "HD WHEEL"
-
-msgid "WHEEL"
-msgstr "КОЛЕСО"
-
-msgid "MARQUEE"
-msgstr "БАНЕР"
-
-msgid "PREFERED REGION"
-msgstr "ПРЕДПОЧИТАЕМЫЙ РЕГИОН"
-
-msgid "OVERWRITE NAMES"
-msgstr "ПЕРЕЗАПИСЫВАТЬ НАЗВАНИЯ"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "ПЕРЕЗАПИСЫВАТЬ ОПИСАНИЯ"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "ПЕРЕЗАПИСЫВАТЬ МЕДИА"
-
-msgid "SCRAPE FOR"
-msgstr "ЗАГРУЗКА ДЛЯ"
-
-msgid "SHORT NAME"
-msgstr "КОРОТКОЕ НАЗВАНИЕ"
-
-msgid "COMMUNITY RATING"
-msgstr "РЕЙТИНГ СООБЩЕСТВА"
-
-msgid "VIDEO"
-msgstr "ВИДЕО"
-
-msgid "BEZEL (16:9)"
-msgstr "РАМКИ (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "ЗАДНИК ОБЛОЖКИ"
-
-msgid "MAP"
-msgstr "КАРТА"
-
-msgid "MANUAL"
-msgstr "РУКОВОДСТВО"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "НАСТРОЙКИ PADTOKEY"
-
-msgid "MANUAL SCRAPE"
-msgstr "РУЧНОЙ СКРАПИНГ"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "ВКЛЮЧЁННЫЕ СКРАПЕРЫ"
-
-msgid "SCREENSCRAPER"
-msgstr "SCREENSCRAPER"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "CLIENT ID"
-
-msgid "CLIENT SECRET"
-msgstr "CLIENT SECRET"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"ВНИМАНИЕ: НЕКОТОРЫЕ ИЗ ВЫБРАННЫХ СИСТЕМ НЕ СОДЕРЖАТ ДАННЫХ О ПЛАТФОРМЕ. "
-"РЕЗУЛЬТАТ МОЖЕТ ЗАТРОНУТЬ ДРУГИЕ СИСТЕМЫ!\n"
-"ПРОДОЛЖИТЬ В ЛЮБОМ СЛУЧАЕ?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "НЕТ ПОДХОДЯЩИХ ИГР."
-
-msgid "INFORMATION"
-msgstr "ХАРАКТЕРИСТИКИ"
-
-msgid "VERSION"
-msgstr "ВЕРСИЯ"
-
-msgid "USER DISK USAGE"
-msgstr "ЗАНЯТО НА ДИСКЕ ПОЛЬЗОВАТЕЛЯ"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "ЗАНЯТО НА СИСТЕМНОМ ДИСКЕ"
-
-msgid "DISK USAGE"
-msgstr "ИСПОЛЬЗОВАНИЕ ДИСКА"
-
-msgid "VIDEO DRIVER"
-msgstr "ВИДЕО ДРАЙВЕР"
-
-msgid "THE BEZEL PROJECT"
-msgstr "НАБОР РАМОК (ОВЕРЛЕЕВ)"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "ВЫБЕРИТЕ РАМКИ (ОВЕРЛЕИ) ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "РАМКИ УСПЕШНО УДАЛЕНЫ"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr "НЕ ВЫКЛЮЧАЙТЕ УСТРОЙСТВО"
-
-msgid "MIGRATION IN PROGRESS"
-msgstr "ИДЁТ ПЕРЕНОС ДАННЫХ"
-
-msgid "STARTING..."
-msgstr "ЗАПУСК..."
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr "BATOCERA УСТАНОВЛЕНА НА ВНУТРЕННИЙ НОСИТЕЛЬ."
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr "ВЫКЛЮЧИТЕ УСТРОЙСТВО, ИЗВЛЕКИТЕ SD-КАРТУ И ВКЛЮЧИТЕ СНОВА."
-
-msgid "SHUT DOWN"
-msgstr "ВЫКЛЮЧИТЬ"
-
-msgid "LATER"
-msgstr "ПОЗЖЕ"
-
-msgid "check the system/logs directory"
-msgstr "проверьте папку system/logs"
-
-msgid "dim"
-msgstr "затемнение"
-
-msgid "black"
-msgstr "чёрный"
-
-msgid "random video"
-msgstr "случайное видео"
-
-msgid "slideshow"
-msgstr "слайдшоу"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "приостановить"
-
-msgid "always"
-msgstr "всегда"
-
-msgid "start & end"
-msgstr "начало и конец"
-
-msgid "never"
-msgstr "никогда"
-
-msgid "systems"
-msgstr "системы"
-
-msgid "random"
-msgstr "случайно"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "НАСТРОЙКА ЗАСТАВКИ"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "ЗАСТАВКА ЧЕРЕЗ"
-
-msgid "SCREENSAVER TYPE"
-msgstr "ПОВЕДЕНИЕ ЗАСТАВКИ"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "ОТКЛЮЧИТЬ МУЗЫКУ В ЗАСТАВКЕ"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "НАСТРОЙКИ ВИДЕО ЗАСТАВКИ"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "ПРОДОЛЖИТЕЛЬНОСТЬ ВИДЕО (СЕК.)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "ИСПОЛЬЗОВАТЬ OMX ПЛЕЕР ДЛЯ ЗАСТАВКИ"
-
-msgid "SHOW GAME INFO"
-msgstr "ПОКАЗАТЬ ИНФОРМАЦИЮ ОБ ИГРЕ"
-
-msgid "SHOW DATE TIME"
-msgstr "ПОКАЗАТЬ ДАТУ И ВРЕМЯ"
-
-msgid "DATE FORMAT"
-msgstr "ФОРМАТ ДАТЫ"
-
-msgid "TIME FORMAT"
-msgstr "ФОРМАТ ВРЕМЕНИ"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "ИСПОЛЬЗОВАТЬ БАНЕР КАК ИНФОРМАЦИЮ О ИГРЕ"
-
-msgid "DECORATION SET USED"
-msgstr "ИСПОЛЬЗУЕТСЯ НАБОР РАМОК (ОВЕРЛЕЕВ)"
-
-msgid "STRETCH VIDEOS"
-msgstr "РАСТЯНУТЬ ВИДЕО"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "ОТКЛЮЧИТЬ ЗВУК В ВИДЕО"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "УПРАВЛЕНИЕ ЗАСТАВКОЙ"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "ИСПОЛЬЗОВАТЬ ПОЛЬЗ. ВИДЕО"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "ПАПКА ПОЛЬЗ. ВИДЕО"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "ИСПОЛЬЗОВАТЬ ВИДЕО ИЗ ПОДПАПКИ ПОЛЬЗ. КАТАЛОГА"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "РАСШИРЕНИЕ ПОЛЬЗ. ВИДЕО"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "НАСТРОЙКИ СЛАЙДШОУ ЗАСТАВКИ"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "СМЕНА ИЗОБРАЖЕНИЯ ПОСЛЕ (СЕК)"
-
-msgid "STRETCH IMAGES"
-msgstr "РАСТЯНУТЬ ИЗОБРАЖЕНИЕ"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "ПОЛЬЗОВАТЕЛЬСКИЕ ИЗОБРАЖЕНИЯ"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "КАТАЛОГ ПОЛЬЗ. ИЗОБРАЖЕНИЙ"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "ИСПОЛЬЗОВАТЬ ИЗОБРАЖЕНИЯ ИЗ ПОДПАПКИ ПОЛЬЗ. КАТАЛОГА"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "РАСШИРЕНИЕ ПОЛЬЗ. ИЗОБРАЖЕНИЯ"
-
-msgid "fade"
-msgstr "затухание"
-
-msgid "fast fade"
-msgstr "быстрое затухание"
-
-msgid "slide"
-msgstr "слайд"
-
-msgid "fast slide"
-msgstr "быстрое скольжение"
-
-msgid "fade & slide"
-msgstr "затухание и слайд"
-
-msgid "instant"
-msgstr "мгновенно"
-
-msgid "System"
-msgstr "Система"
-
-msgid "Architecture"
-msgstr "Архитектура"
-
-msgid "Disk format"
-msgstr "Файловая система"
-
-msgid "Temperature"
-msgstr "Температура"
-
-msgid "Available memory"
-msgstr "Доступно памяти"
-
-msgid "Battery"
-msgstr "Батарея"
-
-msgid "Model"
-msgstr "Модель"
-
-msgid "Cpu model"
-msgstr "Модель CPU"
-
-msgid "Cpu number"
-msgstr "Кол-во ядер"
-
-msgid "Cpu max frequency"
-msgstr "Макс. частота CPU"
-
-msgid "Cpu feature"
-msgstr "Функции CPU"
-
-msgid "Available Memory"
-msgstr "Доступная память"
-
-msgid "Display Resolution"
-msgstr "Разрешение экрана"
-
-msgid "Display Refresh Rate"
-msgstr "Частота обновления экрана"
-
-msgid "OpenGL Driver Version"
-msgstr "OpenGL версия драйвера"
-
-msgid "Vulkan Driver Name"
-msgstr "Vulkan название драйвера"
-
-msgid "Vulkan Driver Version"
-msgstr "Vulkan версия драйвера"
-
-msgid "Data Partition Format"
-msgstr "Формат раздела данных"
-
-msgid "Data Partition Available Space"
-msgstr "Доступное место раздела данных"
-
-msgid "Network IP Address"
-msgstr "Сетевой IP-адрес"
-
-msgid "UEFI Boot"
-msgstr "UEFI Boot"
-
-msgid "Secure Boot"
-msgstr "Secure Boot"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "РЕЗКИЙ-БИЛИНЕЙНЫЙ-ПРОСТОЙ"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "СКАНЛАЙНЫ"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "РЕТРО"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "УЛУЧШЕННЫЙ"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "КРИВИЗНА"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "FLATTEN-GLOW"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "RGA МАСШТАБИРОВАНИЕ"
-
-msgid "VENDOR"
-msgstr "ПРОИЗВОДИТЕЛЬ"
-
-msgid "RENDERER"
-msgstr "РЕНДЕР"
-
-msgid "SHADERS"
-msgstr "ШЕЙДЕРЫ"
-
-msgid "INTERNAL"
-msgstr "ВНУТРЕННИЙ"
-
-msgid "ANY EXTERNAL"
-msgstr "ЛЮБОЙ ВНЕШНИЙ"
-
-msgid "maximum 1920x1080"
-msgstr "максимум 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "максимум 640x480"
-
-msgid "MAIN MENU"
-msgstr "ГЛАВНОЕ МЕНЮ"
-
-msgid "KODI MEDIA CENTER"
-msgstr "МЕДИАЦЕНТР KODI"
-
-msgid "GAME SETTINGS"
-msgstr "ИГРОВЫЕ НАСТРОЙКИ"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "НАСТРОЙКИ ИНТЕРФЕЙСА"
-
-msgid "SOUND SETTINGS"
-msgstr "НАСТРОЙКИ ЗВУКА"
-
-msgid "NETWORK SETTINGS"
-msgstr "НАСТРОЙКИ СЕТИ"
-
-msgid "CONFIGURE INPUT"
-msgstr "НАСТРОЙКИ УПРАВЛЕНИЯ"
-
-msgid "EMULATOR SETTINGS"
-msgstr "НАСТРОЙКИ ЭМУЛЯТОРА"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "ОБНОВЛЕНИЯ И ЗАГРУЗКИ"
-
-msgid "SYSTEM SETTINGS"
-msgstr "НАСТРОЙКИ СИСТЕМЫ"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "РАЗБЛОКИРОВАТЬ ИНТЕРФЕЙС"
-
-msgid "QUIT"
-msgstr "ВЫХОД"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ НАСТРОИТЬ УПРАВЛЕНИЕ?"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "ВВЕДИТЕ КОД ДЛЯ РАЗБЛОКИРОВКИ"
-
-msgid "SERVICES"
-msgstr "СЕРВИСЫ"
-
-msgid "DMD"
-msgstr "DMD"
-
-msgid "DISABLED"
-msgstr "ОТКЛЮЧЕНО"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMDSERVER (для настоящего dmd)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "SIMULATOR (для web dmd)"
-
-msgid "dmd server"
-msgstr "dmd сервер"
-
-msgid "FORMAT"
-msgstr "ФОРМАТ"
-
-msgid "dmd matrix size"
-msgstr "dmd размер матрицы"
-
-msgid "BRIGHTNESS"
-msgstr "ЯРКОСТЬ"
-
-msgid "DMDSERVER stopped"
-msgstr "DMDSERVER остановлен"
-
-msgid "DMDSERVER restarted"
-msgstr "DMDSERVER перезапущен"
-
-msgid "DMDSERVER started"
-msgstr "DMDSERVER запущен"
-
-msgid "MULTISCREENS"
-msgstr "МУЛЬТИЭКРАНЫ"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "ЗАДНЕЕ СТЕКЛО / ЭКРАН ИНФОРМАЦИИ"
-
-msgid "THEME"
-msgstr "ТЕМА"
-
-msgid "VIDEO OUTPUT"
-msgstr "ВИДЕО ВЫХОД"
-
-msgid "VIDEO MODE"
-msgstr "РАЗРЕШЕНИЕ"
-
-msgid "Sets the display's resolution."
-msgstr "Устанавливает разрешение экрана."
-
-msgid "ROTATION"
-msgstr "ПОВОРОТ"
-
-msgid "0 DEGREES"
-msgstr "0 ГРАДУСОВ"
-
-msgid "90 DEGREES"
-msgstr "90 ГРАДУСОВ"
-
-msgid "180 DEGREES"
-msgstr "180 ГРАДУСОВ"
-
-msgid "270 DEGREES"
-msgstr "270 ГРАДУСОВ"
-
-msgid "SCREEN ROTATION"
-msgstr "ПОВОРОТ ЭКРАНА"
-
-msgid "DMD SCREEN"
-msgstr "DMD ЭКРАН"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "НАСТРОЙКИ РАЗРАБОТЧИКА"
@@ -3024,11 +2457,338 @@ msgstr "ИСПОЛЬЗОВАТЬ КЭШ ФАЙЛОВОЙ СИСТЕМЫ"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "ДЛЯ ПРИМЕНЕНИЯ НАСТРОЕК ТРЕБУЕТСЯ ПЕРЕЗАГРУЗИТЬ СИСТЕМУ"
 
+msgid "SAVESTATE MANAGER"
+msgstr "МЕНЕДЖЕР БЫСТРЫХ СОХРАНЕНИЙ"
+
+msgid "START NEW GAME"
+msgstr "НАЧАТЬ НОВУЮ ИГРУ"
+
+msgid "START NEW AUTO SAVE"
+msgstr "НАЧАТЬ С АВТО СОХРАНЕНИЕМ"
+
+msgid "AUTO SAVE"
+msgstr "АВТО СОХРАНЕНИЕ"
+
+msgid "SLOT"
+msgstr "СЛОТ"
+
+msgid "COPY TO FREE SLOT"
+msgstr "КОПИРОВАТЬ В СВОБОДНЫЙ СЛОТ"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "ВВОД"
+
+msgid "NETWORK SETTINGS"
+msgstr "НАСТРОЙКИ СЕТИ"
+
+msgid "INFORMATION"
+msgstr "ХАРАКТЕРИСТИКИ"
+
+msgid "IP ADDRESS"
+msgstr "IP АДРЕС"
+
+msgid "CONNECTED"
+msgstr "ПОДКЛЮЧЕНО"
+
+msgid "INTERNET STATUS"
+msgstr "СТАТУС СЕТИ"
+
+msgid "HOSTNAME"
+msgstr "ИМЯ ХОСТА"
+
+msgid "ENABLE WI-FI"
+msgstr "ВКЛЮЧИТЬ WI-FI"
+
+msgid "WI-FI NETWORKS"
+msgstr "WI-FI СЕТИ"
+
+msgid "WI-FI COUNTRY"
+msgstr "СТРАНА WI-FI"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "WI-FI SSID"
+msgstr "ИМЯ СЕТИ WI-FI"
+
+msgid "WI-FI KEY"
+msgstr "ПАРОЛЬ СЕТИ WI-FI"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ВКЛЮЧЕН"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "ОШИБКА WI-FI КОНФИГУРАЦИИ"
+
+msgid "ALREADY CONNECTED"
+msgstr "УЖЕ ПОДКЛЮЧЕНО"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "НЕ УДАЛОСЬ ПОДКЛЮЧИТЬСЯ К '%s'"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "ДОБАВИТЬ СЕТЬ WI-FI"
+
+msgid "USE"
+msgstr "ИСПОЛЬЗОВАТЬ"
+
+msgid "FORGET"
+msgstr "ЗАБЫТЬ"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ЗАБЫТЬ '%s' ?"
+
+msgid "FORMAT DEVICE"
+msgstr "ФОРМАТИРОВАТЬ"
+
+msgid "FORMAT NOW"
+msgstr "НАЧАТЬ ФОРМАТИРОВАНИЕ"
+
+msgid "DEVICE TO FORMAT"
+msgstr "УСТРОЙСТВО"
+
+msgid "FILE SYSTEM"
+msgstr "ФАЙЛОВАЯ СИСТЕМА"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "ВЫБРАННЫЕ НАСТРОЙКИ НЕДЕЙСТВИТЕЛЬНЫ"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ОТФОРМАТИРОВАТЬ УСТРОЙСТВО?"
+
+msgid "INPUT MANUALLY"
+msgstr "ВВОД ВРУЧНУЮ"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "СЕТЬ WI-FI НЕ НАЙДЕНА"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "ПОИСК WI-FI СЕТИ"
+
+msgid "PARIS"
+msgstr "PARIS"
+
+msgid "OSAKA"
+msgstr "OSAKA"
+
+msgid "SEOUL"
+msgstr "SEOUL"
+
+msgid "NETPLAY SETTINGS"
+msgstr "НАСТРОЙКИ NETPLAY"
+
+msgid "ENABLE NETPLAY"
+msgstr "ВКЛЮЧИТЬ NETPLAY"
+
+msgid "NICKNAME"
+msgstr "НИКНЕЙМ"
+
+msgid "PORT"
+msgstr "ПОРТ"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "АВТОМАТИЧЕСКИ СОЗДАВАТЬ ЛОББИ"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "Автоматически создает лобби Netplay при начале игры."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "ПОКАЗАТЬ ТОЛЬКО ИГРЫ RELAY-СЕРВЕРА"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Игры на relay-серверах имеют больше шансов на успешное подключение."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "ПОКАЗАТЬ НЕДОСТУПНЫЕ ИГРЫ"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Показать комнаты для игр, отсутствующие на данном устройстве."
+
+msgid "USE RELAY SERVER"
+msgstr "ИСПОЛЬЗОВАТЬ RELAY-СЕРВЕР"
+
+msgid "NEW YORK"
+msgstr "НЬЮ-ЙОРК"
+
+msgid "MADRID"
+msgstr "МАДРИД"
+
+msgid "MONTREAL"
+msgstr "МОНРЕАЛЬ"
+
+msgid "SAO PAULO"
+msgstr "САН-ПАУЛУ"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ RELAY-СЕРВЕР"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "НАСТРОЙКИ ИНТЕРФЕЙСА"
+
+msgid "APPEARANCE"
+msgstr "ВНЕШНИЙ ВИД"
+
+msgid "GAMELIST OPTIONS"
+msgstr "НАСТРОЙКА СПИСКА ИГР"
+
+msgid "ICONS"
+msgstr "ИКОНКИ"
+
+msgid "THEME SET"
+msgstr "ТЕМА"
+
+msgid "THEME CONFIGURATION"
+msgstr "НАСТРОЙКА ТЕМЫ"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "НАСТРОЙКА ЗАСТАВКИ"
+
+msgid "LIST TRANSITION"
+msgstr "СТИЛЬ ПЕРЕХОДОВ"
+
+msgid "auto"
+msgstr "авто"
+
+msgid "fade"
+msgstr "затухание"
+
+msgid "slide"
+msgstr "слайд"
+
+msgid "fade & slide"
+msgstr "затухание и слайд"
+
+msgid "instant"
+msgstr "мгновенно"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "АНИМАЦИЯ ЗАПУСКА ИГРЫ"
+
+msgid "fast fade"
+msgstr "быстрое затухание"
+
+msgid "fast slide"
+msgstr "быстрое скольжение"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "ИГРОВЫЕ МЕДИА ВО ВРЕМЯ БЫСТРОЙ ПРОКРУТКИ"
+
+msgid "SHOW CLOCK"
+msgstr "ПОКАЗАТЬ ЧАСЫ"
+
+msgid "ON-SCREEN HELP"
+msgstr "ЭКРАННЫЕ ПОДСКАЗКИ"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "ПОКАЗАТЬ СОСТОЯНИЕ БАТАРЕИ"
+
+msgid "ICON"
+msgstr "ИКОНКА"
+
+msgid "ICON AND TEXT"
+msgstr "ИКОНКА И ТЕКСТ"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "ИЗБРАННЫЕ ВВЕРХУ СПИСКА"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "ПОКАЗАТЬ СКРЫТЫЕ ФАЙЛЫ"
+
+msgid "SHOW FOLDERS"
+msgstr "ПОКАЗАТЬ ПАПКИ"
+
+msgid "always"
+msgstr "всегда"
+
+msgid "never"
+msgstr "никогда"
+
+msgid "having multiple games"
+msgstr "несколько игр"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "ПОКАЗЫВАТЬ ПАПКИ ПЕРВЫМИ"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "ПОКАЗАТЬ '..' РОДИТЕЛЬСКОЙ ПАПКИ"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "ПОКАЗАТЬ НАСТОЯЩЕЕ НАЗВАНИЕ ФАЙЛА"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "ИГНОРИРОВАТЬ АРТИКЛЬ ПРИ СОРТИРОВКЕ"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "Игнорует 'The' и 'A', если они находятся в начале."
+
+msgid "SHOW TAGS ICONS"
+msgstr "ПОКАЗЫВАТЬ ИКОНКИ ТЕГОВ"
+
+msgid "BEFORE NAME"
+msgstr "ПЕРЕД НАЗВАНИЕМ"
+
+msgid "AFTER NAME"
+msgstr "ПОСЛЕ НАЗВАНИЯ"
+
+msgid "SHOW REGION FLAG"
+msgstr "ПОКАЗАТЬ ЯЗЫКОВОЙ ФЛАГ В СПИСКАХ"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ СОХРАНЕНИЙ В СПИСКАХ"
+
+msgid "SHOW MANUAL ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ РУКОВОДСТВА В СПИСКАХ"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ РЕТРОДОСТИЖЕНИЙ"
+
+msgid "SHOW GUN ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ ПИСТОЛЕТА"
+
+msgid "SHOW WHEEL ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ РУЛЯ"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ ТРЕКБОЛА"
+
+msgid "SHOW SPINNER ICON"
+msgstr "ПОКАЗАТЬ ЗНАЧОК СПИННЕРА"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "ОБНОВЛЕНИЯ И ЗАГРУЗКИ"
+
 msgid "DOWNLOADS"
 msgstr "ЗАГРУЗКИ"
 
 msgid "THEMES"
 msgstr "ТЕМЫ"
+
+msgid "THE BEZEL PROJECT"
+msgstr "НАБОР РАМОК (ОВЕРЛЕЕВ)"
 
 msgid "SOFTWARE UPDATES"
 msgstr "ПРОГРАММНОЕ ОБНОВЛЕНИЕ"
@@ -3078,6 +2838,372 @@ msgstr "ОБНОВИТЬ ИЗ TORRENT-ФАЙЛА?"
 msgid "DOWNLOAD STATUS"
 msgstr "СОСТОЯНИЕ ЗАГРУЗКИ"
 
+msgid "SCRAPER"
+msgstr "СКРАПЕР"
+
+msgid "ACCOUNTS"
+msgstr "АККАУНТЫ"
+
+msgid "SCRAPING DATABASE"
+msgstr "ИСТОЧНИК ЗАГРУЗКИ"
+
+msgid "SOURCE"
+msgstr "ИСТОЧНИК"
+
+msgid "SCRAPE FROM"
+msgstr "ЗАГРУЗКА ИЗ"
+
+msgid "FILTERS"
+msgstr "ФИЛЬТРЫ"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "ЗАГРУЗКА ДЛЯ"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "ИГРЫ С НЕДОСТАЮЩИМ МЕДИА"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "ИГРЫ С ОТСУТВУЮЩИМ МЕДИА"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "ИГНОРИРОВАТЬ НЕДАВНО ЗАСКРАПЛЕНЫЕ ИГРЫ"
+
+msgid "LAST DAY"
+msgstr "ПОСЛЕДНИЙ ДЕНЬ"
+
+msgid "LAST WEEK"
+msgstr "ПРОШЛУЮ НЕДЕЛЮ"
+
+msgid "LAST 15 DAYS"
+msgstr "ПРОШЛЫЕ 15 ДНЕЙ"
+
+msgid "LAST MONTH"
+msgstr "ПРОШЛЫЙ МЕСЯЦ"
+
+msgid "LAST 3 MONTHS"
+msgstr "ПРОШЛЫЕ 3 МЕСЯЦА"
+
+msgid "LAST YEAR"
+msgstr "ПРОШЛЫЙ ГОД"
+
+msgid "SCRAPE NOW"
+msgstr "ЗАГРУЗИТЬ ДАННЫЕ"
+
+msgid "IMAGE SOURCE"
+msgstr "СТИЛЬ ИЗОБРАЖЕНИЯ"
+
+msgid "TITLE SCREENSHOT"
+msgstr "СКРИНШОТ ГЛАВНОГО МЕНЮ"
+
+msgid "MIX V1"
+msgstr "МИКС V1"
+
+msgid "MIX V2"
+msgstr "МИКС V2"
+
+msgid "BOX 2D"
+msgstr "ОБЛОЖКИ 2D"
+
+msgid "BOX 3D"
+msgstr "ОБЛОЖКИ 3D"
+
+msgid "FAN ART"
+msgstr "ФАН-АРТ"
+
+msgid "BOX SOURCE"
+msgstr "СТИЛЬ ОБЛОЖКИ"
+
+msgid "LOGO SOURCE"
+msgstr "СТИЛЬ ЛОГОТИПА"
+
+msgid "HD WHEEL"
+msgstr "HD WHEEL"
+
+msgid "WHEEL"
+msgstr "КОЛЕСО"
+
+msgid "MARQUEE"
+msgstr "БАНЕР"
+
+msgid "PREFERED REGION"
+msgstr "ПРЕДПОЧИТАЕМЫЙ РЕГИОН"
+
+msgid "OVERWRITE NAMES"
+msgstr "ПЕРЕЗАПИСЫВАТЬ НАЗВАНИЯ"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "ПЕРЕЗАПИСЫВАТЬ ОПИСАНИЯ"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "ПЕРЕЗАПИСЫВАТЬ МЕДИА"
+
+msgid "SCRAPE FOR"
+msgstr "ЗАГРУЗКА ДЛЯ"
+
+msgid "SHORT NAME"
+msgstr "КОРОТКОЕ НАЗВАНИЕ"
+
+msgid "COMMUNITY RATING"
+msgstr "РЕЙТИНГ СООБЩЕСТВА"
+
+msgid "VIDEO"
+msgstr "ВИДЕО"
+
+msgid "BEZEL (16:9)"
+msgstr "РАМКИ (16:9)"
+
+msgid "BOX BACKSIDE"
+msgstr "ЗАДНИК ОБЛОЖКИ"
+
+msgid "MAP"
+msgstr "КАРТА"
+
+msgid "MANUAL"
+msgstr "РУКОВОДСТВО"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "НАСТРОЙКИ PADTOKEY"
+
+msgid "MANUAL SCRAPE"
+msgstr "РУЧНОЙ СКРАПИНГ"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "ВКЛЮЧЁННЫЕ СКРАПЕРЫ"
+
+msgid "SCREENSCRAPER"
+msgstr "SCREENSCRAPER"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "CLIENT ID"
+
+msgid "CLIENT SECRET"
+msgstr "CLIENT SECRET"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"ВНИМАНИЕ: НЕКОТОРЫЕ ИЗ ВЫБРАННЫХ СИСТЕМ НЕ СОДЕРЖАТ ДАННЫХ О ПЛАТФОРМЕ. "
+"РЕЗУЛЬТАТ МОЖЕТ ЗАТРОНУТЬ ДРУГИЕ СИСТЕМЫ!\n"
+"ПРОДОЛЖИТЬ В ЛЮБОМ СЛУЧАЕ?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "НЕТ ПОДХОДЯЩИХ ИГР."
+
+msgid "VERSION"
+msgstr "ВЕРСИЯ"
+
+msgid "USER DISK USAGE"
+msgstr "ЗАНЯТО НА ДИСКЕ ПОЛЬЗОВАТЕЛЯ"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "ЗАНЯТО НА СИСТЕМНОМ ДИСКЕ"
+
+msgid "DISK USAGE"
+msgstr "ИСПОЛЬЗОВАНИЕ ДИСКА"
+
+msgid "VIDEO DRIVER"
+msgstr "ВИДЕО ДРАЙВЕР"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "ВЫБЕРИТЕ РАМКИ (ОВЕРЛЕИ) ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "РАМКИ УСПЕШНО УДАЛЕНЫ"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr "НЕ ВЫКЛЮЧАЙТЕ УСТРОЙСТВО"
+
+msgid "MIGRATION IN PROGRESS"
+msgstr "ИДЁТ ПЕРЕНОС ДАННЫХ"
+
+msgid "STARTING..."
+msgstr "ЗАПУСК..."
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr "BATOCERA УСТАНОВЛЕНА НА ВНУТРЕННИЙ НОСИТЕЛЬ."
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr "ВЫКЛЮЧИТЕ УСТРОЙСТВО, ИЗВЛЕКИТЕ SD-КАРТУ И ВКЛЮЧИТЕ СНОВА."
+
+msgid "SHUT DOWN"
+msgstr "ВЫКЛЮЧИТЬ"
+
+msgid "LATER"
+msgstr "ПОЗЖЕ"
+
+msgid "check the system/logs directory"
+msgstr "проверьте папку system/logs"
+
+msgid "dim"
+msgstr "затемнение"
+
+msgid "black"
+msgstr "чёрный"
+
+msgid "random video"
+msgstr "случайное видео"
+
+msgid "slideshow"
+msgstr "слайдшоу"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "приостановить"
+
+msgid "start & end"
+msgstr "начало и конец"
+
+msgid "systems"
+msgstr "системы"
+
+msgid "random"
+msgstr "случайно"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "ЗАСТАВКА ЧЕРЕЗ"
+
+msgid "SCREENSAVER TYPE"
+msgstr "ПОВЕДЕНИЕ ЗАСТАВКИ"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "ОТКЛЮЧИТЬ МУЗЫКУ В ЗАСТАВКЕ"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "НАСТРОЙКИ ВИДЕО ЗАСТАВКИ"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "ПРОДОЛЖИТЕЛЬНОСТЬ ВИДЕО (СЕК.)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "ИСПОЛЬЗОВАТЬ OMX ПЛЕЕР ДЛЯ ЗАСТАВКИ"
+
+msgid "SHOW GAME INFO"
+msgstr "ПОКАЗАТЬ ИНФОРМАЦИЮ ОБ ИГРЕ"
+
+msgid "SHOW DATE TIME"
+msgstr "ПОКАЗАТЬ ДАТУ И ВРЕМЯ"
+
+msgid "DATE FORMAT"
+msgstr "ФОРМАТ ДАТЫ"
+
+msgid "TIME FORMAT"
+msgstr "ФОРМАТ ВРЕМЕНИ"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "ИСПОЛЬЗОВАТЬ БАНЕР КАК ИНФОРМАЦИЮ О ИГРЕ"
+
+msgid "DECORATION SET USED"
+msgstr "ИСПОЛЬЗУЕТСЯ НАБОР РАМОК (ОВЕРЛЕЕВ)"
+
+msgid "STRETCH VIDEOS"
+msgstr "РАСТЯНУТЬ ВИДЕО"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "ОТКЛЮЧИТЬ ЗВУК В ВИДЕО"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "УПРАВЛЕНИЕ ЗАСТАВКОЙ"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "ИСПОЛЬЗОВАТЬ ПОЛЬЗ. ВИДЕО"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "ПАПКА ПОЛЬЗ. ВИДЕО"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "ИСПОЛЬЗОВАТЬ ВИДЕО ИЗ ПОДПАПКИ ПОЛЬЗ. КАТАЛОГА"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "РАСШИРЕНИЕ ПОЛЬЗ. ВИДЕО"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "НАСТРОЙКИ СЛАЙДШОУ ЗАСТАВКИ"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "СМЕНА ИЗОБРАЖЕНИЯ ПОСЛЕ (СЕК)"
+
+msgid "STRETCH IMAGES"
+msgstr "РАСТЯНУТЬ ИЗОБРАЖЕНИЕ"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "ПОЛЬЗОВАТЕЛЬСКИЕ ИЗОБРАЖЕНИЯ"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "КАТАЛОГ ПОЛЬЗ. ИЗОБРАЖЕНИЙ"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "ИСПОЛЬЗОВАТЬ ИЗОБРАЖЕНИЯ ИЗ ПОДПАПКИ ПОЛЬЗ. КАТАЛОГА"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "РАСШИРЕНИЕ ПОЛЬЗ. ИЗОБРАЖЕНИЯ"
+
+msgid "MULTISCREENS"
+msgstr "МУЛЬТИЭКРАНЫ"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "ЗАДНЕЕ СТЕКЛО / ЭКРАН ИНФОРМАЦИИ"
+
+msgid "THEME"
+msgstr "ТЕМА"
+
+msgid "VIDEO OUTPUT"
+msgstr "ВИДЕО ВЫХОД"
+
+msgid "VIDEO MODE"
+msgstr "РАЗРЕШЕНИЕ"
+
+msgid "Sets the display's resolution."
+msgstr "Устанавливает разрешение экрана."
+
+msgid "ROTATION"
+msgstr "ПОВОРОТ"
+
+msgid "0 DEGREES"
+msgstr "0 ГРАДУСОВ"
+
+msgid "90 DEGREES"
+msgstr "90 ГРАДУСОВ"
+
+msgid "180 DEGREES"
+msgstr "180 ГРАДУСОВ"
+
+msgid "270 DEGREES"
+msgstr "270 ГРАДУСОВ"
+
+msgid "SCREEN ROTATION"
+msgstr "ПОВОРОТ ЭКРАНА"
+
+msgid "DMD SCREEN"
+msgstr "DMD ЭКРАН"
+
+msgid "SYSTEM SETTINGS"
+msgstr "НАСТРОЙКИ СИСТЕМЫ"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "ПОКАЗАТЬ ЧАСЫ В 12-ЧАСОВОМ ФОРМАТЕ"
+
 msgid "LANGUAGE"
 msgstr "ЯЗЫК"
 
@@ -3102,9 +3228,6 @@ msgstr "ВЫБЕРИТЕ СВОЙ ЧАСОВОЙ ПОЯС"
 
 msgid "TIME ZONE"
 msgstr "ЧАСОВОЙ ПОЯС"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "ПОКАЗАТЬ ЧАСЫ В 12-ЧАСОВОМ ФОРМАТЕ"
 
 msgid "POWER SAVING MODE"
 msgstr "РЕЖИМ ЭНЕРГОСБЕРЕЖЕНИЯ"
@@ -3143,14 +3266,14 @@ msgstr "Вы хотите продолжить?"
 msgid "KODI SETTINGS"
 msgstr "НАСТРОЙКИ KODI"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr "ВКЛЮЧИТЬ ИНТЕГРАЦИЮ С ROMM"
+
 msgid "ENABLE KODI"
 msgstr "ВКЛЮЧИТЬ KODI"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "АВТОЗАПУСК KODI"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr "ВКЛЮЧИТЬ ИНТЕГРАЦИЮ С ROMM"
 
 msgid "HARDWARE"
 msgstr "ЖЕЛЕЗО"
@@ -3261,17 +3384,20 @@ msgstr "вкл"
 msgid "OVERCLOCK"
 msgstr "РАЗГОН"
 
-msgid "STORAGE DEVICE"
-msgstr "УСТРОЙСТВО ХРАНЕНИЯ"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "ИЗВЛЕЧЬ ДОПОЛНИТЕЛЬНЫЙ ДИСК"
+
+msgid "STORAGE DEVICE"
+msgstr "УСТРОЙСТВО ХРАНЕНИЯ"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "ТИП ФАЙЛОВОЙ СИСТЕМЫ ДОПОЛНИТЕЛЬНОГО НОСИТЕЛЯ"
 
 msgid "ADVANCED"
 msgstr "ДОПОЛНИТЕЛЬНО"
+
+msgid "SERVICES"
+msgstr "СЕРВИСЫ"
 
 msgid "SECURITY"
 msgstr "БЕЗОПАСНОСТЬ"
@@ -3294,6 +3420,152 @@ msgid ""
 msgstr ""
 "Отключение мер защиты может повысить производительность на некоторых "
 "системах, но снизит защиту от некоторых уязвимостей CPU."
+
+msgid "System"
+msgstr "Система"
+
+msgid "Architecture"
+msgstr "Архитектура"
+
+msgid "Disk format"
+msgstr "Файловая система"
+
+msgid "Temperature"
+msgstr "Температура"
+
+msgid "Available memory"
+msgstr "Доступно памяти"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Cpu model"
+msgstr "Модель CPU"
+
+msgid "Cpu number"
+msgstr "Кол-во ядер"
+
+msgid "Cpu max frequency"
+msgstr "Макс. частота CPU"
+
+msgid "Cpu feature"
+msgstr "Функции CPU"
+
+msgid "Available Memory"
+msgstr "Доступная память"
+
+msgid "Display Resolution"
+msgstr "Разрешение экрана"
+
+msgid "Display Refresh Rate"
+msgstr "Частота обновления экрана"
+
+msgid "OpenGL Driver Version"
+msgstr "OpenGL версия драйвера"
+
+msgid "Vulkan Driver Name"
+msgstr "Vulkan название драйвера"
+
+msgid "Vulkan Driver Version"
+msgstr "Vulkan версия драйвера"
+
+msgid "Data Partition Format"
+msgstr "Формат раздела данных"
+
+msgid "Data Partition Available Space"
+msgstr "Доступное место раздела данных"
+
+msgid "Network IP Address"
+msgstr "Сетевой IP-адрес"
+
+msgid "UEFI Boot"
+msgstr "UEFI Boot"
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "РЕЗКИЙ-БИЛИНЕЙНЫЙ-ПРОСТОЙ"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "СКАНЛАЙНЫ"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "РЕТРО"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "УЛУЧШЕННЫЙ"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "КРИВИЗНА"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "FLATTEN-GLOW"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "RGA МАСШТАБИРОВАНИЕ"
+
+msgid "VENDOR"
+msgstr "ПРОИЗВОДИТЕЛЬ"
+
+msgid "RENDERER"
+msgstr "РЕНДЕР"
+
+msgid "SHADERS"
+msgstr "ШЕЙДЕРЫ"
+
+msgid "INTERNAL"
+msgstr "ВНУТРЕННИЙ"
+
+msgid "ANY EXTERNAL"
+msgstr "ЛЮБОЙ ВНЕШНИЙ"
+
+msgid "maximum 1920x1080"
+msgstr "максимум 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "максимум 640x480"
+
+msgid "MAIN MENU"
+msgstr "ГЛАВНОЕ МЕНЮ"
+
+msgid "KODI MEDIA CENTER"
+msgstr "МЕДИАЦЕНТР KODI"
+
+msgid "GAME SETTINGS"
+msgstr "ИГРОВЫЕ НАСТРОЙКИ"
+
+msgid "CONFIGURE INPUT"
+msgstr "НАСТРОЙКИ УПРАВЛЕНИЯ"
+
+msgid "EMULATOR SETTINGS"
+msgstr "НАСТРОЙКИ ЭМУЛЯТОРА"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "РАЗБЛОКИРОВАТЬ ИНТЕРФЕЙС"
+
+msgid "QUIT"
+msgstr "ВЫХОД"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ НАСТРОИТЬ УПРАВЛЕНИЕ?"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "ВВЕДИТЕ КОД ДЛЯ РАЗБЛОКИРОВКИ"
 
 msgid "LATENCY REDUCTION"
 msgstr "УМЕНЬШЕНИЕ ЗАДЕРЖКИ"
@@ -3491,9 +3763,6 @@ msgstr "Ядро"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "ВЫ ДОЛЖНЫ ПРИМЕНИТЬ ТЕМУ ПЕРЕД ИЗМЕНЕНИЕМ НАСТРОЕК"
 
-msgid "THEME CONFIGURATION"
-msgstr "НАСТРОЙКА ТЕМЫ"
-
 msgid "GAMELIST STYLE"
 msgstr "СТИЛЬ СПИСКА ИГР"
 
@@ -3515,244 +3784,11 @@ msgstr "НАСТРОЙКИ ТЕМЫ"
 msgid "DEFAULT VALUE"
 msgstr "ЗНАЧЕНИЕ ПО УМОЛЧАНИЮ"
 
-msgid "GAMELIST OPTIONS"
-msgstr "НАСТРОЙКА СПИСКА ИГР"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "ИЗБРАННЫЕ ВВЕРХУ СПИСКА"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "ПОКАЗАТЬ СКРЫТЫЕ ФАЙЛЫ"
-
-msgid "SHOW FOLDERS"
-msgstr "ПОКАЗАТЬ ПАПКИ"
-
-msgid "having multiple games"
-msgstr "несколько игр"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "ПОКАЗАТЬ '..' РОДИТЕЛЬСКОЙ ПАПКИ"
-
-msgid "ICONS"
-msgstr "ИКОНКИ"
-
-msgid "AFTER NAME"
-msgstr "ПОСЛЕ НАЗВАНИЯ"
-
-msgid "BEFORE NAME"
-msgstr "ПЕРЕД НАЗВАНИЕМ"
-
-msgid "SHOW TAGS ICONS"
-msgstr "ПОКАЗЫВАТЬ ИКОНКИ ТЕГОВ"
-
-msgid "SHOW REGION FLAG"
-msgstr "ПОКАЗАТЬ ЯЗЫКОВОЙ ФЛАГ В СПИСКАХ"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ СОХРАНЕНИЙ В СПИСКАХ"
-
-msgid "SHOW MANUAL ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ РУКОВОДСТВА В СПИСКАХ"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ РЕТРОДОСТИЖЕНИЙ"
-
-msgid "SHOW GUN ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ ПИСТОЛЕТА"
-
-msgid "SHOW WHEEL ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ РУЛЯ"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ ТРЕКБОЛА"
-
-msgid "SHOW SPINNER ICON"
-msgstr "ПОКАЗАТЬ ЗНАЧОК СПИННЕРА"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "ПОКАЗАТЬ НАСТОЯЩЕЕ НАЗВАНИЕ ФАЙЛА"
-
 msgid "FILE EXTENSIONS"
 msgstr "РАСШИРЕНИЕ ФАЙЛА"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "СБРОСИТЬ НАСТРОЙКИ"
-
-msgid "APPEARANCE"
-msgstr "ВНЕШНИЙ ВИД"
-
-msgid "THEME SET"
-msgstr "ТЕМА"
-
-msgid "video"
-msgstr "видео"
-
-msgid "grid"
-msgstr "сетка"
-
-msgid "LIST TRANSITION"
-msgstr "СТИЛЬ ПЕРЕХОДОВ"
-
-msgid "auto"
-msgstr "авто"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "АНИМАЦИЯ ЗАПУСКА ИГРЫ"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "ИГРОВЫЕ МЕДИА ВО ВРЕМЯ БЫСТРОЙ ПРОКРУТКИ"
-
-msgid "SHOW CLOCK"
-msgstr "ПОКАЗАТЬ ЧАСЫ"
-
-msgid "ON-SCREEN HELP"
-msgstr "ЭКРАННЫЕ ПОДСКАЗКИ"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "ПОКАЗАТЬ СОСТОЯНИЕ БАТАРЕИ"
-
-msgid "ICON"
-msgstr "ИКОНКА"
-
-msgid "ICON AND TEXT"
-msgstr "ИКОНКА И ТЕКСТ"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "ПОКАЗЫВАТЬ ПАПКИ ПЕРВЫМИ"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "ИГНОРИРОВАТЬ АРТИКЛЬ ПРИ СОРТИРОВКЕ"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "Игнорует 'The' и 'A', если они находятся в начале."
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "ГРОМКОСТЬ"
-
-msgid "SYSTEM VOLUME"
-msgstr "ГРОМКОСТЬ СИСТЕМЫ"
-
-msgid "MUSIC VOLUME"
-msgstr "ГРОМКОСТЬ МУЗЫКИ"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "ПОКАЗАТЬ ОВЕРЛЕЙ ПРИ ИЗМ. ГРОМКОСТИ"
-
-msgid "MUSIC"
-msgstr "МУЗЫКА"
-
-msgid "FRONTEND MUSIC"
-msgstr "ФОНОВАЯ МУЗЫКА"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "ПОКАЗАТЬ НАЗВАНИЕ ПЕСНИ"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "ДЛИТЕЛЬНОСТЬ НАЗВАНИЯ ПЕСНИ"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "МУЗЫКА ТОЛЬКО ИЗ СИСТЕМНОЙ ПАПКИ"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "МУЗЫКА ИЗ ТЕМЫ"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "УМЕНЬШИТЬ ГР. МУЗЫКИ ПРИ ВОСПР. ВИДЕО"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "ВОСПРОИЗВОДИТЬ ТОЛЬКО ПЕСНИ ИЗ ВАШЕГО ПЛЕЙЛИСТА ИЗБРАННОГО"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "ВЫБОР ИЗБРАННЫХ ПЕСЕН"
-
-msgid "SOUNDS"
-msgstr "ЗВУКИ"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "ВКЛЮЧИТЬ ЗВУКИ НАВИГАЦИИ"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "ВКЛЮЧИТЬ ЗВУК В ВИДЕО"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr "НЕ УДАЛОСЬ ПОДКЛЮЧИТЬСЯ К '%s'"
-
-msgid "WI-FI NETWORKS"
-msgstr "WI-FI СЕТИ"
-
-msgid "ADD A WI-FI NETWORK"
-msgstr "ДОБАВИТЬ СЕТЬ WI-FI"
-
-msgid "WI-FI SSID"
-msgstr "ИМЯ СЕТИ WI-FI"
-
-msgid "WI-FI KEY"
-msgstr "ПАРОЛЬ СЕТИ WI-FI"
-
-msgid "USE"
-msgstr "ИСПОЛЬЗОВАТЬ"
-
-msgid "FORGET"
-msgstr "ЗАБЫТЬ"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ЗАБЫТЬ '%s' ?"
-
-msgid "IP ADDRESS"
-msgstr "IP АДРЕС"
-
-msgid "INTERNET STATUS"
-msgstr "СТАТУС СЕТИ"
-
-msgid "HOSTNAME"
-msgstr "ИМЯ ХОСТА"
-
-msgid "ENABLE WI-FI"
-msgstr "ВКЛЮЧИТЬ WI-FI"
-
-msgid "WI-FI COUNTRY"
-msgstr "СТРАНА WI-FI"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI ВКЛЮЧЕН"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "ОШИБКА WI-FI КОНФИГУРАЦИИ"
 
 msgid "QUICK ACCESS"
 msgstr "БЫСТРЫЙ ДОСТУП"
@@ -3849,42 +3885,6 @@ msgstr "ВНУТРЕННЕЕ РАЗРЕШЕНИЕ"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "ЗАГРУЖАТЬ ЭТУ ИГРУ ПРИ ЗАПУСКЕ"
-
-msgid "FORMAT DEVICE"
-msgstr "ФОРМАТИРОВАТЬ"
-
-msgid "DEVICE TO FORMAT"
-msgstr "УСТРОЙСТВО"
-
-msgid "FILE SYSTEM"
-msgstr "ФАЙЛОВАЯ СИСТЕМА"
-
-msgid "FORMAT NOW"
-msgstr "НАЧАТЬ ФОРМАТИРОВАНИЕ"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "ВЫБРАННЫЕ НАСТРОЙКИ НЕДЕЙСТВИТЕЛЬНЫ"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ОТФОРМАТИРОВАТЬ УСТРОЙСТВО?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "БЕЗОПАСНО ИЗВЛЕЧЬ ДИСК"
-
-msgid "MERGED DRIVE"
-msgstr "ОБЪЕДИНЁННЫЙ НОСИТЕЛЬ"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "ОБЪЕДИНЁННЫЕ НОСИТЕЛИ НЕ НАЙДЕНЫ"
-
-msgid "EJECT"
-msgstr "ИЗВЛЕЧЬ"
-
-msgid "NO DRIVE SELECTED"
-msgstr "НОСИТЕЛЬ НЕ ВЫБРАН"
-
-msgid "Ejecting..."
-msgstr "Извлечение…"
 
 msgid "EDIT METADATA"
 msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ"
@@ -4961,6 +4961,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "видео"
+
+#~ msgid "grid"
+#~ msgstr "сетка"
 
 #~ msgid "RECOIL"
 #~ msgstr "RECOIL"

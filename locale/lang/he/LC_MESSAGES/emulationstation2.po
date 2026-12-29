@@ -560,6 +560,45 @@ msgstr "התקן בלו-טות' נמחק."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "האם אתה בטוח שאתה רוצה למחוק את '%s'?"
 
+msgid "DMD"
+msgstr ""
+
+msgid "SERVER"
+msgstr ""
+
+msgid "DISABLED"
+msgstr "מבוטל"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr ""
+
+msgid "SIMULATOR (for web dmd)"
+msgstr ""
+
+msgid "dmd server"
+msgstr ""
+
+msgid "FORMAT"
+msgstr ""
+
+msgid "AUTO"
+msgstr "אוטומטי"
+
+msgid "dmd matrix size"
+msgstr ""
+
+msgid "BRIGHTNESS"
+msgstr "בהירות"
+
+msgid "DMDSERVER stopped"
+msgstr ""
+
+msgid "DMDSERVER restarted"
+msgstr ""
+
+msgid "DMDSERVER started"
+msgstr ""
+
 msgid "NO MISSING BIOS FILES"
 msgstr ""
 
@@ -638,9 +677,6 @@ msgid "PAIRED AS"
 msgstr ""
 
 msgid "ROMM"
-msgstr ""
-
-msgid "SERVER"
 msgstr ""
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
@@ -921,6 +957,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr ""
+
+msgid "MERGED DRIVE"
+msgstr ""
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr ""
+
+msgid "EJECT"
+msgstr ""
+
+msgid "NO DRIVE SELECTED"
+msgstr ""
+
+msgid "Ejecting..."
+msgstr ""
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1157,6 +1211,93 @@ msgstr ""
 
 msgid "New Collection Name"
 msgstr "שם לאוסף חדש"
+
+msgid "SOUND SETTINGS"
+msgstr "הגדרות צליל ושמע"
+
+msgid "VOLUME"
+msgstr "עוצמת שמע"
+
+msgid "SYSTEM VOLUME"
+msgstr "עוצמת שמע של מערכת"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "עוצמת שמע של מוזיקה"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "הצגת OVERLAY בשינוי עוצמת שמע"
+
+msgid "SOUNDS"
+msgstr "צלילים"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "הוך צלילי ניווט לפעילים"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr ""
+
+msgid "MUSIC"
+msgstr "מוזיקה"
+
+msgid "FRONTEND MUSIC"
+msgstr "מוזיקה צד משתמש"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "הצגת כותרות שירים"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr ""
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "השמעת מוזיקה לפי תיקיית מערכת מסוימת בלבד"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr ""
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "הנמכת מוזיקה בעת ניגון וידאו"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "נגן רק שירים מרשימת המועדפים שלך"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "בחירת שירים מועדפים"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "ללא"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "מוריד ערכות הנושא"
@@ -1456,9 +1597,6 @@ msgstr "מיון מערכות"
 msgid "START ON SYSTEM"
 msgstr "הפעל במערכת"
 
-msgid "NONE"
-msgstr "ללא"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "שחזר בחירה אחרונה"
 
@@ -1483,6 +1621,12 @@ msgstr "הצג מערכות ללא משחקים"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
+msgid "UPDATE GAMELISTS"
+msgstr "עדכן רשימת משחקים"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1496,9 +1640,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "עדכן רשימת משחקים"
 
 msgid "SELECT COLLECTIONS"
 msgstr "בחירת אוספים"
@@ -1849,9 +1990,6 @@ msgstr ""
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr ""
 
-msgid "AUTO"
-msgstr "אוטומטי"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
@@ -2010,708 +2148,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "שירים מועדפים"
-
-msgid "SAVESTATE MANAGER"
-msgstr ""
-
-msgid "START NEW GAME"
-msgstr "התחלת משחק חדש"
-
-msgid "START NEW AUTO SAVE"
-msgstr "התחל שמירה אוטומטית חדשה"
-
-msgid "AUTO SAVE"
-msgstr "שמירה אוטומטית"
-
-msgid "SLOT"
-msgstr "חריץ"
-
-msgid "COPY TO FREE SLOT"
-msgstr "העתק לחריץ פנוי"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "קלט"
-
-msgid "INPUT MANUALLY"
-msgstr "הזן ידנית"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "לא נמצאו רשתות אלחוטיות"
-
-msgid "CONNECTED"
-msgstr "מחובר"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "סורק רשתות אלחוטיות"
-
-msgid "PARIS"
-msgstr ""
-
-msgid "OSAKA"
-msgstr ""
-
-msgid "SEOUL"
-msgstr ""
-
-msgid "NETPLAY SETTINGS"
-msgstr "הגדרות NETPLAY"
-
-msgid "ENABLE NETPLAY"
-msgstr "הפוך NETPLAY לזמין"
-
-msgid "NICKNAME"
-msgstr "כינוי"
-
-msgid "PORT"
-msgstr "יציאה"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr ""
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr ""
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr ""
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr ""
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "הצג משחקים לא זמינים"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "הצג חדרי משחק שלא זמינים במכונה זו"
-
-msgid "USE RELAY SERVER"
-msgstr ""
-
-msgid "NEW YORK"
-msgstr ""
-
-msgid "MADRID"
-msgstr ""
-
-msgid "MONTREAL"
-msgstr ""
-
-msgid "SAO PAULO"
-msgstr ""
-
-msgid "CUSTOM RELAY SERVER"
-msgstr ""
-
-msgid "SCRAPER"
-msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr "חשבונות"
-
-msgid "SCRAPING DATABASE"
-msgstr ""
-
-msgid "SOURCE"
-msgstr "מקור"
-
-msgid "SCRAPE FROM"
-msgstr "SCARPE מתוך יעד"
-
-msgid "FILTERS"
-msgstr "סינון"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr ""
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr ""
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr ""
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr ""
-
-msgid "LAST DAY"
-msgstr "היום"
-
-msgid "LAST WEEK"
-msgstr "שבוע אחרון"
-
-msgid "LAST 15 DAYS"
-msgstr "15 הימים האחרונים"
-
-msgid "LAST MONTH"
-msgstr "החודש האחרון"
-
-msgid "LAST 3 MONTHS"
-msgstr "3 חודשים אחורה"
-
-msgid "LAST YEAR"
-msgstr "השנה"
-
-msgid "SCRAPE NOW"
-msgstr "הפעל SCRAPE"
-
-msgid "IMAGE SOURCE"
-msgstr "מקור תמונה"
-
-msgid "TITLE SCREENSHOT"
-msgstr "צילום מסך מנצח"
-
-msgid "MIX V1"
-msgstr "עירבול 1"
-
-msgid "MIX V2"
-msgstr "עירבול 2"
-
-msgid "BOX 2D"
-msgstr "קופסה דו מימדית"
-
-msgid "BOX 3D"
-msgstr "קופסה תלת מימדית"
-
-msgid "FAN ART"
-msgstr "אומנות מעריצים"
-
-msgid "BOX SOURCE"
-msgstr "מקור קופסה"
-
-msgid "LOGO SOURCE"
-msgstr "מקור סמל"
-
-msgid "HD WHEEL"
-msgstr ""
-
-msgid "WHEEL"
-msgstr "גלגל"
-
-msgid "MARQUEE"
-msgstr "דגל"
-
-msgid "PREFERED REGION"
-msgstr "איזור מועדף"
-
-msgid "OVERWRITE NAMES"
-msgstr ""
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr ""
-
-msgid "OVERWRITE MEDIAS"
-msgstr ""
-
-msgid "SCRAPE FOR"
-msgstr ""
-
-msgid "SHORT NAME"
-msgstr "שם מקוצר"
-
-msgid "COMMUNITY RATING"
-msgstr "דירוג קהילה"
-
-msgid "VIDEO"
-msgstr ""
-
-msgid "BEZEL (16:9)"
-msgstr ""
-
-msgid "BOX BACKSIDE"
-msgstr ""
-
-msgid "MAP"
-msgstr ""
-
-msgid "MANUAL"
-msgstr "ידני"
-
-msgid "PADTOKEY SETTINGS"
-msgstr ""
-
-msgid "MANUAL SCRAPE"
-msgstr ""
-
-msgid "INCLUDED SCRAPERS"
-msgstr ""
-
-msgid "SCREENSCRAPER"
-msgstr ""
-
-msgid "IGDB"
-msgstr ""
-
-msgid "CLIENT ID"
-msgstr ""
-
-msgid "CLIENT SECRET"
-msgstr ""
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr ""
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "אין משחק שמתאים לקריטריון."
-
-msgid "INFORMATION"
-msgstr "מידע"
-
-msgid "VERSION"
-msgstr "גרסה"
-
-msgid "USER DISK USAGE"
-msgstr "שימוש משתמש ב'דיסק'"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "שימוש מערכת ב'דיסק'"
-
-msgid "DISK USAGE"
-msgstr ""
-
-msgid "VIDEO DRIVER"
-msgstr "מנהל התקן וידאו"
-
-msgid "THE BEZEL PROJECT"
-msgstr "פרויקט BEZEL"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr ""
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "מסגרת הוסרה בהצלחה"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "עמום"
-
-msgid "black"
-msgstr "שחור"
-
-msgid "random video"
-msgstr "סרטון אקראי"
-
-msgid "slideshow"
-msgstr "מצגת"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr ""
-
-msgid "always"
-msgstr "תמיד"
-
-msgid "start & end"
-msgstr "התחלה וסיום"
-
-msgid "never"
-msgstr "אף פעם"
-
-msgid "systems"
-msgstr "מערכות"
-
-msgid "random"
-msgstr "אקראי"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "הגדרות שומר מסך"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "התחל שומר מסך לאחר…"
-
-msgid "SCREENSAVER TYPE"
-msgstr "סוג שומר המסך"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "הפסקת מוזיקה בשומר מסך"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "הגדרות סרטון אקראי בשומר מסך"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "זמן הוידיאו(שניות)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "שימוש בנגן OMX לשומר מסך"
-
-msgid "SHOW GAME INFO"
-msgstr "הצגת מידע על משחק"
-
-msgid "SHOW DATE TIME"
-msgstr ""
-
-msgid "DATE FORMAT"
-msgstr ""
-
-msgid "TIME FORMAT"
-msgstr ""
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "השתמש בדגל במידע על משחק"
-
-msgid "DECORATION SET USED"
-msgstr ""
-
-msgid "STRETCH VIDEOS"
-msgstr ""
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "השתקת צלילים בסרטון"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "בקרה על שומר מסך"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "שימוש בסרטון בבחירה אישית"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr ""
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr ""
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr ""
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "הגדרות מצגת שומר מסך"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "זמן התמונה(שניות)"
-
-msgid "STRETCH IMAGES"
-msgstr "מתיחת תמונות"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "שימוש בתמונות מותאמות אישית"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr ""
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr ""
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr ""
-
-msgid "fade"
-msgstr "עמעום"
-
-msgid "fast fade"
-msgstr ""
-
-msgid "slide"
-msgstr "מעבר"
-
-msgid "fast slide"
-msgstr ""
-
-msgid "fade & slide"
-msgstr "עמעום ומעבר"
-
-msgid "instant"
-msgstr "מיידי"
-
-msgid "System"
-msgstr "מערכת"
-
-msgid "Architecture"
-msgstr "ארכיטקטורה"
-
-msgid "Disk format"
-msgstr "איתחול כונן Disk format"
-
-msgid "Temperature"
-msgstr "טמפרטורה"
-
-msgid "Available memory"
-msgstr "זכרון זמין"
-
-msgid "Battery"
-msgstr "סוללה"
-
-msgid "Model"
-msgstr ""
-
-msgid "Cpu model"
-msgstr "דגם מעבד"
-
-msgid "Cpu number"
-msgstr "מספר מעבד"
-
-msgid "Cpu max frequency"
-msgstr "תדר שיא למעבד"
-
-msgid "Cpu feature"
-msgstr "מאפיין מעבד"
-
-msgid "Available Memory"
-msgstr ""
-
-msgid "Display Resolution"
-msgstr ""
-
-msgid "Display Refresh Rate"
-msgstr ""
-
-msgid "OpenGL Driver Version"
-msgstr ""
-
-msgid "Vulkan Driver Name"
-msgstr ""
-
-msgid "Vulkan Driver Version"
-msgstr ""
-
-msgid "Data Partition Format"
-msgstr ""
-
-msgid "Data Partition Available Space"
-msgstr ""
-
-msgid "Network IP Address"
-msgstr ""
-
-msgid "UEFI Boot"
-msgstr ""
-
-msgid "Secure Boot"
-msgstr ""
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr ""
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr ""
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr ""
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr ""
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr ""
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr ""
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr ""
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr ""
-
-msgid "VENDOR"
-msgstr "ספק"
-
-msgid "RENDERER"
-msgstr "'מרנדר'"
-
-msgid "SHADERS"
-msgstr "מצלילים"
-
-msgid "INTERNAL"
-msgstr ""
-
-msgid "ANY EXTERNAL"
-msgstr ""
-
-msgid "maximum 1920x1080"
-msgstr ""
-
-msgid "maximum 640x480"
-msgstr ""
-
-msgid "MAIN MENU"
-msgstr "תפריט ראשי"
-
-msgid "KODI MEDIA CENTER"
-msgstr "מרכז מדיה של KODI"
-
-msgid "GAME SETTINGS"
-msgstr "הגדרות משחק"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "הגדרות ממשק משתמש"
-
-msgid "SOUND SETTINGS"
-msgstr "הגדרות צליל ושמע"
-
-msgid "NETWORK SETTINGS"
-msgstr "הגדרות רשת"
-
-msgid "CONFIGURE INPUT"
-msgstr "הגדר קלט"
-
-msgid "EMULATOR SETTINGS"
-msgstr "הגדרות אמולטור (חַקַּאי)"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "עדכונים והורדות"
-
-msgid "SYSTEM SETTINGS"
-msgstr "הגדרות מערכת"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "בטל נעיחלת"
-
-msgid "QUIT"
-msgstr "יציאה"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr ""
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "הזן את הקוד בכדי לשחרר את הנעילה"
-
-msgid "SERVICES"
-msgstr "שירותים"
-
-msgid "DMD"
-msgstr ""
-
-msgid "DISABLED"
-msgstr "מבוטל"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr ""
-
-msgid "SIMULATOR (for web dmd)"
-msgstr ""
-
-msgid "dmd server"
-msgstr ""
-
-msgid "FORMAT"
-msgstr ""
-
-msgid "dmd matrix size"
-msgstr ""
-
-msgid "BRIGHTNESS"
-msgstr "בהירות"
-
-msgid "DMDSERVER stopped"
-msgstr ""
-
-msgid "DMDSERVER restarted"
-msgstr ""
-
-msgid "DMDSERVER started"
-msgstr ""
-
-msgid "MULTISCREENS"
-msgstr ""
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr ""
-
-msgid "THEME"
-msgstr ""
-
-msgid "VIDEO OUTPUT"
-msgstr "פלט וידאו"
-
-msgid "VIDEO MODE"
-msgstr "מצד וידאו"
-
-msgid "Sets the display's resolution."
-msgstr ""
-
-msgid "ROTATION"
-msgstr ""
-
-msgid "0 DEGREES"
-msgstr "0 מעלות"
-
-msgid "90 DEGREES"
-msgstr "90 מעלות"
-
-msgid "180 DEGREES"
-msgstr "180 מעלות"
-
-msgid "270 DEGREES"
-msgstr "270 מעלות"
-
-msgid "SCREEN ROTATION"
-msgstr "סיבוב מסך"
-
-msgid "DMD SCREEN"
-msgstr ""
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "הגדרות מפתח מתקדמות"
@@ -2971,11 +2407,338 @@ msgstr ""
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "דרושה הפעלה מחדש בכדי להחיל את ההגדרות"
 
+msgid "SAVESTATE MANAGER"
+msgstr ""
+
+msgid "START NEW GAME"
+msgstr "התחלת משחק חדש"
+
+msgid "START NEW AUTO SAVE"
+msgstr "התחל שמירה אוטומטית חדשה"
+
+msgid "AUTO SAVE"
+msgstr "שמירה אוטומטית"
+
+msgid "SLOT"
+msgstr "חריץ"
+
+msgid "COPY TO FREE SLOT"
+msgstr "העתק לחריץ פנוי"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "קלט"
+
+msgid "NETWORK SETTINGS"
+msgstr "הגדרות רשת"
+
+msgid "INFORMATION"
+msgstr "מידע"
+
+msgid "IP ADDRESS"
+msgstr "כתובת IP"
+
+msgid "CONNECTED"
+msgstr "מחובר"
+
+msgid "INTERNET STATUS"
+msgstr "מצב אינטרנט"
+
+msgid "HOSTNAME"
+msgstr "שם מארח"
+
+msgid "ENABLE WI-FI"
+msgstr "הפוך WI-FI לזמין"
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "WI-FI COUNTRY"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "WI-FI SSID"
+msgstr "שם רשת (WI-FI SSID)"
+
+msgid "WI-FI KEY"
+msgstr "סיסמה (WI-FI KEY)"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI זמין"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "שגיאה בתצורת WI-FI"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "FORGET"
+msgstr ""
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr ""
+
+msgid "FORMAT DEVICE"
+msgstr "איתחול התקן "
+
+msgid "FORMAT NOW"
+msgstr "איתחול כעת"
+
+msgid "DEVICE TO FORMAT"
+msgstr "התקן לאיתחול"
+
+msgid "FILE SYSTEM"
+msgstr "מערכת קבצים"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "האפשרויות שנבחרו אינן תקפות"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "האם אתה בטוח שאתה רוצה לאתחל את הכונן?"
+
+msgid "INPUT MANUALLY"
+msgstr "הזן ידנית"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "לא נמצאו רשתות אלחוטיות"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "סורק רשתות אלחוטיות"
+
+msgid "PARIS"
+msgstr ""
+
+msgid "OSAKA"
+msgstr ""
+
+msgid "SEOUL"
+msgstr ""
+
+msgid "NETPLAY SETTINGS"
+msgstr "הגדרות NETPLAY"
+
+msgid "ENABLE NETPLAY"
+msgstr "הפוך NETPLAY לזמין"
+
+msgid "NICKNAME"
+msgstr "כינוי"
+
+msgid "PORT"
+msgstr "יציאה"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr ""
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr ""
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr ""
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr ""
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "הצג משחקים לא זמינים"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "הצג חדרי משחק שלא זמינים במכונה זו"
+
+msgid "USE RELAY SERVER"
+msgstr ""
+
+msgid "NEW YORK"
+msgstr ""
+
+msgid "MADRID"
+msgstr ""
+
+msgid "MONTREAL"
+msgstr ""
+
+msgid "SAO PAULO"
+msgstr ""
+
+msgid "CUSTOM RELAY SERVER"
+msgstr ""
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "הגדרות ממשק משתמש"
+
+msgid "APPEARANCE"
+msgstr ""
+
+msgid "GAMELIST OPTIONS"
+msgstr "אפשרויות רשימת משחקים"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "THEME SET"
+msgstr ""
+
+msgid "THEME CONFIGURATION"
+msgstr "תצורת ערכת נושא"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "הגדרות שומר מסך"
+
+msgid "LIST TRANSITION"
+msgstr ""
+
+msgid "auto"
+msgstr "אוטומטי"
+
+msgid "fade"
+msgstr "עמעום"
+
+msgid "slide"
+msgstr "מעבר"
+
+msgid "fade & slide"
+msgstr "עמעום ומעבר"
+
+msgid "instant"
+msgstr "מיידי"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "מעבר הפעלת משחק"
+
+msgid "fast fade"
+msgstr ""
+
+msgid "fast slide"
+msgstr ""
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr ""
+
+msgid "SHOW CLOCK"
+msgstr "הצגת שעון"
+
+msgid "ON-SCREEN HELP"
+msgstr "עזרה במסך משחק (ON-SCREEN HELP)"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "הצגת מצב סוללה"
+
+msgid "ICON"
+msgstr "סמל"
+
+msgid "ICON AND TEXT"
+msgstr "סמל וטקסט"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "הצגת מועדפים בראש"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "הצגת קבצים נסתרים"
+
+msgid "SHOW FOLDERS"
+msgstr "הצגת תיקיות"
+
+msgid "always"
+msgstr "תמיד"
+
+msgid "never"
+msgstr "אף פעם"
+
+msgid "having multiple games"
+msgstr ""
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "הצג תיקיות קודם"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "הצגת '..' תיקיית אם"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr ""
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr ""
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "BEFORE NAME"
+msgstr "שם קודם"
+
+msgid "AFTER NAME"
+msgstr "שם נוסף"
+
+msgid "SHOW REGION FLAG"
+msgstr "הצג דגל איזור"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr ""
+
+msgid "SHOW MANUAL ICON"
+msgstr ""
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr ""
+
+msgid "SHOW GUN ICON"
+msgstr ""
+
+msgid "SHOW WHEEL ICON"
+msgstr ""
+
+msgid "SHOW TRACKBALL ICON"
+msgstr ""
+
+msgid "SHOW SPINNER ICON"
+msgstr ""
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "עדכונים והורדות"
+
 msgid "DOWNLOADS"
 msgstr "הורדות"
 
 msgid "THEMES"
 msgstr "ערכות נושא"
+
+msgid "THE BEZEL PROJECT"
+msgstr "פרויקט BEZEL"
 
 msgid "SOFTWARE UPDATES"
 msgstr "עידכוני תוכנה"
@@ -3025,6 +2788,369 @@ msgstr ""
 msgid "DOWNLOAD STATUS"
 msgstr ""
 
+msgid "SCRAPER"
+msgstr "SCRAPER"
+
+msgid "ACCOUNTS"
+msgstr "חשבונות"
+
+msgid "SCRAPING DATABASE"
+msgstr ""
+
+msgid "SOURCE"
+msgstr "מקור"
+
+msgid "SCRAPE FROM"
+msgstr "SCARPE מתוך יעד"
+
+msgid "FILTERS"
+msgstr "סינון"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr ""
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr ""
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr ""
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr ""
+
+msgid "LAST DAY"
+msgstr "היום"
+
+msgid "LAST WEEK"
+msgstr "שבוע אחרון"
+
+msgid "LAST 15 DAYS"
+msgstr "15 הימים האחרונים"
+
+msgid "LAST MONTH"
+msgstr "החודש האחרון"
+
+msgid "LAST 3 MONTHS"
+msgstr "3 חודשים אחורה"
+
+msgid "LAST YEAR"
+msgstr "השנה"
+
+msgid "SCRAPE NOW"
+msgstr "הפעל SCRAPE"
+
+msgid "IMAGE SOURCE"
+msgstr "מקור תמונה"
+
+msgid "TITLE SCREENSHOT"
+msgstr "צילום מסך מנצח"
+
+msgid "MIX V1"
+msgstr "עירבול 1"
+
+msgid "MIX V2"
+msgstr "עירבול 2"
+
+msgid "BOX 2D"
+msgstr "קופסה דו מימדית"
+
+msgid "BOX 3D"
+msgstr "קופסה תלת מימדית"
+
+msgid "FAN ART"
+msgstr "אומנות מעריצים"
+
+msgid "BOX SOURCE"
+msgstr "מקור קופסה"
+
+msgid "LOGO SOURCE"
+msgstr "מקור סמל"
+
+msgid "HD WHEEL"
+msgstr ""
+
+msgid "WHEEL"
+msgstr "גלגל"
+
+msgid "MARQUEE"
+msgstr "דגל"
+
+msgid "PREFERED REGION"
+msgstr "איזור מועדף"
+
+msgid "OVERWRITE NAMES"
+msgstr ""
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr ""
+
+msgid "OVERWRITE MEDIAS"
+msgstr ""
+
+msgid "SCRAPE FOR"
+msgstr ""
+
+msgid "SHORT NAME"
+msgstr "שם מקוצר"
+
+msgid "COMMUNITY RATING"
+msgstr "דירוג קהילה"
+
+msgid "VIDEO"
+msgstr ""
+
+msgid "BEZEL (16:9)"
+msgstr ""
+
+msgid "BOX BACKSIDE"
+msgstr ""
+
+msgid "MAP"
+msgstr ""
+
+msgid "MANUAL"
+msgstr "ידני"
+
+msgid "PADTOKEY SETTINGS"
+msgstr ""
+
+msgid "MANUAL SCRAPE"
+msgstr ""
+
+msgid "INCLUDED SCRAPERS"
+msgstr ""
+
+msgid "SCREENSCRAPER"
+msgstr ""
+
+msgid "IGDB"
+msgstr ""
+
+msgid "CLIENT ID"
+msgstr ""
+
+msgid "CLIENT SECRET"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr ""
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "אין משחק שמתאים לקריטריון."
+
+msgid "VERSION"
+msgstr "גרסה"
+
+msgid "USER DISK USAGE"
+msgstr "שימוש משתמש ב'דיסק'"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "שימוש מערכת ב'דיסק'"
+
+msgid "DISK USAGE"
+msgstr ""
+
+msgid "VIDEO DRIVER"
+msgstr "מנהל התקן וידאו"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr ""
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "מסגרת הוסרה בהצלחה"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "עמום"
+
+msgid "black"
+msgstr "שחור"
+
+msgid "random video"
+msgstr "סרטון אקראי"
+
+msgid "slideshow"
+msgstr "מצגת"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr ""
+
+msgid "start & end"
+msgstr "התחלה וסיום"
+
+msgid "systems"
+msgstr "מערכות"
+
+msgid "random"
+msgstr "אקראי"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "התחל שומר מסך לאחר…"
+
+msgid "SCREENSAVER TYPE"
+msgstr "סוג שומר המסך"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "הפסקת מוזיקה בשומר מסך"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "הגדרות סרטון אקראי בשומר מסך"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "זמן הוידיאו(שניות)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "שימוש בנגן OMX לשומר מסך"
+
+msgid "SHOW GAME INFO"
+msgstr "הצגת מידע על משחק"
+
+msgid "SHOW DATE TIME"
+msgstr ""
+
+msgid "DATE FORMAT"
+msgstr ""
+
+msgid "TIME FORMAT"
+msgstr ""
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "השתמש בדגל במידע על משחק"
+
+msgid "DECORATION SET USED"
+msgstr ""
+
+msgid "STRETCH VIDEOS"
+msgstr ""
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "השתקת צלילים בסרטון"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "בקרה על שומר מסך"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "שימוש בסרטון בבחירה אישית"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr ""
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr ""
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "הגדרות מצגת שומר מסך"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "זמן התמונה(שניות)"
+
+msgid "STRETCH IMAGES"
+msgstr "מתיחת תמונות"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "שימוש בתמונות מותאמות אישית"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr ""
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr ""
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr ""
+
+msgid "MULTISCREENS"
+msgstr ""
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr ""
+
+msgid "THEME"
+msgstr ""
+
+msgid "VIDEO OUTPUT"
+msgstr "פלט וידאו"
+
+msgid "VIDEO MODE"
+msgstr "מצד וידאו"
+
+msgid "Sets the display's resolution."
+msgstr ""
+
+msgid "ROTATION"
+msgstr ""
+
+msgid "0 DEGREES"
+msgstr "0 מעלות"
+
+msgid "90 DEGREES"
+msgstr "90 מעלות"
+
+msgid "180 DEGREES"
+msgstr "180 מעלות"
+
+msgid "270 DEGREES"
+msgstr "270 מעלות"
+
+msgid "SCREEN ROTATION"
+msgstr "סיבוב מסך"
+
+msgid "DMD SCREEN"
+msgstr ""
+
+msgid "SYSTEM SETTINGS"
+msgstr "הגדרות מערכת"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "הצג שעות בתצורת 12 שעות"
+
 msgid "LANGUAGE"
 msgstr "שפה"
 
@@ -3047,9 +3173,6 @@ msgstr "בחר איזור זמן"
 
 msgid "TIME ZONE"
 msgstr "איזור זמן"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "הצג שעות בתצורת 12 שעות"
 
 msgid "POWER SAVING MODE"
 msgstr "מצב חיסכון בסוללה"
@@ -3084,14 +3207,14 @@ msgstr "האם אתה רוצה להתקדם?"
 msgid "KODI SETTINGS"
 msgstr "הגדרות KODI"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "הפוך KODI לזמין"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "הפעל את קודי בהפעלה"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "חומרה"
@@ -3200,17 +3323,20 @@ msgstr "פעיל"
 msgid "OVERCLOCK"
 msgstr "המהרה OVERCLOCK"
 
-msgid "STORAGE DEVICE"
-msgstr "התקן איחסון"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr ""
+
+msgid "STORAGE DEVICE"
+msgstr "התקן איחסון"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr ""
 
 msgid "ADVANCED"
 msgstr "מתקדם"
+
+msgid "SERVICES"
+msgstr "שירותים"
 
 msgid "SECURITY"
 msgstr "אבטחה"
@@ -3231,6 +3357,152 @@ msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of "
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
+
+msgid "System"
+msgstr "מערכת"
+
+msgid "Architecture"
+msgstr "ארכיטקטורה"
+
+msgid "Disk format"
+msgstr "איתחול כונן Disk format"
+
+msgid "Temperature"
+msgstr "טמפרטורה"
+
+msgid "Available memory"
+msgstr "זכרון זמין"
+
+msgid "Battery"
+msgstr "סוללה"
+
+msgid "Model"
+msgstr ""
+
+msgid "Cpu model"
+msgstr "דגם מעבד"
+
+msgid "Cpu number"
+msgstr "מספר מעבד"
+
+msgid "Cpu max frequency"
+msgstr "תדר שיא למעבד"
+
+msgid "Cpu feature"
+msgstr "מאפיין מעבד"
+
+msgid "Available Memory"
+msgstr ""
+
+msgid "Display Resolution"
+msgstr ""
+
+msgid "Display Refresh Rate"
+msgstr ""
+
+msgid "OpenGL Driver Version"
+msgstr ""
+
+msgid "Vulkan Driver Name"
+msgstr ""
+
+msgid "Vulkan Driver Version"
+msgstr ""
+
+msgid "Data Partition Format"
+msgstr ""
+
+msgid "Data Partition Available Space"
+msgstr ""
+
+msgid "Network IP Address"
+msgstr ""
+
+msgid "UEFI Boot"
+msgstr ""
+
+msgid "Secure Boot"
+msgstr ""
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr ""
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr ""
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr ""
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr ""
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr ""
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr ""
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr ""
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr ""
+
+msgid "VENDOR"
+msgstr "ספק"
+
+msgid "RENDERER"
+msgstr "'מרנדר'"
+
+msgid "SHADERS"
+msgstr "מצלילים"
+
+msgid "INTERNAL"
+msgstr ""
+
+msgid "ANY EXTERNAL"
+msgstr ""
+
+msgid "maximum 1920x1080"
+msgstr ""
+
+msgid "maximum 640x480"
+msgstr ""
+
+msgid "MAIN MENU"
+msgstr "תפריט ראשי"
+
+msgid "KODI MEDIA CENTER"
+msgstr "מרכז מדיה של KODI"
+
+msgid "GAME SETTINGS"
+msgstr "הגדרות משחק"
+
+msgid "CONFIGURE INPUT"
+msgstr "הגדר קלט"
+
+msgid "EMULATOR SETTINGS"
+msgstr "הגדרות אמולטור (חַקַּאי)"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "בטל נעיחלת"
+
+msgid "QUIT"
+msgstr "יציאה"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr ""
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "הזן את הקוד בכדי לשחרר את הנעילה"
 
 msgid "LATENCY REDUCTION"
 msgstr "הפחתת השהייה"
@@ -3422,9 +3694,6 @@ msgstr "ליבה"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr ""
 
-msgid "THEME CONFIGURATION"
-msgstr "תצורת ערכת נושא"
-
 msgid "GAMELIST STYLE"
 msgstr "סגנון רשימת משחקים"
 
@@ -3446,244 +3715,11 @@ msgstr "אפשרויות ערכת נושא"
 msgid "DEFAULT VALUE"
 msgstr "ערך ברירת מחדל"
 
-msgid "GAMELIST OPTIONS"
-msgstr "אפשרויות רשימת משחקים"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "הצגת מועדפים בראש"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "הצגת קבצים נסתרים"
-
-msgid "SHOW FOLDERS"
-msgstr "הצגת תיקיות"
-
-msgid "having multiple games"
-msgstr ""
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "הצגת '..' תיקיית אם"
-
-msgid "ICONS"
-msgstr ""
-
-msgid "AFTER NAME"
-msgstr "שם נוסף"
-
-msgid "BEFORE NAME"
-msgstr "שם קודם"
-
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "SHOW REGION FLAG"
-msgstr "הצג דגל איזור"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr ""
-
-msgid "SHOW MANUAL ICON"
-msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
-
-msgid "SHOW GUN ICON"
-msgstr ""
-
-msgid "SHOW WHEEL ICON"
-msgstr ""
-
-msgid "SHOW TRACKBALL ICON"
-msgstr ""
-
-msgid "SHOW SPINNER ICON"
-msgstr ""
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr ""
-
 msgid "FILE EXTENSIONS"
 msgstr "קבצי הרחבה"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr ""
-
-msgid "APPEARANCE"
-msgstr ""
-
-msgid "THEME SET"
-msgstr ""
-
-msgid "video"
-msgstr "וידאו"
-
-msgid "grid"
-msgstr "רשת"
-
-msgid "LIST TRANSITION"
-msgstr ""
-
-msgid "auto"
-msgstr "אוטומטי"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "מעבר הפעלת משחק"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr ""
-
-msgid "SHOW CLOCK"
-msgstr "הצגת שעון"
-
-msgid "ON-SCREEN HELP"
-msgstr "עזרה במסך משחק (ON-SCREEN HELP)"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "הצגת מצב סוללה"
-
-msgid "ICON"
-msgstr "סמל"
-
-msgid "ICON AND TEXT"
-msgstr "סמל וטקסט"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "הצג תיקיות קודם"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr ""
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr ""
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "עוצמת שמע"
-
-msgid "SYSTEM VOLUME"
-msgstr "עוצמת שמע של מערכת"
-
-msgid "MUSIC VOLUME"
-msgstr "עוצמת שמע של מוזיקה"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "הצגת OVERLAY בשינוי עוצמת שמע"
-
-msgid "MUSIC"
-msgstr "מוזיקה"
-
-msgid "FRONTEND MUSIC"
-msgstr "מוזיקה צד משתמש"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "הצגת כותרות שירים"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr ""
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "השמעת מוזיקה לפי תיקיית מערכת מסוימת בלבד"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr ""
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "הנמכת מוזיקה בעת ניגון וידאו"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "נגן רק שירים מרשימת המועדפים שלך"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "בחירת שירים מועדפים"
-
-msgid "SOUNDS"
-msgstr "צלילים"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "הוך צלילי ניווט לפעילים"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr ""
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "שם רשת (WI-FI SSID)"
-
-msgid "WI-FI KEY"
-msgstr "סיסמה (WI-FI KEY)"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr ""
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
-
-msgid "IP ADDRESS"
-msgstr "כתובת IP"
-
-msgid "INTERNET STATUS"
-msgstr "מצב אינטרנט"
-
-msgid "HOSTNAME"
-msgstr "שם מארח"
-
-msgid "ENABLE WI-FI"
-msgstr "הפוך WI-FI לזמין"
-
-msgid "WI-FI COUNTRY"
-msgstr ""
-
-msgid "N/A"
-msgstr ""
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI זמין"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "שגיאה בתצורת WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "גישה מהירה "
@@ -3779,42 +3815,6 @@ msgid "INTERNAL RESOLUTION"
 msgstr "רזולוציה פנימית"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr ""
-
-msgid "FORMAT DEVICE"
-msgstr "איתחול התקן "
-
-msgid "DEVICE TO FORMAT"
-msgstr "התקן לאיתחול"
-
-msgid "FILE SYSTEM"
-msgstr "מערכת קבצים"
-
-msgid "FORMAT NOW"
-msgstr "איתחול כעת"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "האפשרויות שנבחרו אינן תקפות"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "האם אתה בטוח שאתה רוצה לאתחל את הכונן?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr ""
-
-msgid "MERGED DRIVE"
-msgstr ""
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr ""
-
-msgid "EJECT"
-msgstr ""
-
-msgid "NO DRIVE SELECTED"
-msgstr ""
-
-msgid "Ejecting..."
 msgstr ""
 
 msgid "EDIT METADATA"
@@ -4893,6 +4893,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "וידאו"
+
+#~ msgid "grid"
+#~ msgstr "רשת"
 
 #~ msgid "BUILD IMAGE CACHE"
 #~ msgstr "בניית תמונת CACHES"

@@ -564,6 +564,45 @@ msgstr "Bluetooth zariadenia boli vymazané."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "Určite chcete odstrániť '%s' ?"
 
+msgid "DMD"
+msgstr "DMD"
+
+msgid "SERVER"
+msgstr "Server"
+
+msgid "DISABLED"
+msgstr "Zakázané"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMDSERVER (pre reálne dmd)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "SIMULATOR (pre webové dmd)"
+
+msgid "dmd server"
+msgstr "dmd server"
+
+msgid "FORMAT"
+msgstr "Formát"
+
+msgid "AUTO"
+msgstr "Auto"
+
+msgid "dmd matrix size"
+msgstr "veľkosť matice dmd"
+
+msgid "BRIGHTNESS"
+msgstr "Jas"
+
+msgid "DMDSERVER stopped"
+msgstr "DMDSERVER zastavený"
+
+msgid "DMDSERVER restarted"
+msgstr "DMDSERVER reštartovaný"
+
+msgid "DMDSERVER started"
+msgstr "DMDSERVER spustený"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "Žiadne chýbajúce BIOS súbory"
 
@@ -648,9 +687,6 @@ msgstr ""
 
 msgid "ROMM"
 msgstr ""
-
-msgid "SERVER"
-msgstr "Server"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr ""
@@ -930,6 +966,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr "Bezpečne vysunúť disk"
+
+msgid "MERGED DRIVE"
+msgstr "Zlúčený disk"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "Nenašli sa zlúčené disky"
+
+msgid "EJECT"
+msgstr "Vysunúť"
+
+msgid "NO DRIVE SELECTED"
+msgstr "Nevybraný disk"
+
+msgid "Ejecting..."
+msgstr "Vysúvam…"
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1166,6 +1220,93 @@ msgstr "Táto funkcia je nedostupná počas behu vyhľadávača"
 
 msgid "New Collection Name"
 msgstr "Názov novej kolekcie"
+
+msgid "SOUND SETTINGS"
+msgstr "Nastavenia zvuku"
+
+msgid "VOLUME"
+msgstr "Hlasitosť"
+
+msgid "SYSTEM VOLUME"
+msgstr "Systémová hlasitosť"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "Hlasitosť hudby"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "Zobraziť prekrytie pri zmene hlasitosti"
+
+msgid "SOUNDS"
+msgstr "Zvuky"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "Povoliť zvuky navigácie"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "Povoliť zvuk pri video náhľade"
+
+msgid "MUSIC"
+msgstr "Hudba"
+
+msgid "FRONTEND MUSIC"
+msgstr "Hudba rozhrania"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "Zobraziť názvy skladieb"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "Trvanie zobrazenie názvu skladby"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "Hrať iba hudbu v priečinku pre daný systém"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "Hrať hudbu špecifickú k systému"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "Stíšiť hudbu pri prehrávaní videa"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "PREHRÁVAŤ IBA PESNIČKY Z TVOJHO ZOZNAMU OBĽÚBENÝCH"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "VÝBER OBĽÚBENÝCH PESNIČIEK"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "Žiadne"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "Sťahovač tém"
@@ -1470,9 +1611,6 @@ msgstr "Zoradiť systémy"
 msgid "START ON SYSTEM"
 msgstr "Spustiť pri systéme"
 
-msgid "NONE"
-msgstr "Žiadne"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "Obnoviť naposledy vybrané"
 
@@ -1497,6 +1635,12 @@ msgstr "Zobraziť prázdne systémy"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "Nezobrazovať skupiny s jedným systémom"
 
+msgid "UPDATE GAMELISTS"
+msgstr "Aktualizovať zoznamy hier"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1510,9 +1654,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "Aktualizovať zoznamy hier"
 
 msgid "SELECT COLLECTIONS"
 msgstr "Vybrať kolekcie"
@@ -1867,9 +2008,6 @@ msgstr "Nastavenia zbrane Wiimote"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "Nastavenia myši/zbrane Steamdeck"
 
-msgid "AUTO"
-msgstr "Auto"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "Nenašlo sa zariadenie (JammaSD, IPAC)"
 
@@ -2028,711 +2166,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "OBĽÚBENÉ PESNIČKY"
-
-msgid "SAVESTATE MANAGER"
-msgstr "Správca uložených stavov"
-
-msgid "START NEW GAME"
-msgstr "Spustiť novú hru"
-
-msgid "START NEW AUTO SAVE"
-msgstr "Spustiť nové automatické uloženie"
-
-msgid "AUTO SAVE"
-msgstr "Automaticky uložiť"
-
-msgid "SLOT"
-msgstr "Slot"
-
-msgid "COPY TO FREE SLOT"
-msgstr "Kopírovať do voľného slotu"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "Vstup"
-
-msgid "INPUT MANUALLY"
-msgstr "Zadať ručne"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "Nenašli sa žiadne Wi-Fi siete"
-
-msgid "CONNECTED"
-msgstr "Pripojené"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "Hľadám Wi-Fi siete"
-
-msgid "PARIS"
-msgstr "Paríž"
-
-msgid "OSAKA"
-msgstr "Osaka"
-
-msgid "SEOUL"
-msgstr "Soul"
-
-msgid "NETPLAY SETTINGS"
-msgstr "Nastavenia netplay"
-
-msgid "ENABLE NETPLAY"
-msgstr "Povoliť sieťovú hru"
-
-msgid "NICKNAME"
-msgstr "Prezývka"
-
-msgid "PORT"
-msgstr "Port"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "Automaticky vytvoriť lobby"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "Automaticky vytvorí netplay lobby pri spustení hry."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "Zobraziť iba hry cez relay server"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "Hry cez relay server majú väčšiu šancu na pripojenie."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "Zobraziť nedostupné hry"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Zobraziť miestnosti pre hry neprítomné na tomto stroji."
-
-msgid "USE RELAY SERVER"
-msgstr "Použiť Relay server"
-
-msgid "NEW YORK"
-msgstr "NEW YORK"
-
-msgid "MADRID"
-msgstr "MADRID"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAO PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "Vlastný relay server"
-
-msgid "SCRAPER"
-msgstr "Vyhľadávač"
-
-msgid "ACCOUNTS"
-msgstr "Účty"
-
-msgid "SCRAPING DATABASE"
-msgstr "Databáza vyhľadávača"
-
-msgid "SOURCE"
-msgstr "Zdroj"
-
-msgid "SCRAPE FROM"
-msgstr "Vyhľadať v"
-
-msgid "FILTERS"
-msgstr "Filtre"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "Vyhľadať tieto hry"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "Hry bez médií"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "Hry bez žiadnych médií"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "Ignorovať nedávno vyhľadané hry"
-
-msgid "LAST DAY"
-msgstr "Posledný deň"
-
-msgid "LAST WEEK"
-msgstr "Posledný týždeň"
-
-msgid "LAST 15 DAYS"
-msgstr "Posledných 15 dní"
-
-msgid "LAST MONTH"
-msgstr "Posledný mesiac"
-
-msgid "LAST 3 MONTHS"
-msgstr "Posledné 3 mesiace"
-
-msgid "LAST YEAR"
-msgstr "Posledný rok"
-
-msgid "SCRAPE NOW"
-msgstr "Vyhľadať teraz"
-
-msgid "IMAGE SOURCE"
-msgstr "Zdroj obrázku"
-
-msgid "TITLE SCREENSHOT"
-msgstr "Titulná obrazovka"
-
-msgid "MIX V1"
-msgstr "Mix v1"
-
-msgid "MIX V2"
-msgstr "Mix v2"
-
-msgid "BOX 2D"
-msgstr "Krabica 2D"
-
-msgid "BOX 3D"
-msgstr "Krabica 3D"
-
-msgid "FAN ART"
-msgstr "Fan art"
-
-msgid "BOX SOURCE"
-msgstr "Zdroj krabice"
-
-msgid "LOGO SOURCE"
-msgstr "Zdroj loga"
-
-msgid "HD WHEEL"
-msgstr "HD koliesko"
-
-msgid "WHEEL"
-msgstr "Koliesko"
-
-msgid "MARQUEE"
-msgstr "Markíza"
-
-msgid "PREFERED REGION"
-msgstr "Preferovaný región"
-
-msgid "OVERWRITE NAMES"
-msgstr "Prepísať mená"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "Prepísať popisy"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "Prepísať médiá"
-
-msgid "SCRAPE FOR"
-msgstr "Vyhľadať pre"
-
-msgid "SHORT NAME"
-msgstr "Krátky názov"
-
-msgid "COMMUNITY RATING"
-msgstr "Hodnotenie komunity"
-
-msgid "VIDEO"
-msgstr "Video"
-
-msgid "BEZEL (16:9)"
-msgstr "Okraj (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "Krabica z druhej strany"
-
-msgid "MAP"
-msgstr "Mapa"
-
-msgid "MANUAL"
-msgstr "Ručné"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "Nastavenia PadToKey"
-
-msgid "MANUAL SCRAPE"
-msgstr "ručné vyhľadanie"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "zahrnuté vyhľadávače"
-
-msgid "SCREENSCRAPER"
-msgstr "Screenscraper"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "ID klienta"
-
-msgid "CLIENT SECRET"
-msgstr "Heslo klienta"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"Upozornenie: Niektoré vaše vybrané systémy nemajú nastavenú platformu. "
-"Výsledky môžu byť pre iné systémy!\n"
-"Aj tak pokračovať?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "Beží vyhľadávanie. Chcete ho zastaviť?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "Žiadne hry vyhovujúce kritériu."
-
-msgid "INFORMATION"
-msgstr "Informácia"
-
-msgid "VERSION"
-msgstr "Verzia"
-
-msgid "USER DISK USAGE"
-msgstr "Využitie disku používateľa"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "Využitie disku systému"
-
-msgid "DISK USAGE"
-msgstr "Využitie disku"
-
-msgid "VIDEO DRIVER"
-msgstr "Video ovládač"
-
-msgid "THE BEZEL PROJECT"
-msgstr "Projekt Bezel"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "Vyberte okraje na inštaláciu/odstránenie"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "Obruby úspešne odinštalované"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "stmaviť"
-
-msgid "black"
-msgstr "čierne"
-
-msgid "random video"
-msgstr "náhodné video"
-
-msgid "slideshow"
-msgstr "prezentácia"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "uspať"
-
-msgid "always"
-msgstr "vždy"
-
-msgid "start & end"
-msgstr "začiatok & koniec"
-
-msgid "never"
-msgstr "nikdy"
-
-msgid "systems"
-msgstr "systémy"
-
-msgid "random"
-msgstr "náhodné"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "Nastavenia šetriča obrazovky"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "Spustiť šetrič obrazovky po"
-
-msgid "SCREENSAVER TYPE"
-msgstr "Typ šetriča obrazovky"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "Zastaviť hudbu pri šetriči obrazovky"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "Náhodné nastavenia video šetriča obrazovky"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "Trvanie videa (sek)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "Použiť prehrávač OMX pre šetrič obrazovky"
-
-msgid "SHOW GAME INFO"
-msgstr "Zobraziť informácie o hre"
-
-msgid "SHOW DATE TIME"
-msgstr "Zobraziť dátum a čas"
-
-msgid "DATE FORMAT"
-msgstr "Formát dátumu"
-
-msgid "TIME FORMAT"
-msgstr "Formát času"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "Zobraziť markízu ako info o hre"
-
-msgid "DECORATION SET USED"
-msgstr "Použitá sada dekorácií"
-
-msgid "STRETCH VIDEOS"
-msgstr "Roztiahnuť video"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "Stlmiť zvuk videa"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "Ovládače šetriča obrazovky"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "Použiť vlastné videá"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "Vlastný adresár videa"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "Použiť videá v podpriečinkoch aktuálneho adresára"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "Vlastné prípony súborov videa"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "Nastavenia obrázkového šetriča obrazovky"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "Trvanie obrázku (sek)"
-
-msgid "STRETCH IMAGES"
-msgstr "Roztiahnuť obrázky"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "Použiť vlastné obrázky"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "Vlastný adresár obrázkov"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "Použiť obrázky v podpriečinkoch vlastného adresára"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "Vlastné koncovky súborov obrázkov"
-
-msgid "fade"
-msgstr "vytratenie"
-
-msgid "fast fade"
-msgstr "rýchle zmiznutie"
-
-msgid "slide"
-msgstr "posun"
-
-msgid "fast slide"
-msgstr "rýchle posunutie"
-
-msgid "fade & slide"
-msgstr "vytratenie a posun"
-
-msgid "instant"
-msgstr "okamžité"
-
-msgid "System"
-msgstr "Systém"
-
-msgid "Architecture"
-msgstr "Architektúra"
-
-msgid "Disk format"
-msgstr "Formát disku"
-
-msgid "Temperature"
-msgstr "Teplota"
-
-msgid "Available memory"
-msgstr "Dostupná pamäť"
-
-msgid "Battery"
-msgstr "Batéria"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Cpu model"
-msgstr "Model CPU"
-
-msgid "Cpu number"
-msgstr "Počet CPU"
-
-msgid "Cpu max frequency"
-msgstr "Maximálna frekvencia CPU"
-
-msgid "Cpu feature"
-msgstr "CPU funkcia"
-
-msgid "Available Memory"
-msgstr "Dostupná pamäť"
-
-msgid "Display Resolution"
-msgstr "Rozlíšenie obrazovky"
-
-msgid "Display Refresh Rate"
-msgstr "Obnovovacia frekvencia obrazovky"
-
-msgid "OpenGL Driver Version"
-msgstr "Verzia ovládača OpenGL"
-
-msgid "Vulkan Driver Name"
-msgstr "Názov ovládača Vulkan"
-
-msgid "Vulkan Driver Version"
-msgstr "Verzia ovládača Vulkan"
-
-msgid "Data Partition Format"
-msgstr "Formát dátovej partácie"
-
-msgid "Data Partition Available Space"
-msgstr "Dostupné miesto dátovej partície"
-
-msgid "Network IP Address"
-msgstr "Sieťová IP adresa"
-
-msgid "UEFI Boot"
-msgstr "UEFI Boot"
-
-msgid "Secure Boot"
-msgstr "Secure Boot"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "Ostré-bilineárne-jednoduché"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "Scan riadky"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "Retro"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "Rozšírené"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "Zakryvenie"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "Sploštiť - žiara"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "RGA škálovanie"
-
-msgid "VENDOR"
-msgstr "Výrobca"
-
-msgid "RENDERER"
-msgstr "Vykresľovač"
-
-msgid "SHADERS"
-msgstr "Shadery"
-
-msgid "INTERNAL"
-msgstr "Vnútorné"
-
-msgid "ANY EXTERNAL"
-msgstr "Ľubovoľné externé"
-
-msgid "maximum 1920x1080"
-msgstr "maximum 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "maximum 640x480"
-
-msgid "MAIN MENU"
-msgstr "Hlavná ponuka"
-
-msgid "KODI MEDIA CENTER"
-msgstr "Prehrávač KODI"
-
-msgid "GAME SETTINGS"
-msgstr "Nastavenia hry"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "Nastavenia užívateľského rozhrania"
-
-msgid "SOUND SETTINGS"
-msgstr "Nastavenia zvuku"
-
-msgid "NETWORK SETTINGS"
-msgstr "Nastavenia siete"
-
-msgid "CONFIGURE INPUT"
-msgstr "Nastaviť vstup"
-
-msgid "EMULATOR SETTINGS"
-msgstr "Nastavenia emulátora"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "Aktualizácie a preberania"
-
-msgid "SYSTEM SETTINGS"
-msgstr "Systémové nastavenia"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "Odomknúť režim používateľského rozhrania"
-
-msgid "QUIT"
-msgstr "Ukončiť"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "Určite chcete nastaviť vstup?"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "Zadajte teraz kód na odomknutie"
-
-msgid "SERVICES"
-msgstr "Služby"
-
-msgid "DMD"
-msgstr "DMD"
-
-msgid "DISABLED"
-msgstr "Zakázané"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMDSERVER (pre reálne dmd)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "SIMULATOR (pre webové dmd)"
-
-msgid "dmd server"
-msgstr "dmd server"
-
-msgid "FORMAT"
-msgstr "Formát"
-
-msgid "dmd matrix size"
-msgstr "veľkosť matice dmd"
-
-msgid "BRIGHTNESS"
-msgstr "Jas"
-
-msgid "DMDSERVER stopped"
-msgstr "DMDSERVER zastavený"
-
-msgid "DMDSERVER restarted"
-msgstr "DMDSERVER reštartovaný"
-
-msgid "DMDSERVER started"
-msgstr "DMDSERVER spustený"
-
-msgid "MULTISCREENS"
-msgstr "Viac obrazoviek"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "Informačná obrazovka"
-
-msgid "THEME"
-msgstr "Téma"
-
-msgid "VIDEO OUTPUT"
-msgstr "Video výstup"
-
-msgid "VIDEO MODE"
-msgstr "Režim videa"
-
-msgid "Sets the display's resolution."
-msgstr "Nastaví rozlíšenie obrazovky."
-
-msgid "ROTATION"
-msgstr "Otočenie"
-
-msgid "0 DEGREES"
-msgstr "0 stupňov"
-
-msgid "90 DEGREES"
-msgstr "90 stupňov"
-
-msgid "180 DEGREES"
-msgstr "180 stupňov"
-
-msgid "270 DEGREES"
-msgstr "270 stupňov"
-
-msgid "SCREEN ROTATION"
-msgstr "Otočenie obrazovky"
-
-msgid "DMD SCREEN"
-msgstr "DMD obrazovka"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "Vývojárske voľby frontendu"
@@ -3004,11 +2437,338 @@ msgstr "Použiť cache filesystému"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "Na použitie zmien je potrebný reštart"
 
+msgid "SAVESTATE MANAGER"
+msgstr "Správca uložených stavov"
+
+msgid "START NEW GAME"
+msgstr "Spustiť novú hru"
+
+msgid "START NEW AUTO SAVE"
+msgstr "Spustiť nové automatické uloženie"
+
+msgid "AUTO SAVE"
+msgstr "Automaticky uložiť"
+
+msgid "SLOT"
+msgstr "Slot"
+
+msgid "COPY TO FREE SLOT"
+msgstr "Kopírovať do voľného slotu"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "Vstup"
+
+msgid "NETWORK SETTINGS"
+msgstr "Nastavenia siete"
+
+msgid "INFORMATION"
+msgstr "Informácia"
+
+msgid "IP ADDRESS"
+msgstr "IP adresa"
+
+msgid "CONNECTED"
+msgstr "Pripojené"
+
+msgid "INTERNET STATUS"
+msgstr "Stav internetu"
+
+msgid "HOSTNAME"
+msgstr "Názov hostiteľa"
+
+msgid "ENABLE WI-FI"
+msgstr "Povoliť Wi-Fi"
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "WI-FI COUNTRY"
+msgstr "Krajina WI-FI"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "WI-FI SSID"
+msgstr "Názov siete"
+
+msgid "WI-FI KEY"
+msgstr "Wi-Fi heslo"
+
+msgid "WI-FI ENABLED"
+msgstr "Wi-Fi povolené"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "Chyba konfigurácie Wi-Fi"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "FORGET"
+msgstr "Zabudnúť"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "Určite chcete zabudnúť '%s' ?"
+
+msgid "FORMAT DEVICE"
+msgstr "Formátovať zariadenie"
+
+msgid "FORMAT NOW"
+msgstr "Formátovať teraz"
+
+msgid "DEVICE TO FORMAT"
+msgstr "Zariadenie na formátovanie"
+
+msgid "FILE SYSTEM"
+msgstr "Súborový systém"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "Vybrané voľby sú neplatné"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "Určite chcete naformátovať toto zariadenie?"
+
+msgid "INPUT MANUALLY"
+msgstr "Zadať ručne"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "Nenašli sa žiadne Wi-Fi siete"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "Hľadám Wi-Fi siete"
+
+msgid "PARIS"
+msgstr "Paríž"
+
+msgid "OSAKA"
+msgstr "Osaka"
+
+msgid "SEOUL"
+msgstr "Soul"
+
+msgid "NETPLAY SETTINGS"
+msgstr "Nastavenia netplay"
+
+msgid "ENABLE NETPLAY"
+msgstr "Povoliť sieťovú hru"
+
+msgid "NICKNAME"
+msgstr "Prezývka"
+
+msgid "PORT"
+msgstr "Port"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "Automaticky vytvoriť lobby"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "Automaticky vytvorí netplay lobby pri spustení hry."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "Zobraziť iba hry cez relay server"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Hry cez relay server majú väčšiu šancu na pripojenie."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "Zobraziť nedostupné hry"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Zobraziť miestnosti pre hry neprítomné na tomto stroji."
+
+msgid "USE RELAY SERVER"
+msgstr "Použiť Relay server"
+
+msgid "NEW YORK"
+msgstr "NEW YORK"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAO PAULO"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "Vlastný relay server"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "Nastavenia užívateľského rozhrania"
+
+msgid "APPEARANCE"
+msgstr "Vzhľad"
+
+msgid "GAMELIST OPTIONS"
+msgstr "Voľby zoznamu hier"
+
+msgid "ICONS"
+msgstr "Ikony"
+
+msgid "THEME SET"
+msgstr "Sada tém"
+
+msgid "THEME CONFIGURATION"
+msgstr "Nastavenie témy"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "Nastavenia šetriča obrazovky"
+
+msgid "LIST TRANSITION"
+msgstr "Prechod zoznamu"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "fade"
+msgstr "vytratenie"
+
+msgid "slide"
+msgstr "posun"
+
+msgid "fade & slide"
+msgstr "vytratenie a posun"
+
+msgid "instant"
+msgstr "okamžité"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "Prechod pri spustení hry"
+
+msgid "fast fade"
+msgstr "rýchle zmiznutie"
+
+msgid "fast slide"
+msgstr "rýchle posunutie"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "Médiá hier počas rýchleho rolovania"
+
+msgid "SHOW CLOCK"
+msgstr "Zobraziť hodiny"
+
+msgid "ON-SCREEN HELP"
+msgstr "Pomoc na obrazovke"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "Zobraziť stav batérie"
+
+msgid "ICON"
+msgstr "Ikona"
+
+msgid "ICON AND TEXT"
+msgstr "Ikona a text"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "Zobraziť obľúbené na vrchu"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "Zobraziť skryté súbory"
+
+msgid "SHOW FOLDERS"
+msgstr "Zobraziť priečinky"
+
+msgid "always"
+msgstr "vždy"
+
+msgid "never"
+msgstr "nikdy"
+
+msgid "having multiple games"
+msgstr "majúce viac hier"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "Zobraziť najprv priečinky"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "Zobraziť nadradený priečinok '..'"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "Zobraziť názvy súborov"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "Pri triedení ignorovať hlavné články"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "Ignorovať 'The' a 'A' na začiatku."
+
+msgid "SHOW TAGS ICONS"
+msgstr "Zobraziť ikony značiek"
+
+msgid "BEFORE NAME"
+msgstr "Pred názvom"
+
+msgid "AFTER NAME"
+msgstr "Po názve"
+
+msgid "SHOW REGION FLAG"
+msgstr "Zobraziť vlajku regiónu"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "Zobraziť ikonu uloženej pozície"
+
+msgid "SHOW MANUAL ICON"
+msgstr "Zobraziť ručnú ikonu"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "Zobraziť ikonu retroachievements"
+
+msgid "SHOW GUN ICON"
+msgstr "Zobraziť ikonu zbrane"
+
+msgid "SHOW WHEEL ICON"
+msgstr "Zobraziť ikonu volantu"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "Zobraziť ikonu trackballu"
+
+msgid "SHOW SPINNER ICON"
+msgstr "Zobraziť ikonu spinnera"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "Aktualizácie a preberania"
+
 msgid "DOWNLOADS"
 msgstr "Preberania"
 
 msgid "THEMES"
 msgstr "Témy"
+
+msgid "THE BEZEL PROJECT"
+msgstr "Projekt Bezel"
 
 msgid "SOFTWARE UPDATES"
 msgstr "Aktualizácie softvéru"
@@ -3058,6 +2818,372 @@ msgstr ""
 msgid "DOWNLOAD STATUS"
 msgstr ""
 
+msgid "SCRAPER"
+msgstr "Vyhľadávač"
+
+msgid "ACCOUNTS"
+msgstr "Účty"
+
+msgid "SCRAPING DATABASE"
+msgstr "Databáza vyhľadávača"
+
+msgid "SOURCE"
+msgstr "Zdroj"
+
+msgid "SCRAPE FROM"
+msgstr "Vyhľadať v"
+
+msgid "FILTERS"
+msgstr "Filtre"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "Vyhľadať tieto hry"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "Hry bez médií"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "Hry bez žiadnych médií"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "Ignorovať nedávno vyhľadané hry"
+
+msgid "LAST DAY"
+msgstr "Posledný deň"
+
+msgid "LAST WEEK"
+msgstr "Posledný týždeň"
+
+msgid "LAST 15 DAYS"
+msgstr "Posledných 15 dní"
+
+msgid "LAST MONTH"
+msgstr "Posledný mesiac"
+
+msgid "LAST 3 MONTHS"
+msgstr "Posledné 3 mesiace"
+
+msgid "LAST YEAR"
+msgstr "Posledný rok"
+
+msgid "SCRAPE NOW"
+msgstr "Vyhľadať teraz"
+
+msgid "IMAGE SOURCE"
+msgstr "Zdroj obrázku"
+
+msgid "TITLE SCREENSHOT"
+msgstr "Titulná obrazovka"
+
+msgid "MIX V1"
+msgstr "Mix v1"
+
+msgid "MIX V2"
+msgstr "Mix v2"
+
+msgid "BOX 2D"
+msgstr "Krabica 2D"
+
+msgid "BOX 3D"
+msgstr "Krabica 3D"
+
+msgid "FAN ART"
+msgstr "Fan art"
+
+msgid "BOX SOURCE"
+msgstr "Zdroj krabice"
+
+msgid "LOGO SOURCE"
+msgstr "Zdroj loga"
+
+msgid "HD WHEEL"
+msgstr "HD koliesko"
+
+msgid "WHEEL"
+msgstr "Koliesko"
+
+msgid "MARQUEE"
+msgstr "Markíza"
+
+msgid "PREFERED REGION"
+msgstr "Preferovaný región"
+
+msgid "OVERWRITE NAMES"
+msgstr "Prepísať mená"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "Prepísať popisy"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "Prepísať médiá"
+
+msgid "SCRAPE FOR"
+msgstr "Vyhľadať pre"
+
+msgid "SHORT NAME"
+msgstr "Krátky názov"
+
+msgid "COMMUNITY RATING"
+msgstr "Hodnotenie komunity"
+
+msgid "VIDEO"
+msgstr "Video"
+
+msgid "BEZEL (16:9)"
+msgstr "Okraj (16:9)"
+
+msgid "BOX BACKSIDE"
+msgstr "Krabica z druhej strany"
+
+msgid "MAP"
+msgstr "Mapa"
+
+msgid "MANUAL"
+msgstr "Ručné"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "Nastavenia PadToKey"
+
+msgid "MANUAL SCRAPE"
+msgstr "ručné vyhľadanie"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "zahrnuté vyhľadávače"
+
+msgid "SCREENSCRAPER"
+msgstr "Screenscraper"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "ID klienta"
+
+msgid "CLIENT SECRET"
+msgstr "Heslo klienta"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"Upozornenie: Niektoré vaše vybrané systémy nemajú nastavenú platformu. "
+"Výsledky môžu byť pre iné systémy!\n"
+"Aj tak pokračovať?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "Beží vyhľadávanie. Chcete ho zastaviť?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "Žiadne hry vyhovujúce kritériu."
+
+msgid "VERSION"
+msgstr "Verzia"
+
+msgid "USER DISK USAGE"
+msgstr "Využitie disku používateľa"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "Využitie disku systému"
+
+msgid "DISK USAGE"
+msgstr "Využitie disku"
+
+msgid "VIDEO DRIVER"
+msgstr "Video ovládač"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "Vyberte okraje na inštaláciu/odstránenie"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "Obruby úspešne odinštalované"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "stmaviť"
+
+msgid "black"
+msgstr "čierne"
+
+msgid "random video"
+msgstr "náhodné video"
+
+msgid "slideshow"
+msgstr "prezentácia"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "uspať"
+
+msgid "start & end"
+msgstr "začiatok & koniec"
+
+msgid "systems"
+msgstr "systémy"
+
+msgid "random"
+msgstr "náhodné"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "Spustiť šetrič obrazovky po"
+
+msgid "SCREENSAVER TYPE"
+msgstr "Typ šetriča obrazovky"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "Zastaviť hudbu pri šetriči obrazovky"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "Náhodné nastavenia video šetriča obrazovky"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "Trvanie videa (sek)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "Použiť prehrávač OMX pre šetrič obrazovky"
+
+msgid "SHOW GAME INFO"
+msgstr "Zobraziť informácie o hre"
+
+msgid "SHOW DATE TIME"
+msgstr "Zobraziť dátum a čas"
+
+msgid "DATE FORMAT"
+msgstr "Formát dátumu"
+
+msgid "TIME FORMAT"
+msgstr "Formát času"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "Zobraziť markízu ako info o hre"
+
+msgid "DECORATION SET USED"
+msgstr "Použitá sada dekorácií"
+
+msgid "STRETCH VIDEOS"
+msgstr "Roztiahnuť video"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "Stlmiť zvuk videa"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "Ovládače šetriča obrazovky"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "Použiť vlastné videá"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "Vlastný adresár videa"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "Použiť videá v podpriečinkoch aktuálneho adresára"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "Vlastné prípony súborov videa"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "Nastavenia obrázkového šetriča obrazovky"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "Trvanie obrázku (sek)"
+
+msgid "STRETCH IMAGES"
+msgstr "Roztiahnuť obrázky"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "Použiť vlastné obrázky"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "Vlastný adresár obrázkov"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "Použiť obrázky v podpriečinkoch vlastného adresára"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "Vlastné koncovky súborov obrázkov"
+
+msgid "MULTISCREENS"
+msgstr "Viac obrazoviek"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "Informačná obrazovka"
+
+msgid "THEME"
+msgstr "Téma"
+
+msgid "VIDEO OUTPUT"
+msgstr "Video výstup"
+
+msgid "VIDEO MODE"
+msgstr "Režim videa"
+
+msgid "Sets the display's resolution."
+msgstr "Nastaví rozlíšenie obrazovky."
+
+msgid "ROTATION"
+msgstr "Otočenie"
+
+msgid "0 DEGREES"
+msgstr "0 stupňov"
+
+msgid "90 DEGREES"
+msgstr "90 stupňov"
+
+msgid "180 DEGREES"
+msgstr "180 stupňov"
+
+msgid "270 DEGREES"
+msgstr "270 stupňov"
+
+msgid "SCREEN ROTATION"
+msgstr "Otočenie obrazovky"
+
+msgid "DMD SCREEN"
+msgstr "DMD obrazovka"
+
+msgid "SYSTEM SETTINGS"
+msgstr "Systémové nastavenia"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "Zobraziť hodiny v 12-hodinovom formáte"
+
 msgid "LANGUAGE"
 msgstr "Jazyk"
 
@@ -3080,9 +3206,6 @@ msgstr "Vyberte vaše časové pásmp"
 
 msgid "TIME ZONE"
 msgstr "Časové pásmo"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "Zobraziť hodiny v 12-hodinovom formáte"
 
 msgid "POWER SAVING MODE"
 msgstr "Šetriaci režim"
@@ -3120,14 +3243,14 @@ msgstr "Chcete pokračovať?"
 msgid "KODI SETTINGS"
 msgstr "Nastavenia KODI"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "Povoliť KODI"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "Spustiť KODI pri štarte"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "Hardvér"
@@ -3236,17 +3359,20 @@ msgstr "zapnuté"
 msgid "OVERCLOCK"
 msgstr "Pretaktovanie"
 
-msgid "STORAGE DEVICE"
-msgstr "Úložné zariadenie"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "Vysunúť dodatočný disk"
+
+msgid "STORAGE DEVICE"
+msgstr "Úložné zariadenie"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "Súborový systém dodatočného disku"
 
 msgid "ADVANCED"
 msgstr "Pokročilé"
+
+msgid "SERVICES"
+msgstr "Služby"
 
 msgid "SECURITY"
 msgstr "Zabezpečenie"
@@ -3267,6 +3393,152 @@ msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of "
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
+
+msgid "System"
+msgstr "Systém"
+
+msgid "Architecture"
+msgstr "Architektúra"
+
+msgid "Disk format"
+msgstr "Formát disku"
+
+msgid "Temperature"
+msgstr "Teplota"
+
+msgid "Available memory"
+msgstr "Dostupná pamäť"
+
+msgid "Battery"
+msgstr "Batéria"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Cpu model"
+msgstr "Model CPU"
+
+msgid "Cpu number"
+msgstr "Počet CPU"
+
+msgid "Cpu max frequency"
+msgstr "Maximálna frekvencia CPU"
+
+msgid "Cpu feature"
+msgstr "CPU funkcia"
+
+msgid "Available Memory"
+msgstr "Dostupná pamäť"
+
+msgid "Display Resolution"
+msgstr "Rozlíšenie obrazovky"
+
+msgid "Display Refresh Rate"
+msgstr "Obnovovacia frekvencia obrazovky"
+
+msgid "OpenGL Driver Version"
+msgstr "Verzia ovládača OpenGL"
+
+msgid "Vulkan Driver Name"
+msgstr "Názov ovládača Vulkan"
+
+msgid "Vulkan Driver Version"
+msgstr "Verzia ovládača Vulkan"
+
+msgid "Data Partition Format"
+msgstr "Formát dátovej partácie"
+
+msgid "Data Partition Available Space"
+msgstr "Dostupné miesto dátovej partície"
+
+msgid "Network IP Address"
+msgstr "Sieťová IP adresa"
+
+msgid "UEFI Boot"
+msgstr "UEFI Boot"
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "Ostré-bilineárne-jednoduché"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "Scan riadky"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "Retro"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "Rozšírené"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "Zakryvenie"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "Sploštiť - žiara"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "RGA škálovanie"
+
+msgid "VENDOR"
+msgstr "Výrobca"
+
+msgid "RENDERER"
+msgstr "Vykresľovač"
+
+msgid "SHADERS"
+msgstr "Shadery"
+
+msgid "INTERNAL"
+msgstr "Vnútorné"
+
+msgid "ANY EXTERNAL"
+msgstr "Ľubovoľné externé"
+
+msgid "maximum 1920x1080"
+msgstr "maximum 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "maximum 640x480"
+
+msgid "MAIN MENU"
+msgstr "Hlavná ponuka"
+
+msgid "KODI MEDIA CENTER"
+msgstr "Prehrávač KODI"
+
+msgid "GAME SETTINGS"
+msgstr "Nastavenia hry"
+
+msgid "CONFIGURE INPUT"
+msgstr "Nastaviť vstup"
+
+msgid "EMULATOR SETTINGS"
+msgstr "Nastavenia emulátora"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "Odomknúť režim používateľského rozhrania"
+
+msgid "QUIT"
+msgstr "Ukončiť"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "Určite chcete nastaviť vstup?"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "Zadajte teraz kód na odomknutie"
 
 msgid "LATENCY REDUCTION"
 msgstr "Redukcia latencie"
@@ -3464,9 +3736,6 @@ msgstr "Jadro"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "Musíte použiť tému pred úpravou jej konfigurácie"
 
-msgid "THEME CONFIGURATION"
-msgstr "Nastavenie témy"
-
 msgid "GAMELIST STYLE"
 msgstr "Štýl zoznamu hier"
 
@@ -3488,244 +3757,11 @@ msgstr "Voľby témy"
 msgid "DEFAULT VALUE"
 msgstr "Predvolená hodnota"
 
-msgid "GAMELIST OPTIONS"
-msgstr "Voľby zoznamu hier"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "Zobraziť obľúbené na vrchu"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "Zobraziť skryté súbory"
-
-msgid "SHOW FOLDERS"
-msgstr "Zobraziť priečinky"
-
-msgid "having multiple games"
-msgstr "majúce viac hier"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "Zobraziť nadradený priečinok '..'"
-
-msgid "ICONS"
-msgstr "Ikony"
-
-msgid "AFTER NAME"
-msgstr "Po názve"
-
-msgid "BEFORE NAME"
-msgstr "Pred názvom"
-
-msgid "SHOW TAGS ICONS"
-msgstr "Zobraziť ikony značiek"
-
-msgid "SHOW REGION FLAG"
-msgstr "Zobraziť vlajku regiónu"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "Zobraziť ikonu uloženej pozície"
-
-msgid "SHOW MANUAL ICON"
-msgstr "Zobraziť ručnú ikonu"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "Zobraziť ikonu retroachievements"
-
-msgid "SHOW GUN ICON"
-msgstr "Zobraziť ikonu zbrane"
-
-msgid "SHOW WHEEL ICON"
-msgstr "Zobraziť ikonu volantu"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "Zobraziť ikonu trackballu"
-
-msgid "SHOW SPINNER ICON"
-msgstr "Zobraziť ikonu spinnera"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "Zobraziť názvy súborov"
-
 msgid "FILE EXTENSIONS"
 msgstr "Prípony súborov"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "Obnoviť prispôsobenia"
-
-msgid "APPEARANCE"
-msgstr "Vzhľad"
-
-msgid "THEME SET"
-msgstr "Sada tém"
-
-msgid "video"
-msgstr "video"
-
-msgid "grid"
-msgstr "mriežka"
-
-msgid "LIST TRANSITION"
-msgstr "Prechod zoznamu"
-
-msgid "auto"
-msgstr "auto"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "Prechod pri spustení hry"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "Médiá hier počas rýchleho rolovania"
-
-msgid "SHOW CLOCK"
-msgstr "Zobraziť hodiny"
-
-msgid "ON-SCREEN HELP"
-msgstr "Pomoc na obrazovke"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "Zobraziť stav batérie"
-
-msgid "ICON"
-msgstr "Ikona"
-
-msgid "ICON AND TEXT"
-msgstr "Ikona a text"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "Zobraziť najprv priečinky"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "Pri triedení ignorovať hlavné články"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "Ignorovať 'The' a 'A' na začiatku."
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "Hlasitosť"
-
-msgid "SYSTEM VOLUME"
-msgstr "Systémová hlasitosť"
-
-msgid "MUSIC VOLUME"
-msgstr "Hlasitosť hudby"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "Zobraziť prekrytie pri zmene hlasitosti"
-
-msgid "MUSIC"
-msgstr "Hudba"
-
-msgid "FRONTEND MUSIC"
-msgstr "Hudba rozhrania"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "Zobraziť názvy skladieb"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "Trvanie zobrazenie názvu skladby"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "Hrať iba hudbu v priečinku pre daný systém"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "Hrať hudbu špecifickú k systému"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "Stíšiť hudbu pri prehrávaní videa"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "PREHRÁVAŤ IBA PESNIČKY Z TVOJHO ZOZNAMU OBĽÚBENÝCH"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "VÝBER OBĽÚBENÝCH PESNIČIEK"
-
-msgid "SOUNDS"
-msgstr "Zvuky"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "Povoliť zvuky navigácie"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "Povoliť zvuk pri video náhľade"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "Názov siete"
-
-msgid "WI-FI KEY"
-msgstr "Wi-Fi heslo"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr "Zabudnúť"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "Určite chcete zabudnúť '%s' ?"
-
-msgid "IP ADDRESS"
-msgstr "IP adresa"
-
-msgid "INTERNET STATUS"
-msgstr "Stav internetu"
-
-msgid "HOSTNAME"
-msgstr "Názov hostiteľa"
-
-msgid "ENABLE WI-FI"
-msgstr "Povoliť Wi-Fi"
-
-msgid "WI-FI COUNTRY"
-msgstr "Krajina WI-FI"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "WI-FI ENABLED"
-msgstr "Wi-Fi povolené"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "Chyba konfigurácie Wi-Fi"
 
 msgid "QUICK ACCESS"
 msgstr "Rýchly prístup"
@@ -3822,42 +3858,6 @@ msgstr "Vnútorné rozlíšenie"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "Spustiť túto hru pri spustení"
-
-msgid "FORMAT DEVICE"
-msgstr "Formátovať zariadenie"
-
-msgid "DEVICE TO FORMAT"
-msgstr "Zariadenie na formátovanie"
-
-msgid "FILE SYSTEM"
-msgstr "Súborový systém"
-
-msgid "FORMAT NOW"
-msgstr "Formátovať teraz"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "Vybrané voľby sú neplatné"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "Určite chcete naformátovať toto zariadenie?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "Bezpečne vysunúť disk"
-
-msgid "MERGED DRIVE"
-msgstr "Zlúčený disk"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "Nenašli sa zlúčené disky"
-
-msgid "EJECT"
-msgstr "Vysunúť"
-
-msgid "NO DRIVE SELECTED"
-msgstr "Nevybraný disk"
-
-msgid "Ejecting..."
-msgstr "Vysúvam…"
 
 msgid "EDIT METADATA"
 msgstr "Upraviť metadáta"
@@ -4935,6 +4935,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "video"
+
+#~ msgid "grid"
+#~ msgstr "mriežka"
 
 #~ msgid "RECOIL"
 #~ msgstr "spätný ráz"

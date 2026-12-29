@@ -556,6 +556,45 @@ msgstr "블루투스 장치가 삭제되었습니다."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "'%s'을 제거할까요?"
 
+msgid "DMD"
+msgstr "도트 매트릭스 디스플레이 (DMD)"
+
+msgid "SERVER"
+msgstr "서버"
+
+msgid "DISABLED"
+msgstr "비활성화"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMD서버 (실제 dmd용)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "시뮬레이터 (웹 dmd용)"
+
+msgid "dmd server"
+msgstr "dmd 서버"
+
+msgid "FORMAT"
+msgstr "포맷"
+
+msgid "AUTO"
+msgstr "자동"
+
+msgid "dmd matrix size"
+msgstr "dmd 매트릭스 크기"
+
+msgid "BRIGHTNESS"
+msgstr "밝기"
+
+msgid "DMDSERVER stopped"
+msgstr "DMD서버가 중지됨"
+
+msgid "DMDSERVER restarted"
+msgstr "DMD서버가 다시 시작됨"
+
+msgid "DMDSERVER started"
+msgstr "DMD서버가 시작됨"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "누락된 바이오스 파일 없음"
 
@@ -640,9 +679,6 @@ msgstr ""
 
 msgid "ROMM"
 msgstr ""
-
-msgid "SERVER"
-msgstr "서버"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr ""
@@ -922,6 +958,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr "디스크를 안전하게 꺼내기"
+
+msgid "MERGED DRIVE"
+msgstr "병합된 드라이브"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "병합된 드라이브가 없"
+
+msgid "EJECT"
+msgstr "꺼내기"
+
+msgid "NO DRIVE SELECTED"
+msgstr "드라이브가 선택되지 않았"
+
+msgid "Ejecting..."
+msgstr "꺼내는 중…"
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1158,6 +1212,93 @@ msgstr "스크레퍼가 실행되는 동안에는 이 기능이 비활성화됩�
 
 msgid "New Collection Name"
 msgstr "새 컬렉션 이름"
+
+msgid "SOUND SETTINGS"
+msgstr "사운드 설정"
+
+msgid "VOLUME"
+msgstr "볼륨"
+
+msgid "SYSTEM VOLUME"
+msgstr "시스템 볼륨"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "음악 볼륨"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "볼륨 변경 시 오버레이 표시"
+
+msgid "SOUNDS"
+msgstr "사운드"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "탐색 사운드 활성화"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "비디오 미리보기 오디오 활성화"
+
+msgid "MUSIC"
+msgstr "음악"
+
+msgid "FRONTEND MUSIC"
+msgstr "배경 음악"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "노래 제목 표시"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "노래 제목 표시 시간"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "시스템 특정 음악 폴더에서만 재생"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "테마 음악 재생"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "비디오 재생 시 음악 볼륨 줄임"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "좋아하는 재생목록의 노래만 재생"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "좋아하는 노래 선택"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "없음"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "테마 다운로더"
@@ -1462,9 +1603,6 @@ msgstr "시스템 정렬"
 msgid "START ON SYSTEM"
 msgstr "시스템에서 시작"
 
-msgid "NONE"
-msgstr "없음"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "최근 선택 복구"
 
@@ -1489,6 +1627,12 @@ msgstr "비어있는 시스템 표시"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "하나의 시스템만 있는 그룹을 표시하지 않기"
 
+msgid "UPDATE GAMELISTS"
+msgstr "게임목록 업데이트"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1502,9 +1646,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "게임목록 업데이트"
 
 msgid "SELECT COLLECTIONS"
 msgstr "컬렉션 선택"
@@ -1859,9 +2000,6 @@ msgstr "위모트 건 설정"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "스팀덱 마우스/건 설정"
 
-msgid "AUTO"
-msgstr "자동"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "장치를 찾을 수 없음 (JAMMASD, IPAC 등)"
 
@@ -2020,711 +2158,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "좋아하는 노래"
-
-msgid "SAVESTATE MANAGER"
-msgstr "상태저장 매니저"
-
-msgid "START NEW GAME"
-msgstr "새 게임 시작"
-
-msgid "START NEW AUTO SAVE"
-msgstr "새 자동 저장 시작"
-
-msgid "AUTO SAVE"
-msgstr "자동 저장"
-
-msgid "SLOT"
-msgstr "슬롯"
-
-msgid "COPY TO FREE SLOT"
-msgstr "비어있는 슬롯에 복사"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "입력"
-
-msgid "INPUT MANUALLY"
-msgstr "수동 입력"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "Wi-Fi 네트워크를 찾을 수 없음"
-
-msgid "CONNECTED"
-msgstr "연결됨"
-
-msgid "ALREADY CONNECTED"
-msgstr "이미 연결됨"
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "WI-FI 네트워크 검색 중"
-
-msgid "PARIS"
-msgstr "파리"
-
-msgid "OSAKA"
-msgstr "오사카"
-
-msgid "SEOUL"
-msgstr "서울"
-
-msgid "NETPLAY SETTINGS"
-msgstr "넷플레이 설정"
-
-msgid "ENABLE NETPLAY"
-msgstr "넷플레이 활성화"
-
-msgid "NICKNAME"
-msgstr "닉네임"
-
-msgid "PORT"
-msgstr "포트"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "게임 시작 시 자동 방 생성"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "지원하는 코어에서 호스트 모드로 게임을 시작합니다."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "중계 서버 게임만 표시"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "성공적으로 게임이 시작될 확률이 높습니다."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "실행할 수 없는 게임 표시"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "현재 기기에 없는 게임의 방을 표시합니다."
-
-msgid "USE RELAY SERVER"
-msgstr "중계 서버 사용"
-
-msgid "NEW YORK"
-msgstr "뉴욕"
-
-msgid "MADRID"
-msgstr "마드리드"
-
-msgid "MONTREAL"
-msgstr "몬트리올"
-
-msgid "SAO PAULO"
-msgstr "상파울루"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "커스텀 중계 서버"
-
-msgid "SCRAPER"
-msgstr "스크랩"
-
-msgid "ACCOUNTS"
-msgstr "계정"
-
-msgid "SCRAPING DATABASE"
-msgstr "데이터베이스 스크랩핑"
-
-msgid "SOURCE"
-msgstr "출처"
-
-msgid "SCRAPE FROM"
-msgstr "스크랩 출처"
-
-msgid "FILTERS"
-msgstr "필터"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "스크랩할 게임"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "미디어 파일이 하나라도 없는 게임"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "모든 미디어가 누락된 게임"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "최근에 스크랩한 게임 무시하기"
-
-msgid "LAST DAY"
-msgstr "마지막 날"
-
-msgid "LAST WEEK"
-msgstr "지난 주"
-
-msgid "LAST 15 DAYS"
-msgstr "15일 전"
-
-msgid "LAST MONTH"
-msgstr "지난 달"
-
-msgid "LAST 3 MONTHS"
-msgstr "세달 전"
-
-msgid "LAST YEAR"
-msgstr "작년"
-
-msgid "SCRAPE NOW"
-msgstr "스크랩 시작"
-
-msgid "IMAGE SOURCE"
-msgstr "이미지 출처"
-
-msgid "TITLE SCREENSHOT"
-msgstr "타이틀 스크린샷"
-
-msgid "MIX V1"
-msgstr "혼합 V1"
-
-msgid "MIX V2"
-msgstr "혼합 V2"
-
-msgid "BOX 2D"
-msgstr "박스 2D"
-
-msgid "BOX 3D"
-msgstr "박스 3D"
-
-msgid "FAN ART"
-msgstr "팬아트"
-
-msgid "BOX SOURCE"
-msgstr "박스 출처"
-
-msgid "LOGO SOURCE"
-msgstr "로고 출처"
-
-msgid "HD WHEEL"
-msgstr "HD 휠"
-
-msgid "WHEEL"
-msgstr "휠"
-
-msgid "MARQUEE"
-msgstr "마퀴"
-
-msgid "PREFERED REGION"
-msgstr "선호 지역"
-
-msgid "OVERWRITE NAMES"
-msgstr "이름 덮어쓰기"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "설명 덮어쓰기"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "미디어 덮어쓰기"
-
-msgid "SCRAPE FOR"
-msgstr "스크랩"
-
-msgid "SHORT NAME"
-msgstr "단축 이름"
-
-msgid "COMMUNITY RATING"
-msgstr "사용자 평가"
-
-msgid "VIDEO"
-msgstr "비디오"
-
-msgid "BEZEL (16:9)"
-msgstr "베젤 (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "박스 뒷면"
-
-msgid "MAP"
-msgstr "맵"
-
-msgid "MANUAL"
-msgstr "매뉴얼"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "패드-키 설정"
-
-msgid "MANUAL SCRAPE"
-msgstr "수동 스크레이프"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "스크레이퍼 포함"
-
-msgid "SCREENSCRAPER"
-msgstr "스크린스크래퍼"
-
-msgid "IGDB"
-msgstr "IGDB (인터넷 게임 데이터베이스)"
-
-msgid "CLIENT ID"
-msgstr "클라이언트 ID"
-
-msgid "CLIENT SECRET"
-msgstr "클라이언트 비밀ㅋ"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"경고: 선택한 시스템 중 일부에 플랫폼이 설정되어 있지 않습니다.결과는 시스템"
-"에 따라 다를 수 있습니다!\n"
-"그래도 계속할까요?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "스크랩이 진행 중입니다. 중지할까요?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "조건에 맞는 게임이 없습니다."
-
-msgid "INFORMATION"
-msgstr "정보"
-
-msgid "VERSION"
-msgstr "버전"
-
-msgid "USER DISK USAGE"
-msgstr "사용자 디스크 사용량"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "시스템 디스크 사용량"
-
-msgid "DISK USAGE"
-msgstr "디스크 사용량"
-
-msgid "VIDEO DRIVER"
-msgstr "비디오 드라이버"
-
-msgid "THE BEZEL PROJECT"
-msgstr "베젤 프로젝트"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "설치/제거할 베젤 선택"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "베젤이 성공적으로 제거됨"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "어둡게"
-
-msgid "black"
-msgstr "검은색"
-
-msgid "random video"
-msgstr "무작위 비디오"
-
-msgid "slideshow"
-msgstr "슬라이드쇼"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "일시중지"
-
-msgid "always"
-msgstr "항상"
-
-msgid "start & end"
-msgstr "시작 & 끝내기"
-
-msgid "never"
-msgstr "사용 안 함"
-
-msgid "systems"
-msgstr "시스템"
-
-msgid "random"
-msgstr "무작위"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "화면 보호기 설정"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "화면 보호기 시작"
-
-msgid "SCREENSAVER TYPE"
-msgstr "화면 보호기 유형"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "화면 보호기 실행시 음악 중지"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "무작위 비디오 화면 보호기 설정"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "다음 시간 후 이미지 변경 (초)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "화면 보호기용 OMX 플레이어 사용"
-
-msgid "SHOW GAME INFO"
-msgstr "게임 정보 표시"
-
-msgid "SHOW DATE TIME"
-msgstr "날짜 시간 표시"
-
-msgid "DATE FORMAT"
-msgstr "날짜 형식"
-
-msgid "TIME FORMAT"
-msgstr "시간 형식"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "게임 정보로 마퀴 사용"
-
-msgid "DECORATION SET USED"
-msgstr "꾸미기 설정 사용됨"
-
-msgid "STRETCH VIDEOS"
-msgstr "비디오 늘리기"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "비디오 음소거"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "화면 보호기 제어"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "커스텀 비디오 사용"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "커스텀 비디오 디렉터리"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "커스텀 디렉터리의 하위 폴더에 있는 비디오 사용"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "커스텀 비디오 파일 확장자"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "슬라이스쇼 화면 보호기 설정"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "다음 시간 후 이미지 변경 (초)"
-
-msgid "STRETCH IMAGES"
-msgstr "이미지 늘리기"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "커스텀 이미지 사용"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "커스텀 이미지 디렉터리"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "커스텀 디렉터리의 하위 폴더에 있는 이미지 사용"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "커스텀 이미지 파일 확장자"
-
-msgid "fade"
-msgstr "희미해짐"
-
-msgid "fast fade"
-msgstr "빠르게 희미해지"
-
-msgid "slide"
-msgstr "슬라이드"
-
-msgid "fast slide"
-msgstr "빠르게 슬라이드"
-
-msgid "fade & slide"
-msgstr "희미해짐 & 슬라이드"
-
-msgid "instant"
-msgstr "즉시"
-
-msgid "System"
-msgstr "시스템"
-
-msgid "Architecture"
-msgstr "아키텍쳐"
-
-msgid "Disk format"
-msgstr "디스크 형식"
-
-msgid "Temperature"
-msgstr "온도"
-
-msgid "Available memory"
-msgstr "사용 가능한 메모리"
-
-msgid "Battery"
-msgstr "배터리"
-
-msgid "Model"
-msgstr "모델"
-
-msgid "Cpu model"
-msgstr "CPU 모델"
-
-msgid "Cpu number"
-msgstr "CPU 코어 개수"
-
-msgid "Cpu max frequency"
-msgstr "CPU 최대 주파수"
-
-msgid "Cpu feature"
-msgstr "CPU 사양"
-
-msgid "Available Memory"
-msgstr "사용 가능한 메모리"
-
-msgid "Display Resolution"
-msgstr "디스플레이 해상도"
-
-msgid "Display Refresh Rate"
-msgstr "디스플레이 재생율"
-
-msgid "OpenGL Driver Version"
-msgstr "OpenGL 드라이버 버전"
-
-msgid "Vulkan Driver Name"
-msgstr "Vulkan 드라이버 이름"
-
-msgid "Vulkan Driver Version"
-msgstr "Vulkan 드라이버 버전"
-
-msgid "Data Partition Format"
-msgstr "데이터 파티션 포맷"
-
-msgid "Data Partition Available Space"
-msgstr "데이터 파티션 사용 가능 공간"
-
-msgid "Network IP Address"
-msgstr "네트워크 IP 주소"
-
-msgid "UEFI Boot"
-msgstr "UEFI 부팅"
-
-msgid "Secure Boot"
-msgstr "보안 부팅"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "샤프-바이너리-심플"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "스캔라인"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "레트로"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "향상됨"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "곡률"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "플랫-글로우"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "RGA 크기조정"
-
-msgid "VENDOR"
-msgstr "벤더"
-
-msgid "RENDERER"
-msgstr "렌더러"
-
-msgid "SHADERS"
-msgstr "셰이더"
-
-msgid "INTERNAL"
-msgstr "내부"
-
-msgid "ANY EXTERNAL"
-msgstr "모든 외부"
-
-msgid "maximum 1920x1080"
-msgstr "최대 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "최대 640x480"
-
-msgid "MAIN MENU"
-msgstr "메인 메뉴"
-
-msgid "KODI MEDIA CENTER"
-msgstr "KODI 미디어 센터"
-
-msgid "GAME SETTINGS"
-msgstr "게임 설정"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "사용자 인터페이스 설정"
-
-msgid "SOUND SETTINGS"
-msgstr "사운드 설정"
-
-msgid "NETWORK SETTINGS"
-msgstr "네트워크 설정"
-
-msgid "CONFIGURE INPUT"
-msgstr "입력 구성"
-
-msgid "EMULATOR SETTINGS"
-msgstr "에뮬레이터 설정"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "업데이트 & 다운로드"
-
-msgid "SYSTEM SETTINGS"
-msgstr "시스템 설정"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "사용자 인터페이스 모드 해제"
-
-msgid "QUIT"
-msgstr "종료"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "입력 구성을 진행할까요?"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "지금 코드를 입력하여 잠금 해제"
-
-msgid "SERVICES"
-msgstr "서비스"
-
-msgid "DMD"
-msgstr "도트 매트릭스 디스플레이 (DMD)"
-
-msgid "DISABLED"
-msgstr "비활성화"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMD서버 (실제 dmd용)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "시뮬레이터 (웹 dmd용)"
-
-msgid "dmd server"
-msgstr "dmd 서버"
-
-msgid "FORMAT"
-msgstr "포맷"
-
-msgid "dmd matrix size"
-msgstr "dmd 매트릭스 크기"
-
-msgid "BRIGHTNESS"
-msgstr "밝기"
-
-msgid "DMDSERVER stopped"
-msgstr "DMD서버가 중지됨"
-
-msgid "DMDSERVER restarted"
-msgstr "DMD서버가 다시 시작됨"
-
-msgid "DMDSERVER started"
-msgstr "DMD서버가 시작됨"
-
-msgid "MULTISCREENS"
-msgstr "다중화면"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "백글라스 / 정보 화면"
-
-msgid "THEME"
-msgstr "테마"
-
-msgid "VIDEO OUTPUT"
-msgstr "비디오 출력"
-
-msgid "VIDEO MODE"
-msgstr "비디오 모드"
-
-msgid "Sets the display's resolution."
-msgstr "디스플레이의 해상도를 설정합니다."
-
-msgid "ROTATION"
-msgstr "회전"
-
-msgid "0 DEGREES"
-msgstr "0°"
-
-msgid "90 DEGREES"
-msgstr "90°"
-
-msgid "180 DEGREES"
-msgstr "180°"
-
-msgid "270 DEGREES"
-msgstr "270°"
-
-msgid "SCREEN ROTATION"
-msgstr "화면 회전"
-
-msgid "DMD SCREEN"
-msgstr "DMD 화면"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "프론트엔드 개발자 옵션"
@@ -2993,11 +2426,338 @@ msgstr "파일 시스템 캐시 사용"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "새 구성을 적용하려면 재부팅이 필요함"
 
+msgid "SAVESTATE MANAGER"
+msgstr "상태저장 매니저"
+
+msgid "START NEW GAME"
+msgstr "새 게임 시작"
+
+msgid "START NEW AUTO SAVE"
+msgstr "새 자동 저장 시작"
+
+msgid "AUTO SAVE"
+msgstr "자동 저장"
+
+msgid "SLOT"
+msgstr "슬롯"
+
+msgid "COPY TO FREE SLOT"
+msgstr "비어있는 슬롯에 복사"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "입력"
+
+msgid "NETWORK SETTINGS"
+msgstr "네트워크 설정"
+
+msgid "INFORMATION"
+msgstr "정보"
+
+msgid "IP ADDRESS"
+msgstr "IP 주소"
+
+msgid "CONNECTED"
+msgstr "연결됨"
+
+msgid "INTERNET STATUS"
+msgstr "인터넷 상태"
+
+msgid "HOSTNAME"
+msgstr "호스트 이름"
+
+msgid "ENABLE WI-FI"
+msgstr "WI-FI 활성화"
+
+msgid "WI-FI NETWORKS"
+msgstr "Wi-Fi 네트워크"
+
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI 국가"
+
+msgid "N/A"
+msgstr "해당 사항 없음"
+
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
+
+msgid "WI-FI KEY"
+msgstr "WI-FI 비밀번호"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI 활성화됨"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI 구성 오류"
+
+msgid "ALREADY CONNECTED"
+msgstr "이미 연결됨"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "'%s'에 연결할 수 없음"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "Wi-Fi 네트워크 추가"
+
+msgid "USE"
+msgstr "사용"
+
+msgid "FORGET"
+msgstr "제거"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "'%s'을(를) 정말로 제거할까요?"
+
+msgid "FORMAT DEVICE"
+msgstr "장치 포맷"
+
+msgid "FORMAT NOW"
+msgstr "지금 포맷"
+
+msgid "DEVICE TO FORMAT"
+msgstr "포맷하려는 장치"
+
+msgid "FILE SYSTEM"
+msgstr "파일 시스템"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "선택한 옵션이 잘못되었음"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "정말 현재 드라이브를 포맷할까요?"
+
+msgid "INPUT MANUALLY"
+msgstr "수동 입력"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "Wi-Fi 네트워크를 찾을 수 없음"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "WI-FI 네트워크 검색 중"
+
+msgid "PARIS"
+msgstr "파리"
+
+msgid "OSAKA"
+msgstr "오사카"
+
+msgid "SEOUL"
+msgstr "서울"
+
+msgid "NETPLAY SETTINGS"
+msgstr "넷플레이 설정"
+
+msgid "ENABLE NETPLAY"
+msgstr "넷플레이 활성화"
+
+msgid "NICKNAME"
+msgstr "닉네임"
+
+msgid "PORT"
+msgstr "포트"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "게임 시작 시 자동 방 생성"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "지원하는 코어에서 호스트 모드로 게임을 시작합니다."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "중계 서버 게임만 표시"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "성공적으로 게임이 시작될 확률이 높습니다."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "실행할 수 없는 게임 표시"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "현재 기기에 없는 게임의 방을 표시합니다."
+
+msgid "USE RELAY SERVER"
+msgstr "중계 서버 사용"
+
+msgid "NEW YORK"
+msgstr "뉴욕"
+
+msgid "MADRID"
+msgstr "마드리드"
+
+msgid "MONTREAL"
+msgstr "몬트리올"
+
+msgid "SAO PAULO"
+msgstr "상파울루"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "커스텀 중계 서버"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "사용자 인터페이스 설정"
+
+msgid "APPEARANCE"
+msgstr "모양"
+
+msgid "GAMELIST OPTIONS"
+msgstr "게임목록 옵션"
+
+msgid "ICONS"
+msgstr "아이콘"
+
+msgid "THEME SET"
+msgstr "테마 설정"
+
+msgid "THEME CONFIGURATION"
+msgstr "테마 구성"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "화면 보호기 설정"
+
+msgid "LIST TRANSITION"
+msgstr "목록 전환"
+
+msgid "auto"
+msgstr "자동"
+
+msgid "fade"
+msgstr "희미해짐"
+
+msgid "slide"
+msgstr "슬라이드"
+
+msgid "fade & slide"
+msgstr "희미해짐 & 슬라이드"
+
+msgid "instant"
+msgstr "즉시"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "게임 실행 전환"
+
+msgid "fast fade"
+msgstr "빠르게 희미해지"
+
+msgid "fast slide"
+msgstr "빠르게 슬라이드"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "빠른 스크롤 중 게임 미디어"
+
+msgid "SHOW CLOCK"
+msgstr "시계 표시"
+
+msgid "ON-SCREEN HELP"
+msgstr "도움말 표시"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "배터리 상태 표시"
+
+msgid "ICON"
+msgstr "아이콘"
+
+msgid "ICON AND TEXT"
+msgstr "아이콘 및 텍스트"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "상단에 즐겨찾기 표시"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "숨김 파일 표시"
+
+msgid "SHOW FOLDERS"
+msgstr "폴더 표시"
+
+msgid "always"
+msgstr "항상"
+
+msgid "never"
+msgstr "사용 안 함"
+
+msgid "having multiple games"
+msgstr "게임이 다수 있을 시"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "폴더를 먼저 표시"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "'..' 상위 폴더 표시"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "목록에 파일이름 표시"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "정렬 시 주요 항목 무시"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "'The', 'A' 관사를 무시합니다."
+
+msgid "SHOW TAGS ICONS"
+msgstr "태그 아이콘 표시"
+
+msgid "BEFORE NAME"
+msgstr "이름 앞"
+
+msgid "AFTER NAME"
+msgstr "이름 뒤"
+
+msgid "SHOW REGION FLAG"
+msgstr "목록에 지역 깃발 표시"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "목록에 상태저장 아이콘 표시"
+
+msgid "SHOW MANUAL ICON"
+msgstr "목록에 매뉴얼 아이콘 표시"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "레트로도전과제 아이콘 표시"
+
+msgid "SHOW GUN ICON"
+msgstr "건 아이콘 표시"
+
+msgid "SHOW WHEEL ICON"
+msgstr "휠 아이콘 표시"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "트랙볼 아이콘 표시"
+
+msgid "SHOW SPINNER ICON"
+msgstr "스피너 아이콘 표시"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "업데이트 & 다운로드"
+
 msgid "DOWNLOADS"
 msgstr "다운로드"
 
 msgid "THEMES"
 msgstr "테마"
+
+msgid "THE BEZEL PROJECT"
+msgstr "베젤 프로젝트"
 
 msgid "SOFTWARE UPDATES"
 msgstr "소프트웨어 업데이트"
@@ -3047,6 +2807,372 @@ msgstr "정말 토렌트 파일로 업데이트 하나요?"
 msgid "DOWNLOAD STATUS"
 msgstr "다운로드 상태"
 
+msgid "SCRAPER"
+msgstr "스크랩"
+
+msgid "ACCOUNTS"
+msgstr "계정"
+
+msgid "SCRAPING DATABASE"
+msgstr "데이터베이스 스크랩핑"
+
+msgid "SOURCE"
+msgstr "출처"
+
+msgid "SCRAPE FROM"
+msgstr "스크랩 출처"
+
+msgid "FILTERS"
+msgstr "필터"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "스크랩할 게임"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "미디어 파일이 하나라도 없는 게임"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "모든 미디어가 누락된 게임"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "최근에 스크랩한 게임 무시하기"
+
+msgid "LAST DAY"
+msgstr "마지막 날"
+
+msgid "LAST WEEK"
+msgstr "지난 주"
+
+msgid "LAST 15 DAYS"
+msgstr "15일 전"
+
+msgid "LAST MONTH"
+msgstr "지난 달"
+
+msgid "LAST 3 MONTHS"
+msgstr "세달 전"
+
+msgid "LAST YEAR"
+msgstr "작년"
+
+msgid "SCRAPE NOW"
+msgstr "스크랩 시작"
+
+msgid "IMAGE SOURCE"
+msgstr "이미지 출처"
+
+msgid "TITLE SCREENSHOT"
+msgstr "타이틀 스크린샷"
+
+msgid "MIX V1"
+msgstr "혼합 V1"
+
+msgid "MIX V2"
+msgstr "혼합 V2"
+
+msgid "BOX 2D"
+msgstr "박스 2D"
+
+msgid "BOX 3D"
+msgstr "박스 3D"
+
+msgid "FAN ART"
+msgstr "팬아트"
+
+msgid "BOX SOURCE"
+msgstr "박스 출처"
+
+msgid "LOGO SOURCE"
+msgstr "로고 출처"
+
+msgid "HD WHEEL"
+msgstr "HD 휠"
+
+msgid "WHEEL"
+msgstr "휠"
+
+msgid "MARQUEE"
+msgstr "마퀴"
+
+msgid "PREFERED REGION"
+msgstr "선호 지역"
+
+msgid "OVERWRITE NAMES"
+msgstr "이름 덮어쓰기"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "설명 덮어쓰기"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "미디어 덮어쓰기"
+
+msgid "SCRAPE FOR"
+msgstr "스크랩"
+
+msgid "SHORT NAME"
+msgstr "단축 이름"
+
+msgid "COMMUNITY RATING"
+msgstr "사용자 평가"
+
+msgid "VIDEO"
+msgstr "비디오"
+
+msgid "BEZEL (16:9)"
+msgstr "베젤 (16:9)"
+
+msgid "BOX BACKSIDE"
+msgstr "박스 뒷면"
+
+msgid "MAP"
+msgstr "맵"
+
+msgid "MANUAL"
+msgstr "매뉴얼"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "패드-키 설정"
+
+msgid "MANUAL SCRAPE"
+msgstr "수동 스크레이프"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "스크레이퍼 포함"
+
+msgid "SCREENSCRAPER"
+msgstr "스크린스크래퍼"
+
+msgid "IGDB"
+msgstr "IGDB (인터넷 게임 데이터베이스)"
+
+msgid "CLIENT ID"
+msgstr "클라이언트 ID"
+
+msgid "CLIENT SECRET"
+msgstr "클라이언트 비밀ㅋ"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"경고: 선택한 시스템 중 일부에 플랫폼이 설정되어 있지 않습니다.결과는 시스템"
+"에 따라 다를 수 있습니다!\n"
+"그래도 계속할까요?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "스크랩이 진행 중입니다. 중지할까요?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "조건에 맞는 게임이 없습니다."
+
+msgid "VERSION"
+msgstr "버전"
+
+msgid "USER DISK USAGE"
+msgstr "사용자 디스크 사용량"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "시스템 디스크 사용량"
+
+msgid "DISK USAGE"
+msgstr "디스크 사용량"
+
+msgid "VIDEO DRIVER"
+msgstr "비디오 드라이버"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "설치/제거할 베젤 선택"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "베젤이 성공적으로 제거됨"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "어둡게"
+
+msgid "black"
+msgstr "검은색"
+
+msgid "random video"
+msgstr "무작위 비디오"
+
+msgid "slideshow"
+msgstr "슬라이드쇼"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "일시중지"
+
+msgid "start & end"
+msgstr "시작 & 끝내기"
+
+msgid "systems"
+msgstr "시스템"
+
+msgid "random"
+msgstr "무작위"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "화면 보호기 시작"
+
+msgid "SCREENSAVER TYPE"
+msgstr "화면 보호기 유형"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "화면 보호기 실행시 음악 중지"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "무작위 비디오 화면 보호기 설정"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "다음 시간 후 이미지 변경 (초)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "화면 보호기용 OMX 플레이어 사용"
+
+msgid "SHOW GAME INFO"
+msgstr "게임 정보 표시"
+
+msgid "SHOW DATE TIME"
+msgstr "날짜 시간 표시"
+
+msgid "DATE FORMAT"
+msgstr "날짜 형식"
+
+msgid "TIME FORMAT"
+msgstr "시간 형식"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "게임 정보로 마퀴 사용"
+
+msgid "DECORATION SET USED"
+msgstr "꾸미기 설정 사용됨"
+
+msgid "STRETCH VIDEOS"
+msgstr "비디오 늘리기"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "비디오 음소거"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "화면 보호기 제어"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "커스텀 비디오 사용"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "커스텀 비디오 디렉터리"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "커스텀 디렉터리의 하위 폴더에 있는 비디오 사용"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "커스텀 비디오 파일 확장자"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "슬라이스쇼 화면 보호기 설정"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "다음 시간 후 이미지 변경 (초)"
+
+msgid "STRETCH IMAGES"
+msgstr "이미지 늘리기"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "커스텀 이미지 사용"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "커스텀 이미지 디렉터리"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "커스텀 디렉터리의 하위 폴더에 있는 이미지 사용"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "커스텀 이미지 파일 확장자"
+
+msgid "MULTISCREENS"
+msgstr "다중화면"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "백글라스 / 정보 화면"
+
+msgid "THEME"
+msgstr "테마"
+
+msgid "VIDEO OUTPUT"
+msgstr "비디오 출력"
+
+msgid "VIDEO MODE"
+msgstr "비디오 모드"
+
+msgid "Sets the display's resolution."
+msgstr "디스플레이의 해상도를 설정합니다."
+
+msgid "ROTATION"
+msgstr "회전"
+
+msgid "0 DEGREES"
+msgstr "0°"
+
+msgid "90 DEGREES"
+msgstr "90°"
+
+msgid "180 DEGREES"
+msgstr "180°"
+
+msgid "270 DEGREES"
+msgstr "270°"
+
+msgid "SCREEN ROTATION"
+msgstr "화면 회전"
+
+msgid "DMD SCREEN"
+msgstr "DMD 화면"
+
+msgid "SYSTEM SETTINGS"
+msgstr "시스템 설정"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "시간을 12시간 형식으로 표시"
+
 msgid "LANGUAGE"
 msgstr "언어"
 
@@ -3071,9 +3197,6 @@ msgstr "시간대 선택"
 
 msgid "TIME ZONE"
 msgstr "시간대"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "시간을 12시간 형식으로 표시"
 
 msgid "POWER SAVING MODE"
 msgstr "절전 모드"
@@ -3111,14 +3234,14 @@ msgstr "계속 진행할까요?"
 msgid "KODI SETTINGS"
 msgstr "KODI 설정"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "KODI 활성화"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "시작 시 KODI 실행"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "하드웨어"
@@ -3229,17 +3352,20 @@ msgstr "켜짐"
 msgid "OVERCLOCK"
 msgstr "오버클럭"
 
-msgid "STORAGE DEVICE"
-msgstr "저장 장치"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "추가 디스크 꺼내기"
+
+msgid "STORAGE DEVICE"
+msgstr "저장 장치"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "추가 드라이브 파일 시스템 유형"
 
 msgid "ADVANCED"
 msgstr "고급"
+
+msgid "SERVICES"
+msgstr "서비스"
 
 msgid "SECURITY"
 msgstr "보안"
@@ -3262,6 +3388,152 @@ msgid ""
 msgstr ""
 "일부 시스템에서는 완화 조치를 비활성화하면 성능이 향상될 수 있지만, 특정 CPU "
 "취약점에 대한 보호 기능이 저하될 수 있습니다."
+
+msgid "System"
+msgstr "시스템"
+
+msgid "Architecture"
+msgstr "아키텍쳐"
+
+msgid "Disk format"
+msgstr "디스크 형식"
+
+msgid "Temperature"
+msgstr "온도"
+
+msgid "Available memory"
+msgstr "사용 가능한 메모리"
+
+msgid "Battery"
+msgstr "배터리"
+
+msgid "Model"
+msgstr "모델"
+
+msgid "Cpu model"
+msgstr "CPU 모델"
+
+msgid "Cpu number"
+msgstr "CPU 코어 개수"
+
+msgid "Cpu max frequency"
+msgstr "CPU 최대 주파수"
+
+msgid "Cpu feature"
+msgstr "CPU 사양"
+
+msgid "Available Memory"
+msgstr "사용 가능한 메모리"
+
+msgid "Display Resolution"
+msgstr "디스플레이 해상도"
+
+msgid "Display Refresh Rate"
+msgstr "디스플레이 재생율"
+
+msgid "OpenGL Driver Version"
+msgstr "OpenGL 드라이버 버전"
+
+msgid "Vulkan Driver Name"
+msgstr "Vulkan 드라이버 이름"
+
+msgid "Vulkan Driver Version"
+msgstr "Vulkan 드라이버 버전"
+
+msgid "Data Partition Format"
+msgstr "데이터 파티션 포맷"
+
+msgid "Data Partition Available Space"
+msgstr "데이터 파티션 사용 가능 공간"
+
+msgid "Network IP Address"
+msgstr "네트워크 IP 주소"
+
+msgid "UEFI Boot"
+msgstr "UEFI 부팅"
+
+msgid "Secure Boot"
+msgstr "보안 부팅"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "샤프-바이너리-심플"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "스캔라인"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "레트로"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "향상됨"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "곡률"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "플랫-글로우"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "RGA 크기조정"
+
+msgid "VENDOR"
+msgstr "벤더"
+
+msgid "RENDERER"
+msgstr "렌더러"
+
+msgid "SHADERS"
+msgstr "셰이더"
+
+msgid "INTERNAL"
+msgstr "내부"
+
+msgid "ANY EXTERNAL"
+msgstr "모든 외부"
+
+msgid "maximum 1920x1080"
+msgstr "최대 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "최대 640x480"
+
+msgid "MAIN MENU"
+msgstr "메인 메뉴"
+
+msgid "KODI MEDIA CENTER"
+msgstr "KODI 미디어 센터"
+
+msgid "GAME SETTINGS"
+msgstr "게임 설정"
+
+msgid "CONFIGURE INPUT"
+msgstr "입력 구성"
+
+msgid "EMULATOR SETTINGS"
+msgstr "에뮬레이터 설정"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "사용자 인터페이스 모드 해제"
+
+msgid "QUIT"
+msgstr "종료"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "입력 구성을 진행할까요?"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "지금 코드를 입력하여 잠금 해제"
 
 msgid "LATENCY REDUCTION"
 msgstr "지연시간 개선"
@@ -3455,9 +3727,6 @@ msgstr "코어"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "구성을 편집하기 전에 테마를 적용해야 함"
 
-msgid "THEME CONFIGURATION"
-msgstr "테마 구성"
-
 msgid "GAMELIST STYLE"
 msgstr "게임목록 방식"
 
@@ -3479,244 +3748,11 @@ msgstr "테마 옵션"
 msgid "DEFAULT VALUE"
 msgstr "기본값"
 
-msgid "GAMELIST OPTIONS"
-msgstr "게임목록 옵션"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "상단에 즐겨찾기 표시"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "숨김 파일 표시"
-
-msgid "SHOW FOLDERS"
-msgstr "폴더 표시"
-
-msgid "having multiple games"
-msgstr "게임이 다수 있을 시"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "'..' 상위 폴더 표시"
-
-msgid "ICONS"
-msgstr "아이콘"
-
-msgid "AFTER NAME"
-msgstr "이름 뒤"
-
-msgid "BEFORE NAME"
-msgstr "이름 앞"
-
-msgid "SHOW TAGS ICONS"
-msgstr "태그 아이콘 표시"
-
-msgid "SHOW REGION FLAG"
-msgstr "목록에 지역 깃발 표시"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "목록에 상태저장 아이콘 표시"
-
-msgid "SHOW MANUAL ICON"
-msgstr "목록에 매뉴얼 아이콘 표시"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "레트로도전과제 아이콘 표시"
-
-msgid "SHOW GUN ICON"
-msgstr "건 아이콘 표시"
-
-msgid "SHOW WHEEL ICON"
-msgstr "휠 아이콘 표시"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "트랙볼 아이콘 표시"
-
-msgid "SHOW SPINNER ICON"
-msgstr "스피너 아이콘 표시"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "목록에 파일이름 표시"
-
 msgid "FILE EXTENSIONS"
 msgstr "파일 확장자"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "커스텀 재설정"
-
-msgid "APPEARANCE"
-msgstr "모양"
-
-msgid "THEME SET"
-msgstr "테마 설정"
-
-msgid "video"
-msgstr "비디오"
-
-msgid "grid"
-msgstr "격자"
-
-msgid "LIST TRANSITION"
-msgstr "목록 전환"
-
-msgid "auto"
-msgstr "자동"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "게임 실행 전환"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "빠른 스크롤 중 게임 미디어"
-
-msgid "SHOW CLOCK"
-msgstr "시계 표시"
-
-msgid "ON-SCREEN HELP"
-msgstr "도움말 표시"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "배터리 상태 표시"
-
-msgid "ICON"
-msgstr "아이콘"
-
-msgid "ICON AND TEXT"
-msgstr "아이콘 및 텍스트"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "폴더를 먼저 표시"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "정렬 시 주요 항목 무시"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "'The', 'A' 관사를 무시합니다."
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "볼륨"
-
-msgid "SYSTEM VOLUME"
-msgstr "시스템 볼륨"
-
-msgid "MUSIC VOLUME"
-msgstr "음악 볼륨"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "볼륨 변경 시 오버레이 표시"
-
-msgid "MUSIC"
-msgstr "음악"
-
-msgid "FRONTEND MUSIC"
-msgstr "배경 음악"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "노래 제목 표시"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "노래 제목 표시 시간"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "시스템 특정 음악 폴더에서만 재생"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "테마 음악 재생"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "비디오 재생 시 음악 볼륨 줄임"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "좋아하는 재생목록의 노래만 재생"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "좋아하는 노래 선택"
-
-msgid "SOUNDS"
-msgstr "사운드"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "탐색 사운드 활성화"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "비디오 미리보기 오디오 활성화"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr "'%s'에 연결할 수 없음"
-
-msgid "WI-FI NETWORKS"
-msgstr "Wi-Fi 네트워크"
-
-msgid "ADD A WI-FI NETWORK"
-msgstr "Wi-Fi 네트워크 추가"
-
-msgid "WI-FI SSID"
-msgstr "WI-FI SSID"
-
-msgid "WI-FI KEY"
-msgstr "WI-FI 비밀번호"
-
-msgid "USE"
-msgstr "사용"
-
-msgid "FORGET"
-msgstr "제거"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "'%s'을(를) 정말로 제거할까요?"
-
-msgid "IP ADDRESS"
-msgstr "IP 주소"
-
-msgid "INTERNET STATUS"
-msgstr "인터넷 상태"
-
-msgid "HOSTNAME"
-msgstr "호스트 이름"
-
-msgid "ENABLE WI-FI"
-msgstr "WI-FI 활성화"
-
-msgid "WI-FI COUNTRY"
-msgstr "WI-FI 국가"
-
-msgid "N/A"
-msgstr "해당 사항 없음"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI 활성화됨"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "WI-FI 구성 오류"
 
 msgid "QUICK ACCESS"
 msgstr "빠른 연결"
@@ -3813,42 +3849,6 @@ msgstr "내부 해상도"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "시작 시 현재 게임을 실행"
-
-msgid "FORMAT DEVICE"
-msgstr "장치 포맷"
-
-msgid "DEVICE TO FORMAT"
-msgstr "포맷하려는 장치"
-
-msgid "FILE SYSTEM"
-msgstr "파일 시스템"
-
-msgid "FORMAT NOW"
-msgstr "지금 포맷"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "선택한 옵션이 잘못되었음"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "정말 현재 드라이브를 포맷할까요?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "디스크를 안전하게 꺼내기"
-
-msgid "MERGED DRIVE"
-msgstr "병합된 드라이브"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "병합된 드라이브가 없"
-
-msgid "EJECT"
-msgstr "꺼내기"
-
-msgid "NO DRIVE SELECTED"
-msgstr "드라이브가 선택되지 않았"
-
-msgid "Ejecting..."
-msgstr "꺼내는 중…"
 
 msgid "EDIT METADATA"
 msgstr "메타데이터 편집"
@@ -4905,6 +4905,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "비디오"
+
+#~ msgid "grid"
+#~ msgstr "격자"
 
 #~ msgid "RECOIL"
 #~ msgstr "리코일"

@@ -560,6 +560,45 @@ msgstr "BLUETOOTH-ENHETER HAR TAGITS BORT."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "ÄR DU SÄKER PÅ ATT DU VILL TA BORT \\\"%s\\\"?"
 
+msgid "DMD"
+msgstr "DMD"
+
+msgid "SERVER"
+msgstr "SERVER"
+
+msgid "DISABLED"
+msgstr "AVSTÄNGD"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMDSERVER (för verklig dmd)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "SIMULATOR (för webbdmd)"
+
+msgid "dmd server"
+msgstr "dmd-server"
+
+msgid "FORMAT"
+msgstr "FORMATERA"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "dmd matrix size"
+msgstr "dmd matrisstorlek"
+
+msgid "BRIGHTNESS"
+msgstr "LJUSSTYRKA"
+
+msgid "DMDSERVER stopped"
+msgstr "DMDSERVER stoppad"
+
+msgid "DMDSERVER restarted"
+msgstr "DMDSERVER omstartad"
+
+msgid "DMDSERVER started"
+msgstr "DMDSERVER startad"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "INGA SAKNADE BIOS-FILER"
 
@@ -644,9 +683,6 @@ msgstr "PARKOPPLAD SOM"
 
 msgid "ROMM"
 msgstr "ROMM"
-
-msgid "SERVER"
-msgstr "SERVER"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr "TILLÅT SJÄLVSIGNERAT CERTIFIKAT"
@@ -935,6 +971,24 @@ msgstr ""
 "KOPPLA BORT DEN HÄR ENHETEN FRÅN ROMM?\n"
 "NEDLADDADE SPEL BEHÅLLS."
 
+msgid "SAFELY EJECT A DISK"
+msgstr "MATA UT EN DISK PÅ ETT SÄKERT SÄTT"
+
+msgid "MERGED DRIVE"
+msgstr "SAMMANSLAGEN DISK"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "INGA SAMMANSLAGNA ENHETER HITTADES"
+
+msgid "EJECT"
+msgstr "MATA UT"
+
+msgid "NO DRIVE SELECTED"
+msgstr "INGEN ENHET VALD"
+
+msgid "Ejecting..."
+msgstr "Utskjutning…"
+
 msgid "INSTALLING"
 msgstr "INSTALLERAR"
 
@@ -1175,6 +1229,93 @@ msgstr "DENNA FUNKTION ÄR AVAKTIVERAD NÄR SKRAPAN ÄR IGÅNG"
 
 msgid "New Collection Name"
 msgstr "Nytt namn på kollektionen"
+
+msgid "SOUND SETTINGS"
+msgstr "LJUDINSTÄLLNINGAR"
+
+msgid "VOLUME"
+msgstr "VOLYM"
+
+msgid "SYSTEM VOLUME"
+msgstr "SYSTEMVOLYM"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "MUSIK VOLYM"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "VISA ÖVERLÄGG NÄR VOLYMEN ÄNDRAS"
+
+msgid "SOUNDS"
+msgstr "LJUD"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "AKTIVERA NAVIGATIONSLJUD"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "AKTIVERA FÖRHANDSGRANSKNING AV VIDEO LJUD"
+
+msgid "MUSIC"
+msgstr "MUSIK"
+
+msgid "FRONTEND MUSIC"
+msgstr "FRONTEND MUSIK"
+
+msgid "LOCAL FILES"
+msgstr "LOKALA FILER"
+
+msgid "MUSIC SOURCE"
+msgstr "MUSIKKÄLLA"
+
+msgid "DISPLAY SONG TITLES"
+msgstr "VISA LÅTTITLAR"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "LÅTTITEL VISNINGSTID"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "SPELAR BARA SYSTEMSPECIFIK MUSIKMAPP"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "SPELA SYSTEMSPECIFIK MUSIK"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "LÄGRE MUSIK NÄR DU SPELAR VIDEO"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "SPELA BARA LÅTAR FRÅN DIN FAVORITSPELLISTA"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "URVAL AV FAVORITLÅTAR"
+
+msgid "LINK ACCOUNT"
+msgstr "LÄNKA KONTO"
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr "TJÄNSTEN SVARADE INTE"
+
+msgid "LINKED AS"
+msgstr "LÄNKAT SOM"
+
+msgid "UNLINK ACCOUNT"
+msgstr "AVLÄNKA KONTO"
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr "AVLÄNKA DET HÄR KONTOT?"
+
+msgid "PLAYBACK"
+msgstr "UPPSPELNING"
+
+msgid "NONE"
+msgstr "INGEN"
+
+msgid "PLAYLIST"
+msgstr "SPELLISTA"
+
+msgid "NEXT TRACK"
+msgstr "NÄSTA SPÅR"
 
 msgid "THEMES DOWNLOADER"
 msgstr "NEDLADDARE FÖR TEMAN"
@@ -1485,9 +1626,6 @@ msgstr "SORTERA SYSTEM"
 msgid "START ON SYSTEM"
 msgstr "STARTA PÅ SYSTEMET"
 
-msgid "NONE"
-msgstr "INGEN"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "ÅTERSTÄLLA SENAST VALDA"
 
@@ -1512,6 +1650,12 @@ msgstr "VISA TOMMA SYSTEM"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "VISA INTE GRUPPER MED ENDAST ETT SYSTEM"
 
+msgid "UPDATE GAMELISTS"
+msgstr "UPPDATERA SPELLISTOR"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1525,9 +1669,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "UPPDATERA SPELLISTOR"
 
 msgid "SELECT COLLECTIONS"
 msgstr "VÄLJ SAMLINGAR"
@@ -1882,9 +2023,6 @@ msgstr "INSTÄLLNINGAR FÖR WIIMOTE-PISTOL"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "INSTÄLLNINGAR FÖR STEAMDECK MUS/PISTOL"
 
-msgid "AUTO"
-msgstr "AUTO"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "INGEN ENHET HITTADES (JAMMASD, IPAC…)"
 
@@ -2045,711 +2183,6 @@ msgstr "VÄNTAR PÅ GODKÄNNANDE…"
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORITSÅNGER"
-
-msgid "SAVESTATE MANAGER"
-msgstr "HANTERA SPARADE TILLSTÅND"
-
-msgid "START NEW GAME"
-msgstr "STARTA NYTT SPEL"
-
-msgid "START NEW AUTO SAVE"
-msgstr "STARTA NYTT AUTO SPARA"
-
-msgid "AUTO SAVE"
-msgstr "AUTO SPARA"
-
-msgid "SLOT"
-msgstr "PLATS"
-
-msgid "COPY TO FREE SLOT"
-msgstr "KOPIERA TILL GRATIS SLOT"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr "LÄNKA %s-KONTO"
-
-msgid "STARTING THE SERVICE..."
-msgstr "STARTAR TJÄNSTEN..."
-
-msgid "ENTER DETAILS"
-msgstr "ANGE UPPGIFTER"
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr "TJÄNSTEN SVARADE INTE"
-
-msgid "AND ENTER THE CODE"
-msgstr "OCH ANGE KODEN"
-
-msgid "ACCOUNT LINKED"
-msgstr "KONTOT ÄR LÄNKAT"
-
-msgid "LINKING FAILED"
-msgstr "LÄNKNINGEN MISSLYCKADES"
-
-msgid "INPUT"
-msgstr "INMATNING"
-
-msgid "INPUT MANUALLY"
-msgstr "INPUT MANUELLT"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "INGA WI-FI-NÄTVERK HITTADES"
-
-msgid "CONNECTED"
-msgstr "ANSLUTEN"
-
-msgid "ALREADY CONNECTED"
-msgstr "REDAN ANSLUTEN"
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "SÖKNING AV WI-FI-NÄTVERK"
-
-msgid "PARIS"
-msgstr "PARIS"
-
-msgid "OSAKA"
-msgstr "OSAKA"
-
-msgid "SEOUL"
-msgstr "SEOUL"
-
-msgid "NETPLAY SETTINGS"
-msgstr "INSTÄLLNINGAR FÖR NÄTSPEL"
-
-msgid "ENABLE NETPLAY"
-msgstr "AKTIVERA NETPLAY"
-
-msgid "NICKNAME"
-msgstr "SMEKNAMN"
-
-msgid "PORT"
-msgstr "PORT"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "AUTOMATISKT SKAPA LOBBY"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "Skapar automatiskt en Netplay-lobby när du startar ett spel."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "VISA ENDAST RELÄSERVERSPEL"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "Relay server-spel har större chans att lyckas med deltagandet."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "VISA OTILLGÄNGLIGA SPEL"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Visa rum för spel som inte finns på den här maskinen."
-
-msgid "USE RELAY SERVER"
-msgstr "ANVÄND RELÄSERVER"
-
-msgid "NEW YORK"
-msgstr "NEW YORK"
-
-msgid "MADRID"
-msgstr "MADRID"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAO PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "ANPASSAD RELÄSERVER"
-
-msgid "SCRAPER"
-msgstr "SKROTARE"
-
-msgid "ACCOUNTS"
-msgstr "KONTON"
-
-msgid "SCRAPING DATABASE"
-msgstr "SKRAPNING AV DATABAS"
-
-msgid "SOURCE"
-msgstr "KÄLLA"
-
-msgid "SCRAPE FROM"
-msgstr "SKROT FRÅN"
-
-msgid "FILTERS"
-msgstr "FILTER"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "SPEL ATT SKRAPA FÖR"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "SPEL SOM SAKNAR MEDIA"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "SPEL SAKNAS ALLA MEDIER"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "IGNORERA NYLIGEN SKROTADE SPEL"
-
-msgid "LAST DAY"
-msgstr "SISTA DAGEN"
-
-msgid "LAST WEEK"
-msgstr "FÖRSTA VECKAN"
-
-msgid "LAST 15 DAYS"
-msgstr "SISTA 15 DAGAR"
-
-msgid "LAST MONTH"
-msgstr "SENASTE MÅNADEN"
-
-msgid "LAST 3 MONTHS"
-msgstr "SENASTE 3 MÅNADERNA"
-
-msgid "LAST YEAR"
-msgstr "FÖRRA ÅRET"
-
-msgid "SCRAPE NOW"
-msgstr "SKROTA NU"
-
-msgid "IMAGE SOURCE"
-msgstr "BILDKÄLLA"
-
-msgid "TITLE SCREENSHOT"
-msgstr "TITEL SKÄRMDUMP"
-
-msgid "MIX V1"
-msgstr "MIX V1"
-
-msgid "MIX V2"
-msgstr "MIX V2"
-
-msgid "BOX 2D"
-msgstr "BOX 2D"
-
-msgid "BOX 3D"
-msgstr "BOX 3D"
-
-msgid "FAN ART"
-msgstr "FAN KONST"
-
-msgid "BOX SOURCE"
-msgstr "BOX KÄLLA"
-
-msgid "LOGO SOURCE"
-msgstr "LOGO KÄLLA"
-
-msgid "HD WHEEL"
-msgstr "HD-HJUL"
-
-msgid "WHEEL"
-msgstr "HJUL"
-
-msgid "MARQUEE"
-msgstr "MARQUEE"
-
-msgid "PREFERED REGION"
-msgstr "ÖNSKAD REGION"
-
-msgid "OVERWRITE NAMES"
-msgstr "SKRIVA ÖVER NAMN"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "SKRIVA ÖVER BESKRIVNINGAR"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "SKRIVA ÖVER MEDIER"
-
-msgid "SCRAPE FOR"
-msgstr "SKROTA FÖR"
-
-msgid "SHORT NAME"
-msgstr "KORT NAMN"
-
-msgid "COMMUNITY RATING"
-msgstr "SAMHÄLLSBETYG"
-
-msgid "VIDEO"
-msgstr "VIDEO"
-
-msgid "BEZEL (16:9)"
-msgstr "BEZEL (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "LÅDANS BAKSIDA"
-
-msgid "MAP"
-msgstr "MAPPA"
-
-msgid "MANUAL"
-msgstr "MANUELL"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "INSTÄLLNINGAR FÖR handkontrollTOKEY"
-
-msgid "MANUAL SCRAPE"
-msgstr "MANUELL SKRAPNING"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "INKLUDERADE SKRAPOR"
-
-msgid "SCREENSCRAPER"
-msgstr "SCREENscraper"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "KUND-ID"
-
-msgid "CLIENT SECRET"
-msgstr "KUNDENS HEMLIGHET"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"VARNING: VISSA AV DINA VALDA SYSTEM HAR INTE EN PLATTFORM INSTÄLLD. "
-"RESULTATET KAN VARA FÖR OLIKA SYSTEM!\n"
-"Kontinuerar du ändå?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SKROTNING ÄR IGÅNG. VILL DU STOPPA DET?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "INGA SPEL UPPFYLLER DE KRITERIERNA."
-
-msgid "INFORMATION"
-msgstr "INFORMATION"
-
-msgid "VERSION"
-msgstr "VERSION"
-
-msgid "USER DISK USAGE"
-msgstr "ANVÄNDARENS DISKANVÄNDNING"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "SYSTEMETS DISKANVÄNDNING"
-
-msgid "DISK USAGE"
-msgstr "DISKANVÄNDNING"
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEODRIVRUTIN"
-
-msgid "THE BEZEL PROJECT"
-msgstr "BEZEL-PROJEKTET"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "VÄLJ RAMAR ATT INSTALLERA/TA BORT"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "RAMAR AVINSTALLERADE FRAMGÅNGSRIKT"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr "STÄNG INTE AV ENHETEN"
-
-msgid "MIGRATION IN PROGRESS"
-msgstr "MIGRERING PÅGÅR"
-
-msgid "STARTING..."
-msgstr "STARTAR…"
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr "BATOCERA HAR INSTALLERATS PÅ DET INTERNA LAGRINGSUTRYMMET."
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr "STÄNG AV ENHETEN OCH TA UT SD-KORTET INNAN DU STARTAR IGEN."
-
-msgid "SHUT DOWN"
-msgstr "STÄNG AV"
-
-msgid "LATER"
-msgstr "SENARE"
-
-msgid "check the system/logs directory"
-msgstr "Kontrollera katalogen system/logs"
-
-msgid "dim"
-msgstr "dimma"
-
-msgid "black"
-msgstr "svart"
-
-msgid "random video"
-msgstr "slumpmässig video"
-
-msgid "slideshow"
-msgstr "bildspel"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "avbryta"
-
-msgid "always"
-msgstr "alltid"
-
-msgid "start & end"
-msgstr "start & slut"
-
-msgid "never"
-msgstr "aldrig"
-
-msgid "systems"
-msgstr "system"
-
-msgid "random"
-msgstr "slumpmässig"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "INSTÄLLNINGAR FÖR SKÄRMSLÄCKARE"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "STARTA SKÄRMSLÄCKARE EFTER"
-
-msgid "SCREENSAVER TYPE"
-msgstr "TYP AV SKÄRMSLÄCKARE"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "STOPPA MUSIK PÅ SKÄRMSLÄCKARE"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "INSTÄLLNINGAR FÖR SLUMPMÄSSIG VIDEOSKÄRMSLÄCKARE"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "VIDEONS VARAKTIGHET (SEKUNDER)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "ANVÄND OMX-SPELARE FÖR SKÄRMSLÄCKARE"
-
-msgid "SHOW GAME INFO"
-msgstr "VISA SPELINFO"
-
-msgid "SHOW DATE TIME"
-msgstr "VISA DATUM TID"
-
-msgid "DATE FORMAT"
-msgstr "DATUMFORMAT"
-
-msgid "TIME FORMAT"
-msgstr "FORMAT FÖR TID"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "ANVÄND TÄLTET SOM SPELINFORMATION"
-
-msgid "DECORATION SET USED"
-msgstr "DEKORATIONSUPPSÄTTNING ANVÄNDS"
-
-msgid "STRETCH VIDEOS"
-msgstr "STRÄCK UT VIDEOR"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "STÄNGA AV VIDEO LJUD"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "SKÄRMSLÄCKARKONTROLLER"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "ANVÄNDA ANPASSADE VIDEOR"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "ANPASSAD VIDEOKATALOG"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "ANVÄNDA VIDEOR I UNDERMAPPAR I DEN ANPASSADE KATALOGEN"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "ANPASSADE VIDEOFILTILLÄGG"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "BILDSPEL SKÄRMSLÄCKARE INSTÄLLNINGAR"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "BILDENS VARAKTIGHET (SEKUNDER)"
-
-msgid "STRETCH IMAGES"
-msgstr "STRETCH BILDER"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "ANVÄNDA EGNA BILDER"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "EGEN BILDKATALOG"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "ANVÄNDA BILDER I UNDERMAPPAR I DEN ANPASSADE KATALOGEN"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "ANPASSADE BILDFILSTILLÄGG"
-
-msgid "fade"
-msgstr "blekna"
-
-msgid "fast fade"
-msgstr "snabb avklingning"
-
-msgid "slide"
-msgstr "glida"
-
-msgid "fast slide"
-msgstr "snabb glidning"
-
-msgid "fade & slide"
-msgstr "tona och glid"
-
-msgid "instant"
-msgstr "omedelbar"
-
-msgid "System"
-msgstr "System"
-
-msgid "Architecture"
-msgstr "Arkitektur"
-
-msgid "Disk format"
-msgstr "Diskformat"
-
-msgid "Temperature"
-msgstr "Temperatur"
-
-msgid "Available memory"
-msgstr "Tillgängligt minne"
-
-msgid "Battery"
-msgstr "Batteri"
-
-msgid "Model"
-msgstr "Modell"
-
-msgid "Cpu model"
-msgstr "Cpu-modell"
-
-msgid "Cpu number"
-msgstr "Cpu-nummer"
-
-msgid "Cpu max frequency"
-msgstr "Cpu max frekvens"
-
-msgid "Cpu feature"
-msgstr "Cpu-funktion"
-
-msgid "Available Memory"
-msgstr "Tillgängligt minne"
-
-msgid "Display Resolution"
-msgstr "Displayupplösning"
-
-msgid "Display Refresh Rate"
-msgstr "Displayens uppdateringsfrekvens"
-
-msgid "OpenGL Driver Version"
-msgstr "Version av OpenGL-drivrutin"
-
-msgid "Vulkan Driver Name"
-msgstr "Namn på Vulkan-drivrutin"
-
-msgid "Vulkan Driver Version"
-msgstr "Version av Vulkan-drivrutin"
-
-msgid "Data Partition Format"
-msgstr "Datapartionens format"
-
-msgid "Data Partition Available Space"
-msgstr "Data Partition Tillgängligt utrymme"
-
-msgid "Network IP Address"
-msgstr "IP-adress för nätverk"
-
-msgid "UEFI Boot"
-msgstr "UEFI-start"
-
-msgid "Secure Boot"
-msgstr "Säker start"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "SHARP-BILINEAR-SIMPLE"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "SKANNINGSLINJER"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "RETRO"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "FÖRBÄTTRAD"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "KRÖKNING"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "FLATTEN-GLOW"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "RGA-SKALNING"
-
-msgid "VENDOR"
-msgstr "ANBUDSGIVARE"
-
-msgid "RENDERER"
-msgstr "RENDERING"
-
-msgid "SHADERS"
-msgstr "SHADERS"
-
-msgid "INTERNAL"
-msgstr "INTERN"
-
-msgid "ANY EXTERNAL"
-msgstr "ALLA EXTERNAL"
-
-msgid "maximum 1920x1080"
-msgstr "max 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "max 640x480"
-
-msgid "MAIN MENU"
-msgstr "HUVUDMENY"
-
-msgid "KODI MEDIA CENTER"
-msgstr "KODI MEDIA CENTER"
-
-msgid "GAME SETTINGS"
-msgstr "SPELINSTÄLLNINGAR"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "INSTÄLLNINGAR FÖR ANVÄNDARGRÄNSSNITT"
-
-msgid "SOUND SETTINGS"
-msgstr "LJUDINSTÄLLNINGAR"
-
-msgid "NETWORK SETTINGS"
-msgstr "NÄTVERKSINSTÄLLNINGAR"
-
-msgid "CONFIGURE INPUT"
-msgstr "KONFIGURERA INGÅNG"
-
-msgid "EMULATOR SETTINGS"
-msgstr "EMULATORINSTÄLLNINGAR"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "UPPDATERINGAR & NEDLADDNINGAR"
-
-msgid "SYSTEM SETTINGS"
-msgstr "SYSTEMINSTÄLLNINGAR"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "LÅSA UPP ANVÄNDARGRÄNSSNITTETS LÄGE"
-
-msgid "QUIT"
-msgstr "AVSLUTA"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL KONFIGURERA INGÅNGEN?"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "ANGE KODEN NU FÖR ATT LÅSA UPP"
-
-msgid "SERVICES"
-msgstr "TJÄNSTER"
-
-msgid "DMD"
-msgstr "DMD"
-
-msgid "DISABLED"
-msgstr "AVSTÄNGD"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMDSERVER (för verklig dmd)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "SIMULATOR (för webbdmd)"
-
-msgid "dmd server"
-msgstr "dmd-server"
-
-msgid "FORMAT"
-msgstr "FORMATERA"
-
-msgid "dmd matrix size"
-msgstr "dmd matrisstorlek"
-
-msgid "BRIGHTNESS"
-msgstr "LJUSSTYRKA"
-
-msgid "DMDSERVER stopped"
-msgstr "DMDSERVER stoppad"
-
-msgid "DMDSERVER restarted"
-msgstr "DMDSERVER omstartad"
-
-msgid "DMDSERVER started"
-msgstr "DMDSERVER startad"
-
-msgid "MULTISCREENS"
-msgstr "FLERA SKÄRMAR"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "BAKGLAS / INFORMATIONSSKÄRM"
-
-msgid "THEME"
-msgstr "TEMA"
-
-msgid "VIDEO OUTPUT"
-msgstr "VIDEO-UTGÅNG"
-
-msgid "VIDEO MODE"
-msgstr "VIDEO-LÄGE"
-
-msgid "Sets the display's resolution."
-msgstr "Ställer in displayens upplösning."
-
-msgid "ROTATION"
-msgstr "ROTATION"
-
-msgid "0 DEGREES"
-msgstr "0 GRADER"
-
-msgid "90 DEGREES"
-msgstr "90 GRADER"
-
-msgid "180 DEGREES"
-msgstr "180 GRADER"
-
-msgid "270 DEGREES"
-msgstr "270 GRADER"
-
-msgid "SCREEN ROTATION"
-msgstr "ROTATION AV SKÄRMEN"
-
-msgid "DMD SCREEN"
-msgstr "DMD-SKÄRM"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "ALTERNATIV FÖR FRONTEND-UTVECKLARE"
@@ -3030,11 +2463,338 @@ msgstr "ANVÄND FILSYSTEMSCACHEN"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "OMSTART KRÄVS FÖR ATT TILLÄMPA DEN NYA KONFIGURATIONEN"
 
+msgid "SAVESTATE MANAGER"
+msgstr "HANTERA SPARADE TILLSTÅND"
+
+msgid "START NEW GAME"
+msgstr "STARTA NYTT SPEL"
+
+msgid "START NEW AUTO SAVE"
+msgstr "STARTA NYTT AUTO SPARA"
+
+msgid "AUTO SAVE"
+msgstr "AUTO SPARA"
+
+msgid "SLOT"
+msgstr "PLATS"
+
+msgid "COPY TO FREE SLOT"
+msgstr "KOPIERA TILL GRATIS SLOT"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr "LÄNKA %s-KONTO"
+
+msgid "STARTING THE SERVICE..."
+msgstr "STARTAR TJÄNSTEN..."
+
+msgid "ENTER DETAILS"
+msgstr "ANGE UPPGIFTER"
+
+msgid "AND ENTER THE CODE"
+msgstr "OCH ANGE KODEN"
+
+msgid "ACCOUNT LINKED"
+msgstr "KONTOT ÄR LÄNKAT"
+
+msgid "LINKING FAILED"
+msgstr "LÄNKNINGEN MISSLYCKADES"
+
+msgid "INPUT"
+msgstr "INMATNING"
+
+msgid "NETWORK SETTINGS"
+msgstr "NÄTVERKSINSTÄLLNINGAR"
+
+msgid "INFORMATION"
+msgstr "INFORMATION"
+
+msgid "IP ADDRESS"
+msgstr "IP-ADRESS"
+
+msgid "CONNECTED"
+msgstr "ANSLUTEN"
+
+msgid "INTERNET STATUS"
+msgstr "INTERNETSTATUS"
+
+msgid "HOSTNAME"
+msgstr "VÄRDNAMN"
+
+msgid "ENABLE WI-FI"
+msgstr "AKTIVERA WI-FI"
+
+msgid "WI-FI NETWORKS"
+msgstr "WI-FI-NÄTVERK"
+
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI LAND"
+
+msgid "N/A"
+msgstr "-"
+
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
+
+msgid "WI-FI KEY"
+msgstr "WI-FI-NYCKEL"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI TILLGÄNGLIG"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "FEL I WI-FI-KONFIGURATIONEN"
+
+msgid "ALREADY CONNECTED"
+msgstr "REDAN ANSLUTEN"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "KUNDE INTE ANSLUTA TILL '%s'"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "LÄGG TILL ETT WI-FI-NÄTVERK"
+
+msgid "USE"
+msgstr "ANVÄND"
+
+msgid "FORGET"
+msgstr "FÖRGLÖM"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "ÄR DU SÄKER PÅ ATT DU VILL GLÖMMA \\\"%s\\\"?"
+
+msgid "FORMAT DEVICE"
+msgstr "FORMAT-ENHET"
+
+msgid "FORMAT NOW"
+msgstr "FORMAT NU"
+
+msgid "DEVICE TO FORMAT"
+msgstr "ENHET FÖR ATT FORMATERA"
+
+msgid "FILE SYSTEM"
+msgstr "FILSYSTEM"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "VALDA ALTERNATIV ÄR OGILTIGA"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "ÄR DU SÄKER PÅ ATT DU VILL FORMATERA DEN HÄR ENHETEN?"
+
+msgid "INPUT MANUALLY"
+msgstr "INPUT MANUELLT"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "INGA WI-FI-NÄTVERK HITTADES"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "SÖKNING AV WI-FI-NÄTVERK"
+
+msgid "PARIS"
+msgstr "PARIS"
+
+msgid "OSAKA"
+msgstr "OSAKA"
+
+msgid "SEOUL"
+msgstr "SEOUL"
+
+msgid "NETPLAY SETTINGS"
+msgstr "INSTÄLLNINGAR FÖR NÄTSPEL"
+
+msgid "ENABLE NETPLAY"
+msgstr "AKTIVERA NETPLAY"
+
+msgid "NICKNAME"
+msgstr "SMEKNAMN"
+
+msgid "PORT"
+msgstr "PORT"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "AUTOMATISKT SKAPA LOBBY"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "Skapar automatiskt en Netplay-lobby när du startar ett spel."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "VISA ENDAST RELÄSERVERSPEL"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Relay server-spel har större chans att lyckas med deltagandet."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "VISA OTILLGÄNGLIGA SPEL"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Visa rum för spel som inte finns på den här maskinen."
+
+msgid "USE RELAY SERVER"
+msgstr "ANVÄND RELÄSERVER"
+
+msgid "NEW YORK"
+msgstr "NEW YORK"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAO PAULO"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "ANPASSAD RELÄSERVER"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "INSTÄLLNINGAR FÖR ANVÄNDARGRÄNSSNITT"
+
+msgid "APPEARANCE"
+msgstr "UTSEENDE"
+
+msgid "GAMELIST OPTIONS"
+msgstr "ALTERNATIV FÖR GAMELIST"
+
+msgid "ICONS"
+msgstr "IKONER"
+
+msgid "THEME SET"
+msgstr "TEMAUPPSÄTTNING"
+
+msgid "THEME CONFIGURATION"
+msgstr "KONFIGURATION AV TEMA"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "INSTÄLLNINGAR FÖR SKÄRMSLÄCKARE"
+
+msgid "LIST TRANSITION"
+msgstr "LISTÖVERGÅNG"
+
+msgid "auto"
+msgstr "bil"
+
+msgid "fade"
+msgstr "blekna"
+
+msgid "slide"
+msgstr "glida"
+
+msgid "fade & slide"
+msgstr "tona och glid"
+
+msgid "instant"
+msgstr "omedelbar"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "ÖVERGÅNG TILL SPELSTART"
+
+msgid "fast fade"
+msgstr "snabb avklingning"
+
+msgid "fast slide"
+msgstr "snabb glidning"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "SPELMEDIER UNDER SNABB SKROLLNING"
+
+msgid "SHOW CLOCK"
+msgstr "VISA KLOCKA"
+
+msgid "ON-SCREEN HELP"
+msgstr "HJÄLP PÅ SKÄRMEN"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "VISA BATTERISTATUS"
+
+msgid "ICON"
+msgstr "IKON"
+
+msgid "ICON AND TEXT"
+msgstr "IKON OCH TEXT"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "VISA FAVORITER PÅ TOPPEN"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "VISA DOLDA FILER"
+
+msgid "SHOW FOLDERS"
+msgstr "VISA MAPPAR"
+
+msgid "always"
+msgstr "alltid"
+
+msgid "never"
+msgstr "aldrig"
+
+msgid "having multiple games"
+msgstr "har flera spel"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "VISA MAPPAR FÖRST"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "VISA '..' ÖVERLIGGANDE MAPP"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "VISA FILNAMN ISTÄLLET"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "IGNORERA LEDANDE ARTIKLAR VID SORTERING"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "Ignorera \\\"The\\\" och \\\"A\\\" om de står i början."
+
+msgid "SHOW TAGS ICONS"
+msgstr "VISA IKONER FÖR TAGGAR"
+
+msgid "BEFORE NAME"
+msgstr "FÖRE NAMN"
+
+msgid "AFTER NAME"
+msgstr "EFTER NAMN"
+
+msgid "SHOW REGION FLAG"
+msgstr "VISA REGIONFLAGGA"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "VISA SPARLÄGE-IKON"
+
+msgid "SHOW MANUAL ICON"
+msgstr "VISA IKON FÖR MANUAL"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "VISA IKON FÖR RETROACHIEVEMENTS"
+
+msgid "SHOW GUN ICON"
+msgstr "VISA IKON FÖR PISTOL"
+
+msgid "SHOW WHEEL ICON"
+msgstr "VISA IKON FÖR RATT"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "VISA IKON FÖR STYRKULA"
+
+msgid "SHOW SPINNER ICON"
+msgstr "VISA IKON FÖR SPINNER"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "UPPDATERINGAR & NEDLADDNINGAR"
+
 msgid "DOWNLOADS"
 msgstr "NEDLADDNINGAR"
 
 msgid "THEMES"
 msgstr "TEMA"
+
+msgid "THE BEZEL PROJECT"
+msgstr "BEZEL-PROJEKTET"
 
 msgid "SOFTWARE UPDATES"
 msgstr "UPPDATERINGAR AV PROGRAMVARA"
@@ -3084,6 +2844,372 @@ msgstr "VILL DU VERKLIGEN UPPDATERA FRÅN TORRENTFIL?"
 msgid "DOWNLOAD STATUS"
 msgstr "NEDLADDNINGSSTATUS"
 
+msgid "SCRAPER"
+msgstr "SKROTARE"
+
+msgid "ACCOUNTS"
+msgstr "KONTON"
+
+msgid "SCRAPING DATABASE"
+msgstr "SKRAPNING AV DATABAS"
+
+msgid "SOURCE"
+msgstr "KÄLLA"
+
+msgid "SCRAPE FROM"
+msgstr "SKROT FRÅN"
+
+msgid "FILTERS"
+msgstr "FILTER"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "SPEL ATT SKRAPA FÖR"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "SPEL SOM SAKNAR MEDIA"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "SPEL SAKNAS ALLA MEDIER"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "IGNORERA NYLIGEN SKROTADE SPEL"
+
+msgid "LAST DAY"
+msgstr "SISTA DAGEN"
+
+msgid "LAST WEEK"
+msgstr "FÖRSTA VECKAN"
+
+msgid "LAST 15 DAYS"
+msgstr "SISTA 15 DAGAR"
+
+msgid "LAST MONTH"
+msgstr "SENASTE MÅNADEN"
+
+msgid "LAST 3 MONTHS"
+msgstr "SENASTE 3 MÅNADERNA"
+
+msgid "LAST YEAR"
+msgstr "FÖRRA ÅRET"
+
+msgid "SCRAPE NOW"
+msgstr "SKROTA NU"
+
+msgid "IMAGE SOURCE"
+msgstr "BILDKÄLLA"
+
+msgid "TITLE SCREENSHOT"
+msgstr "TITEL SKÄRMDUMP"
+
+msgid "MIX V1"
+msgstr "MIX V1"
+
+msgid "MIX V2"
+msgstr "MIX V2"
+
+msgid "BOX 2D"
+msgstr "BOX 2D"
+
+msgid "BOX 3D"
+msgstr "BOX 3D"
+
+msgid "FAN ART"
+msgstr "FAN KONST"
+
+msgid "BOX SOURCE"
+msgstr "BOX KÄLLA"
+
+msgid "LOGO SOURCE"
+msgstr "LOGO KÄLLA"
+
+msgid "HD WHEEL"
+msgstr "HD-HJUL"
+
+msgid "WHEEL"
+msgstr "HJUL"
+
+msgid "MARQUEE"
+msgstr "MARQUEE"
+
+msgid "PREFERED REGION"
+msgstr "ÖNSKAD REGION"
+
+msgid "OVERWRITE NAMES"
+msgstr "SKRIVA ÖVER NAMN"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "SKRIVA ÖVER BESKRIVNINGAR"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "SKRIVA ÖVER MEDIER"
+
+msgid "SCRAPE FOR"
+msgstr "SKROTA FÖR"
+
+msgid "SHORT NAME"
+msgstr "KORT NAMN"
+
+msgid "COMMUNITY RATING"
+msgstr "SAMHÄLLSBETYG"
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "BEZEL (16:9)"
+msgstr "BEZEL (16:9)"
+
+msgid "BOX BACKSIDE"
+msgstr "LÅDANS BAKSIDA"
+
+msgid "MAP"
+msgstr "MAPPA"
+
+msgid "MANUAL"
+msgstr "MANUELL"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "INSTÄLLNINGAR FÖR handkontrollTOKEY"
+
+msgid "MANUAL SCRAPE"
+msgstr "MANUELL SKRAPNING"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "INKLUDERADE SKRAPOR"
+
+msgid "SCREENSCRAPER"
+msgstr "SCREENscraper"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "KUND-ID"
+
+msgid "CLIENT SECRET"
+msgstr "KUNDENS HEMLIGHET"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"VARNING: VISSA AV DINA VALDA SYSTEM HAR INTE EN PLATTFORM INSTÄLLD. "
+"RESULTATET KAN VARA FÖR OLIKA SYSTEM!\n"
+"Kontinuerar du ändå?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "SKROTNING ÄR IGÅNG. VILL DU STOPPA DET?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "INGA SPEL UPPFYLLER DE KRITERIERNA."
+
+msgid "VERSION"
+msgstr "VERSION"
+
+msgid "USER DISK USAGE"
+msgstr "ANVÄNDARENS DISKANVÄNDNING"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "SYSTEMETS DISKANVÄNDNING"
+
+msgid "DISK USAGE"
+msgstr "DISKANVÄNDNING"
+
+msgid "VIDEO DRIVER"
+msgstr "VIDEODRIVRUTIN"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "VÄLJ RAMAR ATT INSTALLERA/TA BORT"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "RAMAR AVINSTALLERADE FRAMGÅNGSRIKT"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr "STÄNG INTE AV ENHETEN"
+
+msgid "MIGRATION IN PROGRESS"
+msgstr "MIGRERING PÅGÅR"
+
+msgid "STARTING..."
+msgstr "STARTAR…"
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr "BATOCERA HAR INSTALLERATS PÅ DET INTERNA LAGRINGSUTRYMMET."
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr "STÄNG AV ENHETEN OCH TA UT SD-KORTET INNAN DU STARTAR IGEN."
+
+msgid "SHUT DOWN"
+msgstr "STÄNG AV"
+
+msgid "LATER"
+msgstr "SENARE"
+
+msgid "check the system/logs directory"
+msgstr "Kontrollera katalogen system/logs"
+
+msgid "dim"
+msgstr "dimma"
+
+msgid "black"
+msgstr "svart"
+
+msgid "random video"
+msgstr "slumpmässig video"
+
+msgid "slideshow"
+msgstr "bildspel"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "avbryta"
+
+msgid "start & end"
+msgstr "start & slut"
+
+msgid "systems"
+msgstr "system"
+
+msgid "random"
+msgstr "slumpmässig"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "STARTA SKÄRMSLÄCKARE EFTER"
+
+msgid "SCREENSAVER TYPE"
+msgstr "TYP AV SKÄRMSLÄCKARE"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "STOPPA MUSIK PÅ SKÄRMSLÄCKARE"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "INSTÄLLNINGAR FÖR SLUMPMÄSSIG VIDEOSKÄRMSLÄCKARE"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "VIDEONS VARAKTIGHET (SEKUNDER)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "ANVÄND OMX-SPELARE FÖR SKÄRMSLÄCKARE"
+
+msgid "SHOW GAME INFO"
+msgstr "VISA SPELINFO"
+
+msgid "SHOW DATE TIME"
+msgstr "VISA DATUM TID"
+
+msgid "DATE FORMAT"
+msgstr "DATUMFORMAT"
+
+msgid "TIME FORMAT"
+msgstr "FORMAT FÖR TID"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "ANVÄND TÄLTET SOM SPELINFORMATION"
+
+msgid "DECORATION SET USED"
+msgstr "DEKORATIONSUPPSÄTTNING ANVÄNDS"
+
+msgid "STRETCH VIDEOS"
+msgstr "STRÄCK UT VIDEOR"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "STÄNGA AV VIDEO LJUD"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "SKÄRMSLÄCKARKONTROLLER"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "ANVÄNDA ANPASSADE VIDEOR"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "ANPASSAD VIDEOKATALOG"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "ANVÄNDA VIDEOR I UNDERMAPPAR I DEN ANPASSADE KATALOGEN"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "ANPASSADE VIDEOFILTILLÄGG"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "BILDSPEL SKÄRMSLÄCKARE INSTÄLLNINGAR"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "BILDENS VARAKTIGHET (SEKUNDER)"
+
+msgid "STRETCH IMAGES"
+msgstr "STRETCH BILDER"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "ANVÄNDA EGNA BILDER"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "EGEN BILDKATALOG"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "ANVÄNDA BILDER I UNDERMAPPAR I DEN ANPASSADE KATALOGEN"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "ANPASSADE BILDFILSTILLÄGG"
+
+msgid "MULTISCREENS"
+msgstr "FLERA SKÄRMAR"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "BAKGLAS / INFORMATIONSSKÄRM"
+
+msgid "THEME"
+msgstr "TEMA"
+
+msgid "VIDEO OUTPUT"
+msgstr "VIDEO-UTGÅNG"
+
+msgid "VIDEO MODE"
+msgstr "VIDEO-LÄGE"
+
+msgid "Sets the display's resolution."
+msgstr "Ställer in displayens upplösning."
+
+msgid "ROTATION"
+msgstr "ROTATION"
+
+msgid "0 DEGREES"
+msgstr "0 GRADER"
+
+msgid "90 DEGREES"
+msgstr "90 GRADER"
+
+msgid "180 DEGREES"
+msgstr "180 GRADER"
+
+msgid "270 DEGREES"
+msgstr "270 GRADER"
+
+msgid "SCREEN ROTATION"
+msgstr "ROTATION AV SKÄRMEN"
+
+msgid "DMD SCREEN"
+msgstr "DMD-SKÄRM"
+
+msgid "SYSTEM SETTINGS"
+msgstr "SYSTEMINSTÄLLNINGAR"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "VISA KLOCKAN I 12-TIMMARSFORMAT"
+
 msgid "LANGUAGE"
 msgstr "SPRÅKET"
 
@@ -3108,9 +3234,6 @@ msgstr "VÄLJ DIN TIDSZON"
 
 msgid "TIME ZONE"
 msgstr "TIDSZON"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "VISA KLOCKAN I 12-TIMMARSFORMAT"
 
 msgid "POWER SAVING MODE"
 msgstr "ENERGISPARLÄGE"
@@ -3150,14 +3273,14 @@ msgstr "Vill du gå vidare?"
 msgid "KODI SETTINGS"
 msgstr "KODI INSTÄLLNINGAR"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr "AKTIVERA ROMM-INTEGRATION"
+
 msgid "ENABLE KODI"
 msgstr "AKTIVERA KODI"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "STARTA KODI VID UPPSTART"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr "AKTIVERA ROMM-INTEGRATION"
 
 msgid "HARDWARE"
 msgstr "HÅRDVARA"
@@ -3271,17 +3394,20 @@ msgstr "på"
 msgid "OVERCLOCK"
 msgstr "ÖVERKLOCKNING"
 
-msgid "STORAGE DEVICE"
-msgstr "FÖRVARINGSENHET"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "MATA UT EN EXTRA DISK"
+
+msgid "STORAGE DEVICE"
+msgstr "FÖRVARINGSENHET"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "FILSYSTEMTYP FÖR EXTRA ENHET"
 
 msgid "ADVANCED"
 msgstr "AVANCERAD"
+
+msgid "SERVICES"
+msgstr "TJÄNSTER"
 
 msgid "SECURITY"
 msgstr "SÄKERHET"
@@ -3304,6 +3430,152 @@ msgid ""
 msgstr ""
 "Att inaktivera säkerhetsåtgärder kan förbättra prestandan på vissa system, "
 "men minskar skyddet mot vissa CPU-sårbarheter."
+
+msgid "System"
+msgstr "System"
+
+msgid "Architecture"
+msgstr "Arkitektur"
+
+msgid "Disk format"
+msgstr "Diskformat"
+
+msgid "Temperature"
+msgstr "Temperatur"
+
+msgid "Available memory"
+msgstr "Tillgängligt minne"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Cpu model"
+msgstr "Cpu-modell"
+
+msgid "Cpu number"
+msgstr "Cpu-nummer"
+
+msgid "Cpu max frequency"
+msgstr "Cpu max frekvens"
+
+msgid "Cpu feature"
+msgstr "Cpu-funktion"
+
+msgid "Available Memory"
+msgstr "Tillgängligt minne"
+
+msgid "Display Resolution"
+msgstr "Displayupplösning"
+
+msgid "Display Refresh Rate"
+msgstr "Displayens uppdateringsfrekvens"
+
+msgid "OpenGL Driver Version"
+msgstr "Version av OpenGL-drivrutin"
+
+msgid "Vulkan Driver Name"
+msgstr "Namn på Vulkan-drivrutin"
+
+msgid "Vulkan Driver Version"
+msgstr "Version av Vulkan-drivrutin"
+
+msgid "Data Partition Format"
+msgstr "Datapartionens format"
+
+msgid "Data Partition Available Space"
+msgstr "Data Partition Tillgängligt utrymme"
+
+msgid "Network IP Address"
+msgstr "IP-adress för nätverk"
+
+msgid "UEFI Boot"
+msgstr "UEFI-start"
+
+msgid "Secure Boot"
+msgstr "Säker start"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "SHARP-BILINEAR-SIMPLE"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "SKANNINGSLINJER"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "RETRO"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "FÖRBÄTTRAD"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "KRÖKNING"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "FLATTEN-GLOW"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "RGA-SKALNING"
+
+msgid "VENDOR"
+msgstr "ANBUDSGIVARE"
+
+msgid "RENDERER"
+msgstr "RENDERING"
+
+msgid "SHADERS"
+msgstr "SHADERS"
+
+msgid "INTERNAL"
+msgstr "INTERN"
+
+msgid "ANY EXTERNAL"
+msgstr "ALLA EXTERNAL"
+
+msgid "maximum 1920x1080"
+msgstr "max 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "max 640x480"
+
+msgid "MAIN MENU"
+msgstr "HUVUDMENY"
+
+msgid "KODI MEDIA CENTER"
+msgstr "KODI MEDIA CENTER"
+
+msgid "GAME SETTINGS"
+msgstr "SPELINSTÄLLNINGAR"
+
+msgid "CONFIGURE INPUT"
+msgstr "KONFIGURERA INGÅNG"
+
+msgid "EMULATOR SETTINGS"
+msgstr "EMULATORINSTÄLLNINGAR"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "LÅSA UPP ANVÄNDARGRÄNSSNITTETS LÄGE"
+
+msgid "QUIT"
+msgstr "AVSLUTA"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "ÄR DU SÄKER PÅ ATT DU VILL KONFIGURERA INGÅNGEN?"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "ANGE KODEN NU FÖR ATT LÅSA UPP"
 
 msgid "LATENCY REDUCTION"
 msgstr "MINSKAD LATENSTID"
@@ -3502,9 +3774,6 @@ msgstr "Kärnan"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "DU MÅSTE TILLÄMPA TEMAT INNAN DU REDIGERAR DESS KONFIGURATION"
 
-msgid "THEME CONFIGURATION"
-msgstr "KONFIGURATION AV TEMA"
-
 msgid "GAMELIST STYLE"
 msgstr "STIL FÖR SPELLISTA"
 
@@ -3526,244 +3795,11 @@ msgstr "TEMA-ALTERNATIV"
 msgid "DEFAULT VALUE"
 msgstr "DEFAULT VÄRDE"
 
-msgid "GAMELIST OPTIONS"
-msgstr "ALTERNATIV FÖR GAMELIST"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "VISA FAVORITER PÅ TOPPEN"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "VISA DOLDA FILER"
-
-msgid "SHOW FOLDERS"
-msgstr "VISA MAPPAR"
-
-msgid "having multiple games"
-msgstr "har flera spel"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "VISA '..' ÖVERLIGGANDE MAPP"
-
-msgid "ICONS"
-msgstr "IKONER"
-
-msgid "AFTER NAME"
-msgstr "EFTER NAMN"
-
-msgid "BEFORE NAME"
-msgstr "FÖRE NAMN"
-
-msgid "SHOW TAGS ICONS"
-msgstr "VISA IKONER FÖR TAGGAR"
-
-msgid "SHOW REGION FLAG"
-msgstr "VISA REGIONFLAGGA"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "VISA SPARLÄGE-IKON"
-
-msgid "SHOW MANUAL ICON"
-msgstr "VISA IKON FÖR MANUAL"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "VISA IKON FÖR RETROACHIEVEMENTS"
-
-msgid "SHOW GUN ICON"
-msgstr "VISA IKON FÖR PISTOL"
-
-msgid "SHOW WHEEL ICON"
-msgstr "VISA IKON FÖR RATT"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "VISA IKON FÖR STYRKULA"
-
-msgid "SHOW SPINNER ICON"
-msgstr "VISA IKON FÖR SPINNER"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "VISA FILNAMN ISTÄLLET"
-
 msgid "FILE EXTENSIONS"
 msgstr "FILÄNDELSER"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "ÅTERSTÄLL ANPASSNINGAR"
-
-msgid "APPEARANCE"
-msgstr "UTSEENDE"
-
-msgid "THEME SET"
-msgstr "TEMAUPPSÄTTNING"
-
-msgid "video"
-msgstr "video"
-
-msgid "grid"
-msgstr "rutnät"
-
-msgid "LIST TRANSITION"
-msgstr "LISTÖVERGÅNG"
-
-msgid "auto"
-msgstr "bil"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "ÖVERGÅNG TILL SPELSTART"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "SPELMEDIER UNDER SNABB SKROLLNING"
-
-msgid "SHOW CLOCK"
-msgstr "VISA KLOCKA"
-
-msgid "ON-SCREEN HELP"
-msgstr "HJÄLP PÅ SKÄRMEN"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "VISA BATTERISTATUS"
-
-msgid "ICON"
-msgstr "IKON"
-
-msgid "ICON AND TEXT"
-msgstr "IKON OCH TEXT"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "VISA MAPPAR FÖRST"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "IGNORERA LEDANDE ARTIKLAR VID SORTERING"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "Ignorera \\\"The\\\" och \\\"A\\\" om de står i början."
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "VOLYM"
-
-msgid "SYSTEM VOLUME"
-msgstr "SYSTEMVOLYM"
-
-msgid "MUSIC VOLUME"
-msgstr "MUSIK VOLYM"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "VISA ÖVERLÄGG NÄR VOLYMEN ÄNDRAS"
-
-msgid "MUSIC"
-msgstr "MUSIK"
-
-msgid "FRONTEND MUSIC"
-msgstr "FRONTEND MUSIK"
-
-msgid "LOCAL FILES"
-msgstr "LOKALA FILER"
-
-msgid "MUSIC SOURCE"
-msgstr "MUSIKKÄLLA"
-
-msgid "DISPLAY SONG TITLES"
-msgstr "VISA LÅTTITLAR"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "LÅTTITEL VISNINGSTID"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "SPELAR BARA SYSTEMSPECIFIK MUSIKMAPP"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "SPELA SYSTEMSPECIFIK MUSIK"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "LÄGRE MUSIK NÄR DU SPELAR VIDEO"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "SPELA BARA LÅTAR FRÅN DIN FAVORITSPELLISTA"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "URVAL AV FAVORITLÅTAR"
-
-msgid "SOUNDS"
-msgstr "LJUD"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "AKTIVERA NAVIGATIONSLJUD"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "AKTIVERA FÖRHANDSGRANSKNING AV VIDEO LJUD"
-
-msgid "LINK ACCOUNT"
-msgstr "LÄNKA KONTO"
-
-msgid "LINKED AS"
-msgstr "LÄNKAT SOM"
-
-msgid "UNLINK ACCOUNT"
-msgstr "AVLÄNKA KONTO"
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr "AVLÄNKA DET HÄR KONTOT?"
-
-msgid "PLAYBACK"
-msgstr "UPPSPELNING"
-
-msgid "PLAYLIST"
-msgstr "SPELLISTA"
-
-msgid "NEXT TRACK"
-msgstr "NÄSTA SPÅR"
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr "KUNDE INTE ANSLUTA TILL '%s'"
-
-msgid "WI-FI NETWORKS"
-msgstr "WI-FI-NÄTVERK"
-
-msgid "ADD A WI-FI NETWORK"
-msgstr "LÄGG TILL ETT WI-FI-NÄTVERK"
-
-msgid "WI-FI SSID"
-msgstr "WI-FI SSID"
-
-msgid "WI-FI KEY"
-msgstr "WI-FI-NYCKEL"
-
-msgid "USE"
-msgstr "ANVÄND"
-
-msgid "FORGET"
-msgstr "FÖRGLÖM"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL GLÖMMA \\\"%s\\\"?"
-
-msgid "IP ADDRESS"
-msgstr "IP-ADRESS"
-
-msgid "INTERNET STATUS"
-msgstr "INTERNETSTATUS"
-
-msgid "HOSTNAME"
-msgstr "VÄRDNAMN"
-
-msgid "ENABLE WI-FI"
-msgstr "AKTIVERA WI-FI"
-
-msgid "WI-FI COUNTRY"
-msgstr "WI-FI LAND"
-
-msgid "N/A"
-msgstr "-"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI TILLGÄNGLIG"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "FEL I WI-FI-KONFIGURATIONEN"
 
 msgid "QUICK ACCESS"
 msgstr "SNABB ÅTKOMST"
@@ -3860,42 +3896,6 @@ msgstr "INTERN UPPLÖSNING"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "STARTA DETTA SPEL VID UPPSTART"
-
-msgid "FORMAT DEVICE"
-msgstr "FORMAT-ENHET"
-
-msgid "DEVICE TO FORMAT"
-msgstr "ENHET FÖR ATT FORMATERA"
-
-msgid "FILE SYSTEM"
-msgstr "FILSYSTEM"
-
-msgid "FORMAT NOW"
-msgstr "FORMAT NU"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "VALDA ALTERNATIV ÄR OGILTIGA"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL FORMATERA DEN HÄR ENHETEN?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "MATA UT EN DISK PÅ ETT SÄKERT SÄTT"
-
-msgid "MERGED DRIVE"
-msgstr "SAMMANSLAGEN DISK"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "INGA SAMMANSLAGNA ENHETER HITTADES"
-
-msgid "EJECT"
-msgstr "MATA UT"
-
-msgid "NO DRIVE SELECTED"
-msgstr "INGEN ENHET VALD"
-
-msgid "Ejecting..."
-msgstr "Utskjutning…"
 
 msgid "EDIT METADATA"
 msgstr "REDIGERA METADATA"
@@ -4963,6 +4963,12 @@ msgstr "%s: INGET ATT SPELA UPP I DEN HÄR SPELLISTAN"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s SVARAR INTE"
+
+#~ msgid "video"
+#~ msgstr "video"
+
+#~ msgid "grid"
+#~ msgstr "rutnät"
 
 #~ msgid "RECOIL"
 #~ msgstr "REKYL"

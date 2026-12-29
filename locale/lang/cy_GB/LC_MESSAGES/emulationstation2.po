@@ -568,6 +568,45 @@ msgstr ""
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr ""
 
+msgid "DMD"
+msgstr ""
+
+msgid "SERVER"
+msgstr ""
+
+msgid "DISABLED"
+msgstr ""
+
+msgid "DMDSERVER (for real dmd)"
+msgstr ""
+
+msgid "SIMULATOR (for web dmd)"
+msgstr ""
+
+msgid "dmd server"
+msgstr ""
+
+msgid "FORMAT"
+msgstr ""
+
+msgid "AUTO"
+msgstr "AWTO"
+
+msgid "dmd matrix size"
+msgstr ""
+
+msgid "BRIGHTNESS"
+msgstr "DISGLEIRDEB"
+
+msgid "DMDSERVER stopped"
+msgstr ""
+
+msgid "DMDSERVER restarted"
+msgstr ""
+
+msgid "DMDSERVER started"
+msgstr ""
+
 msgid "NO MISSING BIOS FILES"
 msgstr ""
 
@@ -646,9 +685,6 @@ msgid "PAIRED AS"
 msgstr ""
 
 msgid "ROMM"
-msgstr ""
-
-msgid "SERVER"
 msgstr ""
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
@@ -929,6 +965,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr ""
+
+msgid "MERGED DRIVE"
+msgstr ""
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr ""
+
+msgid "EJECT"
+msgstr ""
+
+msgid "NO DRIVE SELECTED"
+msgstr ""
+
+msgid "Ejecting..."
+msgstr ""
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1165,6 +1219,93 @@ msgstr ""
 
 msgid "New Collection Name"
 msgstr "Enw Casgliad Newydd"
+
+msgid "SOUND SETTINGS"
+msgstr "GOSODIADAU SAIN"
+
+msgid "VOLUME"
+msgstr "LEFEL SAIN"
+
+msgid "SYSTEM VOLUME"
+msgstr "LEFEL SAIN SYSTEM"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "LEFEL SAIN CERDDORIAETH"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "DANGOS TROSHAEN PAN MAE LEFEL SAIN YN NEWID"
+
+msgid "SOUNDS"
+msgstr "SEINIAU"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "GALLUOGI SEINIAU MORDWYO"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "GALLUOGI SAIN FIDEO"
+
+msgid "MUSIC"
+msgstr "CERDDORIAETH"
+
+msgid "FRONTEND MUSIC"
+msgstr "CERDDORIAETH BLAEN"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "ARDDANGOS TEITLAU SONG"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "FAINT O EILIADAU AR GYFER TEITLAU CANEUON"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "DIM OND CHWARAE FFOLDER CERDDORIAETH SBESIFFIG I'R SYSTEM"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "CHWARAE CERDDORIAETH THEMA"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "LLEIHAU LEFEL SAIN CERDDORIAETH PAN YN CHWARAE FIDEO"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "CHWARAE DIM OND CANIADAU O'R RESTR HOFF GANIADAU"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "DEWIS O HOFF GANIADAU"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "DIM"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "LAWRLWYTHWR THEMAU"
@@ -1466,9 +1607,6 @@ msgstr "TREFNU SYSTEMAU"
 msgid "START ON SYSTEM"
 msgstr "DECHRAU AR SYSTEM"
 
-msgid "NONE"
-msgstr "DIM"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "ADFER DEWIS DIWETHAF"
 
@@ -1493,6 +1631,12 @@ msgstr ""
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
+msgid "UPDATE GAMELISTS"
+msgstr ""
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1505,9 +1649,6 @@ msgstr ""
 msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
-msgstr ""
-
-msgid "UPDATE GAMELISTS"
 msgstr ""
 
 msgid "SELECT COLLECTIONS"
@@ -1859,9 +2000,6 @@ msgstr ""
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr ""
 
-msgid "AUTO"
-msgstr "AWTO"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
@@ -2020,708 +2158,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "HOFF GANIADAU"
-
-msgid "SAVESTATE MANAGER"
-msgstr ""
-
-msgid "START NEW GAME"
-msgstr "DECHRAU GÊM NEWYDD"
-
-msgid "START NEW AUTO SAVE"
-msgstr ""
-
-msgid "AUTO SAVE"
-msgstr "ARBED AWTO"
-
-msgid "SLOT"
-msgstr "SLOT"
-
-msgid "COPY TO FREE SLOT"
-msgstr "COPI I SLOT RHYDD"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "MEWNBWN"
-
-msgid "INPUT MANUALLY"
-msgstr ""
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "HEB FFEINDIO RHWYDWEITHIAU WI-FI"
-
-msgid "CONNECTED"
-msgstr "WEDI CYSYLLTU"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "CHWILIO RHWYDWEITHIAU WI-FI"
-
-msgid "PARIS"
-msgstr ""
-
-msgid "OSAKA"
-msgstr ""
-
-msgid "SEOUL"
-msgstr ""
-
-msgid "NETPLAY SETTINGS"
-msgstr "GOSODIADAU NETPLAY"
-
-msgid "ENABLE NETPLAY"
-msgstr "GALLUOGI NETPLAY"
-
-msgid "NICKNAME"
-msgstr "LLYSENW"
-
-msgid "PORT"
-msgstr "PORTH"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr ""
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr ""
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr ""
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr ""
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr ""
-
-msgid "Show rooms for games not present on this machine."
-msgstr ""
-
-msgid "USE RELAY SERVER"
-msgstr "DEFNYDDIO GWEINYDD RELAY"
-
-msgid "NEW YORK"
-msgstr ""
-
-msgid "MADRID"
-msgstr ""
-
-msgid "MONTREAL"
-msgstr ""
-
-msgid "SAO PAULO"
-msgstr ""
-
-msgid "CUSTOM RELAY SERVER"
-msgstr ""
-
-msgid "SCRAPER"
-msgstr "CRAFWR"
-
-msgid "ACCOUNTS"
-msgstr ""
-
-msgid "SCRAPING DATABASE"
-msgstr ""
-
-msgid "SOURCE"
-msgstr ""
-
-msgid "SCRAPE FROM"
-msgstr "CRAFU O"
-
-msgid "FILTERS"
-msgstr ""
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr ""
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr ""
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr ""
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr ""
-
-msgid "LAST DAY"
-msgstr ""
-
-msgid "LAST WEEK"
-msgstr ""
-
-msgid "LAST 15 DAYS"
-msgstr ""
-
-msgid "LAST MONTH"
-msgstr ""
-
-msgid "LAST 3 MONTHS"
-msgstr ""
-
-msgid "LAST YEAR"
-msgstr ""
-
-msgid "SCRAPE NOW"
-msgstr "CRAFU NAWR"
-
-msgid "IMAGE SOURCE"
-msgstr "FFYNHONNELL DELWEDD"
-
-msgid "TITLE SCREENSHOT"
-msgstr "SGRINLUN TEITL"
-
-msgid "MIX V1"
-msgstr "MIX V1"
-
-msgid "MIX V2"
-msgstr "MIX V2"
-
-msgid "BOX 2D"
-msgstr "BOCS 2D"
-
-msgid "BOX 3D"
-msgstr "BOCS 3D"
-
-msgid "FAN ART"
-msgstr "CELF FFAN"
-
-msgid "BOX SOURCE"
-msgstr "FFYNHONNELL BOCS"
-
-msgid "LOGO SOURCE"
-msgstr "FFYNHONNELL LOGO"
-
-msgid "HD WHEEL"
-msgstr ""
-
-msgid "WHEEL"
-msgstr "OLWYN"
-
-msgid "MARQUEE"
-msgstr "MARQUEE"
-
-msgid "PREFERED REGION"
-msgstr ""
-
-msgid "OVERWRITE NAMES"
-msgstr ""
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr ""
-
-msgid "OVERWRITE MEDIAS"
-msgstr ""
-
-msgid "SCRAPE FOR"
-msgstr ""
-
-msgid "SHORT NAME"
-msgstr ""
-
-msgid "COMMUNITY RATING"
-msgstr ""
-
-msgid "VIDEO"
-msgstr ""
-
-msgid "BEZEL (16:9)"
-msgstr ""
-
-msgid "BOX BACKSIDE"
-msgstr ""
-
-msgid "MAP"
-msgstr ""
-
-msgid "MANUAL"
-msgstr ""
-
-msgid "PADTOKEY SETTINGS"
-msgstr ""
-
-msgid "MANUAL SCRAPE"
-msgstr ""
-
-msgid "INCLUDED SCRAPERS"
-msgstr ""
-
-msgid "SCREENSCRAPER"
-msgstr ""
-
-msgid "IGDB"
-msgstr ""
-
-msgid "CLIENT ID"
-msgstr ""
-
-msgid "CLIENT SECRET"
-msgstr ""
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "MAE CRAFU YN RHEDEG. A YDYCH AM STOPIO?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "DIM GEMAU SY'N FFITIO'R MEINI PRAWF YNA."
-
-msgid "INFORMATION"
-msgstr "GWYBODAETH"
-
-msgid "VERSION"
-msgstr "FERSIWN"
-
-msgid "USER DISK USAGE"
-msgstr "DISG DEFNYDDWR A DEFNYDDIWYD"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "SYSTEM DISG A DEFNYDDIWYD"
-
-msgid "DISK USAGE"
-msgstr ""
-
-msgid "VIDEO DRIVER"
-msgstr ""
-
-msgid "THE BEZEL PROJECT"
-msgstr "Y PROSIECT GWEFL"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr ""
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "GWEFLAU WEDI'I DADOSOD"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "tywyllu"
-
-msgid "black"
-msgstr "du"
-
-msgid "random video"
-msgstr "fideo ar hap"
-
-msgid "slideshow"
-msgstr "sioe sleid"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr ""
-
-msgid "always"
-msgstr "bob tro"
-
-msgid "start & end"
-msgstr "dechrau & diwedd"
-
-msgid "never"
-msgstr "byth"
-
-msgid "systems"
-msgstr "systemau"
-
-msgid "random"
-msgstr "ar hap"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "GOSODIADAU ARBEDYDD SGRIN"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "ARBEDYDD SGRIN AR ÔL"
-
-msgid "SCREENSAVER TYPE"
-msgstr "YMDDYGIAD ARBEDYDD SGRIN"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "STOPIO CERDDORIAETH AR ARBEDYDD SGRIN"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "GOSODIADAU ARBEDYDD SGRIN FIDEO AR HAP"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr ""
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "DEFNYDDIWCH CHWARAEWR OMX AM ARBEDYDD SGRIN"
-
-msgid "SHOW GAME INFO"
-msgstr "DANGOS GWYBODAETH GÊM"
-
-msgid "SHOW DATE TIME"
-msgstr ""
-
-msgid "DATE FORMAT"
-msgstr ""
-
-msgid "TIME FORMAT"
-msgstr ""
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "DEFNYDDIWCH MARQUEE FEL GWYBODAETH GÊM"
-
-msgid "DECORATION SET USED"
-msgstr ""
-
-msgid "STRETCH VIDEOS"
-msgstr ""
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "MUDO SAIN FIDEO"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "RHEOLYDDION ARBEDYDD SGRIN"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "DEFNYDDIO FIDEOS WEDI'I ADDASU"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "CYFEIRIADUR FIDEO WEDI'I ADDASU"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr ""
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr ""
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "GOSODIADAU SIOE SLEID ARBEDYDD SGRIN"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "NEWID DELWEDD AR ÔL (EILIADAU)"
-
-msgid "STRETCH IMAGES"
-msgstr "YMESTYN DELWEDDAU"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "DEFNYDDIO DELWEDDAU WEDI'I ADDASU"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "CYFEIRIADUR DELWEDD WEDI'I ADDASU"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr ""
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr ""
-
-msgid "fade"
-msgstr "pylu"
-
-msgid "fast fade"
-msgstr ""
-
-msgid "slide"
-msgstr "sleid"
-
-msgid "fast slide"
-msgstr ""
-
-msgid "fade & slide"
-msgstr "pylu a llithro"
-
-msgid "instant"
-msgstr "amrantiad"
-
-msgid "System"
-msgstr "System"
-
-msgid "Architecture"
-msgstr "System"
-
-msgid "Disk format"
-msgstr ""
-
-msgid "Temperature"
-msgstr "Tymheredd"
-
-msgid "Available memory"
-msgstr "Cof ar gael"
-
-msgid "Battery"
-msgstr "Batri"
-
-msgid "Model"
-msgstr ""
-
-msgid "Cpu model"
-msgstr "Model Cpu"
-
-msgid "Cpu number"
-msgstr "Rhif Cpu"
-
-msgid "Cpu max frequency"
-msgstr "Cpu amledd macsimiwm"
-
-msgid "Cpu feature"
-msgstr "Nodwedd Cpu"
-
-msgid "Available Memory"
-msgstr ""
-
-msgid "Display Resolution"
-msgstr ""
-
-msgid "Display Refresh Rate"
-msgstr ""
-
-msgid "OpenGL Driver Version"
-msgstr ""
-
-msgid "Vulkan Driver Name"
-msgstr ""
-
-msgid "Vulkan Driver Version"
-msgstr ""
-
-msgid "Data Partition Format"
-msgstr ""
-
-msgid "Data Partition Available Space"
-msgstr ""
-
-msgid "Network IP Address"
-msgstr ""
-
-msgid "UEFI Boot"
-msgstr ""
-
-msgid "Secure Boot"
-msgstr ""
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr ""
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr ""
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr ""
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr ""
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr ""
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr ""
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr ""
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr ""
-
-msgid "VENDOR"
-msgstr ""
-
-msgid "RENDERER"
-msgstr ""
-
-msgid "SHADERS"
-msgstr ""
-
-msgid "INTERNAL"
-msgstr ""
-
-msgid "ANY EXTERNAL"
-msgstr ""
-
-msgid "maximum 1920x1080"
-msgstr ""
-
-msgid "maximum 640x480"
-msgstr ""
-
-msgid "MAIN MENU"
-msgstr "PRIF DDEWISLEN"
-
-msgid "KODI MEDIA CENTER"
-msgstr "CANOLFAN CYFRYNGAU KODI"
-
-msgid "GAME SETTINGS"
-msgstr ""
-
-msgid "USER INTERFACE SETTINGS"
-msgstr ""
-
-msgid "SOUND SETTINGS"
-msgstr "GOSODIADAU SAIN"
-
-msgid "NETWORK SETTINGS"
-msgstr "GOSODIADAU RHWYDWAITH"
-
-msgid "CONFIGURE INPUT"
-msgstr "FFURFWEDDU MEWNBWN"
-
-msgid "EMULATOR SETTINGS"
-msgstr "GOSODIADAU EFELYCHWR"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "DIWEDDARIADAU A LAWRLWYTHO"
-
-msgid "SYSTEM SETTINGS"
-msgstr "GOSODIADAU SYSTEM"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr ""
-
-msgid "QUIT"
-msgstr "GADAEL"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr ""
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr ""
-
-msgid "SERVICES"
-msgstr ""
-
-msgid "DMD"
-msgstr ""
-
-msgid "DISABLED"
-msgstr ""
-
-msgid "DMDSERVER (for real dmd)"
-msgstr ""
-
-msgid "SIMULATOR (for web dmd)"
-msgstr ""
-
-msgid "dmd server"
-msgstr ""
-
-msgid "FORMAT"
-msgstr ""
-
-msgid "dmd matrix size"
-msgstr ""
-
-msgid "BRIGHTNESS"
-msgstr "DISGLEIRDEB"
-
-msgid "DMDSERVER stopped"
-msgstr ""
-
-msgid "DMDSERVER restarted"
-msgstr ""
-
-msgid "DMDSERVER started"
-msgstr ""
-
-msgid "MULTISCREENS"
-msgstr ""
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr ""
-
-msgid "THEME"
-msgstr ""
-
-msgid "VIDEO OUTPUT"
-msgstr "ALLBWN FIDEO"
-
-msgid "VIDEO MODE"
-msgstr "MODD FIDEO"
-
-msgid "Sets the display's resolution."
-msgstr ""
-
-msgid "ROTATION"
-msgstr ""
-
-msgid "0 DEGREES"
-msgstr ""
-
-msgid "90 DEGREES"
-msgstr ""
-
-msgid "180 DEGREES"
-msgstr ""
-
-msgid "270 DEGREES"
-msgstr ""
-
-msgid "SCREEN ROTATION"
-msgstr ""
-
-msgid "DMD SCREEN"
-msgstr ""
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr ""
@@ -2981,11 +2417,338 @@ msgstr ""
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "GOFYNNIR I AILGYCHWYN Y SYSTEM I GADARNHAU'R FFURFWEDD NEWYDD"
 
+msgid "SAVESTATE MANAGER"
+msgstr ""
+
+msgid "START NEW GAME"
+msgstr "DECHRAU GÊM NEWYDD"
+
+msgid "START NEW AUTO SAVE"
+msgstr ""
+
+msgid "AUTO SAVE"
+msgstr "ARBED AWTO"
+
+msgid "SLOT"
+msgstr "SLOT"
+
+msgid "COPY TO FREE SLOT"
+msgstr "COPI I SLOT RHYDD"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "MEWNBWN"
+
+msgid "NETWORK SETTINGS"
+msgstr "GOSODIADAU RHWYDWAITH"
+
+msgid "INFORMATION"
+msgstr "GWYBODAETH"
+
+msgid "IP ADDRESS"
+msgstr "CYFEIRIAD IP"
+
+msgid "CONNECTED"
+msgstr "WEDI CYSYLLTU"
+
+msgid "INTERNET STATUS"
+msgstr "STATWS RHYNGRWYD"
+
+msgid "HOSTNAME"
+msgstr "ENW HOST"
+
+msgid "ENABLE WI-FI"
+msgstr "GALLUOGI WI-FI"
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "WI-FI COUNTRY"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "WI-FI SSID"
+msgstr "SSID WI-FI"
+
+msgid "WI-FI KEY"
+msgstr "ALLWEDD WI-FI"
+
+msgid "WI-FI ENABLED"
+msgstr "GALLUOGI WI-FI"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "GWALL TRAWSWEDDU WI-FI"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "FORGET"
+msgstr ""
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr ""
+
+msgid "FORMAT DEVICE"
+msgstr "FFORMATIO DYFAIS"
+
+msgid "FORMAT NOW"
+msgstr "FFORMATIO NAWR"
+
+msgid "DEVICE TO FORMAT"
+msgstr "DYFAIS I FFORMATIO"
+
+msgid "FILE SYSTEM"
+msgstr "SYSTEM FFEILIAU"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "MAE OPSIYNAU WEDI'I DDEWIS YN ANNILYS"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "A YDYCH CHI'N SIWR EICH BOD EISIAU FFORMATIO'R GYRRWR HWN?"
+
+msgid "INPUT MANUALLY"
+msgstr ""
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "HEB FFEINDIO RHWYDWEITHIAU WI-FI"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "CHWILIO RHWYDWEITHIAU WI-FI"
+
+msgid "PARIS"
+msgstr ""
+
+msgid "OSAKA"
+msgstr ""
+
+msgid "SEOUL"
+msgstr ""
+
+msgid "NETPLAY SETTINGS"
+msgstr "GOSODIADAU NETPLAY"
+
+msgid "ENABLE NETPLAY"
+msgstr "GALLUOGI NETPLAY"
+
+msgid "NICKNAME"
+msgstr "LLYSENW"
+
+msgid "PORT"
+msgstr "PORTH"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr ""
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr ""
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr ""
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr ""
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr ""
+
+msgid "Show rooms for games not present on this machine."
+msgstr ""
+
+msgid "USE RELAY SERVER"
+msgstr "DEFNYDDIO GWEINYDD RELAY"
+
+msgid "NEW YORK"
+msgstr ""
+
+msgid "MADRID"
+msgstr ""
+
+msgid "MONTREAL"
+msgstr ""
+
+msgid "SAO PAULO"
+msgstr ""
+
+msgid "CUSTOM RELAY SERVER"
+msgstr ""
+
+msgid "USER INTERFACE SETTINGS"
+msgstr ""
+
+msgid "APPEARANCE"
+msgstr ""
+
+msgid "GAMELIST OPTIONS"
+msgstr "OPSIYNAU RHESTR GEMAU"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "THEME SET"
+msgstr "SET THEMA"
+
+msgid "THEME CONFIGURATION"
+msgstr "TRAWSWEDDIAD THEMA"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "GOSODIADAU ARBEDYDD SGRIN"
+
+msgid "LIST TRANSITION"
+msgstr ""
+
+msgid "auto"
+msgstr ""
+
+msgid "fade"
+msgstr "pylu"
+
+msgid "slide"
+msgstr "sleid"
+
+msgid "fade & slide"
+msgstr "pylu a llithro"
+
+msgid "instant"
+msgstr "amrantiad"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "TRAWSNEWIDIAD LANSIO GÊM"
+
+msgid "fast fade"
+msgstr ""
+
+msgid "fast slide"
+msgstr ""
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr ""
+
+msgid "SHOW CLOCK"
+msgstr "DANGOS CLOC"
+
+msgid "ON-SCREEN HELP"
+msgstr "HELP AR-SGRIN"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "DANGOS STATWS BATRI"
+
+msgid "ICON"
+msgstr "EICON"
+
+msgid "ICON AND TEXT"
+msgstr "EICON A THESTUN"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "DANGOS FFEFRYNNAU AR Y TOP"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "DANGOS FFEILIAU CUDD"
+
+msgid "SHOW FOLDERS"
+msgstr "DANGOS FFOLDERI"
+
+msgid "always"
+msgstr "bob tro"
+
+msgid "never"
+msgstr "byth"
+
+msgid "having multiple games"
+msgstr "cael gemau lluosog"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr ""
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "DANGOS '..' FFOLDER RHIENI"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "DANGOS ENWAU FFEILIAU MEWN RHESTR"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr ""
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "BEFORE NAME"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr ""
+
+msgid "SHOW REGION FLAG"
+msgstr ""
+
+msgid "SHOW SAVESTATE ICON"
+msgstr ""
+
+msgid "SHOW MANUAL ICON"
+msgstr ""
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr ""
+
+msgid "SHOW GUN ICON"
+msgstr ""
+
+msgid "SHOW WHEEL ICON"
+msgstr ""
+
+msgid "SHOW TRACKBALL ICON"
+msgstr ""
+
+msgid "SHOW SPINNER ICON"
+msgstr ""
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "DIWEDDARIADAU A LAWRLWYTHO"
+
 msgid "DOWNLOADS"
 msgstr "LAWRLWYTHIADAU"
 
 msgid "THEMES"
 msgstr "THEMAU"
+
+msgid "THE BEZEL PROJECT"
+msgstr "Y PROSIECT GWEFL"
 
 msgid "SOFTWARE UPDATES"
 msgstr "DIWEDDARIADAU MEDDALWEDD"
@@ -3035,6 +2798,369 @@ msgstr ""
 msgid "DOWNLOAD STATUS"
 msgstr ""
 
+msgid "SCRAPER"
+msgstr "CRAFWR"
+
+msgid "ACCOUNTS"
+msgstr ""
+
+msgid "SCRAPING DATABASE"
+msgstr ""
+
+msgid "SOURCE"
+msgstr ""
+
+msgid "SCRAPE FROM"
+msgstr "CRAFU O"
+
+msgid "FILTERS"
+msgstr ""
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr ""
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr ""
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr ""
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr ""
+
+msgid "LAST DAY"
+msgstr ""
+
+msgid "LAST WEEK"
+msgstr ""
+
+msgid "LAST 15 DAYS"
+msgstr ""
+
+msgid "LAST MONTH"
+msgstr ""
+
+msgid "LAST 3 MONTHS"
+msgstr ""
+
+msgid "LAST YEAR"
+msgstr ""
+
+msgid "SCRAPE NOW"
+msgstr "CRAFU NAWR"
+
+msgid "IMAGE SOURCE"
+msgstr "FFYNHONNELL DELWEDD"
+
+msgid "TITLE SCREENSHOT"
+msgstr "SGRINLUN TEITL"
+
+msgid "MIX V1"
+msgstr "MIX V1"
+
+msgid "MIX V2"
+msgstr "MIX V2"
+
+msgid "BOX 2D"
+msgstr "BOCS 2D"
+
+msgid "BOX 3D"
+msgstr "BOCS 3D"
+
+msgid "FAN ART"
+msgstr "CELF FFAN"
+
+msgid "BOX SOURCE"
+msgstr "FFYNHONNELL BOCS"
+
+msgid "LOGO SOURCE"
+msgstr "FFYNHONNELL LOGO"
+
+msgid "HD WHEEL"
+msgstr ""
+
+msgid "WHEEL"
+msgstr "OLWYN"
+
+msgid "MARQUEE"
+msgstr "MARQUEE"
+
+msgid "PREFERED REGION"
+msgstr ""
+
+msgid "OVERWRITE NAMES"
+msgstr ""
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr ""
+
+msgid "OVERWRITE MEDIAS"
+msgstr ""
+
+msgid "SCRAPE FOR"
+msgstr ""
+
+msgid "SHORT NAME"
+msgstr ""
+
+msgid "COMMUNITY RATING"
+msgstr ""
+
+msgid "VIDEO"
+msgstr ""
+
+msgid "BEZEL (16:9)"
+msgstr ""
+
+msgid "BOX BACKSIDE"
+msgstr ""
+
+msgid "MAP"
+msgstr ""
+
+msgid "MANUAL"
+msgstr ""
+
+msgid "PADTOKEY SETTINGS"
+msgstr ""
+
+msgid "MANUAL SCRAPE"
+msgstr ""
+
+msgid "INCLUDED SCRAPERS"
+msgstr ""
+
+msgid "SCREENSCRAPER"
+msgstr ""
+
+msgid "IGDB"
+msgstr ""
+
+msgid "CLIENT ID"
+msgstr ""
+
+msgid "CLIENT SECRET"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "MAE CRAFU YN RHEDEG. A YDYCH AM STOPIO?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "DIM GEMAU SY'N FFITIO'R MEINI PRAWF YNA."
+
+msgid "VERSION"
+msgstr "FERSIWN"
+
+msgid "USER DISK USAGE"
+msgstr "DISG DEFNYDDWR A DEFNYDDIWYD"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "SYSTEM DISG A DEFNYDDIWYD"
+
+msgid "DISK USAGE"
+msgstr ""
+
+msgid "VIDEO DRIVER"
+msgstr ""
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr ""
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "GWEFLAU WEDI'I DADOSOD"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "tywyllu"
+
+msgid "black"
+msgstr "du"
+
+msgid "random video"
+msgstr "fideo ar hap"
+
+msgid "slideshow"
+msgstr "sioe sleid"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr ""
+
+msgid "start & end"
+msgstr "dechrau & diwedd"
+
+msgid "systems"
+msgstr "systemau"
+
+msgid "random"
+msgstr "ar hap"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "ARBEDYDD SGRIN AR ÔL"
+
+msgid "SCREENSAVER TYPE"
+msgstr "YMDDYGIAD ARBEDYDD SGRIN"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "STOPIO CERDDORIAETH AR ARBEDYDD SGRIN"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "GOSODIADAU ARBEDYDD SGRIN FIDEO AR HAP"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr ""
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "DEFNYDDIWCH CHWARAEWR OMX AM ARBEDYDD SGRIN"
+
+msgid "SHOW GAME INFO"
+msgstr "DANGOS GWYBODAETH GÊM"
+
+msgid "SHOW DATE TIME"
+msgstr ""
+
+msgid "DATE FORMAT"
+msgstr ""
+
+msgid "TIME FORMAT"
+msgstr ""
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "DEFNYDDIWCH MARQUEE FEL GWYBODAETH GÊM"
+
+msgid "DECORATION SET USED"
+msgstr ""
+
+msgid "STRETCH VIDEOS"
+msgstr ""
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "MUDO SAIN FIDEO"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "RHEOLYDDION ARBEDYDD SGRIN"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "DEFNYDDIO FIDEOS WEDI'I ADDASU"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "CYFEIRIADUR FIDEO WEDI'I ADDASU"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr ""
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "GOSODIADAU SIOE SLEID ARBEDYDD SGRIN"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "NEWID DELWEDD AR ÔL (EILIADAU)"
+
+msgid "STRETCH IMAGES"
+msgstr "YMESTYN DELWEDDAU"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "DEFNYDDIO DELWEDDAU WEDI'I ADDASU"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "CYFEIRIADUR DELWEDD WEDI'I ADDASU"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr ""
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr ""
+
+msgid "MULTISCREENS"
+msgstr ""
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr ""
+
+msgid "THEME"
+msgstr ""
+
+msgid "VIDEO OUTPUT"
+msgstr "ALLBWN FIDEO"
+
+msgid "VIDEO MODE"
+msgstr "MODD FIDEO"
+
+msgid "Sets the display's resolution."
+msgstr ""
+
+msgid "ROTATION"
+msgstr ""
+
+msgid "0 DEGREES"
+msgstr ""
+
+msgid "90 DEGREES"
+msgstr ""
+
+msgid "180 DEGREES"
+msgstr ""
+
+msgid "270 DEGREES"
+msgstr ""
+
+msgid "SCREEN ROTATION"
+msgstr ""
+
+msgid "DMD SCREEN"
+msgstr ""
+
+msgid "SYSTEM SETTINGS"
+msgstr "GOSODIADAU SYSTEM"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr ""
+
 msgid "LANGUAGE"
 msgstr "IAITH"
 
@@ -3056,9 +3182,6 @@ msgid "SELECT YOUR TIME ZONE"
 msgstr ""
 
 msgid "TIME ZONE"
-msgstr ""
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr ""
 
 msgid "POWER SAVING MODE"
@@ -3094,14 +3217,14 @@ msgstr "Ydych chi am barhau?"
 msgid "KODI SETTINGS"
 msgstr "GOSODIADAU KODI"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "GALLUOGI KODI"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "KODI AR DDECHRAU"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "CALEDWEDD"
@@ -3210,17 +3333,20 @@ msgstr ""
 msgid "OVERCLOCK"
 msgstr "TROSGLOCIO"
 
-msgid "STORAGE DEVICE"
-msgstr "DYFAIS STORIO"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr ""
+
+msgid "STORAGE DEVICE"
+msgstr "DYFAIS STORIO"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr ""
 
 msgid "ADVANCED"
 msgstr "UWCH"
+
+msgid "SERVICES"
+msgstr ""
 
 msgid "SECURITY"
 msgstr "DIOGELWCH"
@@ -3240,6 +3366,152 @@ msgstr ""
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of "
 "reduced protection against certain CPU vulnerabilities."
+msgstr ""
+
+msgid "System"
+msgstr "System"
+
+msgid "Architecture"
+msgstr "System"
+
+msgid "Disk format"
+msgstr ""
+
+msgid "Temperature"
+msgstr "Tymheredd"
+
+msgid "Available memory"
+msgstr "Cof ar gael"
+
+msgid "Battery"
+msgstr "Batri"
+
+msgid "Model"
+msgstr ""
+
+msgid "Cpu model"
+msgstr "Model Cpu"
+
+msgid "Cpu number"
+msgstr "Rhif Cpu"
+
+msgid "Cpu max frequency"
+msgstr "Cpu amledd macsimiwm"
+
+msgid "Cpu feature"
+msgstr "Nodwedd Cpu"
+
+msgid "Available Memory"
+msgstr ""
+
+msgid "Display Resolution"
+msgstr ""
+
+msgid "Display Refresh Rate"
+msgstr ""
+
+msgid "OpenGL Driver Version"
+msgstr ""
+
+msgid "Vulkan Driver Name"
+msgstr ""
+
+msgid "Vulkan Driver Version"
+msgstr ""
+
+msgid "Data Partition Format"
+msgstr ""
+
+msgid "Data Partition Available Space"
+msgstr ""
+
+msgid "Network IP Address"
+msgstr ""
+
+msgid "UEFI Boot"
+msgstr ""
+
+msgid "Secure Boot"
+msgstr ""
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr ""
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr ""
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr ""
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr ""
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr ""
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr ""
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr ""
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr ""
+
+msgid "VENDOR"
+msgstr ""
+
+msgid "RENDERER"
+msgstr ""
+
+msgid "SHADERS"
+msgstr ""
+
+msgid "INTERNAL"
+msgstr ""
+
+msgid "ANY EXTERNAL"
+msgstr ""
+
+msgid "maximum 1920x1080"
+msgstr ""
+
+msgid "maximum 640x480"
+msgstr ""
+
+msgid "MAIN MENU"
+msgstr "PRIF DDEWISLEN"
+
+msgid "KODI MEDIA CENTER"
+msgstr "CANOLFAN CYFRYNGAU KODI"
+
+msgid "GAME SETTINGS"
+msgstr ""
+
+msgid "CONFIGURE INPUT"
+msgstr "FFURFWEDDU MEWNBWN"
+
+msgid "EMULATOR SETTINGS"
+msgstr "GOSODIADAU EFELYCHWR"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr ""
+
+msgid "QUIT"
+msgstr "GADAEL"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr ""
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr ""
 
 msgid "LATENCY REDUCTION"
@@ -3432,9 +3704,6 @@ msgstr "Craidd"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr ""
 
-msgid "THEME CONFIGURATION"
-msgstr "TRAWSWEDDIAD THEMA"
-
 msgid "GAMELIST STYLE"
 msgstr "STEIL RHESTR GEMAU"
 
@@ -3456,244 +3725,11 @@ msgstr "OPSIYNAU THEMA"
 msgid "DEFAULT VALUE"
 msgstr "GWERTH RHAGOSODEDIG"
 
-msgid "GAMELIST OPTIONS"
-msgstr "OPSIYNAU RHESTR GEMAU"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "DANGOS FFEFRYNNAU AR Y TOP"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "DANGOS FFEILIAU CUDD"
-
-msgid "SHOW FOLDERS"
-msgstr "DANGOS FFOLDERI"
-
-msgid "having multiple games"
-msgstr "cael gemau lluosog"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "DANGOS '..' FFOLDER RHIENI"
-
-msgid "ICONS"
-msgstr ""
-
-msgid "AFTER NAME"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr ""
-
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "SHOW REGION FLAG"
-msgstr ""
-
-msgid "SHOW SAVESTATE ICON"
-msgstr ""
-
-msgid "SHOW MANUAL ICON"
-msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
-
-msgid "SHOW GUN ICON"
-msgstr ""
-
-msgid "SHOW WHEEL ICON"
-msgstr ""
-
-msgid "SHOW TRACKBALL ICON"
-msgstr ""
-
-msgid "SHOW SPINNER ICON"
-msgstr ""
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "DANGOS ENWAU FFEILIAU MEWN RHESTR"
-
 msgid "FILE EXTENSIONS"
 msgstr "ESTYNIADAU FFEIL"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr ""
-
-msgid "APPEARANCE"
-msgstr ""
-
-msgid "THEME SET"
-msgstr "SET THEMA"
-
-msgid "video"
-msgstr "fideo"
-
-msgid "grid"
-msgstr "grid"
-
-msgid "LIST TRANSITION"
-msgstr ""
-
-msgid "auto"
-msgstr ""
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "TRAWSNEWIDIAD LANSIO GÊM"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr ""
-
-msgid "SHOW CLOCK"
-msgstr "DANGOS CLOC"
-
-msgid "ON-SCREEN HELP"
-msgstr "HELP AR-SGRIN"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "DANGOS STATWS BATRI"
-
-msgid "ICON"
-msgstr "EICON"
-
-msgid "ICON AND TEXT"
-msgstr "EICON A THESTUN"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr ""
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr ""
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr ""
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "LEFEL SAIN"
-
-msgid "SYSTEM VOLUME"
-msgstr "LEFEL SAIN SYSTEM"
-
-msgid "MUSIC VOLUME"
-msgstr "LEFEL SAIN CERDDORIAETH"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "DANGOS TROSHAEN PAN MAE LEFEL SAIN YN NEWID"
-
-msgid "MUSIC"
-msgstr "CERDDORIAETH"
-
-msgid "FRONTEND MUSIC"
-msgstr "CERDDORIAETH BLAEN"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "ARDDANGOS TEITLAU SONG"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "FAINT O EILIADAU AR GYFER TEITLAU CANEUON"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "DIM OND CHWARAE FFOLDER CERDDORIAETH SBESIFFIG I'R SYSTEM"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "CHWARAE CERDDORIAETH THEMA"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "LLEIHAU LEFEL SAIN CERDDORIAETH PAN YN CHWARAE FIDEO"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "CHWARAE DIM OND CANIADAU O'R RESTR HOFF GANIADAU"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "DEWIS O HOFF GANIADAU"
-
-msgid "SOUNDS"
-msgstr "SEINIAU"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "GALLUOGI SEINIAU MORDWYO"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "GALLUOGI SAIN FIDEO"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "SSID WI-FI"
-
-msgid "WI-FI KEY"
-msgstr "ALLWEDD WI-FI"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr ""
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr ""
-
-msgid "IP ADDRESS"
-msgstr "CYFEIRIAD IP"
-
-msgid "INTERNET STATUS"
-msgstr "STATWS RHYNGRWYD"
-
-msgid "HOSTNAME"
-msgstr "ENW HOST"
-
-msgid "ENABLE WI-FI"
-msgstr "GALLUOGI WI-FI"
-
-msgid "WI-FI COUNTRY"
-msgstr ""
-
-msgid "N/A"
-msgstr ""
-
-msgid "WI-FI ENABLED"
-msgstr "GALLUOGI WI-FI"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "GWALL TRAWSWEDDU WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "MYNEDIAD CYFLYM"
@@ -3789,42 +3825,6 @@ msgid "INTERNAL RESOLUTION"
 msgstr "CYDRANIAD MEWNOL"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr ""
-
-msgid "FORMAT DEVICE"
-msgstr "FFORMATIO DYFAIS"
-
-msgid "DEVICE TO FORMAT"
-msgstr "DYFAIS I FFORMATIO"
-
-msgid "FILE SYSTEM"
-msgstr "SYSTEM FFEILIAU"
-
-msgid "FORMAT NOW"
-msgstr "FFORMATIO NAWR"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "MAE OPSIYNAU WEDI'I DDEWIS YN ANNILYS"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "A YDYCH CHI'N SIWR EICH BOD EISIAU FFORMATIO'R GYRRWR HWN?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr ""
-
-msgid "MERGED DRIVE"
-msgstr ""
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr ""
-
-msgid "EJECT"
-msgstr ""
-
-msgid "NO DRIVE SELECTED"
-msgstr ""
-
-msgid "Ejecting..."
 msgstr ""
 
 msgid "EDIT METADATA"
@@ -4922,6 +4922,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "fideo"
+
+#~ msgid "grid"
+#~ msgstr "grid"
 
 #~ msgid "up/down"
 #~ msgstr "lan/lawr"

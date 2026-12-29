@@ -551,6 +551,45 @@ msgstr "已删除蓝牙设备。"
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "你确定要移除 '%s' 吗?"
 
+msgid "DMD"
+msgstr "DMD"
+
+msgid "SERVER"
+msgstr "服务器"
+
+msgid "DISABLED"
+msgstr "禁用"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMD服务器(用于真正的DMD)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "模拟器(用于网页DMD)"
+
+msgid "dmd server"
+msgstr "DMD服务器"
+
+msgid "FORMAT"
+msgstr "格式"
+
+msgid "AUTO"
+msgstr "自动"
+
+msgid "dmd matrix size"
+msgstr "dmd矩阵大小"
+
+msgid "BRIGHTNESS"
+msgstr "亮度"
+
+msgid "DMDSERVER stopped"
+msgstr "DMD服务器已停止"
+
+msgid "DMDSERVER restarted"
+msgstr "DMD服务器已重启"
+
+msgid "DMDSERVER started"
+msgstr "DMD服务器已启动"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "无缺失的BIOS文件"
 
@@ -635,9 +674,6 @@ msgstr ""
 
 msgid "ROMM"
 msgstr ""
-
-msgid "SERVER"
-msgstr "服务器"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr ""
@@ -917,6 +953,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr "安全弹出磁盘"
+
+msgid "MERGED DRIVE"
+msgstr "合并驱动器"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "未找到合并的驱动器"
+
+msgid "EJECT"
+msgstr "弹出磁盘"
+
+msgid "NO DRIVE SELECTED"
+msgstr "未选择驱动器"
+
+msgid "Ejecting..."
+msgstr "弹出…"
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1153,6 +1207,93 @@ msgstr "抓取器运行时此功能被禁用"
 
 msgid "New Collection Name"
 msgstr "新合辑名称"
+
+msgid "SOUND SETTINGS"
+msgstr "声音设置"
+
+msgid "VOLUME"
+msgstr "音量"
+
+msgid "SYSTEM VOLUME"
+msgstr "系统音量"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "音乐音量"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "音量变化时屏幕提示"
+
+msgid "SOUNDS"
+msgstr "声音"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "启用导航声音"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "启用视频预览声音"
+
+msgid "MUSIC"
+msgstr "音乐"
+
+msgid "FRONTEND MUSIC"
+msgstr "前端音乐"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "显示歌曲名称"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "歌曲标题显示时长"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "仅播放特定系统的音乐文件夹"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "播放特定系统的音乐"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "播放视频时降低音乐音量"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "仅播放您最喜欢的播放列表中的音乐"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "精选喜爱的音乐"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "无"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "主题下载"
@@ -1457,9 +1598,6 @@ msgstr "排序系统"
 msgid "START ON SYSTEM"
 msgstr "启动到系统"
 
-msgid "NONE"
-msgstr "无"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "恢复上次的选择"
 
@@ -1484,6 +1622,12 @@ msgstr "显示空系统"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "不显示仅包含一个系统的组"
 
+msgid "UPDATE GAMELISTS"
+msgstr "更新游戏列表"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1497,9 +1641,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "更新游戏列表"
 
 msgid "SELECT COLLECTIONS"
 msgstr "选择合辑"
@@ -1853,9 +1994,6 @@ msgstr "WIIMOTE枪设置"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK鼠标/枪设置"
 
-msgid "AUTO"
-msgstr "自动"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "未找到设备 (JAMMASD, IPAC…)"
 
@@ -2014,710 +2152,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "收藏音乐"
-
-msgid "SAVESTATE MANAGER"
-msgstr "存档管理器"
-
-msgid "START NEW GAME"
-msgstr "开始新游戏"
-
-msgid "START NEW AUTO SAVE"
-msgstr "开始新的自动存档"
-
-msgid "AUTO SAVE"
-msgstr "自动存档"
-
-msgid "SLOT"
-msgstr "存档槽"
-
-msgid "COPY TO FREE SLOT"
-msgstr "复制到空存档槽"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "输入"
-
-msgid "INPUT MANUALLY"
-msgstr "手动输入"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "未发现可用的WI-FI网络"
-
-msgid "CONNECTED"
-msgstr "已连接"
-
-msgid "ALREADY CONNECTED"
-msgstr "已连接"
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "正在查询WI-FI网络"
-
-msgid "PARIS"
-msgstr "巴黎"
-
-msgid "OSAKA"
-msgstr "大阪"
-
-msgid "SEOUL"
-msgstr "首尔"
-
-msgid "NETPLAY SETTINGS"
-msgstr "联网游戏设置"
-
-msgid "ENABLE NETPLAY"
-msgstr "启用联网游戏"
-
-msgid "NICKNAME"
-msgstr "昵称"
-
-msgid "PORT"
-msgstr "端口"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "自动创建大厅"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "开始游戏时自动创建网络游戏大厅."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "仅显示中继服务器游戏"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "中继服务器游戏有更高机会成功进入."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "显示不可用的游戏"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "对于本机所没有的游戏，仍显示其游戏房间。"
-
-msgid "USE RELAY SERVER"
-msgstr "使用中继服务"
-
-msgid "NEW YORK"
-msgstr "纽约"
-
-msgid "MADRID"
-msgstr "马德里"
-
-msgid "MONTREAL"
-msgstr "蒙特利尔"
-
-msgid "SAO PAULO"
-msgstr "圣保罗"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "定制中继服务器"
-
-msgid "SCRAPER"
-msgstr "元数据抓取器"
-
-msgid "ACCOUNTS"
-msgstr "账户"
-
-msgid "SCRAPING DATABASE"
-msgstr "正在抓取数据库"
-
-msgid "SOURCE"
-msgstr "来源"
-
-msgid "SCRAPE FROM"
-msgstr "游戏数据来源网站"
-
-msgid "FILTERS"
-msgstr "筛选器"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "要抓取的游戏"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "缺失部分媒体的游戏"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "缺失所有媒体的游戏"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "忽略最近已抓取过的游戏"
-
-msgid "LAST DAY"
-msgstr "最近一天"
-
-msgid "LAST WEEK"
-msgstr "最近一周"
-
-msgid "LAST 15 DAYS"
-msgstr "最近15天"
-
-msgid "LAST MONTH"
-msgstr "最近一个月"
-
-msgid "LAST 3 MONTHS"
-msgstr "最近三个月"
-
-msgid "LAST YEAR"
-msgstr "最近一年"
-
-msgid "SCRAPE NOW"
-msgstr "开始抓取"
-
-msgid "IMAGE SOURCE"
-msgstr "图片数据"
-
-msgid "TITLE SCREENSHOT"
-msgstr "标题画面截图"
-
-msgid "MIX V1"
-msgstr "V1 MIX"
-
-msgid "MIX V2"
-msgstr "V2 MIX"
-
-msgid "BOX 2D"
-msgstr "2D 盒子"
-
-msgid "BOX 3D"
-msgstr "3D 盒子"
-
-msgid "FAN ART"
-msgstr "同人作品"
-
-msgid "BOX SOURCE"
-msgstr "盒子封面数据"
-
-msgid "LOGO SOURCE"
-msgstr "LOGO数据"
-
-msgid "HD WHEEL"
-msgstr "HD转盘"
-
-msgid "WHEEL"
-msgstr "转盘"
-
-msgid "MARQUEE"
-msgstr "广告牌（marquee）"
-
-msgid "PREFERED REGION"
-msgstr "首选区域"
-
-msgid "OVERWRITE NAMES"
-msgstr "覆盖名称"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "覆盖描述"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "覆盖媒体"
-
-msgid "SCRAPE FOR"
-msgstr "抓取数据"
-
-msgid "SHORT NAME"
-msgstr "短名称"
-
-msgid "COMMUNITY RATING"
-msgstr "社区评分"
-
-msgid "VIDEO"
-msgstr "视频"
-
-msgid "BEZEL (16:9)"
-msgstr "遮罩（16:9）"
-
-msgid "BOX BACKSIDE"
-msgstr "盒子背面"
-
-msgid "MAP"
-msgstr "地图"
-
-msgid "MANUAL"
-msgstr "手册"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "按键设置"
-
-msgid "MANUAL SCRAPE"
-msgstr "手动刮削"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "包含爬虫"
-
-msgid "SCREENSCRAPER"
-msgstr "ScreenScraper"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "客户端ID"
-
-msgid "CLIENT SECRET"
-msgstr "客户端密钥"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"警告：您选择的某些系统没有平台集。结果可能是提供给其他系统的！\n"
-"仍要继续吗？"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "正在进行数据抓取。是否停止？"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "没有匹配的游戏。"
-
-msgid "INFORMATION"
-msgstr "信息"
-
-msgid "VERSION"
-msgstr "版本"
-
-msgid "USER DISK USAGE"
-msgstr "用户磁盘使用"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "系统磁盘使用"
-
-msgid "DISK USAGE"
-msgstr "磁盘使用情况"
-
-msgid "VIDEO DRIVER"
-msgstr "显卡驱动"
-
-msgid "THE BEZEL PROJECT"
-msgstr "The Bezel Project"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "选择要安装或卸载的遮罩"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "遮罩卸载成功"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "暗灰"
-
-msgid "black"
-msgstr "黑色"
-
-msgid "random video"
-msgstr "随机视频"
-
-msgid "slideshow"
-msgstr "幻灯片"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "暂停"
-
-msgid "always"
-msgstr "总是"
-
-msgid "start & end"
-msgstr "开始和结束"
-
-msgid "never"
-msgstr "从不"
-
-msgid "systems"
-msgstr "系统"
-
-msgid "random"
-msgstr "随机"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "屏保设置"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "屏保等待时间"
-
-msgid "SCREENSAVER TYPE"
-msgstr "屏保样式"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "屏保启动时停止音乐"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "屏保-随机视频设置"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "视频持续时间（秒）"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "屏保使用OMX播放器"
-
-msgid "SHOW GAME INFO"
-msgstr "显示游戏信息"
-
-msgid "SHOW DATE TIME"
-msgstr "显示日期时间"
-
-msgid "DATE FORMAT"
-msgstr "日期格式"
-
-msgid "TIME FORMAT"
-msgstr "时间格式"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "使用悬浮蒙版图片作为游戏信息"
-
-msgid "DECORATION SET USED"
-msgstr "使用的装饰框"
-
-msgid "STRETCH VIDEOS"
-msgstr "视频拉伸"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "视频静音"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "屏保控制选项"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "使用自定视频"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "自定视频路径"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "使用自定义目录的子目录中的视频"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "自定义视频文件扩展名"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "屏保-幻灯片设置"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "图像持续时间（秒）"
-
-msgid "STRETCH IMAGES"
-msgstr "拉伸图像"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "使用自定图像"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "自定图像目录"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "使用自定义目录的子目录中的图片"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "自定义图片文件扩展名"
-
-msgid "fade"
-msgstr "淡出"
-
-msgid "fast fade"
-msgstr "快速消失"
-
-msgid "slide"
-msgstr "滑动"
-
-msgid "fast slide"
-msgstr "快速滑动"
-
-msgid "fade & slide"
-msgstr "淡入和滑动"
-
-msgid "instant"
-msgstr "闪现"
-
-msgid "System"
-msgstr "系统"
-
-msgid "Architecture"
-msgstr "架构"
-
-msgid "Disk format"
-msgstr "磁盘格式"
-
-msgid "Temperature"
-msgstr "温度"
-
-msgid "Available memory"
-msgstr "可用内存"
-
-msgid "Battery"
-msgstr "电池"
-
-msgid "Model"
-msgstr "型号"
-
-msgid "Cpu model"
-msgstr "CPU 型号"
-
-msgid "Cpu number"
-msgstr "CPU 核心数量"
-
-msgid "Cpu max frequency"
-msgstr "CPU 最大频率"
-
-msgid "Cpu feature"
-msgstr "CPU 特性"
-
-msgid "Available Memory"
-msgstr "可用内存"
-
-msgid "Display Resolution"
-msgstr "显示分辨率"
-
-msgid "Display Refresh Rate"
-msgstr "显示刷新率"
-
-msgid "OpenGL Driver Version"
-msgstr "OpenGL驱动版本"
-
-msgid "Vulkan Driver Name"
-msgstr "Vulkan驱动名称"
-
-msgid "Vulkan Driver Version"
-msgstr "Vulkan驱动版本"
-
-msgid "Data Partition Format"
-msgstr "数据分区格式"
-
-msgid "Data Partition Available Space"
-msgstr "数据分区可用空间"
-
-msgid "Network IP Address"
-msgstr "网络IP地址"
-
-msgid "UEFI Boot"
-msgstr "UEFI启动"
-
-msgid "Secure Boot"
-msgstr "安全启动"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "锐利-双线性-简单"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "扫描线"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "复古"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "增强"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "曲线扫描"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "快速着色"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "平面光亮"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "RGA缩放"
-
-msgid "VENDOR"
-msgstr "供应商"
-
-msgid "RENDERER"
-msgstr "渲染器"
-
-msgid "SHADERS"
-msgstr "着色器"
-
-msgid "INTERNAL"
-msgstr "内部存储"
-
-msgid "ANY EXTERNAL"
-msgstr "外部存储磁盘"
-
-msgid "maximum 1920x1080"
-msgstr "最大1920X1080"
-
-msgid "maximum 640x480"
-msgstr "最大640X480"
-
-msgid "MAIN MENU"
-msgstr "主菜单"
-
-msgid "KODI MEDIA CENTER"
-msgstr "KODI媒体中心"
-
-msgid "GAME SETTINGS"
-msgstr "游戏设置"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "用户界面设置"
-
-msgid "SOUND SETTINGS"
-msgstr "声音设置"
-
-msgid "NETWORK SETTINGS"
-msgstr "网络设置"
-
-msgid "CONFIGURE INPUT"
-msgstr "配置控制器"
-
-msgid "EMULATOR SETTINGS"
-msgstr "模拟器设置"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "更新和下载"
-
-msgid "SYSTEM SETTINGS"
-msgstr "系统设置"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "解锁用户界面模式"
-
-msgid "QUIT"
-msgstr "退出"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "确定要配置输入吗？"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "请输入解锁密码"
-
-msgid "SERVICES"
-msgstr "服务"
-
-msgid "DMD"
-msgstr "DMD"
-
-msgid "DISABLED"
-msgstr "禁用"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMD服务器(用于真正的DMD)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "模拟器(用于网页DMD)"
-
-msgid "dmd server"
-msgstr "DMD服务器"
-
-msgid "FORMAT"
-msgstr "格式"
-
-msgid "dmd matrix size"
-msgstr "dmd矩阵大小"
-
-msgid "BRIGHTNESS"
-msgstr "亮度"
-
-msgid "DMDSERVER stopped"
-msgstr "DMD服务器已停止"
-
-msgid "DMDSERVER restarted"
-msgstr "DMD服务器已重启"
-
-msgid "DMDSERVER started"
-msgstr "DMD服务器已启动"
-
-msgid "MULTISCREENS"
-msgstr "多显示器"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "背景玻璃/信息屏幕"
-
-msgid "THEME"
-msgstr "主题"
-
-msgid "VIDEO OUTPUT"
-msgstr "视频输出"
-
-msgid "VIDEO MODE"
-msgstr "视频模式"
-
-msgid "Sets the display's resolution."
-msgstr "设置显示器的分辨率."
-
-msgid "ROTATION"
-msgstr "旋转"
-
-msgid "0 DEGREES"
-msgstr "0度"
-
-msgid "90 DEGREES"
-msgstr "90度"
-
-msgid "180 DEGREES"
-msgstr "180度"
-
-msgid "270 DEGREES"
-msgstr "270度"
-
-msgid "SCREEN ROTATION"
-msgstr "屏幕旋转"
-
-msgid "DMD SCREEN"
-msgstr "DMD屏幕"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "前端开发人员选项"
@@ -2977,11 +2411,338 @@ msgstr "使用文件系统缓存"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "需要重新启动系统才能应用新配置"
 
+msgid "SAVESTATE MANAGER"
+msgstr "存档管理器"
+
+msgid "START NEW GAME"
+msgstr "开始新游戏"
+
+msgid "START NEW AUTO SAVE"
+msgstr "开始新的自动存档"
+
+msgid "AUTO SAVE"
+msgstr "自动存档"
+
+msgid "SLOT"
+msgstr "存档槽"
+
+msgid "COPY TO FREE SLOT"
+msgstr "复制到空存档槽"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "输入"
+
+msgid "NETWORK SETTINGS"
+msgstr "网络设置"
+
+msgid "INFORMATION"
+msgstr "信息"
+
+msgid "IP ADDRESS"
+msgstr "IP地址"
+
+msgid "CONNECTED"
+msgstr "已连接"
+
+msgid "INTERNET STATUS"
+msgstr "网络状态"
+
+msgid "HOSTNAME"
+msgstr "主机名"
+
+msgid "ENABLE WI-FI"
+msgstr "启用 WI-FI"
+
+msgid "WI-FI NETWORKS"
+msgstr "WI-FI网络"
+
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI国家代码"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "WI-FI SSID"
+msgstr "WI-FI 名称"
+
+msgid "WI-FI KEY"
+msgstr "WI-FI 密码"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI 已启用"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI 配置错误"
+
+msgid "ALREADY CONNECTED"
+msgstr "已连接"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "无法连接到 '%s'"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "添加WI-FI网络"
+
+msgid "USE"
+msgstr "使用"
+
+msgid "FORGET"
+msgstr "忘记"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "你确定要忘记 '%s' 吗?"
+
+msgid "FORMAT DEVICE"
+msgstr "格式化设备"
+
+msgid "FORMAT NOW"
+msgstr "现在格式化"
+
+msgid "DEVICE TO FORMAT"
+msgstr "设备格式化"
+
+msgid "FILE SYSTEM"
+msgstr "文件系统"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "所选的选项无效"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "您确定要格式化这个磁盘驱动器吗？"
+
+msgid "INPUT MANUALLY"
+msgstr "手动输入"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "未发现可用的WI-FI网络"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "正在查询WI-FI网络"
+
+msgid "PARIS"
+msgstr "巴黎"
+
+msgid "OSAKA"
+msgstr "大阪"
+
+msgid "SEOUL"
+msgstr "首尔"
+
+msgid "NETPLAY SETTINGS"
+msgstr "联网游戏设置"
+
+msgid "ENABLE NETPLAY"
+msgstr "启用联网游戏"
+
+msgid "NICKNAME"
+msgstr "昵称"
+
+msgid "PORT"
+msgstr "端口"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "自动创建大厅"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "开始游戏时自动创建网络游戏大厅."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "仅显示中继服务器游戏"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "中继服务器游戏有更高机会成功进入."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "显示不可用的游戏"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "对于本机所没有的游戏，仍显示其游戏房间。"
+
+msgid "USE RELAY SERVER"
+msgstr "使用中继服务"
+
+msgid "NEW YORK"
+msgstr "纽约"
+
+msgid "MADRID"
+msgstr "马德里"
+
+msgid "MONTREAL"
+msgstr "蒙特利尔"
+
+msgid "SAO PAULO"
+msgstr "圣保罗"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "定制中继服务器"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "用户界面设置"
+
+msgid "APPEARANCE"
+msgstr "外观"
+
+msgid "GAMELIST OPTIONS"
+msgstr "游戏列表选项"
+
+msgid "ICONS"
+msgstr "图标"
+
+msgid "THEME SET"
+msgstr "主题集"
+
+msgid "THEME CONFIGURATION"
+msgstr "主题配置"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "屏保设置"
+
+msgid "LIST TRANSITION"
+msgstr "列表过渡动画"
+
+msgid "auto"
+msgstr "自动"
+
+msgid "fade"
+msgstr "淡出"
+
+msgid "slide"
+msgstr "滑动"
+
+msgid "fade & slide"
+msgstr "淡入和滑动"
+
+msgid "instant"
+msgstr "闪现"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "游戏启动过渡动画"
+
+msgid "fast fade"
+msgstr "快速消失"
+
+msgid "fast slide"
+msgstr "快速滑动"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "快速滚动时的游戏媒体"
+
+msgid "SHOW CLOCK"
+msgstr "显示时钟"
+
+msgid "ON-SCREEN HELP"
+msgstr "显示帮助"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "显示电池状态"
+
+msgid "ICON"
+msgstr "图标"
+
+msgid "ICON AND TEXT"
+msgstr "图标和文字"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "在顶部显示收藏夹"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "显示隐藏文件"
+
+msgid "SHOW FOLDERS"
+msgstr "显示文件夹（ROM目录下子文件夹）"
+
+msgid "always"
+msgstr "总是"
+
+msgid "never"
+msgstr "从不"
+
+msgid "having multiple games"
+msgstr "有多个游戏"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "首先显示文件夹"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "显示 '..' 父文件夹（上级）"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "在列表中显示文件名"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "排序时忽略前导"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "忽略开头的“The”和“A”。"
+
+msgid "SHOW TAGS ICONS"
+msgstr "显示标签图标"
+
+msgid "BEFORE NAME"
+msgstr "游戏名的前面"
+
+msgid "AFTER NAME"
+msgstr "游戏名的后面"
+
+msgid "SHOW REGION FLAG"
+msgstr "显示区域标识"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "显示存档图标"
+
+msgid "SHOW MANUAL ICON"
+msgstr "显示手册图标"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "显示RetroAchievements图标"
+
+msgid "SHOW GUN ICON"
+msgstr "显示光枪图标"
+
+msgid "SHOW WHEEL ICON"
+msgstr "显示方向盘图标"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "显示轨迹球图标"
+
+msgid "SHOW SPINNER ICON"
+msgstr "显示微调器图标"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "更新和下载"
+
 msgid "DOWNLOADS"
 msgstr "下载项"
 
 msgid "THEMES"
 msgstr "主题"
+
+msgid "THE BEZEL PROJECT"
+msgstr "The Bezel Project"
 
 msgid "SOFTWARE UPDATES"
 msgstr "软件更新"
@@ -3031,6 +2792,371 @@ msgstr "确定从Torrent文件开始更新？"
 msgid "DOWNLOAD STATUS"
 msgstr "下载状态"
 
+msgid "SCRAPER"
+msgstr "元数据抓取器"
+
+msgid "ACCOUNTS"
+msgstr "账户"
+
+msgid "SCRAPING DATABASE"
+msgstr "正在抓取数据库"
+
+msgid "SOURCE"
+msgstr "来源"
+
+msgid "SCRAPE FROM"
+msgstr "游戏数据来源网站"
+
+msgid "FILTERS"
+msgstr "筛选器"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "要抓取的游戏"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "缺失部分媒体的游戏"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "缺失所有媒体的游戏"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "忽略最近已抓取过的游戏"
+
+msgid "LAST DAY"
+msgstr "最近一天"
+
+msgid "LAST WEEK"
+msgstr "最近一周"
+
+msgid "LAST 15 DAYS"
+msgstr "最近15天"
+
+msgid "LAST MONTH"
+msgstr "最近一个月"
+
+msgid "LAST 3 MONTHS"
+msgstr "最近三个月"
+
+msgid "LAST YEAR"
+msgstr "最近一年"
+
+msgid "SCRAPE NOW"
+msgstr "开始抓取"
+
+msgid "IMAGE SOURCE"
+msgstr "图片数据"
+
+msgid "TITLE SCREENSHOT"
+msgstr "标题画面截图"
+
+msgid "MIX V1"
+msgstr "V1 MIX"
+
+msgid "MIX V2"
+msgstr "V2 MIX"
+
+msgid "BOX 2D"
+msgstr "2D 盒子"
+
+msgid "BOX 3D"
+msgstr "3D 盒子"
+
+msgid "FAN ART"
+msgstr "同人作品"
+
+msgid "BOX SOURCE"
+msgstr "盒子封面数据"
+
+msgid "LOGO SOURCE"
+msgstr "LOGO数据"
+
+msgid "HD WHEEL"
+msgstr "HD转盘"
+
+msgid "WHEEL"
+msgstr "转盘"
+
+msgid "MARQUEE"
+msgstr "广告牌（marquee）"
+
+msgid "PREFERED REGION"
+msgstr "首选区域"
+
+msgid "OVERWRITE NAMES"
+msgstr "覆盖名称"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "覆盖描述"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "覆盖媒体"
+
+msgid "SCRAPE FOR"
+msgstr "抓取数据"
+
+msgid "SHORT NAME"
+msgstr "短名称"
+
+msgid "COMMUNITY RATING"
+msgstr "社区评分"
+
+msgid "VIDEO"
+msgstr "视频"
+
+msgid "BEZEL (16:9)"
+msgstr "遮罩（16:9）"
+
+msgid "BOX BACKSIDE"
+msgstr "盒子背面"
+
+msgid "MAP"
+msgstr "地图"
+
+msgid "MANUAL"
+msgstr "手册"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "按键设置"
+
+msgid "MANUAL SCRAPE"
+msgstr "手动刮削"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "包含爬虫"
+
+msgid "SCREENSCRAPER"
+msgstr "ScreenScraper"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "客户端ID"
+
+msgid "CLIENT SECRET"
+msgstr "客户端密钥"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"警告：您选择的某些系统没有平台集。结果可能是提供给其他系统的！\n"
+"仍要继续吗？"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "正在进行数据抓取。是否停止？"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "没有匹配的游戏。"
+
+msgid "VERSION"
+msgstr "版本"
+
+msgid "USER DISK USAGE"
+msgstr "用户磁盘使用"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "系统磁盘使用"
+
+msgid "DISK USAGE"
+msgstr "磁盘使用情况"
+
+msgid "VIDEO DRIVER"
+msgstr "显卡驱动"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "选择要安装或卸载的遮罩"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "遮罩卸载成功"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "暗灰"
+
+msgid "black"
+msgstr "黑色"
+
+msgid "random video"
+msgstr "随机视频"
+
+msgid "slideshow"
+msgstr "幻灯片"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "暂停"
+
+msgid "start & end"
+msgstr "开始和结束"
+
+msgid "systems"
+msgstr "系统"
+
+msgid "random"
+msgstr "随机"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "屏保等待时间"
+
+msgid "SCREENSAVER TYPE"
+msgstr "屏保样式"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "屏保启动时停止音乐"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "屏保-随机视频设置"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "视频持续时间（秒）"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "屏保使用OMX播放器"
+
+msgid "SHOW GAME INFO"
+msgstr "显示游戏信息"
+
+msgid "SHOW DATE TIME"
+msgstr "显示日期时间"
+
+msgid "DATE FORMAT"
+msgstr "日期格式"
+
+msgid "TIME FORMAT"
+msgstr "时间格式"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "使用悬浮蒙版图片作为游戏信息"
+
+msgid "DECORATION SET USED"
+msgstr "使用的装饰框"
+
+msgid "STRETCH VIDEOS"
+msgstr "视频拉伸"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "视频静音"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "屏保控制选项"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "使用自定视频"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "自定视频路径"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "使用自定义目录的子目录中的视频"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "自定义视频文件扩展名"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "屏保-幻灯片设置"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "图像持续时间（秒）"
+
+msgid "STRETCH IMAGES"
+msgstr "拉伸图像"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "使用自定图像"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "自定图像目录"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "使用自定义目录的子目录中的图片"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "自定义图片文件扩展名"
+
+msgid "MULTISCREENS"
+msgstr "多显示器"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "背景玻璃/信息屏幕"
+
+msgid "THEME"
+msgstr "主题"
+
+msgid "VIDEO OUTPUT"
+msgstr "视频输出"
+
+msgid "VIDEO MODE"
+msgstr "视频模式"
+
+msgid "Sets the display's resolution."
+msgstr "设置显示器的分辨率."
+
+msgid "ROTATION"
+msgstr "旋转"
+
+msgid "0 DEGREES"
+msgstr "0度"
+
+msgid "90 DEGREES"
+msgstr "90度"
+
+msgid "180 DEGREES"
+msgstr "180度"
+
+msgid "270 DEGREES"
+msgstr "270度"
+
+msgid "SCREEN ROTATION"
+msgstr "屏幕旋转"
+
+msgid "DMD SCREEN"
+msgstr "DMD屏幕"
+
+msgid "SYSTEM SETTINGS"
+msgstr "系统设置"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "显示12小时格式"
+
 msgid "LANGUAGE"
 msgstr "语言"
 
@@ -3053,9 +3179,6 @@ msgstr "选择你的时区"
 
 msgid "TIME ZONE"
 msgstr "时区"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "显示12小时格式"
 
 msgid "POWER SAVING MODE"
 msgstr "省电模式"
@@ -3093,14 +3216,14 @@ msgstr "是否继续?"
 msgid "KODI SETTINGS"
 msgstr "KODI 设置"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "启用KODI多媒体中心"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "开机时进入KODI媒体中心"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "硬件"
@@ -3209,17 +3332,20 @@ msgstr "打开"
 msgid "OVERCLOCK"
 msgstr "超频"
 
-msgid "STORAGE DEVICE"
-msgstr "存储设备"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "弹出额外磁盘"
+
+msgid "STORAGE DEVICE"
+msgstr "存储设备"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "额外驱动文件系统类型"
 
 msgid "ADVANCED"
 msgstr "高级设置选项"
+
+msgid "SERVICES"
+msgstr "服务"
 
 msgid "SECURITY"
 msgstr "安全性保护"
@@ -3242,6 +3368,152 @@ msgid ""
 msgstr ""
 "禁用缓解措施可能会在某些系统上提升性能， 但代价是降低了对某些 CPU 漏洞的防护"
 "能力。"
+
+msgid "System"
+msgstr "系统"
+
+msgid "Architecture"
+msgstr "架构"
+
+msgid "Disk format"
+msgstr "磁盘格式"
+
+msgid "Temperature"
+msgstr "温度"
+
+msgid "Available memory"
+msgstr "可用内存"
+
+msgid "Battery"
+msgstr "电池"
+
+msgid "Model"
+msgstr "型号"
+
+msgid "Cpu model"
+msgstr "CPU 型号"
+
+msgid "Cpu number"
+msgstr "CPU 核心数量"
+
+msgid "Cpu max frequency"
+msgstr "CPU 最大频率"
+
+msgid "Cpu feature"
+msgstr "CPU 特性"
+
+msgid "Available Memory"
+msgstr "可用内存"
+
+msgid "Display Resolution"
+msgstr "显示分辨率"
+
+msgid "Display Refresh Rate"
+msgstr "显示刷新率"
+
+msgid "OpenGL Driver Version"
+msgstr "OpenGL驱动版本"
+
+msgid "Vulkan Driver Name"
+msgstr "Vulkan驱动名称"
+
+msgid "Vulkan Driver Version"
+msgstr "Vulkan驱动版本"
+
+msgid "Data Partition Format"
+msgstr "数据分区格式"
+
+msgid "Data Partition Available Space"
+msgstr "数据分区可用空间"
+
+msgid "Network IP Address"
+msgstr "网络IP地址"
+
+msgid "UEFI Boot"
+msgstr "UEFI启动"
+
+msgid "Secure Boot"
+msgstr "安全启动"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "锐利-双线性-简单"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "扫描线"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "复古"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "增强"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "曲线扫描"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "快速着色"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "平面光亮"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "RGA缩放"
+
+msgid "VENDOR"
+msgstr "供应商"
+
+msgid "RENDERER"
+msgstr "渲染器"
+
+msgid "SHADERS"
+msgstr "着色器"
+
+msgid "INTERNAL"
+msgstr "内部存储"
+
+msgid "ANY EXTERNAL"
+msgstr "外部存储磁盘"
+
+msgid "maximum 1920x1080"
+msgstr "最大1920X1080"
+
+msgid "maximum 640x480"
+msgstr "最大640X480"
+
+msgid "MAIN MENU"
+msgstr "主菜单"
+
+msgid "KODI MEDIA CENTER"
+msgstr "KODI媒体中心"
+
+msgid "GAME SETTINGS"
+msgstr "游戏设置"
+
+msgid "CONFIGURE INPUT"
+msgstr "配置控制器"
+
+msgid "EMULATOR SETTINGS"
+msgstr "模拟器设置"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "解锁用户界面模式"
+
+msgid "QUIT"
+msgstr "退出"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "确定要配置输入吗？"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "请输入解锁密码"
 
 msgid "LATENCY REDUCTION"
 msgstr "减少延迟"
@@ -3434,9 +3706,6 @@ msgstr "核心"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "在编辑其配置之前，先应用主题"
 
-msgid "THEME CONFIGURATION"
-msgstr "主题配置"
-
 msgid "GAMELIST STYLE"
 msgstr "游戏风格"
 
@@ -3458,244 +3727,11 @@ msgstr "主题选项"
 msgid "DEFAULT VALUE"
 msgstr "默认值"
 
-msgid "GAMELIST OPTIONS"
-msgstr "游戏列表选项"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "在顶部显示收藏夹"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "显示隐藏文件"
-
-msgid "SHOW FOLDERS"
-msgstr "显示文件夹（ROM目录下子文件夹）"
-
-msgid "having multiple games"
-msgstr "有多个游戏"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "显示 '..' 父文件夹（上级）"
-
-msgid "ICONS"
-msgstr "图标"
-
-msgid "AFTER NAME"
-msgstr "游戏名的后面"
-
-msgid "BEFORE NAME"
-msgstr "游戏名的前面"
-
-msgid "SHOW TAGS ICONS"
-msgstr "显示标签图标"
-
-msgid "SHOW REGION FLAG"
-msgstr "显示区域标识"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "显示存档图标"
-
-msgid "SHOW MANUAL ICON"
-msgstr "显示手册图标"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "显示RetroAchievements图标"
-
-msgid "SHOW GUN ICON"
-msgstr "显示光枪图标"
-
-msgid "SHOW WHEEL ICON"
-msgstr "显示方向盘图标"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "显示轨迹球图标"
-
-msgid "SHOW SPINNER ICON"
-msgstr "显示微调器图标"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "在列表中显示文件名"
-
 msgid "FILE EXTENSIONS"
 msgstr "文件扩展名"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "重置自定义设置"
-
-msgid "APPEARANCE"
-msgstr "外观"
-
-msgid "THEME SET"
-msgstr "主题集"
-
-msgid "video"
-msgstr "游戏视频"
-
-msgid "grid"
-msgstr "网格列表"
-
-msgid "LIST TRANSITION"
-msgstr "列表过渡动画"
-
-msgid "auto"
-msgstr "自动"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "游戏启动过渡动画"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "快速滚动时的游戏媒体"
-
-msgid "SHOW CLOCK"
-msgstr "显示时钟"
-
-msgid "ON-SCREEN HELP"
-msgstr "显示帮助"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "显示电池状态"
-
-msgid "ICON"
-msgstr "图标"
-
-msgid "ICON AND TEXT"
-msgstr "图标和文字"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "首先显示文件夹"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "排序时忽略前导"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "忽略开头的“The”和“A”。"
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "音量"
-
-msgid "SYSTEM VOLUME"
-msgstr "系统音量"
-
-msgid "MUSIC VOLUME"
-msgstr "音乐音量"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "音量变化时屏幕提示"
-
-msgid "MUSIC"
-msgstr "音乐"
-
-msgid "FRONTEND MUSIC"
-msgstr "前端音乐"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "显示歌曲名称"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "歌曲标题显示时长"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "仅播放特定系统的音乐文件夹"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "播放特定系统的音乐"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "播放视频时降低音乐音量"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "仅播放您最喜欢的播放列表中的音乐"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "精选喜爱的音乐"
-
-msgid "SOUNDS"
-msgstr "声音"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "启用导航声音"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "启用视频预览声音"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr "无法连接到 '%s'"
-
-msgid "WI-FI NETWORKS"
-msgstr "WI-FI网络"
-
-msgid "ADD A WI-FI NETWORK"
-msgstr "添加WI-FI网络"
-
-msgid "WI-FI SSID"
-msgstr "WI-FI 名称"
-
-msgid "WI-FI KEY"
-msgstr "WI-FI 密码"
-
-msgid "USE"
-msgstr "使用"
-
-msgid "FORGET"
-msgstr "忘记"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "你确定要忘记 '%s' 吗?"
-
-msgid "IP ADDRESS"
-msgstr "IP地址"
-
-msgid "INTERNET STATUS"
-msgstr "网络状态"
-
-msgid "HOSTNAME"
-msgstr "主机名"
-
-msgid "ENABLE WI-FI"
-msgstr "启用 WI-FI"
-
-msgid "WI-FI COUNTRY"
-msgstr "WI-FI国家代码"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI 已启用"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "WI-FI 配置错误"
 
 msgid "QUICK ACCESS"
 msgstr "快速进入"
@@ -3792,42 +3828,6 @@ msgstr "内部分辨率"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "开机启动这个游戏"
-
-msgid "FORMAT DEVICE"
-msgstr "格式化设备"
-
-msgid "DEVICE TO FORMAT"
-msgstr "设备格式化"
-
-msgid "FILE SYSTEM"
-msgstr "文件系统"
-
-msgid "FORMAT NOW"
-msgstr "现在格式化"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "所选的选项无效"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "您确定要格式化这个磁盘驱动器吗？"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "安全弹出磁盘"
-
-msgid "MERGED DRIVE"
-msgstr "合并驱动器"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "未找到合并的驱动器"
-
-msgid "EJECT"
-msgstr "弹出磁盘"
-
-msgid "NO DRIVE SELECTED"
-msgstr "未选择驱动器"
-
-msgid "Ejecting..."
-msgstr "弹出…"
 
 msgid "EDIT METADATA"
 msgstr "编辑元数据"
@@ -4885,6 +4885,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "游戏视频"
+
+#~ msgid "grid"
+#~ msgstr "网格列表"
 
 #~ msgid "RECOIL"
 #~ msgstr "后坐力"

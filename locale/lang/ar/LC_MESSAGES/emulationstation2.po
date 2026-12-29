@@ -607,6 +607,45 @@ msgstr "تمت إزالة أجهزة البلوتوث."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "أترغب حقا في إزالة '%s' ؟"
 
+msgid "DMD"
+msgstr "DMD"
+
+msgid "SERVER"
+msgstr "الخادم"
+
+msgid "DISABLED"
+msgstr "معطل"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "خادم DMDSERVER dmd (للـ dmd الحقيقي)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "محاكي (للويب dmd)"
+
+msgid "dmd server"
+msgstr "خادم dmd"
+
+msgid "FORMAT"
+msgstr "تهيئة (مسح)"
+
+msgid "AUTO"
+msgstr "تلقائي"
+
+msgid "dmd matrix size"
+msgstr "حجم مصفوفة dmd"
+
+msgid "BRIGHTNESS"
+msgstr "السطوع"
+
+msgid "DMDSERVER stopped"
+msgstr "خادم dmd توقف"
+
+msgid "DMDSERVER restarted"
+msgstr "تم اعادة تشغيل خادم DMD"
+
+msgid "DMDSERVER started"
+msgstr "بدء تشغيل خادم DMD"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "لا يوجد أي ملف بايوس مفقود"
 
@@ -691,9 +730,6 @@ msgstr ""
 
 msgid "ROMM"
 msgstr ""
-
-msgid "SERVER"
-msgstr "الخادم"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr ""
@@ -973,6 +1009,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr "إخراج قرص بأمان"
+
+msgid "MERGED DRIVE"
+msgstr "محرك مدمج"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "لم يتم العثور على محركات مدمجة"
+
+msgid "EJECT"
+msgstr "إخراج"
+
+msgid "NO DRIVE SELECTED"
+msgstr "لم يتم تحديد محرك"
+
+msgid "Ejecting..."
+msgstr "إخراج…"
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1209,6 +1263,93 @@ msgstr "الوظيفة معطلة حينما يكون الجالِب شغّال�
 
 msgid "New Collection Name"
 msgstr "اسم جديد للمجموعة"
+
+msgid "SOUND SETTINGS"
+msgstr "إعدادات الصوت"
+
+msgid "VOLUME"
+msgstr "مستوى الصوت"
+
+msgid "SYSTEM VOLUME"
+msgstr "مستوى صوت النظام"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "مستوى صوت الموسيقى"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "عرض المستوى عند تغيير مستوى الصوت"
+
+msgid "SOUNDS"
+msgstr "أصوات"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "تفعيل أصوات التنقل"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "تفعيل صوت فيديو المعاينة"
+
+msgid "MUSIC"
+msgstr "الموسيقى"
+
+msgid "FRONTEND MUSIC"
+msgstr "موسيقى الواجهة"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "عرض عناوين الأغاني"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "مدة عرض عنوان الأغنية"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "قم بتشغيل مجلد الموسيقى الخاص بالنظام فقط"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "تشغيل موسيقى السِمَة"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "قم بخفض صوت الموسيقى عند تشغيل الفيديو"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "شغّل فقط الأغاني من قائمة التشغيل المفضلة لديك"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "مجموعة مختارة من الأغاني المفضلة"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "لاشيء"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "تنزيل السمات"
@@ -1513,9 +1654,6 @@ msgstr "ترتيب الانظمة"
 msgid "START ON SYSTEM"
 msgstr "النظام المحدد في أثناء البداية"
 
-msgid "NONE"
-msgstr "لاشيء"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "آخر نظام تم تحديده"
 
@@ -1540,6 +1678,12 @@ msgstr "عرض الأنظمة الفارغة (بدون ألعاب)"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "لا تعرض المجموعات التي تستخدم نظامًا واحدًا فقط"
 
+msgid "UPDATE GAMELISTS"
+msgstr "تحديث قائمة الألعاب"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1553,9 +1697,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "تحديث قائمة الألعاب"
 
 msgid "SELECT COLLECTIONS"
 msgstr "اختيار المجموعات"
@@ -1910,9 +2051,6 @@ msgstr "إعدادات مسدس ويموت"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "جهاز ستيم/إعدادات المسدس"
 
-msgid "AUTO"
-msgstr "تلقائي"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "لم يتم العثور على جهاز (JAMMASD، IPAC…)"
 
@@ -2071,711 +2209,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "الأغاني المفضلة"
-
-msgid "SAVESTATE MANAGER"
-msgstr "مدير حالات الحفظ"
-
-msgid "START NEW GAME"
-msgstr "بدئ لُعبة جديدة"
-
-msgid "START NEW AUTO SAVE"
-msgstr "بدئ حفظ تلقائي جديد"
-
-msgid "AUTO SAVE"
-msgstr "الحفظ التلقائي"
-
-msgid "SLOT"
-msgstr "فُتحة"
-
-msgid "COPY TO FREE SLOT"
-msgstr "نسخ إلى فُتحة فارغة"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "إدخال"
-
-msgid "INPUT MANUALLY"
-msgstr "الإدخال اليدوي"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "لم يتم العثور على شبكة وايفاي"
-
-msgid "CONNECTED"
-msgstr "متصل"
-
-msgid "ALREADY CONNECTED"
-msgstr "متصل بالفعل"
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "جارِ البحث عن شبكة WI-FI"
-
-msgid "PARIS"
-msgstr "باريس"
-
-msgid "OSAKA"
-msgstr "أوساكا"
-
-msgid "SEOUL"
-msgstr "سول-كوريا"
-
-msgid "NETPLAY SETTINGS"
-msgstr "اعدادات اللعب عبر الانترنت (نت بلاي) NETPLAY"
-
-msgid "ENABLE NETPLAY"
-msgstr "تفعيل اللعب عبر الانترنت (نت بلاي) NETPLAY"
-
-msgid "NICKNAME"
-msgstr "اللقب"
-
-msgid "PORT"
-msgstr "المنفذ"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "انشاء لوبي بشكل اوتوماتيكي"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "انشاء لوبي نت بلاي (Netplay) عند تشغيل اللعبة بشكل اوتوماتيكي."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "عرض ألعاب خادم التتابع فقط"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "تتمتع ألعاب خادم التتابع بفرصة أعلى للدخول الناجح."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "عرض الألعاب الغير موجودة"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "عرض الغرف للألعاب الغير موجودة على هذا الجهاز."
-
-msgid "USE RELAY SERVER"
-msgstr "استخدم خادم حقيقي"
-
-msgid "NEW YORK"
-msgstr "نيو يورك NEW YORK"
-
-msgid "MADRID"
-msgstr "مدريد MADRID"
-
-msgid "MONTREAL"
-msgstr "مونريال MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "ساو باولو SAO PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "خادم التتابع المخصص"
-
-msgid "SCRAPER"
-msgstr "الجالِب"
-
-msgid "ACCOUNTS"
-msgstr "حسابات"
-
-msgid "SCRAPING DATABASE"
-msgstr "جلب قاعدة البيانات"
-
-msgid "SOURCE"
-msgstr "المصدر"
-
-msgid "SCRAPE FROM"
-msgstr "جلب مِن"
-
-msgid "FILTERS"
-msgstr "تعديل فرز مجموعة ديناميكية"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "الألعاب المُراد الجلب لها"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "الألعاب التي تنقصها أي وسائط"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "الألعاب التي تنقصها كل الوسائط"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "تجاهل الألعاب المجلوب لها حديثًا"
-
-msgid "LAST DAY"
-msgstr "آخر يوم"
-
-msgid "LAST WEEK"
-msgstr "آخر أسبوع"
-
-msgid "LAST 15 DAYS"
-msgstr "آخر 15 يوما"
-
-msgid "LAST MONTH"
-msgstr "آخر شهر"
-
-msgid "LAST 3 MONTHS"
-msgstr "آخر 3 أشهر"
-
-msgid "LAST YEAR"
-msgstr "آخر سنة"
-
-msgid "SCRAPE NOW"
-msgstr "جلب الآن"
-
-msgid "IMAGE SOURCE"
-msgstr "مصدر الصورة"
-
-msgid "TITLE SCREENSHOT"
-msgstr "عنوان لقطة شاشة"
-
-msgid "MIX V1"
-msgstr "ميكس V1"
-
-msgid "MIX V2"
-msgstr "ميكس V2"
-
-msgid "BOX 2D"
-msgstr "صندوق ثنائي البعد"
-
-msgid "BOX 3D"
-msgstr "صندوق ثلاثي البعد"
-
-msgid "FAN ART"
-msgstr "تصميم غلاف الهواة"
-
-msgid "BOX SOURCE"
-msgstr "مصدر الصندوق"
-
-msgid "LOGO SOURCE"
-msgstr "مصدر الشعار"
-
-msgid "HD WHEEL"
-msgstr "عجلة HD"
-
-msgid "WHEEL"
-msgstr "عجلة"
-
-msgid "MARQUEE"
-msgstr "شاشة اسمية"
-
-msgid "PREFERED REGION"
-msgstr "المنطقة المفضلة"
-
-msgid "OVERWRITE NAMES"
-msgstr "استبدال الأسماء"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "استبدل الأوصاف"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "استبدل الوسائط"
-
-msgid "SCRAPE FOR"
-msgstr "جلب لـِ"
-
-msgid "SHORT NAME"
-msgstr "الاسم القصير"
-
-msgid "COMMUNITY RATING"
-msgstr "تقييم الجماهير"
-
-msgid "VIDEO"
-msgstr "فيديو"
-
-msgid "BEZEL (16:9)"
-msgstr "الإطار المحيط (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "الغلاف من الخلف"
-
-msgid "MAP"
-msgstr "خريطة"
-
-msgid "MANUAL"
-msgstr "الكتيب"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "إعدادات وحدة التحكم إلى لوحة المفاتيح"
-
-msgid "MANUAL SCRAPE"
-msgstr "جمع يدوي"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "الجالبات المضمنة"
-
-msgid "SCREENSCRAPER"
-msgstr "جالِب الشاشة"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "معرف العميل"
-
-msgid "CLIENT SECRET"
-msgstr "كلمة سر العميل"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"انتباه: بعض من الأنظمة التي اخترتها لا تحتوي على منصة محددة. النتائج قد "
-"تكون !مختلفة من نظام لآخر\n"
-"أترغب في المواصلة؟"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "الجلب يشتغل حاليا. أترغب في إيقافه؟"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "لا توجد ألعاب تناسب هذه المعايير."
-
-msgid "INFORMATION"
-msgstr "المعلومات"
-
-msgid "VERSION"
-msgstr "الإصدار"
-
-msgid "USER DISK USAGE"
-msgstr "حجم التخزين المستعمل"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "حجم تخزين النظام"
-
-msgid "DISK USAGE"
-msgstr "استخدام القرص"
-
-msgid "VIDEO DRIVER"
-msgstr "برنامج تشغيل الرسوميات"
-
-msgid "THE BEZEL PROJECT"
-msgstr "مشروع حواف الشاشة"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "اختر الحواف لتثبيتها/إزالتها"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "تم حذف الحواف بنجاح"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "تعتيم"
-
-msgid "black"
-msgstr "أسود"
-
-msgid "random video"
-msgstr "فيديو عشوائي"
-
-msgid "slideshow"
-msgstr "عرض الشرائح"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "تعليق"
-
-msgid "always"
-msgstr "دائماً"
-
-msgid "start & end"
-msgstr "البداية و النهاية"
-
-msgid "never"
-msgstr "أبداً"
-
-msgid "systems"
-msgstr "النظام"
-
-msgid "random"
-msgstr "عشوائي"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "إعدادات شاشة التوقف"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "تشغيل شاشة التوقف بعد كم من الدقائق"
-
-msgid "SCREENSAVER TYPE"
-msgstr "سلوك شاشة التوقف"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "إيقاف الموسيقى في أثناء تشغيل شاشة التوقف"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "إعدادات شاشة توقف الفيديو العشوائي"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "مدة الفيديو (ثواني)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "استخدم مشغل OMX لشاشة التوقف"
-
-msgid "SHOW GAME INFO"
-msgstr "عرض معلومات اللعبة"
-
-msgid "SHOW DATE TIME"
-msgstr "عرض الوقت و التاريخ"
-
-msgid "DATE FORMAT"
-msgstr "تنسيق التاريخ"
-
-msgid "TIME FORMAT"
-msgstr "تنسيق الوقت"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "استخدم الشاشة الاسمية  كمعلومات للعبة"
-
-msgid "DECORATION SET USED"
-msgstr "مجموعة التزيين المستعملة"
-
-msgid "STRETCH VIDEOS"
-msgstr "تمديد الفيديوهات"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "كتم صوت الفيديو"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "التحكم بشاشة التوقف"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "استخدام فيديوهات مخصصة"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "مكان الفيديوهات المخصصة"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "استعمال الفيديوهات الموجودة بالمجلدات الفرعية للمجلد المخصص"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "امتدادات ملف الفيديو المخصصة"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "إعدادات شاشة توقف عرض الشرائح"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "قم بتبديل الصورة بعد (ثوانِ)"
-
-msgid "STRETCH IMAGES"
-msgstr "تمديد الصور"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "استخدام صور مخصصة"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "دليل الصورة المخصصة"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "استعمال الصور الموجودة بالمجلدات الفرعية للمجلد المخصص"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "امتداد مِلف الصورة المخصصة"
-
-msgid "fade"
-msgstr "تلاشي"
-
-msgid "fast fade"
-msgstr "تلاشي سريع"
-
-msgid "slide"
-msgstr "انزلاق"
-
-msgid "fast slide"
-msgstr "انزلاق سريع"
-
-msgid "fade & slide"
-msgstr "تلاشي وانزلاق"
-
-msgid "instant"
-msgstr "فوري"
-
-msgid "System"
-msgstr "النظام"
-
-msgid "Architecture"
-msgstr "المعمارية"
-
-msgid "Disk format"
-msgstr "نظام ملفات القرص"
-
-msgid "Temperature"
-msgstr "الحرارة"
-
-msgid "Available memory"
-msgstr "الذاكرة المتوفرة"
-
-msgid "Battery"
-msgstr "البطارية"
-
-msgid "Model"
-msgstr "الطراز"
-
-msgid "Cpu model"
-msgstr "طراز المعالج"
-
-msgid "Cpu number"
-msgstr "عدد الأنوية"
-
-msgid "Cpu max frequency"
-msgstr "التردد الأقصى للمعالج"
-
-msgid "Cpu feature"
-msgstr "ميزة المعالج"
-
-msgid "Available Memory"
-msgstr "الذاكرة المتاحة"
-
-msgid "Display Resolution"
-msgstr "دقة العرض"
-
-msgid "Display Refresh Rate"
-msgstr "معدل تحديث الشاشة"
-
-msgid "OpenGL Driver Version"
-msgstr "إصدار برنامج تشغيل OpenGL"
-
-msgid "Vulkan Driver Name"
-msgstr "اسم برنامج تشغيل Vulkan"
-
-msgid "Vulkan Driver Version"
-msgstr "إصدار برنامج تشغيل Vulkan"
-
-msgid "Data Partition Format"
-msgstr "تنسيق تقسيم البيانات"
-
-msgid "Data Partition Available Space"
-msgstr "المساحة المتاحة في تقسيم البيانات على القرص"
-
-msgid "Network IP Address"
-msgstr "عنوان الشبكة (IP)"
-
-msgid "UEFI Boot"
-msgstr "إقلاع UEFI"
-
-msgid "Secure Boot"
-msgstr "الإقلاع الآمن"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "حاد-متجانس-عادي"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "خطوط المسح"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "ريترو"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "محسن"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "تقويس"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "توهج-مسطح"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "تحجيم RGA"
-
-msgid "VENDOR"
-msgstr "المُوَرد"
-
-msgid "RENDERER"
-msgstr "المُصَيِّر RENDERER"
-
-msgid "SHADERS"
-msgstr "المظللات SHADERS"
-
-msgid "INTERNAL"
-msgstr "داخلي"
-
-msgid "ANY EXTERNAL"
-msgstr "أي قرص خارجي"
-
-msgid "maximum 1920x1080"
-msgstr "الحد الأقصى 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "الحد الأقصى 640x480"
-
-msgid "MAIN MENU"
-msgstr "القائمة الرئيسية"
-
-msgid "KODI MEDIA CENTER"
-msgstr "مشغل الوسائط كودي KODI"
-
-msgid "GAME SETTINGS"
-msgstr "إٍِِِعدادات الألعاب"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "إعدادات واجهة المستخدم"
-
-msgid "SOUND SETTINGS"
-msgstr "إعدادات الصوت"
-
-msgid "NETWORK SETTINGS"
-msgstr "إعدادات الشبكة"
-
-msgid "CONFIGURE INPUT"
-msgstr "إعدادات الإدخال"
-
-msgid "EMULATOR SETTINGS"
-msgstr "إعدادات المُحاكي"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "تحديثات و تنزيلات"
-
-msgid "SYSTEM SETTINGS"
-msgstr "إعدادات النظام"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "فك نمط واجهة المستخدم"
-
-msgid "QUIT"
-msgstr "خروج"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "أمتأكد أنك ترغب في تهيئة الإدخال؟"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "أدخل الكود الآن للفتح"
-
-msgid "SERVICES"
-msgstr "خدمات"
-
-msgid "DMD"
-msgstr "DMD"
-
-msgid "DISABLED"
-msgstr "معطل"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "خادم DMDSERVER dmd (للـ dmd الحقيقي)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "محاكي (للويب dmd)"
-
-msgid "dmd server"
-msgstr "خادم dmd"
-
-msgid "FORMAT"
-msgstr "تهيئة (مسح)"
-
-msgid "dmd matrix size"
-msgstr "حجم مصفوفة dmd"
-
-msgid "BRIGHTNESS"
-msgstr "السطوع"
-
-msgid "DMDSERVER stopped"
-msgstr "خادم dmd توقف"
-
-msgid "DMDSERVER restarted"
-msgstr "تم اعادة تشغيل خادم DMD"
-
-msgid "DMDSERVER started"
-msgstr "بدء تشغيل خادم DMD"
-
-msgid "MULTISCREENS"
-msgstr "شاشات متعددة"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "الزجاج الخلفي / شاشة المعلومات"
-
-msgid "THEME"
-msgstr "السِمَة"
-
-msgid "VIDEO OUTPUT"
-msgstr "مخرج الفيديو"
-
-msgid "VIDEO MODE"
-msgstr "وضع الفيديو"
-
-msgid "Sets the display's resolution."
-msgstr "تعيين دقة العرض."
-
-msgid "ROTATION"
-msgstr "التدوير"
-
-msgid "0 DEGREES"
-msgstr "0 درجة"
-
-msgid "90 DEGREES"
-msgstr "90 درجة"
-
-msgid "180 DEGREES"
-msgstr "180 درجة"
-
-msgid "270 DEGREES"
-msgstr "270 درجة"
-
-msgid "SCREEN ROTATION"
-msgstr "تدوير الشاشة"
-
-msgid "DMD SCREEN"
-msgstr "شاشة DMD"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "خيارات مطور الواجهة الأمامية FRONTEND"
@@ -3043,11 +2476,338 @@ msgstr "استخدام ذاكرة التخزين المؤقت لنظام الم�
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "يرجى إعادة تشغيل النظام لتطبيق الإعدادات الجديدة"
 
+msgid "SAVESTATE MANAGER"
+msgstr "مدير حالات الحفظ"
+
+msgid "START NEW GAME"
+msgstr "بدئ لُعبة جديدة"
+
+msgid "START NEW AUTO SAVE"
+msgstr "بدئ حفظ تلقائي جديد"
+
+msgid "AUTO SAVE"
+msgstr "الحفظ التلقائي"
+
+msgid "SLOT"
+msgstr "فُتحة"
+
+msgid "COPY TO FREE SLOT"
+msgstr "نسخ إلى فُتحة فارغة"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "إدخال"
+
+msgid "NETWORK SETTINGS"
+msgstr "إعدادات الشبكة"
+
+msgid "INFORMATION"
+msgstr "المعلومات"
+
+msgid "IP ADDRESS"
+msgstr "عنوان بروتوكول الإنترنت"
+
+msgid "CONNECTED"
+msgstr "متصل"
+
+msgid "INTERNET STATUS"
+msgstr "حالة الإنترنت"
+
+msgid "HOSTNAME"
+msgstr "اسم المضيف"
+
+msgid "ENABLE WI-FI"
+msgstr "تفعيل الواي فاي"
+
+msgid "WI-FI NETWORKS"
+msgstr "شبكات الواي فاي"
+
+msgid "WI-FI COUNTRY"
+msgstr "دولة الواي فاي"
+
+msgid "N/A"
+msgstr "غير متاح"
+
+msgid "WI-FI SSID"
+msgstr "اسم الشبكة"
+
+msgid "WI-FI KEY"
+msgstr "كلمة سر الواي فاي"
+
+msgid "WI-FI ENABLED"
+msgstr "تم تفعيل الواي فاي"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "خطأ في إعدادات الواي فاي"
+
+msgid "ALREADY CONNECTED"
+msgstr "متصل بالفعل"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "غير قادر على الاتصال بـ '%s'"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "أضف شبكة واي فاي"
+
+msgid "USE"
+msgstr "استخدم"
+
+msgid "FORGET"
+msgstr "نسيان"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "هل أنت متأكد أنك تريد أن تنسى '%s' ؟"
+
+msgid "FORMAT DEVICE"
+msgstr "تهيئة الجهاز"
+
+msgid "FORMAT NOW"
+msgstr "قم بالتهيئة الآن"
+
+msgid "DEVICE TO FORMAT"
+msgstr "الجهاز المراد تهيئته"
+
+msgid "FILE SYSTEM"
+msgstr "نظام الملفات"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "الخيارات المحددة غير صالحة"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "هل أنت متأكد أنك تريد تهيئة هذا القرص؟"
+
+msgid "INPUT MANUALLY"
+msgstr "الإدخال اليدوي"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "لم يتم العثور على شبكة وايفاي"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "جارِ البحث عن شبكة WI-FI"
+
+msgid "PARIS"
+msgstr "باريس"
+
+msgid "OSAKA"
+msgstr "أوساكا"
+
+msgid "SEOUL"
+msgstr "سول-كوريا"
+
+msgid "NETPLAY SETTINGS"
+msgstr "اعدادات اللعب عبر الانترنت (نت بلاي) NETPLAY"
+
+msgid "ENABLE NETPLAY"
+msgstr "تفعيل اللعب عبر الانترنت (نت بلاي) NETPLAY"
+
+msgid "NICKNAME"
+msgstr "اللقب"
+
+msgid "PORT"
+msgstr "المنفذ"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "انشاء لوبي بشكل اوتوماتيكي"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "انشاء لوبي نت بلاي (Netplay) عند تشغيل اللعبة بشكل اوتوماتيكي."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "عرض ألعاب خادم التتابع فقط"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "تتمتع ألعاب خادم التتابع بفرصة أعلى للدخول الناجح."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "عرض الألعاب الغير موجودة"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "عرض الغرف للألعاب الغير موجودة على هذا الجهاز."
+
+msgid "USE RELAY SERVER"
+msgstr "استخدم خادم حقيقي"
+
+msgid "NEW YORK"
+msgstr "نيو يورك NEW YORK"
+
+msgid "MADRID"
+msgstr "مدريد MADRID"
+
+msgid "MONTREAL"
+msgstr "مونريال MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "ساو باولو SAO PAULO"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "خادم التتابع المخصص"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "إعدادات واجهة المستخدم"
+
+msgid "APPEARANCE"
+msgstr "المظهر"
+
+msgid "GAMELIST OPTIONS"
+msgstr "خيارات قائمة الألعاب"
+
+msgid "ICONS"
+msgstr "الأيقونات"
+
+msgid "THEME SET"
+msgstr "السِمَة"
+
+msgid "THEME CONFIGURATION"
+msgstr "خصائص السِمَة"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "إعدادات شاشة التوقف"
+
+msgid "LIST TRANSITION"
+msgstr "انتقال القائمة"
+
+msgid "auto"
+msgstr "تلقائي"
+
+msgid "fade"
+msgstr "تلاشي"
+
+msgid "slide"
+msgstr "انزلاق"
+
+msgid "fade & slide"
+msgstr "تلاشي وانزلاق"
+
+msgid "instant"
+msgstr "فوري"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "انتقالات تشغيل لعبة"
+
+msgid "fast fade"
+msgstr "تلاشي سريع"
+
+msgid "fast slide"
+msgstr "انزلاق سريع"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "وسائط اللعبة أثناء التمرير السريع"
+
+msgid "SHOW CLOCK"
+msgstr "عرض الساعة"
+
+msgid "ON-SCREEN HELP"
+msgstr "مساعدة على الشاشة"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "عرض حالة البطارية"
+
+msgid "ICON"
+msgstr "أيقونة"
+
+msgid "ICON AND TEXT"
+msgstr "أيقونة ونَص"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "عرض المفضلة بالأعلى"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "عرض الملفات المخفية"
+
+msgid "SHOW FOLDERS"
+msgstr "عرض المجلدات"
+
+msgid "always"
+msgstr "دائماً"
+
+msgid "never"
+msgstr "أبداً"
+
+msgid "having multiple games"
+msgstr "تمتلك عدة العاب"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "إظهار المجلدات أولاً"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "عرض '..' للمجلد الرئيسي PARENT"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "عرض اسم الملف في القائمة"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "تجاهل أدوات التعريف في بداية الكلمات عند الترتيب"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "تجاهل ('The'وَ'A') في بداية اسم اللعبة."
+
+msgid "SHOW TAGS ICONS"
+msgstr "إظهار أيقونات اللأوسمة"
+
+msgid "BEFORE NAME"
+msgstr "قبل الاسم"
+
+msgid "AFTER NAME"
+msgstr "بعد الاسم"
+
+msgid "SHOW REGION FLAG"
+msgstr "عرض عَلَم المنطقة"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "عرض أيقونة حالة الحفظ"
+
+msgid "SHOW MANUAL ICON"
+msgstr "إظهار أيقونة دليل الاستخدام"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "إظهار أيقونة RETROACHIEVEMENTS"
+
+msgid "SHOW GUN ICON"
+msgstr "إظهار أيقونة البندقية"
+
+msgid "SHOW WHEEL ICON"
+msgstr "إظهار أيقونة المِقْوَد"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "إظهار أيقونة كرة التتبع"
+
+msgid "SHOW SPINNER ICON"
+msgstr "إظهار رمز الدوار"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "تحديثات و تنزيلات"
+
 msgid "DOWNLOADS"
 msgstr "تنزيل"
 
 msgid "THEMES"
 msgstr "سِمات"
+
+msgid "THE BEZEL PROJECT"
+msgstr "مشروع حواف الشاشة"
 
 msgid "SOFTWARE UPDATES"
 msgstr "تحديثات النظام"
@@ -3097,6 +2857,372 @@ msgstr "هل تريد التحديث من ملف تورنت حقًا؟"
 msgid "DOWNLOAD STATUS"
 msgstr "حالة التحميل"
 
+msgid "SCRAPER"
+msgstr "الجالِب"
+
+msgid "ACCOUNTS"
+msgstr "حسابات"
+
+msgid "SCRAPING DATABASE"
+msgstr "جلب قاعدة البيانات"
+
+msgid "SOURCE"
+msgstr "المصدر"
+
+msgid "SCRAPE FROM"
+msgstr "جلب مِن"
+
+msgid "FILTERS"
+msgstr "تعديل فرز مجموعة ديناميكية"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "الألعاب المُراد الجلب لها"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "الألعاب التي تنقصها أي وسائط"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "الألعاب التي تنقصها كل الوسائط"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "تجاهل الألعاب المجلوب لها حديثًا"
+
+msgid "LAST DAY"
+msgstr "آخر يوم"
+
+msgid "LAST WEEK"
+msgstr "آخر أسبوع"
+
+msgid "LAST 15 DAYS"
+msgstr "آخر 15 يوما"
+
+msgid "LAST MONTH"
+msgstr "آخر شهر"
+
+msgid "LAST 3 MONTHS"
+msgstr "آخر 3 أشهر"
+
+msgid "LAST YEAR"
+msgstr "آخر سنة"
+
+msgid "SCRAPE NOW"
+msgstr "جلب الآن"
+
+msgid "IMAGE SOURCE"
+msgstr "مصدر الصورة"
+
+msgid "TITLE SCREENSHOT"
+msgstr "عنوان لقطة شاشة"
+
+msgid "MIX V1"
+msgstr "ميكس V1"
+
+msgid "MIX V2"
+msgstr "ميكس V2"
+
+msgid "BOX 2D"
+msgstr "صندوق ثنائي البعد"
+
+msgid "BOX 3D"
+msgstr "صندوق ثلاثي البعد"
+
+msgid "FAN ART"
+msgstr "تصميم غلاف الهواة"
+
+msgid "BOX SOURCE"
+msgstr "مصدر الصندوق"
+
+msgid "LOGO SOURCE"
+msgstr "مصدر الشعار"
+
+msgid "HD WHEEL"
+msgstr "عجلة HD"
+
+msgid "WHEEL"
+msgstr "عجلة"
+
+msgid "MARQUEE"
+msgstr "شاشة اسمية"
+
+msgid "PREFERED REGION"
+msgstr "المنطقة المفضلة"
+
+msgid "OVERWRITE NAMES"
+msgstr "استبدال الأسماء"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "استبدل الأوصاف"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "استبدل الوسائط"
+
+msgid "SCRAPE FOR"
+msgstr "جلب لـِ"
+
+msgid "SHORT NAME"
+msgstr "الاسم القصير"
+
+msgid "COMMUNITY RATING"
+msgstr "تقييم الجماهير"
+
+msgid "VIDEO"
+msgstr "فيديو"
+
+msgid "BEZEL (16:9)"
+msgstr "الإطار المحيط (16:9)"
+
+msgid "BOX BACKSIDE"
+msgstr "الغلاف من الخلف"
+
+msgid "MAP"
+msgstr "خريطة"
+
+msgid "MANUAL"
+msgstr "الكتيب"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "إعدادات وحدة التحكم إلى لوحة المفاتيح"
+
+msgid "MANUAL SCRAPE"
+msgstr "جمع يدوي"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "الجالبات المضمنة"
+
+msgid "SCREENSCRAPER"
+msgstr "جالِب الشاشة"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "معرف العميل"
+
+msgid "CLIENT SECRET"
+msgstr "كلمة سر العميل"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"انتباه: بعض من الأنظمة التي اخترتها لا تحتوي على منصة محددة. النتائج قد "
+"تكون !مختلفة من نظام لآخر\n"
+"أترغب في المواصلة؟"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "الجلب يشتغل حاليا. أترغب في إيقافه؟"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "لا توجد ألعاب تناسب هذه المعايير."
+
+msgid "VERSION"
+msgstr "الإصدار"
+
+msgid "USER DISK USAGE"
+msgstr "حجم التخزين المستعمل"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "حجم تخزين النظام"
+
+msgid "DISK USAGE"
+msgstr "استخدام القرص"
+
+msgid "VIDEO DRIVER"
+msgstr "برنامج تشغيل الرسوميات"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "اختر الحواف لتثبيتها/إزالتها"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "تم حذف الحواف بنجاح"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "تعتيم"
+
+msgid "black"
+msgstr "أسود"
+
+msgid "random video"
+msgstr "فيديو عشوائي"
+
+msgid "slideshow"
+msgstr "عرض الشرائح"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "تعليق"
+
+msgid "start & end"
+msgstr "البداية و النهاية"
+
+msgid "systems"
+msgstr "النظام"
+
+msgid "random"
+msgstr "عشوائي"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "تشغيل شاشة التوقف بعد كم من الدقائق"
+
+msgid "SCREENSAVER TYPE"
+msgstr "سلوك شاشة التوقف"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "إيقاف الموسيقى في أثناء تشغيل شاشة التوقف"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "إعدادات شاشة توقف الفيديو العشوائي"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "مدة الفيديو (ثواني)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "استخدم مشغل OMX لشاشة التوقف"
+
+msgid "SHOW GAME INFO"
+msgstr "عرض معلومات اللعبة"
+
+msgid "SHOW DATE TIME"
+msgstr "عرض الوقت و التاريخ"
+
+msgid "DATE FORMAT"
+msgstr "تنسيق التاريخ"
+
+msgid "TIME FORMAT"
+msgstr "تنسيق الوقت"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "استخدم الشاشة الاسمية  كمعلومات للعبة"
+
+msgid "DECORATION SET USED"
+msgstr "مجموعة التزيين المستعملة"
+
+msgid "STRETCH VIDEOS"
+msgstr "تمديد الفيديوهات"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "كتم صوت الفيديو"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "التحكم بشاشة التوقف"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "استخدام فيديوهات مخصصة"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "مكان الفيديوهات المخصصة"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "استعمال الفيديوهات الموجودة بالمجلدات الفرعية للمجلد المخصص"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "امتدادات ملف الفيديو المخصصة"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "إعدادات شاشة توقف عرض الشرائح"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "قم بتبديل الصورة بعد (ثوانِ)"
+
+msgid "STRETCH IMAGES"
+msgstr "تمديد الصور"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "استخدام صور مخصصة"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "دليل الصورة المخصصة"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "استعمال الصور الموجودة بالمجلدات الفرعية للمجلد المخصص"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "امتداد مِلف الصورة المخصصة"
+
+msgid "MULTISCREENS"
+msgstr "شاشات متعددة"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "الزجاج الخلفي / شاشة المعلومات"
+
+msgid "THEME"
+msgstr "السِمَة"
+
+msgid "VIDEO OUTPUT"
+msgstr "مخرج الفيديو"
+
+msgid "VIDEO MODE"
+msgstr "وضع الفيديو"
+
+msgid "Sets the display's resolution."
+msgstr "تعيين دقة العرض."
+
+msgid "ROTATION"
+msgstr "التدوير"
+
+msgid "0 DEGREES"
+msgstr "0 درجة"
+
+msgid "90 DEGREES"
+msgstr "90 درجة"
+
+msgid "180 DEGREES"
+msgstr "180 درجة"
+
+msgid "270 DEGREES"
+msgstr "270 درجة"
+
+msgid "SCREEN ROTATION"
+msgstr "تدوير الشاشة"
+
+msgid "DMD SCREEN"
+msgstr "شاشة DMD"
+
+msgid "SYSTEM SETTINGS"
+msgstr "إعدادات النظام"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "عرض الساعة بنمط 12 بدل 24"
+
 msgid "LANGUAGE"
 msgstr "اللغة"
 
@@ -3121,9 +3247,6 @@ msgstr "قم باختيار منطقتك الزمنية"
 
 msgid "TIME ZONE"
 msgstr "المنطقة الزمنية"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "عرض الساعة بنمط 12 بدل 24"
 
 msgid "POWER SAVING MODE"
 msgstr "وضع توفير الطاقة"
@@ -3162,14 +3285,14 @@ msgstr "هل تريد المتابعة ؟"
 msgid "KODI SETTINGS"
 msgstr "إعدادات كودي"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "تفعيل كودي"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "تشغيل كودي خلال الإقلاع"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "العتاد"
@@ -3278,17 +3401,20 @@ msgstr "مفعل"
 msgid "OVERCLOCK"
 msgstr "كسر السرعة"
 
-msgid "STORAGE DEVICE"
-msgstr "جهاز التخزين"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "إخراج قرص إضافي"
+
+msgid "STORAGE DEVICE"
+msgstr "جهاز التخزين"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "نظام ملفات المحرك الإضافي"
 
 msgid "ADVANCED"
 msgstr "متقدم"
+
+msgid "SERVICES"
+msgstr "خدمات"
 
 msgid "SECURITY"
 msgstr "الأمان"
@@ -3311,6 +3437,152 @@ msgid ""
 msgstr ""
 "قد يؤدي تعطيل التخفيفات إلى تحسين الأداء على بعض الأنظمة على حساب تقليل "
 "الحماية ضد بعض ثغرات المعالج."
+
+msgid "System"
+msgstr "النظام"
+
+msgid "Architecture"
+msgstr "المعمارية"
+
+msgid "Disk format"
+msgstr "نظام ملفات القرص"
+
+msgid "Temperature"
+msgstr "الحرارة"
+
+msgid "Available memory"
+msgstr "الذاكرة المتوفرة"
+
+msgid "Battery"
+msgstr "البطارية"
+
+msgid "Model"
+msgstr "الطراز"
+
+msgid "Cpu model"
+msgstr "طراز المعالج"
+
+msgid "Cpu number"
+msgstr "عدد الأنوية"
+
+msgid "Cpu max frequency"
+msgstr "التردد الأقصى للمعالج"
+
+msgid "Cpu feature"
+msgstr "ميزة المعالج"
+
+msgid "Available Memory"
+msgstr "الذاكرة المتاحة"
+
+msgid "Display Resolution"
+msgstr "دقة العرض"
+
+msgid "Display Refresh Rate"
+msgstr "معدل تحديث الشاشة"
+
+msgid "OpenGL Driver Version"
+msgstr "إصدار برنامج تشغيل OpenGL"
+
+msgid "Vulkan Driver Name"
+msgstr "اسم برنامج تشغيل Vulkan"
+
+msgid "Vulkan Driver Version"
+msgstr "إصدار برنامج تشغيل Vulkan"
+
+msgid "Data Partition Format"
+msgstr "تنسيق تقسيم البيانات"
+
+msgid "Data Partition Available Space"
+msgstr "المساحة المتاحة في تقسيم البيانات على القرص"
+
+msgid "Network IP Address"
+msgstr "عنوان الشبكة (IP)"
+
+msgid "UEFI Boot"
+msgstr "إقلاع UEFI"
+
+msgid "Secure Boot"
+msgstr "الإقلاع الآمن"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "حاد-متجانس-عادي"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "خطوط المسح"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "ريترو"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "محسن"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "تقويس"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "توهج-مسطح"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "تحجيم RGA"
+
+msgid "VENDOR"
+msgstr "المُوَرد"
+
+msgid "RENDERER"
+msgstr "المُصَيِّر RENDERER"
+
+msgid "SHADERS"
+msgstr "المظللات SHADERS"
+
+msgid "INTERNAL"
+msgstr "داخلي"
+
+msgid "ANY EXTERNAL"
+msgstr "أي قرص خارجي"
+
+msgid "maximum 1920x1080"
+msgstr "الحد الأقصى 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "الحد الأقصى 640x480"
+
+msgid "MAIN MENU"
+msgstr "القائمة الرئيسية"
+
+msgid "KODI MEDIA CENTER"
+msgstr "مشغل الوسائط كودي KODI"
+
+msgid "GAME SETTINGS"
+msgstr "إٍِِِعدادات الألعاب"
+
+msgid "CONFIGURE INPUT"
+msgstr "إعدادات الإدخال"
+
+msgid "EMULATOR SETTINGS"
+msgstr "إعدادات المُحاكي"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "فك نمط واجهة المستخدم"
+
+msgid "QUIT"
+msgstr "خروج"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "أمتأكد أنك ترغب في تهيئة الإدخال؟"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "أدخل الكود الآن للفتح"
 
 msgid "LATENCY REDUCTION"
 msgstr "خفض الاستجابة"
@@ -3504,9 +3776,6 @@ msgstr "النواة"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "عليك باستعمال السِمَة قبل تعديل خصائصها"
 
-msgid "THEME CONFIGURATION"
-msgstr "خصائص السِمَة"
-
 msgid "GAMELIST STYLE"
 msgstr "نمط قائمة الألعاب"
 
@@ -3528,244 +3797,11 @@ msgstr "خيارات السمة"
 msgid "DEFAULT VALUE"
 msgstr "قيمة إفتراضية"
 
-msgid "GAMELIST OPTIONS"
-msgstr "خيارات قائمة الألعاب"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "عرض المفضلة بالأعلى"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "عرض الملفات المخفية"
-
-msgid "SHOW FOLDERS"
-msgstr "عرض المجلدات"
-
-msgid "having multiple games"
-msgstr "تمتلك عدة العاب"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "عرض '..' للمجلد الرئيسي PARENT"
-
-msgid "ICONS"
-msgstr "الأيقونات"
-
-msgid "AFTER NAME"
-msgstr "بعد الاسم"
-
-msgid "BEFORE NAME"
-msgstr "قبل الاسم"
-
-msgid "SHOW TAGS ICONS"
-msgstr "إظهار أيقونات اللأوسمة"
-
-msgid "SHOW REGION FLAG"
-msgstr "عرض عَلَم المنطقة"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "عرض أيقونة حالة الحفظ"
-
-msgid "SHOW MANUAL ICON"
-msgstr "إظهار أيقونة دليل الاستخدام"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "إظهار أيقونة RETROACHIEVEMENTS"
-
-msgid "SHOW GUN ICON"
-msgstr "إظهار أيقونة البندقية"
-
-msgid "SHOW WHEEL ICON"
-msgstr "إظهار أيقونة المِقْوَد"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "إظهار أيقونة كرة التتبع"
-
-msgid "SHOW SPINNER ICON"
-msgstr "إظهار رمز الدوار"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "عرض اسم الملف في القائمة"
-
 msgid "FILE EXTENSIONS"
 msgstr "إمتدادات الملفات"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "إعادة تعيين الإعدادات"
-
-msgid "APPEARANCE"
-msgstr "المظهر"
-
-msgid "THEME SET"
-msgstr "السِمَة"
-
-msgid "video"
-msgstr "الفيديو"
-
-msgid "grid"
-msgstr "الشبكة"
-
-msgid "LIST TRANSITION"
-msgstr "انتقال القائمة"
-
-msgid "auto"
-msgstr "تلقائي"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "انتقالات تشغيل لعبة"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "وسائط اللعبة أثناء التمرير السريع"
-
-msgid "SHOW CLOCK"
-msgstr "عرض الساعة"
-
-msgid "ON-SCREEN HELP"
-msgstr "مساعدة على الشاشة"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "عرض حالة البطارية"
-
-msgid "ICON"
-msgstr "أيقونة"
-
-msgid "ICON AND TEXT"
-msgstr "أيقونة ونَص"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "إظهار المجلدات أولاً"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "تجاهل أدوات التعريف في بداية الكلمات عند الترتيب"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "تجاهل ('The'وَ'A') في بداية اسم اللعبة."
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "مستوى الصوت"
-
-msgid "SYSTEM VOLUME"
-msgstr "مستوى صوت النظام"
-
-msgid "MUSIC VOLUME"
-msgstr "مستوى صوت الموسيقى"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "عرض المستوى عند تغيير مستوى الصوت"
-
-msgid "MUSIC"
-msgstr "الموسيقى"
-
-msgid "FRONTEND MUSIC"
-msgstr "موسيقى الواجهة"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "عرض عناوين الأغاني"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "مدة عرض عنوان الأغنية"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "قم بتشغيل مجلد الموسيقى الخاص بالنظام فقط"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "تشغيل موسيقى السِمَة"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "قم بخفض صوت الموسيقى عند تشغيل الفيديو"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "شغّل فقط الأغاني من قائمة التشغيل المفضلة لديك"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "مجموعة مختارة من الأغاني المفضلة"
-
-msgid "SOUNDS"
-msgstr "أصوات"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "تفعيل أصوات التنقل"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "تفعيل صوت فيديو المعاينة"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr "غير قادر على الاتصال بـ '%s'"
-
-msgid "WI-FI NETWORKS"
-msgstr "شبكات الواي فاي"
-
-msgid "ADD A WI-FI NETWORK"
-msgstr "أضف شبكة واي فاي"
-
-msgid "WI-FI SSID"
-msgstr "اسم الشبكة"
-
-msgid "WI-FI KEY"
-msgstr "كلمة سر الواي فاي"
-
-msgid "USE"
-msgstr "استخدم"
-
-msgid "FORGET"
-msgstr "نسيان"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "هل أنت متأكد أنك تريد أن تنسى '%s' ؟"
-
-msgid "IP ADDRESS"
-msgstr "عنوان بروتوكول الإنترنت"
-
-msgid "INTERNET STATUS"
-msgstr "حالة الإنترنت"
-
-msgid "HOSTNAME"
-msgstr "اسم المضيف"
-
-msgid "ENABLE WI-FI"
-msgstr "تفعيل الواي فاي"
-
-msgid "WI-FI COUNTRY"
-msgstr "دولة الواي فاي"
-
-msgid "N/A"
-msgstr "غير متاح"
-
-msgid "WI-FI ENABLED"
-msgstr "تم تفعيل الواي فاي"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "خطأ في إعدادات الواي فاي"
 
 msgid "QUICK ACCESS"
 msgstr "الوصول السريع"
@@ -3862,42 +3898,6 @@ msgstr "دقة الشاشة الداخلية"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "تشغيل هذه اللعبة عند بداية التشغيل"
-
-msgid "FORMAT DEVICE"
-msgstr "تهيئة الجهاز"
-
-msgid "DEVICE TO FORMAT"
-msgstr "الجهاز المراد تهيئته"
-
-msgid "FILE SYSTEM"
-msgstr "نظام الملفات"
-
-msgid "FORMAT NOW"
-msgstr "قم بالتهيئة الآن"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "الخيارات المحددة غير صالحة"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "هل أنت متأكد أنك تريد تهيئة هذا القرص؟"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "إخراج قرص بأمان"
-
-msgid "MERGED DRIVE"
-msgstr "محرك مدمج"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "لم يتم العثور على محركات مدمجة"
-
-msgid "EJECT"
-msgstr "إخراج"
-
-msgid "NO DRIVE SELECTED"
-msgstr "لم يتم تحديد محرك"
-
-msgid "Ejecting..."
-msgstr "إخراج…"
 
 msgid "EDIT METADATA"
 msgstr "تعديل بيانات التعريف"
@@ -5000,6 +5000,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "الفيديو"
+
+#~ msgid "grid"
+#~ msgstr "الشبكة"
 
 #~ msgid "RECOIL"
 #~ msgstr "ارتداد"

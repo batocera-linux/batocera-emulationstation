@@ -553,6 +553,45 @@ msgstr "藍牙裝置已被刪除。"
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "您確定要移除「%s」嗎？"
 
+msgid "DMD"
+msgstr "DMD"
+
+msgid "SERVER"
+msgstr "伺服器"
+
+msgid "DISABLED"
+msgstr "停用"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMD 伺服器 (用於實體DMD)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "模擬器（用於 Web DMD）"
+
+msgid "dmd server"
+msgstr "DMD 伺服器"
+
+msgid "FORMAT"
+msgstr "格式"
+
+msgid "AUTO"
+msgstr "自動"
+
+msgid "dmd matrix size"
+msgstr "dmd matrix size"
+
+msgid "BRIGHTNESS"
+msgstr "亮度"
+
+msgid "DMDSERVER stopped"
+msgstr "DMD 伺服器停止"
+
+msgid "DMDSERVER restarted"
+msgstr "DMD 伺服器重啟"
+
+msgid "DMDSERVER started"
+msgstr "DMD 伺服器啟用"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "沒有缺少的 BIOS 檔案"
 
@@ -637,9 +676,6 @@ msgstr ""
 
 msgid "ROMM"
 msgstr ""
-
-msgid "SERVER"
-msgstr "伺服器"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr ""
@@ -919,6 +955,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr ""
+
+msgid "MERGED DRIVE"
+msgstr ""
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr ""
+
+msgid "EJECT"
+msgstr ""
+
+msgid "NO DRIVE SELECTED"
+msgstr ""
+
+msgid "Ejecting..."
+msgstr ""
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1155,6 +1209,93 @@ msgstr "這項功能在搜刮器執行時是停用的"
 
 msgid "New Collection Name"
 msgstr "新的合輯名稱"
+
+msgid "SOUND SETTINGS"
+msgstr "聲音設定"
+
+msgid "VOLUME"
+msgstr "音量"
+
+msgid "SYSTEM VOLUME"
+msgstr "系統音量"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "音樂音量"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "調整音量時在螢幕顯示"
+
+msgid "SOUNDS"
+msgstr "音效"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "啟動導覽音效"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "啟動影片音訊"
+
+msgid "MUSIC"
+msgstr "音樂"
+
+msgid "FRONTEND MUSIC"
+msgstr "前端音樂"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "顯示音樂名稱"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "音樂名稱顯示秒數"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "僅播放遊戲平台特定的音樂資料夾"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "播放佈景主題音樂"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "播放影片時降低音樂音量"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "僅播放您最愛播放清單中的歌曲"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "選取最愛歌曲"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "無"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "佈景主題下載器"
@@ -1456,9 +1597,6 @@ msgstr "遊戲平台排序"
 msgid "START ON SYSTEM"
 msgstr "啟動至遊戲平台"
 
-msgid "NONE"
-msgstr "無"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "恢復最後選擇的"
 
@@ -1483,6 +1621,12 @@ msgstr "顯示空的遊戲平台"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "不要顯示只有一個系統的群組"
 
+msgid "UPDATE GAMELISTS"
+msgstr "更新遊戲清單"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1496,9 +1640,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "更新遊戲清單"
 
 msgid "SELECT COLLECTIONS"
 msgstr "選擇合輯"
@@ -1852,9 +1993,6 @@ msgstr "WIIMOTE 光線槍設定"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK 鼠標/槍設定"
 
-msgid "AUTO"
-msgstr "自動"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr ""
 
@@ -2013,710 +2151,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "最愛歌曲"
-
-msgid "SAVESTATE MANAGER"
-msgstr "即時存檔管理員"
-
-msgid "START NEW GAME"
-msgstr "新遊戲"
-
-msgid "START NEW AUTO SAVE"
-msgstr "開始新的自動存檔"
-
-msgid "AUTO SAVE"
-msgstr "自動存檔"
-
-msgid "SLOT"
-msgstr "檔案槽"
-
-msgid "COPY TO FREE SLOT"
-msgstr "複製到空檔案槽"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "輸入"
-
-msgid "INPUT MANUALLY"
-msgstr "手動輸入"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "沒有找到 WI-FI 網路"
-
-msgid "CONNECTED"
-msgstr "已連線"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "搜尋 WI-FI 網路"
-
-msgid "PARIS"
-msgstr ""
-
-msgid "OSAKA"
-msgstr ""
-
-msgid "SEOUL"
-msgstr ""
-
-msgid "NETPLAY SETTINGS"
-msgstr "多人遊戲設定"
-
-msgid "ENABLE NETPLAY"
-msgstr "啟用多人遊戲"
-
-msgid "NICKNAME"
-msgstr "暱稱"
-
-msgid "PORT"
-msgstr "連接埠"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "自動建立大廳"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "開始遊戲時自動建立 Netplay 大廳"
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "僅顯示中繼伺服器遊戲"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "中繼伺服器遊戲有更高的成功進入機會"
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "顯示無法使用的遊戲"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "顯示這部機器未提供的遊戲的對戰房。"
-
-msgid "USE RELAY SERVER"
-msgstr "使用中繼伺服器"
-
-msgid "NEW YORK"
-msgstr "紐約"
-
-msgid "MADRID"
-msgstr "馬德里"
-
-msgid "MONTREAL"
-msgstr "蒙特婁"
-
-msgid "SAO PAULO"
-msgstr "聖保羅"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "自訂中繼伺服器"
-
-msgid "SCRAPER"
-msgstr "資料搜刮器"
-
-msgid "ACCOUNTS"
-msgstr "帳戶"
-
-msgid "SCRAPING DATABASE"
-msgstr "搜刮資料庫"
-
-msgid "SOURCE"
-msgstr "來源"
-
-msgid "SCRAPE FROM"
-msgstr "搜刮資料來源"
-
-msgid "FILTERS"
-msgstr "過濾器"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "欲搜刮給哪些遊戲"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "缺少任何媒體的遊戲"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "缺少全部媒體的遊戲"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "忽略最近搜刮過的遊戲"
-
-msgid "LAST DAY"
-msgstr "昨天"
-
-msgid "LAST WEEK"
-msgstr "上週"
-
-msgid "LAST 15 DAYS"
-msgstr "最近 15 天"
-
-msgid "LAST MONTH"
-msgstr "上個月"
-
-msgid "LAST 3 MONTHS"
-msgstr "最近三個月"
-
-msgid "LAST YEAR"
-msgstr "去年"
-
-msgid "SCRAPE NOW"
-msgstr "開始搜刮"
-
-msgid "IMAGE SOURCE"
-msgstr "圖片來源"
-
-msgid "TITLE SCREENSHOT"
-msgstr "標題畫面截圖"
-
-msgid "MIX V1"
-msgstr "混合版 V1"
-
-msgid "MIX V2"
-msgstr "混合版 V2"
-
-msgid "BOX 2D"
-msgstr "2D 包裝盒"
-
-msgid "BOX 3D"
-msgstr "3D 包裝盒"
-
-msgid "FAN ART"
-msgstr "粉絲繪圖"
-
-msgid "BOX SOURCE"
-msgstr "包裝盒來源"
-
-msgid "LOGO SOURCE"
-msgstr "LOGO 來源"
-
-msgid "HD WHEEL"
-msgstr "HD轉輪"
-
-msgid "WHEEL"
-msgstr "商標"
-
-msgid "MARQUEE"
-msgstr "跑馬燈"
-
-msgid "PREFERED REGION"
-msgstr "喜好區域"
-
-msgid "OVERWRITE NAMES"
-msgstr "覆蓋名稱"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "覆寫描述"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "覆蓋媒體"
-
-msgid "SCRAPE FOR"
-msgstr "搜刮給"
-
-msgid "SHORT NAME"
-msgstr "簡短名稱"
-
-msgid "COMMUNITY RATING"
-msgstr "社群評分"
-
-msgid "VIDEO"
-msgstr "影片"
-
-msgid "BEZEL (16:9)"
-msgstr "框體 (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "盒子背面"
-
-msgid "MAP"
-msgstr "地圖"
-
-msgid "MANUAL"
-msgstr "使用手冊"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "手把轉鍵盤設定"
-
-msgid "MANUAL SCRAPE"
-msgstr ""
-
-msgid "INCLUDED SCRAPERS"
-msgstr ""
-
-msgid "SCREENSCRAPER"
-msgstr ""
-
-msgid "IGDB"
-msgstr ""
-
-msgid "CLIENT ID"
-msgstr ""
-
-msgid "CLIENT SECRET"
-msgstr ""
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"警告：您選擇的部分遊戲平台並沒有平台集合。 結果可能會比原來更加不準確！\n"
-"仍然要繼續嗎？"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "搜刮器已在執行中。您要停止它嗎？"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "沒有符合該標準的遊戲。"
-
-msgid "INFORMATION"
-msgstr "系統資訊"
-
-msgid "VERSION"
-msgstr "版本"
-
-msgid "USER DISK USAGE"
-msgstr "使用者磁碟用量"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "系統磁碟用量"
-
-msgid "DISK USAGE"
-msgstr ""
-
-msgid "VIDEO DRIVER"
-msgstr "影像驅動程式"
-
-msgid "THE BEZEL PROJECT"
-msgstr "框體專案"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "選擇要安裝或移除的框體"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "框體解除安裝成功"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "黯淡"
-
-msgid "black"
-msgstr "黑色"
-
-msgid "random video"
-msgstr "隨機影片"
-
-msgid "slideshow"
-msgstr "幻燈片"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "暫停"
-
-msgid "always"
-msgstr "總是"
-
-msgid "start & end"
-msgstr "開始 & 結束"
-
-msgid "never"
-msgstr "從未"
-
-msgid "systems"
-msgstr "遊戲平台"
-
-msgid "random"
-msgstr "隨機"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "螢幕保護程式設定"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "螢幕保護程式啟動隔間"
-
-msgid "SCREENSAVER TYPE"
-msgstr "螢幕保護程式行為"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "在螢幕保護程式中停止音樂"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "隨機影片螢幕保護程式設定"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "影片長度（秒）"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "螢幕保護程式使用 OMX 播放器"
-
-msgid "SHOW GAME INFO"
-msgstr "顯示遊戲資訊"
-
-msgid "SHOW DATE TIME"
-msgstr "顯示日期時間"
-
-msgid "DATE FORMAT"
-msgstr "日期格式"
-
-msgid "TIME FORMAT"
-msgstr "時間格式"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "使用跑馬燈作為遊戲資訊"
-
-msgid "DECORATION SET USED"
-msgstr "已使用裝飾框集"
-
-msgid "STRETCH VIDEOS"
-msgstr "延展影片"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "關閉影片聲音"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "螢幕保護程式控制"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "使用自定義影片"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "自定義影片資料夾"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "使用自訂資料夾中子資料夾裡的影片"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "自訂影片副檔名"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "幻燈片螢幕保護程式設定"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "在幾秒後更換圖片"
-
-msgid "STRETCH IMAGES"
-msgstr "延展圖片"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "使用自定義圖片"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "自定義圖片資料夾"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "使用自訂資料夾中子資料夾裡的圖片"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "自訂圖片副檔名"
-
-msgid "fade"
-msgstr "淡化"
-
-msgid "fast fade"
-msgstr "快速淡化"
-
-msgid "slide"
-msgstr "滑動"
-
-msgid "fast slide"
-msgstr "快速滑動"
-
-msgid "fade & slide"
-msgstr "淡出 & 滑動"
-
-msgid "instant"
-msgstr "瞬間"
-
-msgid "System"
-msgstr "系統"
-
-msgid "Architecture"
-msgstr "架構"
-
-msgid "Disk format"
-msgstr "磁碟格式"
-
-msgid "Temperature"
-msgstr "溫度"
-
-msgid "Available memory"
-msgstr "記憶體"
-
-msgid "Battery"
-msgstr "電池"
-
-msgid "Model"
-msgstr "型號"
-
-msgid "Cpu model"
-msgstr "CPU 型號"
-
-msgid "Cpu number"
-msgstr "CPU 核心數"
-
-msgid "Cpu max frequency"
-msgstr "CPU 最高頻率"
-
-msgid "Cpu feature"
-msgstr "CPU 功能"
-
-msgid "Available Memory"
-msgstr "可用記憶體"
-
-msgid "Display Resolution"
-msgstr "顯示解析度"
-
-msgid "Display Refresh Rate"
-msgstr "顯示更新率"
-
-msgid "OpenGL Driver Version"
-msgstr "OpenGL 驅動版本"
-
-msgid "Vulkan Driver Name"
-msgstr "Vulkan 驅動名稱"
-
-msgid "Vulkan Driver Version"
-msgstr "Vulkan 驅動版本"
-
-msgid "Data Partition Format"
-msgstr "資料分割區格式"
-
-msgid "Data Partition Available Space"
-msgstr "資料分割區可用空間"
-
-msgid "Network IP Address"
-msgstr "網路 IP 位址"
-
-msgid "UEFI Boot"
-msgstr "UEFI 開機"
-
-msgid "Secure Boot"
-msgstr "安全開機"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "SHARP-BILINEAR-SIMPLE"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "SCANLINES"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "RETRO"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "ENHANCED"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "CURVATURE"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "FLATTEN-GLOW"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "RGA SCALING"
-
-msgid "VENDOR"
-msgstr "提供者"
-
-msgid "RENDERER"
-msgstr "渲染器"
-
-msgid "SHADERS"
-msgstr "著色器"
-
-msgid "INTERNAL"
-msgstr "內部的"
-
-msgid "ANY EXTERNAL"
-msgstr "任何外部的"
-
-msgid "maximum 1920x1080"
-msgstr "最大 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "最大 640x480"
-
-msgid "MAIN MENU"
-msgstr "主選單"
-
-msgid "KODI MEDIA CENTER"
-msgstr "KODI 多媒體中心"
-
-msgid "GAME SETTINGS"
-msgstr "遊戲設定"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "使用者介面設定"
-
-msgid "SOUND SETTINGS"
-msgstr "聲音設定"
-
-msgid "NETWORK SETTINGS"
-msgstr "網路設定"
-
-msgid "CONFIGURE INPUT"
-msgstr "輸入設定"
-
-msgid "EMULATOR SETTINGS"
-msgstr "模擬器設定"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "更新＆下載"
-
-msgid "SYSTEM SETTINGS"
-msgstr "系統設定"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "解鎖使用者介面模式"
-
-msgid "QUIT"
-msgstr "離開"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "您確定要對輸入做設定嗎？"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "現在輸入代碼來解鎖"
-
-msgid "SERVICES"
-msgstr "服務"
-
-msgid "DMD"
-msgstr "DMD"
-
-msgid "DISABLED"
-msgstr "停用"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMD 伺服器 (用於實體DMD)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "模擬器（用於 Web DMD）"
-
-msgid "dmd server"
-msgstr "DMD 伺服器"
-
-msgid "FORMAT"
-msgstr "格式"
-
-msgid "dmd matrix size"
-msgstr "dmd matrix size"
-
-msgid "BRIGHTNESS"
-msgstr "亮度"
-
-msgid "DMDSERVER stopped"
-msgstr "DMD 伺服器停止"
-
-msgid "DMDSERVER restarted"
-msgstr "DMD 伺服器重啟"
-
-msgid "DMDSERVER started"
-msgstr "DMD 伺服器啟用"
-
-msgid "MULTISCREENS"
-msgstr "多螢幕"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "後擋板/資訊螢幕"
-
-msgid "THEME"
-msgstr "主題"
-
-msgid "VIDEO OUTPUT"
-msgstr "影像輸出"
-
-msgid "VIDEO MODE"
-msgstr "影像模式"
-
-msgid "Sets the display's resolution."
-msgstr "設定顯示解析度"
-
-msgid "ROTATION"
-msgstr "旋轉"
-
-msgid "0 DEGREES"
-msgstr "0 度"
-
-msgid "90 DEGREES"
-msgstr "90 度"
-
-msgid "180 DEGREES"
-msgstr "180 度"
-
-msgid "270 DEGREES"
-msgstr "270 度"
-
-msgid "SCREEN ROTATION"
-msgstr "螢幕旋轉"
-
-msgid "DMD SCREEN"
-msgstr "DMD螢幕"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "前端開發人員選項"
@@ -2976,11 +2410,338 @@ msgstr ""
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "需要重新啟動系統才可以套用新的設定"
 
+msgid "SAVESTATE MANAGER"
+msgstr "即時存檔管理員"
+
+msgid "START NEW GAME"
+msgstr "新遊戲"
+
+msgid "START NEW AUTO SAVE"
+msgstr "開始新的自動存檔"
+
+msgid "AUTO SAVE"
+msgstr "自動存檔"
+
+msgid "SLOT"
+msgstr "檔案槽"
+
+msgid "COPY TO FREE SLOT"
+msgstr "複製到空檔案槽"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "輸入"
+
+msgid "NETWORK SETTINGS"
+msgstr "網路設定"
+
+msgid "INFORMATION"
+msgstr "系統資訊"
+
+msgid "IP ADDRESS"
+msgstr "IP 位址"
+
+msgid "CONNECTED"
+msgstr "已連線"
+
+msgid "INTERNET STATUS"
+msgstr "網路狀態"
+
+msgid "HOSTNAME"
+msgstr "主機名稱"
+
+msgid "ENABLE WI-FI"
+msgstr "啟用 WI-FI 無線網絡"
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "WI-FI COUNTRY"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "WI-FI SSID"
+msgstr "WI-FI 連線名稱"
+
+msgid "WI-FI KEY"
+msgstr "WI-FI 連線金鑰"
+
+msgid "WI-FI ENABLED"
+msgstr "已啟用 WI-FI 無線網路"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI 無線網路設定錯誤"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "FORGET"
+msgstr "忘記"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "你確定要忘記「%s」嗎？"
+
+msgid "FORMAT DEVICE"
+msgstr "格式化裝置"
+
+msgid "FORMAT NOW"
+msgstr "現在格式化"
+
+msgid "DEVICE TO FORMAT"
+msgstr "欲格式化的裝置"
+
+msgid "FILE SYSTEM"
+msgstr "檔案系統"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "選擇的選項無效"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "您確定要格式化此裝置嗎？"
+
+msgid "INPUT MANUALLY"
+msgstr "手動輸入"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "沒有找到 WI-FI 網路"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "搜尋 WI-FI 網路"
+
+msgid "PARIS"
+msgstr ""
+
+msgid "OSAKA"
+msgstr ""
+
+msgid "SEOUL"
+msgstr ""
+
+msgid "NETPLAY SETTINGS"
+msgstr "多人遊戲設定"
+
+msgid "ENABLE NETPLAY"
+msgstr "啟用多人遊戲"
+
+msgid "NICKNAME"
+msgstr "暱稱"
+
+msgid "PORT"
+msgstr "連接埠"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "自動建立大廳"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "開始遊戲時自動建立 Netplay 大廳"
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "僅顯示中繼伺服器遊戲"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "中繼伺服器遊戲有更高的成功進入機會"
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "顯示無法使用的遊戲"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "顯示這部機器未提供的遊戲的對戰房。"
+
+msgid "USE RELAY SERVER"
+msgstr "使用中繼伺服器"
+
+msgid "NEW YORK"
+msgstr "紐約"
+
+msgid "MADRID"
+msgstr "馬德里"
+
+msgid "MONTREAL"
+msgstr "蒙特婁"
+
+msgid "SAO PAULO"
+msgstr "聖保羅"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "自訂中繼伺服器"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "使用者介面設定"
+
+msgid "APPEARANCE"
+msgstr "外觀"
+
+msgid "GAMELIST OPTIONS"
+msgstr "遊戲清單選項"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "THEME SET"
+msgstr "佈景主題"
+
+msgid "THEME CONFIGURATION"
+msgstr "佈景主題設定"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "螢幕保護程式設定"
+
+msgid "LIST TRANSITION"
+msgstr "列表轉場"
+
+msgid "auto"
+msgstr "自動"
+
+msgid "fade"
+msgstr "淡化"
+
+msgid "slide"
+msgstr "滑動"
+
+msgid "fade & slide"
+msgstr "淡出 & 滑動"
+
+msgid "instant"
+msgstr "瞬間"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "遊戲啟動過場"
+
+msgid "fast fade"
+msgstr "快速淡化"
+
+msgid "fast slide"
+msgstr "快速滑動"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "快速滾動時的遊戲媒體"
+
+msgid "SHOW CLOCK"
+msgstr "顯示時鐘"
+
+msgid "ON-SCREEN HELP"
+msgstr "螢幕上顯示說明"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "顯示電池狀態"
+
+msgid "ICON"
+msgstr "圖示"
+
+msgid "ICON AND TEXT"
+msgstr "圖示與文字"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "將我的最愛遊戲顯示在頂部"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "顯示隱藏檔案"
+
+msgid "SHOW FOLDERS"
+msgstr "顯示資料夾"
+
+msgid "always"
+msgstr "總是"
+
+msgid "never"
+msgstr "從未"
+
+msgid "having multiple games"
+msgstr "多人遊戲"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "優先顯示資料夾"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "顯示「..」上層資料夾"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "在清單中顯示檔案名稱"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "排序時忽略冠詞"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "如果 'The' 和 'A' 在最前面則忽略它們。"
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "BEFORE NAME"
+msgstr "在名字前面"
+
+msgid "AFTER NAME"
+msgstr "在名字後面"
+
+msgid "SHOW REGION FLAG"
+msgstr "在清單中顯示語言旗幟"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "在清單中顯示存檔狀態旗幟"
+
+msgid "SHOW MANUAL ICON"
+msgstr "在清單中顯示手冊圖示"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "顯示RETROACHIEVEMENTS復古成就圖示"
+
+msgid "SHOW GUN ICON"
+msgstr "顯示光槍圖示"
+
+msgid "SHOW WHEEL ICON"
+msgstr "顯示方向盤圖示"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "顯示軌跡球圖示"
+
+msgid "SHOW SPINNER ICON"
+msgstr "顯示旋轉盤圖示"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "更新＆下載"
+
 msgid "DOWNLOADS"
 msgstr "下載"
 
 msgid "THEMES"
 msgstr "主題"
+
+msgid "THE BEZEL PROJECT"
+msgstr "框體專案"
 
 msgid "SOFTWARE UPDATES"
 msgstr "軟體更新"
@@ -3030,6 +2791,371 @@ msgstr ""
 msgid "DOWNLOAD STATUS"
 msgstr ""
 
+msgid "SCRAPER"
+msgstr "資料搜刮器"
+
+msgid "ACCOUNTS"
+msgstr "帳戶"
+
+msgid "SCRAPING DATABASE"
+msgstr "搜刮資料庫"
+
+msgid "SOURCE"
+msgstr "來源"
+
+msgid "SCRAPE FROM"
+msgstr "搜刮資料來源"
+
+msgid "FILTERS"
+msgstr "過濾器"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "欲搜刮給哪些遊戲"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "缺少任何媒體的遊戲"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "缺少全部媒體的遊戲"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "忽略最近搜刮過的遊戲"
+
+msgid "LAST DAY"
+msgstr "昨天"
+
+msgid "LAST WEEK"
+msgstr "上週"
+
+msgid "LAST 15 DAYS"
+msgstr "最近 15 天"
+
+msgid "LAST MONTH"
+msgstr "上個月"
+
+msgid "LAST 3 MONTHS"
+msgstr "最近三個月"
+
+msgid "LAST YEAR"
+msgstr "去年"
+
+msgid "SCRAPE NOW"
+msgstr "開始搜刮"
+
+msgid "IMAGE SOURCE"
+msgstr "圖片來源"
+
+msgid "TITLE SCREENSHOT"
+msgstr "標題畫面截圖"
+
+msgid "MIX V1"
+msgstr "混合版 V1"
+
+msgid "MIX V2"
+msgstr "混合版 V2"
+
+msgid "BOX 2D"
+msgstr "2D 包裝盒"
+
+msgid "BOX 3D"
+msgstr "3D 包裝盒"
+
+msgid "FAN ART"
+msgstr "粉絲繪圖"
+
+msgid "BOX SOURCE"
+msgstr "包裝盒來源"
+
+msgid "LOGO SOURCE"
+msgstr "LOGO 來源"
+
+msgid "HD WHEEL"
+msgstr "HD轉輪"
+
+msgid "WHEEL"
+msgstr "商標"
+
+msgid "MARQUEE"
+msgstr "跑馬燈"
+
+msgid "PREFERED REGION"
+msgstr "喜好區域"
+
+msgid "OVERWRITE NAMES"
+msgstr "覆蓋名稱"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "覆寫描述"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "覆蓋媒體"
+
+msgid "SCRAPE FOR"
+msgstr "搜刮給"
+
+msgid "SHORT NAME"
+msgstr "簡短名稱"
+
+msgid "COMMUNITY RATING"
+msgstr "社群評分"
+
+msgid "VIDEO"
+msgstr "影片"
+
+msgid "BEZEL (16:9)"
+msgstr "框體 (16:9)"
+
+msgid "BOX BACKSIDE"
+msgstr "盒子背面"
+
+msgid "MAP"
+msgstr "地圖"
+
+msgid "MANUAL"
+msgstr "使用手冊"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "手把轉鍵盤設定"
+
+msgid "MANUAL SCRAPE"
+msgstr ""
+
+msgid "INCLUDED SCRAPERS"
+msgstr ""
+
+msgid "SCREENSCRAPER"
+msgstr ""
+
+msgid "IGDB"
+msgstr ""
+
+msgid "CLIENT ID"
+msgstr ""
+
+msgid "CLIENT SECRET"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"警告：您選擇的部分遊戲平台並沒有平台集合。 結果可能會比原來更加不準確！\n"
+"仍然要繼續嗎？"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "搜刮器已在執行中。您要停止它嗎？"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "沒有符合該標準的遊戲。"
+
+msgid "VERSION"
+msgstr "版本"
+
+msgid "USER DISK USAGE"
+msgstr "使用者磁碟用量"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "系統磁碟用量"
+
+msgid "DISK USAGE"
+msgstr ""
+
+msgid "VIDEO DRIVER"
+msgstr "影像驅動程式"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "選擇要安裝或移除的框體"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "框體解除安裝成功"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "黯淡"
+
+msgid "black"
+msgstr "黑色"
+
+msgid "random video"
+msgstr "隨機影片"
+
+msgid "slideshow"
+msgstr "幻燈片"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "暫停"
+
+msgid "start & end"
+msgstr "開始 & 結束"
+
+msgid "systems"
+msgstr "遊戲平台"
+
+msgid "random"
+msgstr "隨機"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "螢幕保護程式啟動隔間"
+
+msgid "SCREENSAVER TYPE"
+msgstr "螢幕保護程式行為"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "在螢幕保護程式中停止音樂"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "隨機影片螢幕保護程式設定"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "影片長度（秒）"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "螢幕保護程式使用 OMX 播放器"
+
+msgid "SHOW GAME INFO"
+msgstr "顯示遊戲資訊"
+
+msgid "SHOW DATE TIME"
+msgstr "顯示日期時間"
+
+msgid "DATE FORMAT"
+msgstr "日期格式"
+
+msgid "TIME FORMAT"
+msgstr "時間格式"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "使用跑馬燈作為遊戲資訊"
+
+msgid "DECORATION SET USED"
+msgstr "已使用裝飾框集"
+
+msgid "STRETCH VIDEOS"
+msgstr "延展影片"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "關閉影片聲音"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "螢幕保護程式控制"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "使用自定義影片"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "自定義影片資料夾"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "使用自訂資料夾中子資料夾裡的影片"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "自訂影片副檔名"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "幻燈片螢幕保護程式設定"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "在幾秒後更換圖片"
+
+msgid "STRETCH IMAGES"
+msgstr "延展圖片"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "使用自定義圖片"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "自定義圖片資料夾"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "使用自訂資料夾中子資料夾裡的圖片"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "自訂圖片副檔名"
+
+msgid "MULTISCREENS"
+msgstr "多螢幕"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "後擋板/資訊螢幕"
+
+msgid "THEME"
+msgstr "主題"
+
+msgid "VIDEO OUTPUT"
+msgstr "影像輸出"
+
+msgid "VIDEO MODE"
+msgstr "影像模式"
+
+msgid "Sets the display's resolution."
+msgstr "設定顯示解析度"
+
+msgid "ROTATION"
+msgstr "旋轉"
+
+msgid "0 DEGREES"
+msgstr "0 度"
+
+msgid "90 DEGREES"
+msgstr "90 度"
+
+msgid "180 DEGREES"
+msgstr "180 度"
+
+msgid "270 DEGREES"
+msgstr "270 度"
+
+msgid "SCREEN ROTATION"
+msgstr "螢幕旋轉"
+
+msgid "DMD SCREEN"
+msgstr "DMD螢幕"
+
+msgid "SYSTEM SETTINGS"
+msgstr "系統設定"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "將時鐘顯示為 12 小時制"
+
 msgid "LANGUAGE"
 msgstr "語言"
 
@@ -3052,9 +3178,6 @@ msgstr "選擇您所在的時區"
 
 msgid "TIME ZONE"
 msgstr "時區"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "將時鐘顯示為 12 小時制"
 
 msgid "POWER SAVING MODE"
 msgstr "省電模式"
@@ -3092,14 +3215,14 @@ msgstr "是否繼續？"
 msgid "KODI SETTINGS"
 msgstr "KODI 設定"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "啟用 KODI 媒體播放中心"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "開機時啟動 KODI"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "硬體"
@@ -3208,17 +3331,20 @@ msgstr "開啟"
 msgid "OVERCLOCK"
 msgstr "超頻"
 
-msgid "STORAGE DEVICE"
-msgstr "儲存裝置"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr ""
+
+msgid "STORAGE DEVICE"
+msgstr "儲存裝置"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr ""
 
 msgid "ADVANCED"
 msgstr "進階設定"
+
+msgid "SERVICES"
+msgstr "服務"
 
 msgid "SECURITY"
 msgstr "安全防護"
@@ -3239,6 +3365,152 @@ msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of "
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
+
+msgid "System"
+msgstr "系統"
+
+msgid "Architecture"
+msgstr "架構"
+
+msgid "Disk format"
+msgstr "磁碟格式"
+
+msgid "Temperature"
+msgstr "溫度"
+
+msgid "Available memory"
+msgstr "記憶體"
+
+msgid "Battery"
+msgstr "電池"
+
+msgid "Model"
+msgstr "型號"
+
+msgid "Cpu model"
+msgstr "CPU 型號"
+
+msgid "Cpu number"
+msgstr "CPU 核心數"
+
+msgid "Cpu max frequency"
+msgstr "CPU 最高頻率"
+
+msgid "Cpu feature"
+msgstr "CPU 功能"
+
+msgid "Available Memory"
+msgstr "可用記憶體"
+
+msgid "Display Resolution"
+msgstr "顯示解析度"
+
+msgid "Display Refresh Rate"
+msgstr "顯示更新率"
+
+msgid "OpenGL Driver Version"
+msgstr "OpenGL 驅動版本"
+
+msgid "Vulkan Driver Name"
+msgstr "Vulkan 驅動名稱"
+
+msgid "Vulkan Driver Version"
+msgstr "Vulkan 驅動版本"
+
+msgid "Data Partition Format"
+msgstr "資料分割區格式"
+
+msgid "Data Partition Available Space"
+msgstr "資料分割區可用空間"
+
+msgid "Network IP Address"
+msgstr "網路 IP 位址"
+
+msgid "UEFI Boot"
+msgstr "UEFI 開機"
+
+msgid "Secure Boot"
+msgstr "安全開機"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "SHARP-BILINEAR-SIMPLE"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "SCANLINES"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "RETRO"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "ENHANCED"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "CURVATURE"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "FLATTEN-GLOW"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "RGA SCALING"
+
+msgid "VENDOR"
+msgstr "提供者"
+
+msgid "RENDERER"
+msgstr "渲染器"
+
+msgid "SHADERS"
+msgstr "著色器"
+
+msgid "INTERNAL"
+msgstr "內部的"
+
+msgid "ANY EXTERNAL"
+msgstr "任何外部的"
+
+msgid "maximum 1920x1080"
+msgstr "最大 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "最大 640x480"
+
+msgid "MAIN MENU"
+msgstr "主選單"
+
+msgid "KODI MEDIA CENTER"
+msgstr "KODI 多媒體中心"
+
+msgid "GAME SETTINGS"
+msgstr "遊戲設定"
+
+msgid "CONFIGURE INPUT"
+msgstr "輸入設定"
+
+msgid "EMULATOR SETTINGS"
+msgstr "模擬器設定"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "解鎖使用者介面模式"
+
+msgid "QUIT"
+msgstr "離開"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "您確定要對輸入做設定嗎？"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "現在輸入代碼來解鎖"
 
 msgid "LATENCY REDUCTION"
 msgstr "降低延遲"
@@ -3430,9 +3702,6 @@ msgstr "核心"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "在編輯主題設定之前必須先套用該佈景主題"
 
-msgid "THEME CONFIGURATION"
-msgstr "佈景主題設定"
-
 msgid "GAMELIST STYLE"
 msgstr "遊戲清單樣式"
 
@@ -3454,244 +3723,11 @@ msgstr "佈景主題選項"
 msgid "DEFAULT VALUE"
 msgstr "預設值"
 
-msgid "GAMELIST OPTIONS"
-msgstr "遊戲清單選項"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "將我的最愛遊戲顯示在頂部"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "顯示隱藏檔案"
-
-msgid "SHOW FOLDERS"
-msgstr "顯示資料夾"
-
-msgid "having multiple games"
-msgstr "多人遊戲"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "顯示「..」上層資料夾"
-
-msgid "ICONS"
-msgstr ""
-
-msgid "AFTER NAME"
-msgstr "在名字後面"
-
-msgid "BEFORE NAME"
-msgstr "在名字前面"
-
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "SHOW REGION FLAG"
-msgstr "在清單中顯示語言旗幟"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "在清單中顯示存檔狀態旗幟"
-
-msgid "SHOW MANUAL ICON"
-msgstr "在清單中顯示手冊圖示"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "顯示RETROACHIEVEMENTS復古成就圖示"
-
-msgid "SHOW GUN ICON"
-msgstr "顯示光槍圖示"
-
-msgid "SHOW WHEEL ICON"
-msgstr "顯示方向盤圖示"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "顯示軌跡球圖示"
-
-msgid "SHOW SPINNER ICON"
-msgstr "顯示旋轉盤圖示"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "在清單中顯示檔案名稱"
-
 msgid "FILE EXTENSIONS"
 msgstr "檔案類型"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "重設自定義選項"
-
-msgid "APPEARANCE"
-msgstr "外觀"
-
-msgid "THEME SET"
-msgstr "佈景主題"
-
-msgid "video"
-msgstr "影片"
-
-msgid "grid"
-msgstr "網格"
-
-msgid "LIST TRANSITION"
-msgstr "列表轉場"
-
-msgid "auto"
-msgstr "自動"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "遊戲啟動過場"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "快速滾動時的遊戲媒體"
-
-msgid "SHOW CLOCK"
-msgstr "顯示時鐘"
-
-msgid "ON-SCREEN HELP"
-msgstr "螢幕上顯示說明"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "顯示電池狀態"
-
-msgid "ICON"
-msgstr "圖示"
-
-msgid "ICON AND TEXT"
-msgstr "圖示與文字"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "優先顯示資料夾"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "排序時忽略冠詞"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "如果 'The' 和 'A' 在最前面則忽略它們。"
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "音量"
-
-msgid "SYSTEM VOLUME"
-msgstr "系統音量"
-
-msgid "MUSIC VOLUME"
-msgstr "音樂音量"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "調整音量時在螢幕顯示"
-
-msgid "MUSIC"
-msgstr "音樂"
-
-msgid "FRONTEND MUSIC"
-msgstr "前端音樂"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "顯示音樂名稱"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "音樂名稱顯示秒數"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "僅播放遊戲平台特定的音樂資料夾"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "播放佈景主題音樂"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "播放影片時降低音樂音量"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "僅播放您最愛播放清單中的歌曲"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "選取最愛歌曲"
-
-msgid "SOUNDS"
-msgstr "音效"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "啟動導覽音效"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "啟動影片音訊"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "WI-FI 連線名稱"
-
-msgid "WI-FI KEY"
-msgstr "WI-FI 連線金鑰"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr "忘記"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "你確定要忘記「%s」嗎？"
-
-msgid "IP ADDRESS"
-msgstr "IP 位址"
-
-msgid "INTERNET STATUS"
-msgstr "網路狀態"
-
-msgid "HOSTNAME"
-msgstr "主機名稱"
-
-msgid "ENABLE WI-FI"
-msgstr "啟用 WI-FI 無線網絡"
-
-msgid "WI-FI COUNTRY"
-msgstr ""
-
-msgid "N/A"
-msgstr ""
-
-msgid "WI-FI ENABLED"
-msgstr "已啟用 WI-FI 無線網路"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "WI-FI 無線網路設定錯誤"
 
 msgid "QUICK ACCESS"
 msgstr "快速存取"
@@ -3788,42 +3824,6 @@ msgstr "內部解析度"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "在啟動期間執行這個遊戲"
-
-msgid "FORMAT DEVICE"
-msgstr "格式化裝置"
-
-msgid "DEVICE TO FORMAT"
-msgstr "欲格式化的裝置"
-
-msgid "FILE SYSTEM"
-msgstr "檔案系統"
-
-msgid "FORMAT NOW"
-msgstr "現在格式化"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "選擇的選項無效"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "您確定要格式化此裝置嗎？"
-
-msgid "SAFELY EJECT A DISK"
-msgstr ""
-
-msgid "MERGED DRIVE"
-msgstr ""
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr ""
-
-msgid "EJECT"
-msgstr ""
-
-msgid "NO DRIVE SELECTED"
-msgstr ""
-
-msgid "Ejecting..."
-msgstr ""
 
 msgid "EDIT METADATA"
 msgstr "編輯中繼資料"
@@ -4880,6 +4880,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "影片"
+
+#~ msgid "grid"
+#~ msgstr "網格"
 
 #~ msgid "RECOIL"
 #~ msgstr "收縮"

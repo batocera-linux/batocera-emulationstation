@@ -562,6 +562,45 @@ msgstr "BORRÁRONSE OS DISPOSITIVOS BLUETOOTH."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "SEGURO DE QUERER ELIMINAR '%s' ?"
 
+msgid "DMD"
+msgstr "DMD (Pantalla de Matriz de Puntos)"
+
+msgid "SERVER"
+msgstr "SERVIDOR"
+
+msgid "DISABLED"
+msgstr "DESACTIVADO"
+
+msgid "DMDSERVER (for real dmd)"
+msgstr "DMDSERVER (para dmd real)"
+
+msgid "SIMULATOR (for web dmd)"
+msgstr "SIMULADOR (para web dmd)"
+
+msgid "dmd server"
+msgstr "servidor dmd"
+
+msgid "FORMAT"
+msgstr "FORMATO"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "dmd matrix size"
+msgstr "tamaño da matriz dmd"
+
+msgid "BRIGHTNESS"
+msgstr "BRILLO"
+
+msgid "DMDSERVER stopped"
+msgstr "DMDSERVER detívose"
+
+msgid "DMDSERVER restarted"
+msgstr "DMDSERVER reiniciouse"
+
+msgid "DMDSERVER started"
+msgstr "DMDSERVER iniciouse"
+
 msgid "NO MISSING BIOS FILES"
 msgstr "NON FALTAN FICHEIROS BIOS"
 
@@ -646,9 +685,6 @@ msgstr ""
 
 msgid "ROMM"
 msgstr ""
-
-msgid "SERVER"
-msgstr "SERVIDOR"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
 msgstr ""
@@ -928,6 +964,24 @@ msgid ""
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
 
+msgid "SAFELY EJECT A DISK"
+msgstr "EXPULSAR UN DISCO DE FORMA SEGURA"
+
+msgid "MERGED DRIVE"
+msgstr "UNIDADE COMBINADA"
+
+msgid "NO MERGED DRIVES FOUND"
+msgstr "NON SE ATOPARON UNIDADES COMBINADAS"
+
+msgid "EJECT"
+msgstr "EXPULSAR"
+
+msgid "NO DRIVE SELECTED"
+msgstr "NINGUNHA UNIDADE SELECCIONADA"
+
+msgid "Ejecting..."
+msgstr "Expulsando…"
+
 msgid "INSTALLING"
 msgstr ""
 
@@ -1164,6 +1218,93 @@ msgstr "ESTA FUNCIÓN ESTÁ DESACTIVADA MENTRES SE ESTÁ A AUDITAR"
 
 msgid "New Collection Name"
 msgstr "Nome da nova colección"
+
+msgid "SOUND SETTINGS"
+msgstr "AXUSTES DE SON"
+
+msgid "VOLUME"
+msgstr "VOLUME"
+
+msgid "SYSTEM VOLUME"
+msgstr "VOLUME DO SISTEMA"
+
+msgid "VIDEO VOLUME"
+msgstr ""
+
+msgid "MUSIC VOLUME"
+msgstr "VOLUME DA MUSICA"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "AMOSAR BARRA VOLUME CANDO CAMBIA O VOLUME"
+
+msgid "SOUNDS"
+msgstr "SONS"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "ACTIVAR SONS DE NAVEGACIÓN"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "ACTIVAR AUDIO DO VÍDEO DE MOSTRA"
+
+msgid "MUSIC"
+msgstr "MUSICA"
+
+msgid "FRONTEND MUSIC"
+msgstr "MÚSICA DE FONDO"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "AMOSAR TÍTULOS DE CANCIÓNS"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "DURACIÓN EN PANTALLA DO TÍTULO DA CANCIÓN"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "REPRODUCE SÓ O CARTAFOL DE MÚSICA ESPECÍFICA DO SISTEMA"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "REPRODUCIR MÚSICA ESPECÍFICA DO SISTEMA"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "BAIXA A MÚSICA AO REPRODUCIR VÍDEO"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "REPRODUCIR SÓ AS CANCIÓNS DA TÚA LISTA DE FAVORITOS"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "SELECCIÓN DE CANCIÓNS FAVORITAS"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "NONE"
+msgstr "NINGÚN"
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
 
 msgid "THEMES DOWNLOADER"
 msgstr "DESCARGADOR DE TEMAS"
@@ -1468,9 +1609,6 @@ msgstr "ORDEAR SISTEMAS"
 msgid "START ON SYSTEM"
 msgstr "COMEZAR NO SISTEMA"
 
-msgid "NONE"
-msgstr "NINGÚN"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "RESTAURAR A ÚLTIMA ESCOLLA"
 
@@ -1495,6 +1633,12 @@ msgstr "AMOSAR SISTEMAS BALEIROS"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NON AMOSAR GRUPOS CON UN SÓ SISTEMA"
 
+msgid "UPDATE GAMELISTS"
+msgstr "ACTUALIZAR LISTAS DE XOGOS"
+
+msgid "VERSIONS"
+msgstr ""
+
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr ""
 
@@ -1508,9 +1652,6 @@ msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
-
-msgid "UPDATE GAMELISTS"
-msgstr "ACTUALIZAR LISTAS DE XOGOS"
 
 msgid "SELECT COLLECTIONS"
 msgstr "SELECCIONAR COLECCIÓNS"
@@ -1865,9 +2006,6 @@ msgstr "AXUSTES PISTOLA WIIMOTE"
 msgid "STEAMDECK MOUSE/GUN SETTINGS"
 msgstr "AXUSTES RATO/PISTOLA STEAMDECK"
 
-msgid "AUTO"
-msgstr "AUTO"
-
 msgid "NO DEVICE FOUND (JAMMASD, IPAC...)"
 msgstr "DISPOSITIVO NON ATOPADO (JAMMASD, IPAC…)"
 
@@ -2027,712 +2165,6 @@ msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "CANCIÓNS FAVORITAS"
-
-msgid "SAVESTATE MANAGER"
-msgstr "XESTOR DE PARTIDAS GARDADAS"
-
-msgid "START NEW GAME"
-msgstr "INICIAR XOGO NOVO"
-
-msgid "START NEW AUTO SAVE"
-msgstr "INICIAR NOVO AUTOGARDADO"
-
-msgid "AUTO SAVE"
-msgstr "AUTO GARDAR"
-
-msgid "SLOT"
-msgstr "RAÑURA"
-
-msgid "COPY TO FREE SLOT"
-msgstr "COPIAR A UNHA RAÑURA LIBRE"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "INPUT"
-msgstr "ENTRADA"
-
-msgid "INPUT MANUALLY"
-msgstr "INSIRE MANUALMENTE"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "NON SE ATOPARON REDES WI-FI"
-
-msgid "CONNECTED"
-msgstr "CONECTADO"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "BUSCANDO REDES WI-FI"
-
-msgid "PARIS"
-msgstr "PARÍS"
-
-msgid "OSAKA"
-msgstr "OSACA"
-
-msgid "SEOUL"
-msgstr "SEÚL"
-
-msgid "NETPLAY SETTINGS"
-msgstr "AXUSTES DE XOGO EN REDE"
-
-msgid "ENABLE NETPLAY"
-msgstr "ACTIVAR XOGO EN REDE"
-
-msgid "NICKNAME"
-msgstr "ALCUME"
-
-msgid "PORT"
-msgstr "PORTO"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "CREAR SALA AUTOMATICAMENTE"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr ""
-"Crea automaticamente unha sala de xogo en liña ao iniciar unha partida."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "AMOSAR SÓ XOGOS DO SERVIDOR CENTRAL"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "Os xogos con servidor central teñen máis probabilidades de conexión."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "AMOSAR XOGOS NON DISPOÑÍBEIS"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Amosar só salas para xogos non presentes nesta máquina."
-
-msgid "USE RELAY SERVER"
-msgstr "USAR SERVIDOR CENTRAL"
-
-msgid "NEW YORK"
-msgstr "NOVA YORK"
-
-msgid "MADRID"
-msgstr "MADRID"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SÃO PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "SERVIDOR CENTRAL PERSONALIZADO"
-
-msgid "SCRAPER"
-msgstr "AUDITADOR"
-
-msgid "ACCOUNTS"
-msgstr "CONTAS"
-
-msgid "SCRAPING DATABASE"
-msgstr "BASE DE DATOS ONDE AUDITAR"
-
-msgid "SOURCE"
-msgstr "ORIXE"
-
-msgid "SCRAPE FROM"
-msgstr "AUDITAR DENDE"
-
-msgid "FILTERS"
-msgstr "FILTROS"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "XOGOS QUE AUDITAR"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "XOGOS SEN ALGÚN MEDIO"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "XOGOS SEN NINGÚN MEDIO"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "IGNORAR OS AUDITADOS RECENTES"
-
-msgid "LAST DAY"
-msgstr "ÚLTIMO DÍA"
-
-msgid "LAST WEEK"
-msgstr "ÚLTIMA SEMANA"
-
-msgid "LAST 15 DAYS"
-msgstr "ÚLTIMOS 15 DÍAS"
-
-msgid "LAST MONTH"
-msgstr "ÚLTIMO MES"
-
-msgid "LAST 3 MONTHS"
-msgstr "ÚLTIMOS 3 MESES"
-
-msgid "LAST YEAR"
-msgstr "ÚLTIMO ANO"
-
-msgid "SCRAPE NOW"
-msgstr "AUDITAR AGORA"
-
-msgid "IMAGE SOURCE"
-msgstr "ORIXE DA IMAXE"
-
-msgid "TITLE SCREENSHOT"
-msgstr "INSTANTÁNEA DO TÍTULO"
-
-msgid "MIX V1"
-msgstr "MESTURA V1"
-
-msgid "MIX V2"
-msgstr "MESTURA V2"
-
-msgid "BOX 2D"
-msgstr "CAIXA 2D"
-
-msgid "BOX 3D"
-msgstr "CAIXA 3D"
-
-msgid "FAN ART"
-msgstr "DESEÑO NON OFICIAL"
-
-msgid "BOX SOURCE"
-msgstr "ORIXE DA CAIXA"
-
-msgid "LOGO SOURCE"
-msgstr "ORIXE DO LOGO"
-
-msgid "HD WHEEL"
-msgstr "RODA HD"
-
-msgid "WHEEL"
-msgstr "CARRUSEL"
-
-msgid "MARQUEE"
-msgstr "MARQUESIÑA"
-
-msgid "PREFERED REGION"
-msgstr "REXIÓN PREFERIDA"
-
-msgid "OVERWRITE NAMES"
-msgstr "SOBREESCRIBIR NOMES"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "SOBREESCRIBIR DESCRICIÓNS"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "SOBREESCRIBIR MEDIOS"
-
-msgid "SCRAPE FOR"
-msgstr "AUDITAR PARA"
-
-msgid "SHORT NAME"
-msgstr "NOME CURTO"
-
-msgid "COMMUNITY RATING"
-msgstr "VALORACIÓN DA COMUNIDADE"
-
-msgid "VIDEO"
-msgstr "VÍDEO"
-
-msgid "BEZEL (16:9)"
-msgstr "BISEL (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "CAIXA TRASEIRA"
-
-msgid "MAP"
-msgstr "MAPA"
-
-msgid "MANUAL"
-msgstr "MANUAL"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "AXUSTES MANDO A TECLA"
-
-msgid "MANUAL SCRAPE"
-msgstr "AUDITADOR MANUAL"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "AUDITADORES INCLUÍDOS"
-
-msgid "SCREENSCRAPER"
-msgstr "SCREENSCRAPER"
-
-msgid "IGDB"
-msgstr "BDXR"
-
-msgid "CLIENT ID"
-msgstr "ID do cliente"
-
-msgid "CLIENT SECRET"
-msgstr "CLAVE SECRETA DO CLIENTE"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"AVISO: ALGÚNS DOS SISTEMAS SELECCIONADOS NON TEÑEN PLATAFORMA ESTABELECIDA. "
-"OS RESULTADOS PODEN DOUTROS SISTEMAS!\n"
-"SEGUIR IGUALMENTE?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "ESTASE AUDITANDO. QUERES DETELO PROCESO?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "NINGÚN XOGO COINCIDE CO CRITERIO."
-
-msgid "INFORMATION"
-msgstr "INFORMACIÓN"
-
-msgid "VERSION"
-msgstr "VERSIÓN"
-
-msgid "USER DISK USAGE"
-msgstr "USO DE DISCO DO USUARIO"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "USO DE DISCO DO SISTEMA"
-
-msgid "DISK USAGE"
-msgstr "USO DO DISCO"
-
-msgid "VIDEO DRIVER"
-msgstr "CONTROLADOR DE VÍDEO"
-
-msgid "THE BEZEL PROJECT"
-msgstr "THE BEZEL PROJECT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "SELECCIONA OS MARCOS A INSTALAR/ELIMINAR"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "MARCOS DESINSTALADOS CORRECTAMENTE"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr ""
-
-msgid "MIGRATION IN PROGRESS"
-msgstr ""
-
-msgid "STARTING..."
-msgstr ""
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-
-msgid "SHUT DOWN"
-msgstr ""
-
-msgid "LATER"
-msgstr ""
-
-msgid "check the system/logs directory"
-msgstr ""
-
-msgid "dim"
-msgstr "escurecer"
-
-msgid "black"
-msgstr "negro"
-
-msgid "random video"
-msgstr "vídeo aleatorio"
-
-msgid "slideshow"
-msgstr "presentación"
-
-msgid "attract mode"
-msgstr ""
-
-msgid "suspend"
-msgstr "suspender"
-
-msgid "always"
-msgstr "sempre"
-
-msgid "start & end"
-msgstr "inicio e fin"
-
-msgid "never"
-msgstr "nunca"
-
-msgid "systems"
-msgstr "sistemas"
-
-msgid "random"
-msgstr "aleatorio"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "AXUSTES DO SALVAPANTALLAS"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "INICIAR SALVAPANTALLAS APÓS"
-
-msgid "SCREENSAVER TYPE"
-msgstr "TIPO DE SALVAPANTALLAS"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "DETER MÚSICA CO SALVAPANTALLAS"
-
-msgid "GAME DURATION"
-msgstr ""
-
-msgid "GAMES PER SYSTEM"
-msgstr ""
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "AXUSTES DE VÍDEO ALEATORIO CO SALVAPANTALLAS"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "DURACIÓN DO VÍDEO (SEGS)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "USAR REPRODUCTOR OMX PARA O SALVAPANTALLAS"
-
-msgid "SHOW GAME INFO"
-msgstr "AMOSAR INFO DO XOGO"
-
-msgid "SHOW DATE TIME"
-msgstr "AMOSAR DATA E HORA"
-
-msgid "DATE FORMAT"
-msgstr "FORMATO DE DATA"
-
-msgid "TIME FORMAT"
-msgstr "FORMATO DE HORA"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "USAR MARQUESIÑA COMO INFO. DO XOGO"
-
-msgid "DECORATION SET USED"
-msgstr "DECORACIÓN EMPREGADA"
-
-msgid "STRETCH VIDEOS"
-msgstr "ESTRICAR VÍDEOS"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "ENMUDECER AUDIO DO VÍDEO"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "CONTROIS DO SALVAPANTALLAS"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "USAR VÍDEOS PERSONALIZADOS"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "CARTAFOL DE VÍDEO PERSONALIZADO"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "USAR VÍDEOS EN SUBCARTAFOLES DO DIRECTORIO PERSONALIZADO"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "EXTENSIÓNS DE FICHEIRO DE VÍDEO PERSONALIZADAS"
-
-msgid "ALL GAMES"
-msgstr ""
-
-msgid "GAMES SOURCE"
-msgstr ""
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "AXUSTES DA PRESENTACIÓN DO SALVAPANTALLAS"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "DURACIÓN DA IMAXE (SEGS)"
-
-msgid "STRETCH IMAGES"
-msgstr "ESTRICAR IMAXES"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "USAR IMAXES PERSONALIZADAS"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "CARTAFOL DE IMAXE PERSONALIZADA"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "USAR IMAXES EN SUBCARTAFOLES DO DIRECTORIO PERSONALIZADO"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "EXTENSIÓNS DE FICHERO DE IMAXE PERSONALIZADAS"
-
-msgid "fade"
-msgstr "esvaecer"
-
-msgid "fast fade"
-msgstr "esvaecer rápido"
-
-msgid "slide"
-msgstr "esvarar"
-
-msgid "fast slide"
-msgstr "esvarar rápido"
-
-msgid "fade & slide"
-msgstr "esvaecer e esvarar"
-
-msgid "instant"
-msgstr "instantáneo"
-
-msgid "System"
-msgstr "Sistema"
-
-msgid "Architecture"
-msgstr "Arquitectura"
-
-msgid "Disk format"
-msgstr "Formato do disco"
-
-msgid "Temperature"
-msgstr "Temperatura"
-
-msgid "Available memory"
-msgstr "Memoria dispoñíbel"
-
-msgid "Battery"
-msgstr "Batería"
-
-msgid "Model"
-msgstr "Modelo"
-
-msgid "Cpu model"
-msgstr "Modelo da CPU"
-
-msgid "Cpu number"
-msgstr "Número da CPU"
-
-msgid "Cpu max frequency"
-msgstr "Frecuencia máx. da CPU"
-
-msgid "Cpu feature"
-msgstr "Característica da CPU"
-
-msgid "Available Memory"
-msgstr "Memoria dispoñíbel"
-
-msgid "Display Resolution"
-msgstr "Resolución de visualización"
-
-msgid "Display Refresh Rate"
-msgstr "Amosar taxa de actualización"
-
-msgid "OpenGL Driver Version"
-msgstr "Versión do controlador OpenGL"
-
-msgid "Vulkan Driver Name"
-msgstr "Nome do controlador Vulkan"
-
-msgid "Vulkan Driver Version"
-msgstr "Versión do controlador Vulkan"
-
-msgid "Data Partition Format"
-msgstr "Formato de partición de datos"
-
-msgid "Data Partition Available Space"
-msgstr "Espazo dispoñíbel de partición de datos"
-
-msgid "Network IP Address"
-msgstr "Enderezo IP da rede"
-
-msgid "UEFI Boot"
-msgstr "Arranque UEFI"
-
-msgid "Secure Boot"
-msgstr "Arranque seguro"
-
-msgctxt "game_options"
-msgid "SHARP-BILINEAR-SIMPLE"
-msgstr "NITIDO-BILINEAL-SIMPLE"
-
-msgctxt "game_options"
-msgid "SCANLINES"
-msgstr "LIÑAS DE ESCANEO"
-
-msgctxt "game_options"
-msgid "RETRO"
-msgstr "ANTIGO"
-
-msgctxt "game_options"
-msgid "ENHANCED"
-msgstr "MELLORADO"
-
-msgctxt "game_options"
-msgid "CURVATURE"
-msgstr "CURVATURA"
-
-msgctxt "game_options"
-msgid "ZFAST"
-msgstr "ZFAST"
-
-msgctxt "game_options"
-msgid "FLATTEN-GLOW"
-msgstr "PLANA-BRILLO"
-
-msgctxt "game_options"
-msgid "RGA SCALING"
-msgstr "ESCALADO RGA"
-
-msgid "VENDOR"
-msgstr "PROVEDOR"
-
-msgid "RENDERER"
-msgstr "RENDERIZADOR"
-
-msgid "SHADERS"
-msgstr "SOMBREADORES"
-
-msgid "INTERNAL"
-msgstr "INTERNO"
-
-msgid "ANY EXTERNAL"
-msgstr "CALQUER EXTERNO"
-
-msgid "maximum 1920x1080"
-msgstr "máximo 1920x1080"
-
-msgid "maximum 640x480"
-msgstr "máximo 640x480"
-
-msgid "MAIN MENU"
-msgstr "MENÚ PRINCIPAL"
-
-msgid "KODI MEDIA CENTER"
-msgstr "KODI CENTRO MULTIMEDIA"
-
-msgid "GAME SETTINGS"
-msgstr "AXUSTES DO XOGO"
-
-msgid "USER INTERFACE SETTINGS"
-msgstr "AXUSTES DA INTERFACE DE USUARIO"
-
-msgid "SOUND SETTINGS"
-msgstr "AXUSTES DE SON"
-
-msgid "NETWORK SETTINGS"
-msgstr "AXUSTES DA REDE"
-
-msgid "CONFIGURE INPUT"
-msgstr "CONFIGURAR ENTRADA"
-
-msgid "EMULATOR SETTINGS"
-msgstr "AXUSTES DO EMULADOR"
-
-msgid "UPDATES & DOWNLOADS"
-msgstr "ACTUALIZACIÓNS E DESCARGAS"
-
-msgid "SYSTEM SETTINGS"
-msgstr "AXUSTES DO SISTEMA"
-
-msgid "UNLOCK USER INTERFACE MODE"
-msgstr "DESBLOQUEAR O MODO DE INTERFACE DE USUARIO"
-
-msgid "QUIT"
-msgstr "SAÍR"
-
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "SEGURO DE QUERER CONFIGURAR A ENTRADA?"
-
-msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "INSIRE O CÓDIGO PARA DESBLOQUEAR"
-
-msgid "SERVICES"
-msgstr "SERVIZOS"
-
-msgid "DMD"
-msgstr "DMD (Pantalla de Matriz de Puntos)"
-
-msgid "DISABLED"
-msgstr "DESACTIVADO"
-
-msgid "DMDSERVER (for real dmd)"
-msgstr "DMDSERVER (para dmd real)"
-
-msgid "SIMULATOR (for web dmd)"
-msgstr "SIMULADOR (para web dmd)"
-
-msgid "dmd server"
-msgstr "servidor dmd"
-
-msgid "FORMAT"
-msgstr "FORMATO"
-
-msgid "dmd matrix size"
-msgstr "tamaño da matriz dmd"
-
-msgid "BRIGHTNESS"
-msgstr "BRILLO"
-
-msgid "DMDSERVER stopped"
-msgstr "DMDSERVER detívose"
-
-msgid "DMDSERVER restarted"
-msgstr "DMDSERVER reiniciouse"
-
-msgid "DMDSERVER started"
-msgstr "DMDSERVER iniciouse"
-
-msgid "MULTISCREENS"
-msgstr "MULTIPANTALLAS"
-
-msgid "BACKGLASS / INFORMATION SCREEN"
-msgstr "CRISTAL TRASEIRO / PANTALLA INFORMATIVA"
-
-msgid "THEME"
-msgstr "TEMA"
-
-msgid "VIDEO OUTPUT"
-msgstr "SAÍDA DE VIDEO"
-
-msgid "VIDEO MODE"
-msgstr "MODO DE VIDEO"
-
-msgid "Sets the display's resolution."
-msgstr "Estabelece a resolución da pantalla."
-
-msgid "ROTATION"
-msgstr "ROTACIÓN"
-
-msgid "0 DEGREES"
-msgstr "0 GRAOS"
-
-msgid "90 DEGREES"
-msgstr "90 GRAOS"
-
-msgid "180 DEGREES"
-msgstr "180 GRAOS"
-
-msgid "270 DEGREES"
-msgstr "270 GRAOS"
-
-msgid "SCREEN ROTATION"
-msgstr "ROTACIÓN DA PANTALLA"
-
-msgid "DMD SCREEN"
-msgstr "PANTALLA DMD"
 
 msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "OPCIÓNS DO PROGRAMADOR PARA O FRONTEND"
@@ -3010,11 +2442,339 @@ msgstr "USAR CACHÉ DO SISTEMA DE FICHEIROS"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "REQUÍRISE REINICIAR PARA APLICAR A NOVA CONFIGURACIÓN"
 
+msgid "SAVESTATE MANAGER"
+msgstr "XESTOR DE PARTIDAS GARDADAS"
+
+msgid "START NEW GAME"
+msgstr "INICIAR XOGO NOVO"
+
+msgid "START NEW AUTO SAVE"
+msgstr "INICIAR NOVO AUTOGARDADO"
+
+msgid "AUTO SAVE"
+msgstr "AUTO GARDAR"
+
+msgid "SLOT"
+msgstr "RAÑURA"
+
+msgid "COPY TO FREE SLOT"
+msgstr "COPIAR A UNHA RAÑURA LIBRE"
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "INPUT"
+msgstr "ENTRADA"
+
+msgid "NETWORK SETTINGS"
+msgstr "AXUSTES DA REDE"
+
+msgid "INFORMATION"
+msgstr "INFORMACIÓN"
+
+msgid "IP ADDRESS"
+msgstr "DIRECCIÓN IP"
+
+msgid "CONNECTED"
+msgstr "CONECTADO"
+
+msgid "INTERNET STATUS"
+msgstr "ESTADO DA INTERNET"
+
+msgid "HOSTNAME"
+msgstr "NOME DO EQUIPO"
+
+msgid "ENABLE WI-FI"
+msgstr "ACTIVAR WI-FI"
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "WI-FI COUNTRY"
+msgstr "PAÍS DA WI-FI"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "WI-FI SSID"
+msgstr "SSID DA WI-FI"
+
+msgid "WI-FI KEY"
+msgstr "CLAVE DA WI-FI"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ACTIVADO"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "ERRO DE CONFIGURACIÓN DA WI-FI"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "USE"
+msgstr ""
+
+msgid "FORGET"
+msgstr "ESQUECER"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "SEGURO DE QUERER ESQUECER '%s'?"
+
+msgid "FORMAT DEVICE"
+msgstr "FORMATAR DISPOSITIVO"
+
+msgid "FORMAT NOW"
+msgstr "FORMATAR AGORA"
+
+msgid "DEVICE TO FORMAT"
+msgstr "DISPOSITIVO A FORMATAR"
+
+msgid "FILE SYSTEM"
+msgstr "SISTEMA DE FICHEROS"
+
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "OPCIÓNS SELECCIONADAS NON VÁLIDAS"
+
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "SEGURO DE QUERER FORMATAR ESTA UNIDADE?"
+
+msgid "INPUT MANUALLY"
+msgstr "INSIRE MANUALMENTE"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "NON SE ATOPARON REDES WI-FI"
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "BUSCANDO REDES WI-FI"
+
+msgid "PARIS"
+msgstr "PARÍS"
+
+msgid "OSAKA"
+msgstr "OSACA"
+
+msgid "SEOUL"
+msgstr "SEÚL"
+
+msgid "NETPLAY SETTINGS"
+msgstr "AXUSTES DE XOGO EN REDE"
+
+msgid "ENABLE NETPLAY"
+msgstr "ACTIVAR XOGO EN REDE"
+
+msgid "NICKNAME"
+msgstr "ALCUME"
+
+msgid "PORT"
+msgstr "PORTO"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "CREAR SALA AUTOMATICAMENTE"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr ""
+"Crea automaticamente unha sala de xogo en liña ao iniciar unha partida."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "AMOSAR SÓ XOGOS DO SERVIDOR CENTRAL"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Os xogos con servidor central teñen máis probabilidades de conexión."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "AMOSAR XOGOS NON DISPOÑÍBEIS"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Amosar só salas para xogos non presentes nesta máquina."
+
+msgid "USE RELAY SERVER"
+msgstr "USAR SERVIDOR CENTRAL"
+
+msgid "NEW YORK"
+msgstr "NOVA YORK"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SÃO PAULO"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "SERVIDOR CENTRAL PERSONALIZADO"
+
+msgid "USER INTERFACE SETTINGS"
+msgstr "AXUSTES DA INTERFACE DE USUARIO"
+
+msgid "APPEARANCE"
+msgstr "APARENCIA"
+
+msgid "GAMELIST OPTIONS"
+msgstr "OPCIÓNS DA LISTAXE"
+
+msgid "ICONS"
+msgstr "ICONAS"
+
+msgid "THEME SET"
+msgstr "CONXUNTO DE TEMAS"
+
+msgid "THEME CONFIGURATION"
+msgstr "CONFIGURACIÓN DO TEMA"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "AXUSTES DO SALVAPANTALLAS"
+
+msgid "LIST TRANSITION"
+msgstr "TRANSICIÓN NA LISTA"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "fade"
+msgstr "esvaecer"
+
+msgid "slide"
+msgstr "esvarar"
+
+msgid "fade & slide"
+msgstr "esvaecer e esvarar"
+
+msgid "instant"
+msgstr "instantáneo"
+
+msgid "GAME LAUNCH TRANSITION"
+msgstr "TRANSICIÓN AO INICIAR XOGO"
+
+msgid "fast fade"
+msgstr "esvaecer rápido"
+
+msgid "fast slide"
+msgstr "esvarar rápido"
+
+msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgstr "MEDIOS DO XOGO DURANTE O DESPRAZAMENTO RÁPIDO"
+
+msgid "SHOW CLOCK"
+msgstr "AMOSAR RELOXO"
+
+msgid "ON-SCREEN HELP"
+msgstr "AXUDA EN PANTALLA"
+
+msgid "SHOW BATTERY STATUS"
+msgstr "AMOSAR ESTADO DA BATERÍA"
+
+msgid "ICON"
+msgstr "ICONA"
+
+msgid "ICON AND TEXT"
+msgstr "ICONA E TEXTO"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "AMOSAR PRIMEIRO OS FAVORITOS"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "AMOSAR FICHEIROS OCULTOS"
+
+msgid "SHOW FOLDERS"
+msgstr "AMOSAR CARTAFOLES"
+
+msgid "always"
+msgstr "sempre"
+
+msgid "never"
+msgstr "nunca"
+
+msgid "having multiple games"
+msgstr "tendo varios"
+
+msgid "SHOW FOLDERS FIRST"
+msgstr "AMOSAR PRIMEIRO OS CARTAFOLES"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "AMOSAR '..' CARTAFOL PADRÓN"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "AMOSAR NOMES DE FICHEIRO"
+
+msgid "IGNORE LEADING ARTICLES WHEN SORTING"
+msgstr "IGNORAR O ARTIGO AO ORDENAR"
+
+msgid "Ignore 'The' and 'A' if at the start."
+msgstr "Ignora \"O\" e \"A\" se están no principio."
+
+msgid "SHOW TAGS ICONS"
+msgstr "AMOSAR ICONAS DE ETIQUETAS"
+
+msgid "BEFORE NAME"
+msgstr "ANTES DO NOME"
+
+msgid "AFTER NAME"
+msgstr "DESPOIS DO NOME"
+
+msgid "SHOW REGION FLAG"
+msgstr "AMOSAR BANDEIRA DA REXIÓN"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "AMOSAR ICONA DE PARTIDA GARDADA"
+
+msgid "SHOW MANUAL ICON"
+msgstr "AMOSAR ICONA DO MANUAL"
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "AMOSAR ICONA DE RETROACHIEVEMENTS"
+
+msgid "SHOW GUN ICON"
+msgstr "AMOSAR ICONA DA ARMA"
+
+msgid "SHOW WHEEL ICON"
+msgstr "AMOSAR ICONA DO VOLANTE"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "AMOSAR ICONA DA TRACKBALL"
+
+msgid "SHOW SPINNER ICON"
+msgstr "AMOSAR ICONA DO SPINNER"
+
+msgid "UPDATES & DOWNLOADS"
+msgstr "ACTUALIZACIÓNS E DESCARGAS"
+
 msgid "DOWNLOADS"
 msgstr "DESCARGAS"
 
 msgid "THEMES"
 msgstr "TEMAS"
+
+msgid "THE BEZEL PROJECT"
+msgstr "THE BEZEL PROJECT"
 
 msgid "SOFTWARE UPDATES"
 msgstr "ACTUALIZACIÓNS DE SOFTWARE"
@@ -3064,6 +2824,372 @@ msgstr "QUERES REALMENTE ACTUALIZAR DENDE FICHEIRO TORRENT?"
 msgid "DOWNLOAD STATUS"
 msgstr "ESTADO DA DESCARGA"
 
+msgid "SCRAPER"
+msgstr "AUDITADOR"
+
+msgid "ACCOUNTS"
+msgstr "CONTAS"
+
+msgid "SCRAPING DATABASE"
+msgstr "BASE DE DATOS ONDE AUDITAR"
+
+msgid "SOURCE"
+msgstr "ORIXE"
+
+msgid "SCRAPE FROM"
+msgstr "AUDITAR DENDE"
+
+msgid "FILTERS"
+msgstr "FILTROS"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "XOGOS QUE AUDITAR"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "XOGOS SEN ALGÚN MEDIO"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "XOGOS SEN NINGÚN MEDIO"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "IGNORAR OS AUDITADOS RECENTES"
+
+msgid "LAST DAY"
+msgstr "ÚLTIMO DÍA"
+
+msgid "LAST WEEK"
+msgstr "ÚLTIMA SEMANA"
+
+msgid "LAST 15 DAYS"
+msgstr "ÚLTIMOS 15 DÍAS"
+
+msgid "LAST MONTH"
+msgstr "ÚLTIMO MES"
+
+msgid "LAST 3 MONTHS"
+msgstr "ÚLTIMOS 3 MESES"
+
+msgid "LAST YEAR"
+msgstr "ÚLTIMO ANO"
+
+msgid "SCRAPE NOW"
+msgstr "AUDITAR AGORA"
+
+msgid "IMAGE SOURCE"
+msgstr "ORIXE DA IMAXE"
+
+msgid "TITLE SCREENSHOT"
+msgstr "INSTANTÁNEA DO TÍTULO"
+
+msgid "MIX V1"
+msgstr "MESTURA V1"
+
+msgid "MIX V2"
+msgstr "MESTURA V2"
+
+msgid "BOX 2D"
+msgstr "CAIXA 2D"
+
+msgid "BOX 3D"
+msgstr "CAIXA 3D"
+
+msgid "FAN ART"
+msgstr "DESEÑO NON OFICIAL"
+
+msgid "BOX SOURCE"
+msgstr "ORIXE DA CAIXA"
+
+msgid "LOGO SOURCE"
+msgstr "ORIXE DO LOGO"
+
+msgid "HD WHEEL"
+msgstr "RODA HD"
+
+msgid "WHEEL"
+msgstr "CARRUSEL"
+
+msgid "MARQUEE"
+msgstr "MARQUESIÑA"
+
+msgid "PREFERED REGION"
+msgstr "REXIÓN PREFERIDA"
+
+msgid "OVERWRITE NAMES"
+msgstr "SOBREESCRIBIR NOMES"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "SOBREESCRIBIR DESCRICIÓNS"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "SOBREESCRIBIR MEDIOS"
+
+msgid "SCRAPE FOR"
+msgstr "AUDITAR PARA"
+
+msgid "SHORT NAME"
+msgstr "NOME CURTO"
+
+msgid "COMMUNITY RATING"
+msgstr "VALORACIÓN DA COMUNIDADE"
+
+msgid "VIDEO"
+msgstr "VÍDEO"
+
+msgid "BEZEL (16:9)"
+msgstr "BISEL (16:9)"
+
+msgid "BOX BACKSIDE"
+msgstr "CAIXA TRASEIRA"
+
+msgid "MAP"
+msgstr "MAPA"
+
+msgid "MANUAL"
+msgstr "MANUAL"
+
+msgid "PADTOKEY SETTINGS"
+msgstr "AXUSTES MANDO A TECLA"
+
+msgid "MANUAL SCRAPE"
+msgstr "AUDITADOR MANUAL"
+
+msgid "INCLUDED SCRAPERS"
+msgstr "AUDITADORES INCLUÍDOS"
+
+msgid "SCREENSCRAPER"
+msgstr "SCREENSCRAPER"
+
+msgid "IGDB"
+msgstr "BDXR"
+
+msgid "CLIENT ID"
+msgstr "ID do cliente"
+
+msgid "CLIENT SECRET"
+msgstr "CLAVE SECRETA DO CLIENTE"
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"AVISO: ALGÚNS DOS SISTEMAS SELECCIONADOS NON TEÑEN PLATAFORMA ESTABELECIDA. "
+"OS RESULTADOS PODEN DOUTROS SISTEMAS!\n"
+"SEGUIR IGUALMENTE?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "ESTASE AUDITANDO. QUERES DETELO PROCESO?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "NINGÚN XOGO COINCIDE CO CRITERIO."
+
+msgid "VERSION"
+msgstr "VERSIÓN"
+
+msgid "USER DISK USAGE"
+msgstr "USO DE DISCO DO USUARIO"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "USO DE DISCO DO SISTEMA"
+
+msgid "DISK USAGE"
+msgstr "USO DO DISCO"
+
+msgid "VIDEO DRIVER"
+msgstr "CONTROLADOR DE VÍDEO"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "SELECCIONA OS MARCOS A INSTALAR/ELIMINAR"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "MARCOS DESINSTALADOS CORRECTAMENTE"
+
+msgid "DO NOT TURN OFF THIS DEVICE"
+msgstr ""
+
+msgid "MIGRATION IN PROGRESS"
+msgstr ""
+
+msgid "STARTING..."
+msgstr ""
+
+msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
+msgstr ""
+
+msgid "SHUT DOWN"
+msgstr ""
+
+msgid "LATER"
+msgstr ""
+
+msgid "check the system/logs directory"
+msgstr ""
+
+msgid "dim"
+msgstr "escurecer"
+
+msgid "black"
+msgstr "negro"
+
+msgid "random video"
+msgstr "vídeo aleatorio"
+
+msgid "slideshow"
+msgstr "presentación"
+
+msgid "attract mode"
+msgstr ""
+
+msgid "suspend"
+msgstr "suspender"
+
+msgid "start & end"
+msgstr "inicio e fin"
+
+msgid "systems"
+msgstr "sistemas"
+
+msgid "random"
+msgstr "aleatorio"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "INICIAR SALVAPANTALLAS APÓS"
+
+msgid "SCREENSAVER TYPE"
+msgstr "TIPO DE SALVAPANTALLAS"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "DETER MÚSICA CO SALVAPANTALLAS"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "AXUSTES DE VÍDEO ALEATORIO CO SALVAPANTALLAS"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "DURACIÓN DO VÍDEO (SEGS)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "USAR REPRODUCTOR OMX PARA O SALVAPANTALLAS"
+
+msgid "SHOW GAME INFO"
+msgstr "AMOSAR INFO DO XOGO"
+
+msgid "SHOW DATE TIME"
+msgstr "AMOSAR DATA E HORA"
+
+msgid "DATE FORMAT"
+msgstr "FORMATO DE DATA"
+
+msgid "TIME FORMAT"
+msgstr "FORMATO DE HORA"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "USAR MARQUESIÑA COMO INFO. DO XOGO"
+
+msgid "DECORATION SET USED"
+msgstr "DECORACIÓN EMPREGADA"
+
+msgid "STRETCH VIDEOS"
+msgstr "ESTRICAR VÍDEOS"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "ENMUDECER AUDIO DO VÍDEO"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "CONTROIS DO SALVAPANTALLAS"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "USAR VÍDEOS PERSONALIZADOS"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "CARTAFOL DE VÍDEO PERSONALIZADO"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "USAR VÍDEOS EN SUBCARTAFOLES DO DIRECTORIO PERSONALIZADO"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "EXTENSIÓNS DE FICHEIRO DE VÍDEO PERSONALIZADAS"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "AXUSTES DA PRESENTACIÓN DO SALVAPANTALLAS"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "DURACIÓN DA IMAXE (SEGS)"
+
+msgid "STRETCH IMAGES"
+msgstr "ESTRICAR IMAXES"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "USAR IMAXES PERSONALIZADAS"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "CARTAFOL DE IMAXE PERSONALIZADA"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "USAR IMAXES EN SUBCARTAFOLES DO DIRECTORIO PERSONALIZADO"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "EXTENSIÓNS DE FICHERO DE IMAXE PERSONALIZADAS"
+
+msgid "MULTISCREENS"
+msgstr "MULTIPANTALLAS"
+
+msgid "BACKGLASS / INFORMATION SCREEN"
+msgstr "CRISTAL TRASEIRO / PANTALLA INFORMATIVA"
+
+msgid "THEME"
+msgstr "TEMA"
+
+msgid "VIDEO OUTPUT"
+msgstr "SAÍDA DE VIDEO"
+
+msgid "VIDEO MODE"
+msgstr "MODO DE VIDEO"
+
+msgid "Sets the display's resolution."
+msgstr "Estabelece a resolución da pantalla."
+
+msgid "ROTATION"
+msgstr "ROTACIÓN"
+
+msgid "0 DEGREES"
+msgstr "0 GRAOS"
+
+msgid "90 DEGREES"
+msgstr "90 GRAOS"
+
+msgid "180 DEGREES"
+msgstr "180 GRAOS"
+
+msgid "270 DEGREES"
+msgstr "270 GRAOS"
+
+msgid "SCREEN ROTATION"
+msgstr "ROTACIÓN DA PANTALLA"
+
+msgid "DMD SCREEN"
+msgstr "PANTALLA DMD"
+
+msgid "SYSTEM SETTINGS"
+msgstr "AXUSTES DO SISTEMA"
+
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "AMOSAR RELOXO EN FORMATO 12 HORAS"
+
 msgid "LANGUAGE"
 msgstr "IDIOMA"
 
@@ -3088,9 +3214,6 @@ msgstr "SELECCIONA A TÚA ZONA HORARIA"
 
 msgid "TIME ZONE"
 msgstr "ZONA HORARIA"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "AMOSAR RELOXO EN FORMATO 12 HORAS"
 
 msgid "POWER SAVING MODE"
 msgstr "MODO AFORRO DE ENERXÍA"
@@ -3131,14 +3254,14 @@ msgstr "Queres seguir?"
 msgid "KODI SETTINGS"
 msgstr "AXUSTES DO KODI"
 
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
 msgid "ENABLE KODI"
 msgstr "ACTIVAR KODI"
 
 msgid "LAUNCH KODI AT BOOT"
 msgstr "INICIAR KODI NO ARRANQUE"
-
-msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
@@ -3248,17 +3371,20 @@ msgstr "activado"
 msgid "OVERCLOCK"
 msgstr "OVERCLOCK"
 
-msgid "STORAGE DEVICE"
-msgstr "DISPOSITIVO DE ALMACENAMENTO"
-
 msgid "EJECT AN EXTRA DISK"
 msgstr "EXPULSAR UN DISCO ADICIONAL"
+
+msgid "STORAGE DEVICE"
+msgstr "DISPOSITIVO DE ALMACENAMENTO"
 
 msgid "EXTRA DRIVE FILESYSTEM TYPE"
 msgstr "TIPO DE SISTEMA DE FICHEIROS DA UNIDADE EXTRA"
 
 msgid "ADVANCED"
 msgstr "AVANZADO"
+
+msgid "SERVICES"
+msgstr "SERVIZOS"
 
 msgid "SECURITY"
 msgstr "SEGURIDADE"
@@ -3281,6 +3407,152 @@ msgid ""
 msgstr ""
 "Desactivar as mitigacións pode mellorar o rendemento nalgúns sistemas á "
 "custo de reducir a protección contra certas vulnerabilidades da UCP."
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Architecture"
+msgstr "Arquitectura"
+
+msgid "Disk format"
+msgstr "Formato do disco"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Available memory"
+msgstr "Memoria dispoñíbel"
+
+msgid "Battery"
+msgstr "Batería"
+
+msgid "Model"
+msgstr "Modelo"
+
+msgid "Cpu model"
+msgstr "Modelo da CPU"
+
+msgid "Cpu number"
+msgstr "Número da CPU"
+
+msgid "Cpu max frequency"
+msgstr "Frecuencia máx. da CPU"
+
+msgid "Cpu feature"
+msgstr "Característica da CPU"
+
+msgid "Available Memory"
+msgstr "Memoria dispoñíbel"
+
+msgid "Display Resolution"
+msgstr "Resolución de visualización"
+
+msgid "Display Refresh Rate"
+msgstr "Amosar taxa de actualización"
+
+msgid "OpenGL Driver Version"
+msgstr "Versión do controlador OpenGL"
+
+msgid "Vulkan Driver Name"
+msgstr "Nome do controlador Vulkan"
+
+msgid "Vulkan Driver Version"
+msgstr "Versión do controlador Vulkan"
+
+msgid "Data Partition Format"
+msgstr "Formato de partición de datos"
+
+msgid "Data Partition Available Space"
+msgstr "Espazo dispoñíbel de partición de datos"
+
+msgid "Network IP Address"
+msgstr "Enderezo IP da rede"
+
+msgid "UEFI Boot"
+msgstr "Arranque UEFI"
+
+msgid "Secure Boot"
+msgstr "Arranque seguro"
+
+msgctxt "game_options"
+msgid "SHARP-BILINEAR-SIMPLE"
+msgstr "NITIDO-BILINEAL-SIMPLE"
+
+msgctxt "game_options"
+msgid "SCANLINES"
+msgstr "LIÑAS DE ESCANEO"
+
+msgctxt "game_options"
+msgid "RETRO"
+msgstr "ANTIGO"
+
+msgctxt "game_options"
+msgid "ENHANCED"
+msgstr "MELLORADO"
+
+msgctxt "game_options"
+msgid "CURVATURE"
+msgstr "CURVATURA"
+
+msgctxt "game_options"
+msgid "ZFAST"
+msgstr "ZFAST"
+
+msgctxt "game_options"
+msgid "FLATTEN-GLOW"
+msgstr "PLANA-BRILLO"
+
+msgctxt "game_options"
+msgid "RGA SCALING"
+msgstr "ESCALADO RGA"
+
+msgid "VENDOR"
+msgstr "PROVEDOR"
+
+msgid "RENDERER"
+msgstr "RENDERIZADOR"
+
+msgid "SHADERS"
+msgstr "SOMBREADORES"
+
+msgid "INTERNAL"
+msgstr "INTERNO"
+
+msgid "ANY EXTERNAL"
+msgstr "CALQUER EXTERNO"
+
+msgid "maximum 1920x1080"
+msgstr "máximo 1920x1080"
+
+msgid "maximum 640x480"
+msgstr "máximo 640x480"
+
+msgid "MAIN MENU"
+msgstr "MENÚ PRINCIPAL"
+
+msgid "KODI MEDIA CENTER"
+msgstr "KODI CENTRO MULTIMEDIA"
+
+msgid "GAME SETTINGS"
+msgstr "AXUSTES DO XOGO"
+
+msgid "CONFIGURE INPUT"
+msgstr "CONFIGURAR ENTRADA"
+
+msgid "EMULATOR SETTINGS"
+msgstr "AXUSTES DO EMULADOR"
+
+msgid "UNLOCK USER INTERFACE MODE"
+msgstr "DESBLOQUEAR O MODO DE INTERFACE DE USUARIO"
+
+msgid "QUIT"
+msgstr "SAÍR"
+
+msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+msgstr "SEGURO DE QUERER CONFIGURAR A ENTRADA?"
+
+msgid "ENTER THE CODE NOW TO UNLOCK"
+msgstr "INSIRE O CÓDIGO PARA DESBLOQUEAR"
 
 msgid "LATENCY REDUCTION"
 msgstr "REDUCIÓN DE LATENCIA"
@@ -3479,9 +3751,6 @@ msgstr "Núcleo"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "TES QUE APLICAR O TEMA ANTES DE EDITAR A SÚA CONFIGURACIÓN"
 
-msgid "THEME CONFIGURATION"
-msgstr "CONFIGURACIÓN DO TEMA"
-
 msgid "GAMELIST STYLE"
 msgstr "ESTILO DA LISTAXE"
 
@@ -3503,244 +3772,11 @@ msgstr "OPCIÓNS DO TEMA"
 msgid "DEFAULT VALUE"
 msgstr "VALOR POR DEFECTO"
 
-msgid "GAMELIST OPTIONS"
-msgstr "OPCIÓNS DA LISTAXE"
-
-msgid "SHOW FAVORITES ON TOP"
-msgstr "AMOSAR PRIMEIRO OS FAVORITOS"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "AMOSAR FICHEIROS OCULTOS"
-
-msgid "SHOW FOLDERS"
-msgstr "AMOSAR CARTAFOLES"
-
-msgid "having multiple games"
-msgstr "tendo varios"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "AMOSAR '..' CARTAFOL PADRÓN"
-
-msgid "ICONS"
-msgstr "ICONAS"
-
-msgid "AFTER NAME"
-msgstr "DESPOIS DO NOME"
-
-msgid "BEFORE NAME"
-msgstr "ANTES DO NOME"
-
-msgid "SHOW TAGS ICONS"
-msgstr "AMOSAR ICONAS DE ETIQUETAS"
-
-msgid "SHOW REGION FLAG"
-msgstr "AMOSAR BANDEIRA DA REXIÓN"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "AMOSAR ICONA DE PARTIDA GARDADA"
-
-msgid "SHOW MANUAL ICON"
-msgstr "AMOSAR ICONA DO MANUAL"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "AMOSAR ICONA DE RETROACHIEVEMENTS"
-
-msgid "SHOW GUN ICON"
-msgstr "AMOSAR ICONA DA ARMA"
-
-msgid "SHOW WHEEL ICON"
-msgstr "AMOSAR ICONA DO VOLANTE"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "AMOSAR ICONA DA TRACKBALL"
-
-msgid "SHOW SPINNER ICON"
-msgstr "AMOSAR ICONA DO SPINNER"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "AMOSAR NOMES DE FICHEIRO"
-
 msgid "FILE EXTENSIONS"
 msgstr "EXTENSIÓNS DE FICHEIRO"
 
 msgid "RESET CUSTOMIZATIONS"
 msgstr "RESTABELECER PERSONALIZACIÓNS"
-
-msgid "APPEARANCE"
-msgstr "APARENCIA"
-
-msgid "THEME SET"
-msgstr "CONXUNTO DE TEMAS"
-
-msgid "video"
-msgstr "vídeo"
-
-msgid "grid"
-msgstr "grella"
-
-msgid "LIST TRANSITION"
-msgstr "TRANSICIÓN NA LISTA"
-
-msgid "auto"
-msgstr "auto"
-
-msgid "GAME LAUNCH TRANSITION"
-msgstr "TRANSICIÓN AO INICIAR XOGO"
-
-msgid "GAME MEDIAS DURING FAST SCROLLING"
-msgstr "MEDIOS DO XOGO DURANTE O DESPRAZAMENTO RÁPIDO"
-
-msgid "SHOW CLOCK"
-msgstr "AMOSAR RELOXO"
-
-msgid "ON-SCREEN HELP"
-msgstr "AXUDA EN PANTALLA"
-
-msgid "SHOW BATTERY STATUS"
-msgstr "AMOSAR ESTADO DA BATERÍA"
-
-msgid "ICON"
-msgstr "ICONA"
-
-msgid "ICON AND TEXT"
-msgstr "ICONA E TEXTO"
-
-msgid "SHOW FOLDERS FIRST"
-msgstr "AMOSAR PRIMEIRO OS CARTAFOLES"
-
-msgid "IGNORE LEADING ARTICLES WHEN SORTING"
-msgstr "IGNORAR O ARTIGO AO ORDENAR"
-
-msgid "Ignore 'The' and 'A' if at the start."
-msgstr "Ignora \"O\" e \"A\" se están no principio."
-
-msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "VOLUME"
-msgstr "VOLUME"
-
-msgid "SYSTEM VOLUME"
-msgstr "VOLUME DO SISTEMA"
-
-msgid "MUSIC VOLUME"
-msgstr "VOLUME DA MUSICA"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "AMOSAR BARRA VOLUME CANDO CAMBIA O VOLUME"
-
-msgid "MUSIC"
-msgstr "MUSICA"
-
-msgid "FRONTEND MUSIC"
-msgstr "MÚSICA DE FONDO"
-
-msgid "LOCAL FILES"
-msgstr ""
-
-msgid "MUSIC SOURCE"
-msgstr ""
-
-msgid "DISPLAY SONG TITLES"
-msgstr "AMOSAR TÍTULOS DE CANCIÓNS"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "DURACIÓN EN PANTALLA DO TÍTULO DA CANCIÓN"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "REPRODUCE SÓ O CARTAFOL DE MÚSICA ESPECÍFICA DO SISTEMA"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "REPRODUCIR MÚSICA ESPECÍFICA DO SISTEMA"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "BAIXA A MÚSICA AO REPRODUCIR VÍDEO"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "REPRODUCIR SÓ AS CANCIÓNS DA TÚA LISTA DE FAVORITOS"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "SELECCIÓN DE CANCIÓNS FAVORITAS"
-
-msgid "SOUNDS"
-msgstr "SONS"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "ACTIVAR SONS DE NAVEGACIÓN"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "ACTIVAR AUDIO DO VÍDEO DE MOSTRA"
-
-msgid "LINK ACCOUNT"
-msgstr ""
-
-msgid "LINKED AS"
-msgstr ""
-
-msgid "UNLINK ACCOUNT"
-msgstr ""
-
-msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
-
-msgid "PLAYBACK"
-msgstr ""
-
-msgid "PLAYLIST"
-msgstr ""
-
-msgid "NEXT TRACK"
-msgstr ""
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "SSID DA WI-FI"
-
-msgid "WI-FI KEY"
-msgstr "CLAVE DA WI-FI"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr "ESQUECER"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "SEGURO DE QUERER ESQUECER '%s'?"
-
-msgid "IP ADDRESS"
-msgstr "DIRECCIÓN IP"
-
-msgid "INTERNET STATUS"
-msgstr "ESTADO DA INTERNET"
-
-msgid "HOSTNAME"
-msgstr "NOME DO EQUIPO"
-
-msgid "ENABLE WI-FI"
-msgstr "ACTIVAR WI-FI"
-
-msgid "WI-FI COUNTRY"
-msgstr "PAÍS DA WI-FI"
-
-msgid "N/A"
-msgstr "N/D"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI ACTIVADO"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "ERRO DE CONFIGURACIÓN DA WI-FI"
 
 msgid "QUICK ACCESS"
 msgstr "ACCESO RAPIDO"
@@ -3837,42 +3873,6 @@ msgstr "RESOLUCIÓN INTERNA"
 
 msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "INICIA ESTE XOGO NO COMEZO DO SISTEMA"
-
-msgid "FORMAT DEVICE"
-msgstr "FORMATAR DISPOSITIVO"
-
-msgid "DEVICE TO FORMAT"
-msgstr "DISPOSITIVO A FORMATAR"
-
-msgid "FILE SYSTEM"
-msgstr "SISTEMA DE FICHEROS"
-
-msgid "FORMAT NOW"
-msgstr "FORMATAR AGORA"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "OPCIÓNS SELECCIONADAS NON VÁLIDAS"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "SEGURO DE QUERER FORMATAR ESTA UNIDADE?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "EXPULSAR UN DISCO DE FORMA SEGURA"
-
-msgid "MERGED DRIVE"
-msgstr "UNIDADE COMBINADA"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "NON SE ATOPARON UNIDADES COMBINADAS"
-
-msgid "EJECT"
-msgstr "EXPULSAR"
-
-msgid "NO DRIVE SELECTED"
-msgstr "NINGUNHA UNIDADE SELECCIONADA"
-
-msgid "Ejecting..."
-msgstr "Expulsando…"
 
 msgid "EDIT METADATA"
 msgstr "EDITAR METADATOS"
@@ -4940,6 +4940,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "video"
+#~ msgstr "vídeo"
+
+#~ msgid "grid"
+#~ msgstr "grella"
 
 #~ msgid "RECOIL"
 #~ msgstr "RETROCESO"
