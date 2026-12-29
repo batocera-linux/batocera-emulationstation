@@ -234,12 +234,12 @@ namespace Romm
 		{
 			// romm.sync.<media>, else the legacy key (romm.covers / romm.manuals / romm.walkthroughs)
 			std::string syncKey = std::string(CONF_SYNC_PREFIX) + m.key;
-			bool sync = conf->get(syncKey).empty() && m.legacyConf[0] != '\0' ? conf->getBool(m.legacyConf, false) : conf->getBool(syncKey, false);
+			bool sync = conf->get(syncKey).empty() && m.legacyConf[0] != '\0' ? conf->getBool(m.legacyConf, false) : conf->get(syncKey) == "1";
 
 			if (sync)
 				cfg.syncMedia.insert(m.key);
 
-			if (conf->getBool(std::string(CONF_WITHROM_PREFIX) + m.key, false))
+			if (conf->get(std::string(CONF_WITHROM_PREFIX) + m.key) == "1")
 				cfg.withRomMedia.insert(m.key);
 		}
 		cfg.syncFavorites = conf->getBool(CONF_FAVORITES, false);
