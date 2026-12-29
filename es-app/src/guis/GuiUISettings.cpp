@@ -20,14 +20,44 @@
 #include <functional>
 
 GuiUISettings::GuiUISettings(Window* window, GuiMenu* parentMenu)
-	: GuiSettings(window, _("USER INTERFACE SETTINGS").c_str()), mParentMenu(parentMenu)
+	: GuiSettings(window, _("USER INTERFACE SETTINGS").c_str(), true), mParentMenu(parentMenu)
 {
+	addTab(_("APPEARANCE"));
+	addTab(_("GAMELIST OPTIONS"));
+	addTab(_("ICONS"));
+	setOnTabIndexChanged([&] { loadActivePage(); });
+
+	loadActivePage();
+	/*
 	addAppearanceOptions();
 	addDisplayOptions();
 	addGamelistOptions();
 	addIconOptions();
-
+	*/
 	onFinalize([this] { applyChanges(); });
+}
+
+void GuiUISettings::loadActivePage()
+{
+	save();
+	clearSaveFuncs();
+
+	mMenu.clear();
+	mMenu.clearButtons();
+
+	switch (this->getTabIndex())
+	{
+	case 0:
+		addAppearanceOptions();
+		addDisplayOptions();
+		break;
+	case 1:
+		addGamelistOptions();
+		break;
+	case 2:
+		addIconOptions();
+		break;
+	}
 }
 
 void GuiUISettings::addAppearanceOptions()
@@ -349,4 +379,12 @@ void GuiUISettings::saveSubsetSettings()
 void GuiUISettings::openScreensaverOptions()
 {
 	mWindow->pushGui(new GuiGeneralScreensaverOptions(mWindow));
+}
+
+std::vector<HelpPrompt> GuiUISettings::getHelpPrompts()
+{
+	std::vector<HelpPrompt> prompts;
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
+	prompts.push_back(HelpPrompt("start", _("CLOSE")));
+	return prompts;
 }
