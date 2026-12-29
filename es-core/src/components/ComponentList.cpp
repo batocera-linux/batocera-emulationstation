@@ -237,7 +237,7 @@ void ComponentList::onCursorChanged(const CursorState& state)
 	updateHelpPrompts();
 
 	// tts
-	if (state == CURSOR_STOPPED && mOldCursor != mCursor)
+	if (mFocused && mOldCursor != mCursor)
 		saySelectedLine();
 }
 

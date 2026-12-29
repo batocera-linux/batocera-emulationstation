@@ -1,5 +1,6 @@
 #include "FavoriteMusicManager.h"
 #include "AudioManager.h"
+#include "TextToSpeech.h"
 
 #include "Log.h"
 #include "Settings.h"
@@ -102,6 +103,9 @@ void AudioManager::init()
 	{
 		LOG(LogInfo) << "SDL AUDIO Initialized";
 		mInitialized = true;
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+		TextToSpeech::getInstance()->setAudioOutput(true);
+#endif
 
 		// Reload known sounds
 		for (unsigned int i = 0; i < sSoundVector.size(); i++)
@@ -132,6 +136,9 @@ void AudioManager::deinit()
 
 	Mix_HookMusicFinished(nullptr);
 	Mix_HaltMusic();
+#if defined(_ENABLE_TTS_) && defined(__linux__)
+	TextToSpeech::getInstance()->setAudioOutput(false);
+#endif
 
 	//completely tear down SDL audio. else SDL hogs audio resources and emulators might fail to start...
 	Mix_CloseAudio();
