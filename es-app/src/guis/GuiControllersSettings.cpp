@@ -15,6 +15,7 @@
 #include "InputManager.h"
 #include "SystemConf.h"
 #include "ApiSystem.h"
+#include "AudioManager.h"
 #include "math/Misc.h"
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
@@ -947,25 +948,39 @@ void GuiControllersSettings::openGyroCalibration()
 	Window* window = mWindow;
 
 	window->pushGui(new GuiMsgBox(window,
-		_("LAY THE DEVICE ON A FLAT SURFACE AND CHOOSE START, THEN DON'T TOUCH IT. "
-			"WHEN ASKED, TURN IT HALF WAY ROUND ON THE SAME SPOT AND LET GO."),
+		_("PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n\n"
+			"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH ONE UNTIL IT VIBRATES OR MAKES A SOUND."),
 		_("START"), [window]
 		{
-			window->pushGui(new GuiLoading<bool>(window, _("KEEP THE DEVICE FLAT AND STILL"),
+			AudioManager::getInstance()->stopMusic();
+
+			window->pushGui(new GuiLoading<bool>(window, _("LEAVE IT ON THE FLAT SURFACE"),
 				[](IGuiLoadingHandler* gui)
 				{
 					return ApiSystem::getInstance()->calibrateGyro([gui](const std::string step)
 					{
-						if (step == "turn")
-							gui->setText(_("TURN IT HALF WAY ROUND AND LET GO"));
+						const std::vector<std::pair<std::string, std::string>> positions =
+						{
+							{ "flat", _("LEAVE IT ON THE FLAT SURFACE") },
+							{ "upright", _("PICK IT UP AND HOLD IT UPRIGHT, FACING YOU") },
+							{ "left", _("ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL") },
+							{ "right", _("ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT") },
+							{ "down", _("CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR") }
+						};
+
+						for (size_t i = 0; i < positions.size(); i++)
+							if (positions[i].first == step)
+								gui->setText(std::to_string(i + 1) + "/" + std::to_string(positions.size()) + " - " + positions[i].second);
 					});
 				},
 				[window](bool calibrated)
 				{
+					AudioManager::getInstance()->playRandomMusic();
+
 					if (calibrated)
 						window->pushGui(new GuiMsgBox(window, _("THE GYRO IS CALIBRATED."), _("OK"), nullptr, GuiMsgBoxIcon::ICON_INFORMATION));
 					else
-						window->pushGui(new GuiMsgBox(window, _("THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO LIE STILL BEFORE AND AFTER THE TURN."), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+						window->pushGui(new GuiMsgBox(window, _("THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 				}));
 		},
 		_("CANCEL"), nullptr, GuiMsgBoxIcon::ICON_INFORMATION));
