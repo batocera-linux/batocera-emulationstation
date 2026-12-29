@@ -945,7 +945,7 @@ void GameScreenSaverBase::setGame(FileData* game)
 #endif
 	if (decos != "none")
 	{
-		auto sets = GuiMenu::getDecorationsSets(game->getSystem());
+		auto sets = ApiSystem::getInstance()->getDecorationsSets(game->getSystem());
 		int setId = Randomizer::random(sets.size()); // (int)(((float)rand() / float(RAND_MAX)) * (float)sets.size());
 
 		if (decos == "systems")

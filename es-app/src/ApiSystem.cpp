@@ -17,6 +17,7 @@
 #include "Paths.h"
 #include "utils/VectorEx.h"
 #include "LocaleES.h"
+#include "SystemData.h"
 
 #include <stdlib.h>
 #include <sstream>
@@ -3521,3 +3522,74 @@ bool ApiSystem::nfc_write(const std::string& game) {
   std::string cmd = "batocera-nfc --write \"" + game + "\"";
   return executeScript(cmd);
 }
+
+std::vector<DecorationSetInfo> ApiSystem::getDecorationsSets(SystemData* system)
+{
+	return getDecorationsSets(std::string(system == nullptr ? "" : system->getName()));
+}
+
+std::vector<DecorationSetInfo> ApiSystem::getDecorationsSets(const std::string& systemName)
+{
+	std::vector<DecorationSetInfo> sets;
+	if (system == nullptr)
+		return sets;
+
+	static const size_t pathCount = 3;
+
+	std::vector<std::string> paths =
+	{
+#if WIN32
+		Paths::getUserEmulationStationPath() + "/decorations", // for win32 testings
+#endif
+		Paths::getUserDecorationsPath(),
+		Paths::getDecorationsPath()
+	};
+
+	Utils::FileSystem::stringList dirContent;
+	std::string folder;
+
+	for (auto path : paths)
+	{
+		if (!Utils::FileSystem::isDirectory(path))
+			continue;
+
+		dirContent = Utils::FileSystem::getDirContent(path);
+		for (Utils::FileSystem::stringList::const_iterator it = dirContent.cbegin(); it != dirContent.cend(); ++it)
+		{
+			if (Utils::FileSystem::isDirectory(*it))
+			{
+				folder = *it;
+
+				DecorationSetInfo info;
+				info.name = folder.substr(path.size() + 1);
+				info.path = folder;
+
+				if (!systemName.empty() && Utils::String::startsWith(info.name, "default"))
+				{
+					std::string systemImg = path + "/" + info.name + "/systems/" + systemName + ".png";
+					if (Utils::FileSystem::exists(systemImg))
+						info.imageUrl = systemImg;
+				}
+
+				if (info.imageUrl.empty())
+				{
+					std::string img = folder + "/default.png";
+					if (Utils::FileSystem::exists(img))
+						info.imageUrl = img;
+				}
+
+				sets.push_back(info);
+			}
+		}
+	}
+
+	struct { bool operator()(DecorationSetInfo& a, DecorationSetInfo& b) const { return a.name < b.name; } } compareByName;
+	struct { bool operator()(DecorationSetInfo& a, DecorationSetInfo& b) const { return a.name == b.name; } } nameEquals;
+
+	// sort and remove duplicates
+	std::sort(sets.begin(), sets.end(), compareByName);
+	sets.erase(std::unique(sets.begin(), sets.end(), nameEquals), sets.end());
+
+	return sets;
+}
+

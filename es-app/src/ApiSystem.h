@@ -8,6 +8,8 @@
 #include "resources/TextureData.h"
 #include "components/IExternalActivity.h"
 
+class SystemData;
+
 struct BiosFile 
 {
   std::string status;
@@ -135,6 +137,19 @@ struct KeyboardtopadDevice
   std::string name;
   std::string type;
   std::vector<KeyboardtopadKey> keys;
+};
+
+struct DecorationSetInfo
+{
+	DecorationSetInfo() {}
+	DecorationSetInfo(const std::string _name, const std::string _path, const std::string _imageUrl)
+	{
+		name = _name; path = _path; imageUrl = _imageUrl;
+	}
+
+	std::string name;
+	std::string path;
+	std::string imageUrl;
 };
 
 class ApiSystem : public IPdfHandler, public IExternalActivity
@@ -313,6 +328,9 @@ public:
 	bool setButtonColorR36Ultra(const std::string& basic_string);
 
 	bool setPowerLedR36(const std::string& basic_string);
+
+	std::vector<DecorationSetInfo> getDecorationsSets(SystemData* system);
+	virtual std::vector<DecorationSetInfo> getDecorationsSets(const std::string& systemName);
 
     /* audio card */
     bool setAudioOutputDevice(std::string device);

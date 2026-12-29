@@ -84,7 +84,7 @@ GuiMultiScreensSettings::GuiMultiScreensSettings(Window* window) : GuiSettings(w
 		// video resolution2
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RESOLUTION)) 
 		{
-			auto videoModeOptionList2 = GuiMenu::createVideoResolutionModeOptionList(mWindow, "es", "resolution2", optionsVideo2->getSelected() == "auto" ? "none" : optionsVideo2->getSelected());
+			auto videoModeOptionList2 = createVideoResolutionModeOptionList(mWindow, "es", "resolution2", optionsVideo2->getSelected() == "auto" ? "none" : optionsVideo2->getSelected());
 			addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution."), videoModeOptionList2);
 			addSaveFunc([this, videoModeOptionList2]
 			{
@@ -158,7 +158,7 @@ GuiMultiScreensSettings::GuiMultiScreensSettings(Window* window) : GuiSettings(w
 
 		// video resolution3
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RESOLUTION)) {
-			auto videoModeOptionList3 = GuiMenu::createVideoResolutionModeOptionList(mWindow, "es", "resolution3", optionsVideo3->getSelected() == "auto" ? "none" : optionsVideo3->getSelected());
+			auto videoModeOptionList3 = createVideoResolutionModeOptionList(mWindow, "es", "resolution3", optionsVideo3->getSelected() == "auto" ? "none" : optionsVideo3->getSelected());
 			addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution."), videoModeOptionList3);
 			addSaveFunc([this, videoModeOptionList3] 
 			{

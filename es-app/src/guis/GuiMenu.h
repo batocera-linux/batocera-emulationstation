@@ -12,86 +12,54 @@
 
 class MusicService;
 
-struct DecorationSetInfo
-{
-        DecorationSetInfo() {}
-        DecorationSetInfo(const std::string _name, const std::string _path, const std::string _imageUrl)
-        {
-                name = _name; path = _path; imageUrl = _imageUrl;
-        }
-
-        std::string name;
-        std::string path;
-        std::string imageUrl;
-};
-
 class GuiMenu : public GuiComponent
 {
 public:
-        bool closeForScreenSaver() override { delete this; return true; }
-        GuiMenu(Window* window, bool animate = true);
+	GuiMenu(Window* window, bool animate = true);
 
-        bool input(InputConfig* config, Input input) override;        
-        std::vector<HelpPrompt> getHelpPrompts() override;      
-        static void openQuitMenu_static(Window *window, bool quickAccessMenu = false, bool animate = true);
+	bool input(InputConfig* config, Input input) override;
+	std::vector<HelpPrompt> getHelpPrompts() override;
+	bool closeForScreenSaver() override { delete this; return true; }
 
-        static void popSystemConfigurationGui(Window* mWindow, SystemData *systemData);
-        static void popGameConfigurationGui(Window* mWindow, FileData* fileData);
-
-        static void openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, const std::string systemTheme = "");
-
-        static void updateGameLists(Window* window, bool confirm = true);
-        static void editKeyboardMappings(Window *window, IKeyboardMapContainer* mapping, bool editable);
-
-        static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window* window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
+	static void openQuitMenu_static(Window* window, bool quickAccessMenu = false, bool animate = true);
+	static void openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, const std::string systemTheme = "");
+	static void updateGameLists(Window* window, bool confirm = true);
+	static void editKeyboardMappings(Window* window, IKeyboardMapContainer* mapping, bool editable);
 
 private:
-        void addEntry(const std::string& name, bool add_arrow, const std::function<void()>& func, const std::string iconName = "");
-        void addVersionInfo();
-        void openCollectionSystemSettings();
-        void openConfigInput(); 
-        void openScraperSettings();
-      
-        void openSoundSettings();	
-        void openUISettings();
-        void openUpdatesSettings();
-        
-        void openSystemSettings();
-        void openGamesSettings();       
-        void openNetworkSettings();
+	void addEntry(const std::string& name, bool add_arrow, const std::function<void()>& func, const std::string iconName = "");
+	void addVersionInfo();
+	void openCollectionSystemSettings();
+	void openConfigInput();
+	void openScraperSettings();
 
-        void openQuitMenu();
-        void openSystemInformations();
-        void openServicesSettings();        
-        void openDeveloperSettings();
-        void openNetplaySettings(); 
-        void openRetroachievementsSettings();
-        void openMissingBiosSettings();        
-        void exitKidMode();
+	void openSoundSettings();
+	void openUISettings();
+	void openUpdatesSettings();
 
-        // windows
-        void openEmulatorSettings();
-        void openSystemEmulatorSettings(SystemData* system);
+	void openSystemSettings();
+	void openGamesSettings();
+	void openNetworkSettings();
 
-        MenuComponent mMenu;
-        std::shared_ptr<TextComponent> mVersion;
+	void openQuitMenu();
+	void openSystemInformations();
+	void openServicesSettings();
+	void openDeveloperSettings();
+	void openNetplaySettings();
+	void openRetroachievementsSettings();
+	void openMissingBiosSettings();
+	void exitKidMode();
 
-        static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);
-	static void popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, bool selectCoreLine = false);
+	// windows
+	void openEmulatorSettings();
+	void openSystemEmulatorSettings(SystemData* system);
 
-	static void openLatencyReductionConfiguration(Window* mWindow, std::string configName);
-
-	static void addDecorationSetOptionListComponent(Window* window, GuiSettings* parentWindow, const std::vector<DecorationSetInfo>& sets, const std::string& configName = "global");
-	static void createDecorationItemTemplate(Window* window, std::vector<DecorationSetInfo> sets, std::string data, ComponentListRow& row);
-
-	static void addFeatureItem(Window* window, GuiSettings* settings, const CustomFeature& feat, const std::string& configName, const std::string& system, const std::string& emulator, const std::string& core);
-	static void addFeatures(const VectorEx<CustomFeature>& features, Window* window, GuiSettings* settings, const std::string& configName, const std::string& system, const std::string& emulator, const std::string& core, const std::string& defaultGroupName = "", bool addDefaultGroupOnlyIfNotFirst = false);
+	MenuComponent mMenu;
+	std::shared_ptr<TextComponent> mVersion;
 
 	bool checkNetwork();
 
 public:
-	static std::vector<DecorationSetInfo> getDecorationsSets(SystemData* system = nullptr);
-
 	virtual bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
 	virtual bool onMouseClick(int button, bool pressed, int x, int y);
 };

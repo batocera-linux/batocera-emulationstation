@@ -23,6 +23,7 @@
 #include "GuiGameAchievements.h"
 #include "guis/GuiGameOptions.h"
 #include "views/gamelist/ISimpleGameListView.h"
+#include "GuiGamesSettings.h"
 
 std::vector<std::string> GuiGamelistOptions::gridSizes {
 	"automatic", 
@@ -268,7 +269,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 					});
 				}
 					
-				mMenu.addEntry(_("ADVANCED SYSTEM OPTIONS"), true, [this, sysOptions] { GuiMenu::popSystemConfigurationGui(mWindow, sysOptions); });
+				mMenu.addEntry(_("ADVANCED SYSTEM OPTIONS"), true, [this, sysOptions] { GuiGamesSettings::popSystemConfigurationGui(mWindow, sysOptions); });
 			}
 		}
 	}
