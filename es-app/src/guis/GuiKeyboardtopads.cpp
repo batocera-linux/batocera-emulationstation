@@ -259,6 +259,7 @@ void GuiKeyboardtopads::loadHotkeysPage(const std::string& device_path)
 		{ "volumemute",       _("VOLUME MUTE") },
 		{ "recording-start",  _("START RECORDING") },
 		{ "recording-stop",   _("STOP RECORDING") },
+		{ "recording-toggle", _("START/STOP RECORDING") },
 		{ "onscreen-keyboard",_("KEYBOARD TOGGLE") },
 	};
 

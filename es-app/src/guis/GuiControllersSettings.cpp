@@ -847,6 +847,7 @@ void GuiControllersSettings::openControllersHotkeys()
 		{ "volumemute",       _("VOLUME MUTE") },
 		{ "recording-start",  _("START RECORDING") },
 		{ "recording-stop",   _("STOP RECORDING") },
+		{ "recording-toggle", _("START/STOP RECORDING") },
 		{ "onscreen-keyboard",_("KEYBOARD TOGGLE") },
 	};
 
@@ -1130,6 +1131,7 @@ void GuiControllersSettings::initializeGlobalHotkeys(Window* window, GuiSettings
 		{ "volumemute",       _("VOLUME MUTE") },
 		{ "recording-start",  _("START RECORDING") },
 		{ "recording-stop",   _("STOP RECORDING") },
+		{ "recording-toggle", _("START/STOP RECORDING") },
 		{ "onscreen-keyboard",_("KEYBOARD TOGGLE") },
 	};
 
