@@ -59,10 +59,10 @@ msgid "ACCEPT RESULT"
 msgstr "SONUCU ONAYLA"
 
 msgid "ATTRACT MODE"
-msgstr ""
+msgstr "ÇEKME MODU"
 
 msgid "PRESS ANY BUTTON"
-msgstr ""
+msgstr "HERHANGİ BİR DÜĞMEYE BASIN"
 
 msgid "Full"
 msgstr "Tam"
@@ -100,7 +100,7 @@ msgstr ""
 "YİNE DE BAŞLATMAK İSTER MİSİNİZ?"
 
 msgid "SELECT VERSION"
-msgstr ""
+msgstr "SÜRÜM SEÇİN"
 
 msgid "Preloading UI"
 msgstr "Arayüz önyükleniyor"
@@ -1220,7 +1220,7 @@ msgid "%d%% complete"
 msgstr "%d%% tamamlandı"
 
 msgid "DEFAULT VERSION"
-msgstr ""
+msgstr "VARSAYILAN SÜRÜM"
 
 msgid "GAME MEDIA"
 msgstr "OYUN MEDYASI"
@@ -1519,18 +1519,20 @@ msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "SADECE BİR SİSTEME SAHİP GRUPLAR GÖSTERİLMESİN"
 
 msgid "GROUP GAME CLONES/VERSIONS"
-msgstr ""
+msgstr "GRUP OYUNU KLONLARI/SÜRÜMLERİ"
 
 msgid "Show single entry for games with clones / multiple versions"
-msgstr ""
+msgstr "Klonlar / birden fazla sürümü olan oyunlar için tek bir kayıt göster"
 
 msgid "ASK WHICH VERSION TO LAUNCH"
-msgstr ""
+msgstr "HANGİ SÜRÜMÜN ÇALIŞTIRACAĞINI SOR"
 
 msgid ""
 "Show the list of versions when launching a grouped game. When off, the "
 "default version chosen in the game options is launched."
 msgstr ""
+"Gruplandırılmış bir oyun başlatılırken sürüm listesini göster. Kapalı olduğunda, "
+"oyun seçeneklerinde seçilen varsayılan sürüm başlatılır."
 
 msgid "UPDATE GAMELISTS"
 msgstr "OYUN LİSTELERİNİ GÜNCELLE"
@@ -1697,7 +1699,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr "İZ TOPLARI VE KAYDIRMA TEKERLEKLERİ"
 
 msgid "GYRO CALIBRATION"
-msgstr ""
+msgstr "JİROSKOP KALİBRASYONU"
 
 msgid "LIGHTGUNS"
 msgstr "IŞIK TABANCALARI"
@@ -1847,28 +1849,33 @@ msgid ""
 "THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
 "ONE UNTIL IT VIBRATES OR MAKES A SOUND."
 msgstr ""
+"CİHAZI DÜZ BİR YÜZEYE KOYUN, BAŞLAT'I SEÇİN VE ELİNİZİ ÇEKİN.\n"
+"\n"
+"SONRA CİHAZI ELİNİZE ALARAK ADIMLARI TAKİP EDİN. HER BİR ADIMDA CİHAZ "
+"TİTREYENE VEYA SES ÇIKARANA KADAR SABİT TUTUN."
 
 msgid "LEAVE IT ON THE FLAT SURFACE"
-msgstr ""
+msgstr "DÜZ BİR YÜZEYE BIRAKIN"
 
 msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
-msgstr ""
+msgstr "ELİNİZE ALIN VE KENDİNİZE DOĞRU BAKACAK ŞEKİLDE DİK TUTUN"
 
 msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
-msgstr ""
+msgstr "DİREKSİYON GİBİ SOLA DOĞRU 90 DERECE DÖNDÜRÜN"
 
 msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
-msgstr ""
+msgstr "DİĞER YÖNE, SAĞA DOĞRU 90 DERECE DÖNDÜRÜN"
 
 msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
-msgstr ""
+msgstr "CİHAZI, EKRANI ZEMİNE BAKACAK ŞEKİLDE DİKKATLİCE TERS ÇEVİRİN."
 
 msgid "THE GYRO IS CALIBRATED."
-msgstr ""
+msgstr "JİROSKOP KALİBRE EDİLDİ."
 
 msgid ""
 "THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
 msgstr ""
+"JİROSKOP KALİBRE EDİLMEMİŞTİR. CİHAZ HER BİR ADIMDA HAREKETSİZ TUTULMALIDIR."
 
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "SİLAH BİLDİRİMLERİNİ GÖSTER"
@@ -2003,13 +2010,13 @@ msgid "Other (-9)"
 msgstr "Diğer (-9)"
 
 msgid "ENABLE RECOIL"
-msgstr ""
+msgstr "GERİ TEPMEYİ ETKİNLEŞTİR"
 
 msgid "RECOIL STRENGTH"
-msgstr ""
+msgstr "GERİ TEPME GÜCÜ"
 
 msgid "RAPID FIRE DELAY"
-msgstr ""
+msgstr "SERİ ATIŞ GECİKMESİ"
 
 msgid "MODE"
 msgstr "MOD"
@@ -2391,7 +2398,7 @@ msgid "slideshow"
 msgstr "SLAYT GÖSTERİSİ"
 
 msgid "attract mode"
-msgstr ""
+msgstr "çekme modu"
 
 msgid "suspend"
 msgstr "ASKIYA AL"
@@ -2424,10 +2431,10 @@ msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "EKRAN KORUYUCUDA MÜZİĞİ DURDUR"
 
 msgid "GAME DURATION"
-msgstr ""
+msgstr "OYUN SÜRESİ"
 
 msgid "GAMES PER SYSTEM"
-msgstr ""
+msgstr "SİSTEM BAŞINA OYUNLAR"
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "RASGELE VİDEO EKRAN KORUYUCU AYARLARI"
@@ -2478,10 +2485,10 @@ msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "VİDEO ÖZEL DOSYA UZANTISI"
 
 msgid "ALL GAMES"
-msgstr ""
+msgstr "TÜM OYUNLAR"
 
 msgid "GAMES SOURCE"
-msgstr ""
+msgstr "OYUN KAYNAĞI"
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "EKRAN KORUYUCU AYARLARI"
@@ -3172,7 +3179,7 @@ msgid "HARDWARE"
 msgstr "DONANIM"
 
 msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
-msgstr ""
+msgstr "PARLAKLIK DEĞİŞTİĞİNDE KATMANI GÖSTER"
 
 msgid "BATTERY CHARGING"
 msgstr "PİL ŞARJI"
@@ -3651,7 +3658,7 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Açılışta 'The' ve 'A' yı görmezden gel."
 
 msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
+msgstr "ÇOKLU SÜRÜM SİMGESİNİ GÖSTER"
 
 msgid "VOLUME"
 msgstr "SES"
@@ -4049,7 +4056,7 @@ msgid "INVALID CREDENTIALS"
 msgstr "GEÇERSİZ KİMLİK BİLGİLERİ"
 
 msgid "Requests limit exceeded"
-msgstr ""
+msgstr "İstek sınırı aşıldı"
 
 msgid "SCRAPING"
 msgstr "BİLGİLER GETİRİLİYOR"
@@ -4304,16 +4311,16 @@ msgid "MultiDisk"
 msgstr "Çoklu Disk"
 
 msgid "Parent game"
-msgstr ""
+msgstr "Ana oyun"
 
 msgid "enter path to parent game"
-msgstr ""
+msgstr "ana oyunun yolunu girin"
 
 msgid "Default version"
-msgstr ""
+msgstr "Varsayılan sürüm"
 
 msgid "version launched for this game"
-msgstr ""
+msgstr "bu oyun için başlatılan sürüm"
 
 msgid "Loading system config..."
 msgstr "Sistem yapılandırması yükleniyor..."
