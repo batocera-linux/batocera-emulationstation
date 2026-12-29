@@ -22,6 +22,10 @@ public:
 	virtual HelpStyle getHelpStyle() override;
 
 	static std::vector<std::string> gridSizes;
+	static void deleteGame(FileData* file);
+	static void confirmDeleteGame(Window* window, FileData* file, const std::function<void()>& onConfirm = nullptr);
+	static void holdToDeleteGame(Window* window, FileData* file, InputConfig* config = nullptr);
+	static bool isDeleteGameShortcut(InputConfig* config, Input input);
 
 	void close();
 
@@ -29,8 +33,6 @@ public:
 	virtual bool onMouseClick(int button, bool pressed, int x, int y);
 
 private:
-	static void deleteGame(FileData* file);
-
 	inline void addSaveFunc(const std::function<void()>& func) { mSaveFuncs.push_back(func); };		
 	void openMetaDataEd();
 

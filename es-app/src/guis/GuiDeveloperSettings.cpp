@@ -430,6 +430,21 @@ void GuiDeveloperSettings::addUserInterfaceOptions()
 			setVariable("reloadAll", true);
 	});
 
+	auto deleteShortcut = std::make_shared<OptionListComponent<std::string>>(mWindow, _("DELETE GAME SHORTCUT"), false);
+	std::string currentDeleteShortcut = Settings::getInstance()->getString("DeleteGameShortcut");
+	if (currentDeleteShortcut != "delete" && currentDeleteShortcut != "hotkey+back")
+		currentDeleteShortcut = "none";
+
+	deleteShortcut->add(_("NONE"), "none", currentDeleteShortcut == "none");
+	deleteShortcut->add(_("DELETE KEY (KEYBOARD)"), "delete", currentDeleteShortcut == "delete");
+	deleteShortcut->add("HOTKEY + BACK", "hotkey+back", currentDeleteShortcut == "hotkey+back");
+
+	addWithDescription(_("DELETE GAME SHORTCUT"), _("Opens the delete game confirmation dialog directly from the gamelist"), deleteShortcut);
+	addSaveFunc([deleteShortcut]
+	{
+		Settings::getInstance()->setString("DeleteGameShortcut", deleteShortcut->getSelected());
+	});
+
 	auto firstJoystickOnly = std::make_shared<SwitchComponent>(mWindow);
 	firstJoystickOnly->setState(Settings::getInstance()->getBool("FirstJoystickOnly"));
 	addWithLabel(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), firstJoystickOnly);
