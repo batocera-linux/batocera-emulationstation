@@ -1568,10 +1568,10 @@ msgid "OFF"
 msgstr "DESLIGADO"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Nada a reproduzir"
 
 msgid "LIVE"
-msgstr ""
+msgstr "AO VIVO"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "DEFINIÇÕES DO COMANDO"
@@ -1595,7 +1595,7 @@ msgstr "COMANDO DO JOGADOR %i"
 
 #, c-format
 msgid "GUN #%i"
-msgstr ""
+msgstr "ARMA #%i"
 
 msgid "RED"
 msgstr "VERMELHO"
@@ -1681,7 +1681,7 @@ msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS E SPINNERS"
 
 msgid "LIGHTGUNS"
-msgstr ""
+msgstr "PISTOLAS DE LUZ"
 
 msgid "LED HARDWARE"
 msgstr "LED HARDWARE"
@@ -1829,7 +1829,7 @@ msgid "DRAW GUN CROSSHAIR"
 msgstr "DESENHAR ARMA CROSSHAIR"
 
 msgid "SPECIFIC GUNS OPTIONS"
-msgstr ""
+msgstr "OPÇÕES DE ARMAS ESPECÍFICAS"
 
 msgid "SINDEN GUN SETTINGS"
 msgstr "DEFINIÇÕES DA PISTOLA SINDEN"
@@ -2028,25 +2028,25 @@ msgstr "COPIAR PARA UM SLOT LIVRE"
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "ASSOCIAR %s CONTA"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "A INICIAR O SERVIÇO..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "INTRODUZA OS DADOS"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "O SERVIÇO NÃO RESPONDEU"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "E INTRODUZA O CÓDIGO"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "CONTA ASSOCIADA"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "FALHA AO ASSOCIAR"
 
 msgid "INPUT"
 msgstr "EDITAR"
@@ -2727,12 +2727,14 @@ msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "PLACA GRÁFICA"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"A placa gráfica utilizada pelo EmulationStation e pelos jogos para apresentar os gráficos "
+"O ecrã permanece na placa à qual está ligado."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR O LEITOR OMX (ACELERAÇÃO DE HARDWARE)"
@@ -2760,6 +2762,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"CRIAR UM FICHEIRO DE SUPORTE? INCLUI REGISTOS, FICHEIROS DE CONFIGURAÇÃO E "
+"INFORMAÇÕES DO SISTEMA (AS PALAVRAS-PASSE SÃO OCULTADAS)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "CRIAR UM ARQUIVO DE SUPORTE? ISTO INCLUI TODOS OS DADOS DO SISTEMA."
@@ -3601,10 +3605,10 @@ msgid "FRONTEND MUSIC"
 msgstr "MÚSICA DE FUNDO"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "FICHEIROS LOCAIS"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "FONTE DE MÚSICA"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "MOSTRAR OS TÍTULOS DA MÚSICA"
@@ -3637,25 +3641,25 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ATIVAR SOM DE VÍDEOS DE PRÉ-VISUALIZAÇÃO"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "ASSOCIAR CONTA"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "ASSOCIADA COMO"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "DESASSOCIAR CONTA"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "DESASSOCIAR ESTA CONTA?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "REPRODUÇÃO"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "LISTA DE REPRODUÇÃO"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "FAIXA SEGUINTE"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
@@ -4240,7 +4244,7 @@ msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "DESEJA TROCAR DE ECRÃ ?"
 
 msgid "Local files"
-msgstr ""
+msgstr "FICHEIROS LOCAIS"
 
 msgid "all games"
 msgstr "todos os jogos"
@@ -4880,15 +4884,15 @@ msgstr[1] "%d segundos atrás"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s ESTÁ DESLIGADO"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : NÃO EXISTE NADA PARA REPRODUZIR NESTA LISTA DE REPRODUÇÃO"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s NÃO ESTÁ A RESPONDER"
 
 #~ msgid ""
 #~ "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION "

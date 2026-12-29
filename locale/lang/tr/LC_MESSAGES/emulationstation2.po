@@ -666,19 +666,19 @@ msgid "PAUSED"
 msgstr "DURAKLATILDI"
 
 msgid "SYNCHRONIZING..."
-msgstr "SENKRONİZE EDİLİYOR..."
+msgstr "EŞİTLENİYOR..."
 
 msgid "SYNC STATUS"
-msgstr "SENKRONİZASYON DURUMU"
+msgstr "EŞİTLEME DURUMU"
 
 msgid "SYNCHRONIZE NOW"
-msgstr "ŞİMDİ SENKRONİZE ET"
+msgstr "ŞİMDİ EŞİTLE"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr "ROMM SENKRONİZASYONU BAŞLATILDI"
+msgstr "ROMM EŞİTLEME BAŞLATILDI"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr "ROMM SENKRONİZASYONU ZATEN ÇALIŞIYOR"
+msgstr "ROMM EŞİTLEME ZATEN ÇALIŞIYOR"
 
 msgid "APPLY LIBRARY CHANGES"
 msgstr "KÜTÜPHANE DEĞİŞİKLİKLERİNİ UYGULA"
@@ -708,7 +708,7 @@ msgid "LIBRARY MANAGEMENT"
 msgstr "KÜTÜPHANE YÖNETİMİ"
 
 msgid "Media, favorites, play time, cache"
-msgstr "Medya, favoriler, oynatma süresi, önbellek"
+msgstr "Medya, favoriler, oynama süresi, önbellek"
 
 msgid "SERVER & ACCOUNT"
 msgstr "SUNUCU VE HESAP"
@@ -717,13 +717,13 @@ msgid "MEDIA"
 msgstr "MEDYA"
 
 msgid "SYNC FROM LIBRARY"
-msgstr "KÜTÜPHANEDEN SENKRONİZE ET"
+msgstr "KÜTÜPHANEDEN EŞİTLE"
 
 msgid "DOWNLOAD ALONG WITH ROM"
 msgstr "ROM İLE BİRLİKTE İNDİRİN"
 
 msgid "Besides the media synced from the library"
-msgstr "Kütüphaneden senkronize edilen medyanın yanı sıra"
+msgstr "Kütüphaneden eşitlenen medyanın yanı sıra"
 
 msgid "IMAGE SHOWN"
 msgstr "GÖSTERİLEN GÖRSEL"
@@ -738,16 +738,16 @@ msgstr ""
 "ekranı..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr "FAVORİLER, OYUN SÜRESİ VE KAYITLAR"
+msgstr "FAVORİLER, OYNAMA SÜRESİ & KAYITLAR"
 
 msgid "SYNC FAVORITES"
-msgstr "FAVORİLERİ SENKRONİZE ET"
+msgstr "FAVORİLERİ EŞİTLE"
 
 msgid "Games in your RomM favorites are Batocera favorites."
 msgstr "RomM favorilerinizdeki oyunlar, Batocera favorilerinizdir."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr "RomM oyunlarının oynanma sürelerini RomM'a gönderin."
+msgstr "RomM oyunlarının oynama sürelerini RomM'a gönderin."
 
 msgid "Pair this device again to allow it."
 msgstr "İzin vermek için bu cihazı tekrar eşleştirin."
@@ -756,10 +756,10 @@ msgid "Refused by RomM: pair this device again."
 msgstr "RomM tarafından reddedildi: bu cihazı tekrar eşleştirin."
 
 msgid "SYNC PLAY TIME"
-msgstr "OYUN SÜRESİNİ SENKRONİZE ET"
+msgstr "OYNAMA SÜRESİNİ EŞİTLE"
 
 msgid "SYNC SAVES"
-msgstr "KAYITLARI SENKRONİZE ET"
+msgstr "KAYITLARI EŞİTLE"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
@@ -770,7 +770,7 @@ msgid "STORAGE"
 msgstr "DEPOLAMA"
 
 msgid "USED"
-msgstr "KULLANILMIŞ"
+msgstr "KULLANILAN"
 
 msgid "MEDIA CACHE SIZE"
 msgstr "MEDYA ÖNBELLEK BOYUTU"
@@ -794,7 +794,7 @@ msgid "MAINTENANCE"
 msgstr "BAKIM"
 
 msgid "FULL RESYNC"
-msgstr "TAM YENİDEN SENKRONİZASYON"
+msgstr "TAM YENİDEN EŞİTLEME"
 
 msgid "UNPAIR THIS DEVICE"
 msgstr "BU CİHAZIN EŞLEŞTİRMESİNİ KALDIR"
@@ -821,7 +821,7 @@ msgid "PAIRED WITH ROMM"
 msgstr "ROMM İLE EŞLEŞTİRİLDİ"
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr "HENÜZ ROMM OYUNLARI YOK. ÖNCE SENKRONİZE EDİN."
+msgstr "HENÜZ ROMM OYUNLARI YOK. ÖNCE EŞİTLEYİN."
 
 msgid "ROMM SYSTEMS"
 msgstr "ROMM SİSTEMLERİ"
@@ -830,32 +830,32 @@ msgid "GAMES"
 msgstr "OYUNLAR"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr "DEVAM EDEN SENKRONİZASYON YOK"
+msgstr "DEVAM EDEN EŞİTLEME İŞLEMİ YOK"
 
 msgid "CANCELLING..."
 msgstr "İPTAL EDİLİYOR..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr "SENKRONİZASYON DURAKLATILDI"
+msgstr "EŞİTLEME DURAKLATILDI"
 
 msgid "UNPAUSE SYNC"
-msgstr "SENKRONİZASYONU DEVAM ETTİR"
+msgstr "EŞİTLEMEYİ DEVAM ETTİR"
 
 msgid "CANCEL SYNC"
-msgstr "SENKRONİZASYONU İPTAL ET"
+msgstr "EŞİTLEMEYİ İPTAL ET"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr "SENKRONİZASYON DEVAM EDİYOR"
+msgstr "EŞİTLEME İŞLEMİ DEVAM EDİYOR"
 
 msgid "PAUSE SYNC"
-msgstr "SENKRONİZASYONU DURAKLAT"
+msgstr "EŞİTLEMEYİ DURAKLAT"
 
 msgid "DOWNLOAD MEDIA AGAIN"
 msgstr "MEDYAYI YENİDEN İNDİR"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
 msgstr ""
-"BİR SENKRONİZASYON İŞLEMİ DEVAM EDİYOR. İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
+"BİR EŞİTLEME İŞLEMİ DEVAM EDİYOR. İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
 msgstr "EN AZ BİR MEDYA TÜRÜ SEÇİN."
@@ -883,7 +883,7 @@ msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
 msgstr "ARKA PLANDA MEDYA YENİDEN İNDİRİLİYOR"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr "HENÜZ ROMM KOLEKSİYONLARI YOK. ÖNCE SENKRONİZE EDİN."
+msgstr "HENÜZ ROMM KOLEKSİYONLARI YOK. ÖNCE EŞİTLEYİN."
 
 msgid "ROMM COLLECTIONS"
 msgstr "ROMM KOLEKSİYONLARI"
@@ -934,7 +934,7 @@ msgid "INSTALLING"
 msgstr "KURULUYOR"
 
 msgid "SYNCING FROM ROMM"
-msgstr "ROMM'DAN SENKRONİZASYON YAPILIYOR"
+msgstr "ROMM'DAN EŞİTLENİYOR"
 
 msgid "GAMES DOWNLOADED"
 msgstr "İNDİRİLEN OYUNLAR"
@@ -1342,13 +1342,13 @@ msgid "EDIT THIS GAME'S METADATA"
 msgstr "OYUN ÜST VERİLERİNİ DÜZENLE"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr "KAYITLAR ROMM İLE SENKRONİZE EDİLİYOR..."
+msgstr "KAYITLAR ROMM İLE EŞİTLENİYOR..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
 msgstr "ROMM'A ULAŞILAMADI: YEREL KAYIT KULLANILDI"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr "KAYITLAR ROM İLE SENKRONİZE DEĞİL"
+msgstr "KAYITLAR ROMM İLE EŞİTLENMEMİŞ"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
@@ -1386,7 +1386,7 @@ msgid "THE OTHER ONE"
 msgstr "DİĞERİNİN"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr "KAYIT ROMM İLE SENKRONİZE EDİLEMEDİ."
+msgstr "KAYIT ROMM İLE EŞİTLENEMEDİ."
 
 msgid "PLAY ANYWAY"
 msgstr "YİNE DE OYNA"
@@ -1427,7 +1427,7 @@ msgid "From %s."
 msgstr "%s 'den."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr "SENKRONİZE ETMEDEN OYNA"
+msgstr "EŞİTLEMEDEN OYNA"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "OYUN KOLEKSİYONU AYARLARI"
@@ -3609,16 +3609,16 @@ msgid "SONG TITLE DISPLAY DURATION"
 msgstr "ŞARKI ADI GÖRÜNTÜLEME SÜRESİ"
 
 msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "SADECE SİSTEME ÖZGÜ MÜZİK KLASÖRÜNÜ OYNAT"
+msgstr "SADECE SİSTEME ÖZGÜ MÜZİK KLASÖRÜNÜ ÇAL"
 
 msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "SİSTEME ÖZGÜ MÜZİK OYNAT"
+msgstr "SİSTEME ÖZGÜ MÜZİK ÇAL"
 
 msgid "LOWER MUSIC WHEN PLAYING VIDEO"
 msgstr "VİDEO OYNATIRKEN MÜZİĞİ KIS"
 
 msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "SADECE FAVORİ OYNATMA LİSTENİZDEKİ ŞARKILARI ÇAL"
+msgstr "SADECE FAVORİ ÇALMA LİSTENİZDEKİ ŞARKILARI ÇAL"
 
 msgid "SELECTION OF FAVORITE SONGS"
 msgstr "FAVORİ ŞARKILARDAN SEÇMELER"
@@ -3710,7 +3710,7 @@ msgid "SKIP TO THE NEXT SONG"
 msgstr "SONRAKİ ŞARKIYA GEÇ"
 
 msgid "NOW PLAYING"
-msgstr "ŞİMDİ OYNATILIYOR"
+msgstr "ŞİMDİ ÇALINIYOR"
 
 msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
 msgstr "MEVCUT ŞARKIYI FAVORİLER ÇALMA LİSTESİNDEN KALDIR"
@@ -4445,7 +4445,7 @@ msgid "MISSING MEDIAS"
 msgstr "KAYIP MEDYALAR"
 
 msgid "LAST SYNC"
-msgstr "SON SENKRONİZASYON"
+msgstr "SON EŞİTLEME"
 
 msgid "ROMM LIBRARY"
 msgstr "ROMM KÜTÜPHANESİ"
@@ -4454,13 +4454,13 @@ msgid "CANCELLED"
 msgstr "İPTAL EDİLDİ"
 
 msgid "SYNC INTERRUPTED"
-msgstr "SENKRONİZASYON KESİLDİ"
+msgstr "EŞİTLEME KESİLDİ"
 
 msgid "MEDIA DOWNLOADED AGAIN"
 msgstr "MEDYA YENİDEN İNDİRİLDİ"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr "SENKRONİZASYON İPTAL EDİLDİ"
+msgstr "EŞİTLEME İPTAL EDİLDİ"
 
 msgid "NOT CONFIGURED"
 msgstr "YAPILANDIRILMAMIŞ"
@@ -4475,10 +4475,10 @@ msgid "INVALID SERVER RESPONSE"
 msgstr "GEÇERSİZ SUNUCU YANITI"
 
 msgid "SYNC FAILED"
-msgstr "SENKRONİZASYON BAŞARISIZ"
+msgstr "EŞİTLEME BAŞARISIZ"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr "OYUNLAR SENKRONİZE EDİLİYOR"
+msgstr "OYUNLAR EŞİTLENİYOR"
 
 msgid "UPDATING GAMES"
 msgstr "OYUNLAR GÜNCELLENİYOR"
@@ -4487,7 +4487,7 @@ msgid "UNABLE TO WRITE THE LIBRARY CACHE"
 msgstr "KÜTÜPHANE ÖNBELLEĞİNE YAZMA İŞLEMİ BAŞARISIZ OLDU"
 
 msgid "SYNC INCOMPLETE"
-msgstr "SENKRONİZASYON TAMAMLANMADI"
+msgstr "EŞİTLEME TAMAMLANMADI"
 
 msgid "ROMM LIBRARY UPDATED"
 msgstr "ROMM KÜTÜPHANESİ GÜNCELLENDİ"
