@@ -525,10 +525,43 @@ BindableProperty GridTemplateBinding::getProperty(const std::string& name)
 	}
 
 	if (name == "labelNoIcons")
-		return Utils::String::stripUnicodeRange(mLabel, 0xF000, 0xF200);
+		return Utils::String::trim(Utils::String::stripUnicodeRange(mLabel, 0xF000, 0xF200));
 	
 	if (name == "labelNoFavorite")
-		return Utils::String::stripUnicodeRange(mLabel, 0xF006, 0xF006);
+		return Utils::String::trim(Utils::String::stripUnicodeRange(mLabel, 0xF006, 0xF006));
+
+	if (name == "icons")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF000, 0xF200));
+
+	if (name == "favorite")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF006, 0xF006));
+
+	if (name == "manual")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF02D, 0xF02D));
+
+	if (name == "cheevos")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF091, 0xF091));
+
+	if (name == "savestate")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF0C7, 0xF0C7));
+
+	if (name == "versions")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF0C5, 0xF0C5));
+
+	if (name == "gun")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF05B, 0xF05B));
+
+	if (name == "wheel")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF1B9, 0xF1B9));
+
+	if (name == "trackball")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF111, 0xF111));
+
+	if (name == "spinner")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF10C, 0xF10C));
+
+	if (name == "remote")
+		return Utils::String::trim(Utils::String::extractUnicodeRange(mLabel, 0xF0C2, 0xF0C2));
 
 	if (name == "h")
 	{
