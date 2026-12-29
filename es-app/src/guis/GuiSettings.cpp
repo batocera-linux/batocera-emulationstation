@@ -381,7 +381,7 @@ void GuiSettings::addFileBrowser(const std::string& title, const std::string& se
 	addRow(row);
 }
 
-std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title, const std::string& description, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged)
+std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title, const std::string& description, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged, bool setCursorHere)
 {
 	Window* window = mWindow;
 
@@ -391,9 +391,9 @@ std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title
 	comp->setState(value);
 
 	if (!description.empty())
-		addWithDescription(title, description, comp);
+		addWithDescription(title, description, comp, setCursorHere);
 	else 
-		addWithLabel(title, comp);
+		addWithLabel(title, comp, setCursorHere);
 
 	std::string localSettingsID = settingsID;
 	bool localStoreInSettings = storeInSettings;
