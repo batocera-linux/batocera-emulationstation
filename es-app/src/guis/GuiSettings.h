@@ -11,6 +11,24 @@ class SwitchComponent;
 class GuiSettings : public GuiComponent
 {
 public:
+
+	GuiSettings(Window* window, 
+		const std::string& title,
+		const std::string& customButton = "",
+		const std::function<void(GuiSettings*)>& func = nullptr,
+		bool animate = false,
+		bool tabbedUI = false);
+
+	GuiSettings(Window* window, const std::string& title, bool tabbedUI);
+
+	static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window* window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
+	static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window* window, std::string configname);
+
+	virtual ~GuiSettings(); // just calls save();
+
+	void save();
+	void close();
+
 	bool closeForScreenSaver() override
 	{
 		// Closing this menu can reload games or change system settings.
@@ -20,19 +38,6 @@ public:
 		close();
 		return true;
 	}
-
-	GuiSettings(Window* window, 
-		const std::string& title,
-		const std::string& customButton = "",
-		const std::function<void(GuiSettings*)>& func = nullptr,
-		bool animate = false,
-		bool tabbedUI = false);
-	GuiSettings(Window* window, const std::string& title, bool tabbedUI);
-
-	virtual ~GuiSettings(); // just calls save();
-
-	void save();
-	void close();
 
 	inline void setUpdateType(ComponentListFlags::UpdateType updateType) 
 	{ 		

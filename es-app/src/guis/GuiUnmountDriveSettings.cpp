@@ -36,54 +36,50 @@ GuiUnmountDriveSettings::GuiUnmountDriveSettings(Window* window) : GuiSettings(w
 }
 	}
 
-	if (!found) {
+	if (!found)
 		optionsStorage->add(_("NO MERGED DRIVES FOUND"), "", true);
-	}
-	else {
+	else
 		optionsStorage->selectFirstItem();
-	}
 
 	addWithLabel(_("MERGED DRIVE"), optionsStorage);
 
 	addEntry(_("EJECT"), false, [s, optionsStorage, window]
-		{
-			std::string path = optionsStorage->getSelected();
-			if (path.empty()) {
-				window->pushGui(new GuiMsgBox(window, _("NO DRIVE SELECTED")));
-				return;
-			}
+	{
+		std::string path = optionsStorage->getSelected();
+		if (path.empty()) {
+			window->pushGui(new GuiMsgBox(window, _("NO DRIVE SELECTED")));
+			return;
+		}
 
-			window->pushGui(new GuiMsgBox(window, "ARE YOU SURE YOU WANT TO EJECT THIS DRIVE?\n\nThis will unmount the drive and remove it from the boot configuration.",
-				"YES, EJECT", [s, window, path]
-				{
-					auto* ac = window->createAsyncNotificationComponent();
-					ac->updateText(_("Ejecting..."));
+		window->pushGui(new GuiMsgBox(window, "ARE YOU SURE YOU WANT TO EJECT THIS DRIVE?\n\nThis will unmount the drive and remove it from the boot configuration.",
+			"YES, EJECT", [s, window, path]
+			{
+				auto* ac = window->createAsyncNotificationComponent();
+				ac->updateText(_("Ejecting..."));
 
-					window->postToUiThread([window, ac, path, s]() {
-						bool success = ApiSystem::getInstance()->ejectDrive(path);
+				window->postToUiThread([window, ac, path, s]() {
+					bool success = ApiSystem::getInstance()->ejectDrive(path);
 
-						window->postToUiThread([window, ac, success, s]() {
-							ac->close();
+					window->postToUiThread([window, ac, success, s]() {
+						ac->close();
 
-							if (success) {
-								window->pushGui(new GuiMsgBox(window, "DEVICE EJECTED SAFELY.\nGAME LISTS WILL REFRESH WHEN YOU CLICK OK.", "OK", [window, s] {
-									s->close();
-									if (ViewController::get()) {
-										if (ThreadedScraper::isRunning() || ThreadedHasher::isRunning()) {
-											return;
-										}
-										Scripting::fireEvent("update-gamelists");
-										ViewController::reloadAllGames(window, true, true);
+						if (success) {
+							window->pushGui(new GuiMsgBox(window, "DEVICE EJECTED SAFELY.\nGAME LISTS WILL REFRESH WHEN YOU CLICK OK.", "OK", [window, s] {
+								s->close();
+								if (ViewController::get()) {
+									if (ThreadedScraper::isRunning() || ThreadedHasher::isRunning()) {
+										return;
 									}
-									}));
-							}
-							else {
-								window->pushGui(new GuiMsgBox(window, "FAILED TO EJECT DEVICE.", "OK"));
-							}
-							});
+									Scripting::fireEvent("update-gamelists");
+									ViewController::reloadAllGames(window, true, true);
+								}
+								}));
+						}
+						else {
+							window->pushGui(new GuiMsgBox(window, "FAILED TO EJECT DEVICE.", "OK"));
+						}
 						});
-				}, "NO", nullptr));
-		});
-
-	mWindow->pushGui(s);
+					});
+			}, "NO", nullptr));
+	});
 }

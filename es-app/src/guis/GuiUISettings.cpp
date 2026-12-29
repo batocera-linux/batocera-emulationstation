@@ -1,6 +1,11 @@
-#include "guis/GuiUISettings.h"
+#include "GuiUISettings.h"
+
+#include <fstream>
+#include <functional>
 
 #include "guis/GuiMenu.h"
+#include "guis/GuiGeneralScreensaverOptions.h"
+
 #include "components/OptionListComponent.h"
 #include "views/ViewController.h"
 #include "utils/StringUtil.h"
@@ -14,10 +19,6 @@
 #include "ThemeData.h"
 #include "Window.h"
 #include "Paths.h"
-#include "guis/GuiGeneralScreensaverOptions.h"
-
-#include <fstream>
-#include <functional>
 
 GuiUISettings::GuiUISettings(Window* window, GuiMenu* parentMenu)
 	: GuiSettings(window, _("USER INTERFACE SETTINGS").c_str(), true), mParentMenu(parentMenu)
@@ -28,12 +29,7 @@ GuiUISettings::GuiUISettings(Window* window, GuiMenu* parentMenu)
 	setOnTabIndexChanged([&] { loadActivePage(); });
 
 	loadActivePage();
-	/*
-	addAppearanceOptions();
-	addDisplayOptions();
-	addGamelistOptions();
-	addIconOptions();
-	*/
+
 	onFinalize([this] { applyChanges(); });
 }
 
@@ -128,7 +124,7 @@ void GuiUISettings::addThemeSetOption(SystemData* system)
 	{
 		addSubMenu(_("THEME CONFIGURATION"), [this, theme_set]
 		{
-			mParentMenu->openThemeConfiguration(mWindow, this, theme_set);
+			GuiMenu::openThemeConfiguration(mWindow, this, theme_set);
 		});
 	}
 	else // GameList view style only, acts like Retropie for simple themes

@@ -506,7 +506,7 @@ void GuiSystemSettings::addVideoOutputOptions()
 	// es resolution
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RESOLUTION))
 	{
-		auto videoModes = GuiMenu::createVideoResolutionModeOptionList(mWindow, "es", "resolution");
+		auto videoModes = createVideoResolutionModeOptionList(mWindow, "es", "resolution");
 		addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution for emulationstation."), videoModes);
 		addSaveFunc([videoModes] { SystemConf::getInstance()->set("es.resolution", videoModes->getSelected()); });
 	}
