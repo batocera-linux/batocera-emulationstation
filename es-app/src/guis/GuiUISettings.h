@@ -10,7 +10,11 @@ class GuiUISettings : public GuiSettings
 public:
 	GuiUISettings(Window* window, GuiMenu* parentMenu);
 
+	virtual std::vector<HelpPrompt> getHelpPrompts() override;
+
 private:
+	void loadActivePage();
+
 	void addAppearanceOptions();
 	void addThemeSetOption(SystemData* system);
 	void addGamelistViewStyleOption(SystemData* system);
@@ -22,7 +26,7 @@ private:
 	void loadSubsetSettings(const std::string& themeName);
 	void saveSubsetSettings();
 
-	void openScreensaverOptions();
+	void openScreensaverOptions();	
 
 	// Ne pas nommer ce membre "mMenu" : GuiSettings en a déjà un.
 	GuiMenu* mParentMenu;
