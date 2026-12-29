@@ -28,7 +28,7 @@ struct DecorationSetInfo
 class GuiMenu : public GuiComponent
 {
 public:
-	bool closeForScreenSaver() override { delete this; return true; }
+        bool closeForScreenSaver() override { delete this; return true; }
         GuiMenu(Window* window, bool animate = true);
 
         bool input(InputConfig* config, Input input) override;        
@@ -43,52 +43,40 @@ public:
         static void updateGameLists(Window* window, bool confirm = true);
         static void editKeyboardMappings(Window *window, IKeyboardMapContainer* mapping, bool editable);
 
+        static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window* window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
+
 private:
         void addEntry(const std::string& name, bool add_arrow, const std::function<void()>& func, const std::string iconName = "");
         void addVersionInfo();
         void openCollectionSystemSettings();
         void openConfigInput(); 
         void openScraperSettings();
-        void openScreensaverOptions();  
-        void openSoundSettings(int selectDefault = 0);
-	static void openMusicServiceSettings(Window* window, MusicService* service);
+      
+        void openSoundSettings();	
         void openUISettings();
-        void openUpdatesSettings(bool selectTorrentService = false);
+        void openUpdatesSettings();
         
         void openSystemSettings();
         void openGamesSettings();       
-        void openNetworkSettings(bool selectWifiEnable = false);        
-#if !WIN32
-        void openWifiNetworks(int cursorIndex = 0);
-        void openWifiNetwork(const std::string& slot, const std::function<void()>& onClose);
-#endif
+        void openNetworkSettings();
+
         void openQuitMenu();
         void openSystemInformations();
-        void openServicesSettings();
-        void openMultiScreensSettings();
-        void openDmdSettings();
+        void openServicesSettings();        
         void openDeveloperSettings();
         void openNetplaySettings(); 
         void openRetroachievementsSettings();
-        void openMissingBiosSettings();
-        void openFormatDriveSettings();
+        void openMissingBiosSettings();        
         void exitKidMode();
-
-#ifdef BATOCERA
-        void openUnmountDriveSettings();
-#endif
 
         // windows
         void openEmulatorSettings();
         void openSystemEmulatorSettings(SystemData* system);
 
-        static void openWifiSettings(Window* win, std::string title, std::string data, const std::function<void(std::string)>& onsave);
-
         MenuComponent mMenu;
         std::shared_ptr<TextComponent> mVersion;
 
         static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);
-        static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window *window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
 	static void popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, bool selectCoreLine = false);
 
 	static void openLatencyReductionConfiguration(Window* mWindow, std::string configName);
@@ -100,9 +88,6 @@ private:
 	static void addFeatures(const VectorEx<CustomFeature>& features, Window* window, GuiSettings* settings, const std::string& configName, const std::string& system, const std::string& emulator, const std::string& core, const std::string& defaultGroupName = "", bool addDefaultGroupOnlyIfNotFirst = false);
 
 	bool checkNetwork();
-
-	static void saveSubsetSettings();
-	static void loadSubsetSettings(const std::string themeName);
 
 public:
 	static std::vector<DecorationSetInfo> getDecorationsSets(SystemData* system = nullptr);

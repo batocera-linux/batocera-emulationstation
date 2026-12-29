@@ -120,6 +120,16 @@ set(ES_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiBatoceraStore.h # batocera	
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiBios.h # batocera	
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControllersSettings.h # batocera
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUISettings.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDeveloperSettings.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDmdSettings.h	
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMultiScreensSettings.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUpdatesSettings.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSystemSettings.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSoundSettings.h	
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiFormatDriveSettings.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUnmountDriveSettings.h	
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiNetworkSettings.h		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardtopads.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyMappingEditor.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardLayout.h	
@@ -249,6 +259,16 @@ set(ES_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiBatoceraStore.cpp # batocera	
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiBios.cpp # batocera	
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControllersSettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUISettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDeveloperSettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDmdSettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMultiScreensSettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUpdatesSettings.cpp	
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSystemSettings.cpp		
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSoundSettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiFormatDriveSettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiUnmountDriveSettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiNetworkSettings.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardtopads.cpp # batocera
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyMappingEditor.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardLayout.cpp
