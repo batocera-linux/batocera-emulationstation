@@ -58,6 +58,12 @@ msgstr "HLEDAT"
 msgid "ACCEPT RESULT"
 msgstr "PŘIJMOUT VÝSLEDEK"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Plný"
 
@@ -92,6 +98,9 @@ msgid ""
 msgstr ""
 "VAROVÁNÍ: V SYSTÉMU CHYBÍ SOUBORY BIOSU A HRA NEMŮŽE FUNGOVAT SPRÁVNĚ.\n"
 "CHCETE JI PŘESTO SPUSTIT?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Přednačítám UI"
@@ -1192,6 +1201,9 @@ msgstr "Úspěchy (hardcore)"
 msgid "%d%% complete"
 msgstr "HOTOVO %d%%"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "MÉDIA HRY"
 
@@ -1479,6 +1491,20 @@ msgstr "ZOBRAZIT PRÁZDNÉ SYSTÉMY"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NEZOBRAZOVAT SUPINY S POUZE JEDNÍM SYSTÉMEM"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "AKTUALIZOVAT SEZNAMY HER"
 
@@ -1644,6 +1670,9 @@ msgstr ""
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1786,6 +1815,35 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "VÝCHOZÍ"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr ""
 
@@ -1918,26 +1976,20 @@ msgstr "Ostatní (-8)"
 msgid "Other (-9)"
 msgstr "Ostatní (-9)"
 
-msgid "RECOIL"
-msgstr "ZÁKLUZ"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "VYPNUTO"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOLE"
-
-msgid "MACHINE GUN"
-msgstr "AUTOMATICKÁ ZBRAŇ"
-
-msgid "QUIET GUN"
-msgstr "TICHÁ ZBRAŇ"
-
-msgid "QUIET MACHINE GUN"
-msgstr "TICHÁ AUTOMATICKÁ ZBRAŇ"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MÓD"
+
+msgid "GUN"
+msgstr "PISTOLE"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICK"
@@ -2309,6 +2361,9 @@ msgstr "náhodné video"
 msgid "slideshow"
 msgstr "prezentace"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "pozastavit"
 
@@ -2338,6 +2393,12 @@ msgstr "TYP SPOŘIČE OBRAZOVKY"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "ZASTAVENÍ HUDBY PŘISPOŘIČI OBRAZOVKY"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "NASTAVENÍ NÁHODNÉHO SPOŘIČE OBRAZOVKY"
@@ -2386,6 +2447,12 @@ msgstr "POUŽITÍ VIDEÍ V PODSLOŽKÁCH VLASTNÍHO ADRESÁŘE"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "VLASTNÍ ROZŠÍŘENÍ SOUBORU VIDEA"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "NASTAVENÍ PREZENTACE SPOŘIČE OBRAZOVKY"
@@ -2592,6 +2659,9 @@ msgstr "SLUŽBY"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "VYPNUTO"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (pro reálné dmd)"
@@ -3058,6 +3128,9 @@ msgstr ""
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr ""
@@ -3526,6 +3599,9 @@ msgstr "PŘI ŘAZENÍ IGNOROVAT ÚVODNÍ ČLÁNKY"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorovat slova \"The\" a \"A\", pokud jsou na začátku."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "HLASITOST"
 
@@ -3922,6 +3998,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr ""
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "VYHLEDÁVÁNÍ"
 
@@ -4172,6 +4251,18 @@ msgid "Screenscraper Game ID"
 msgstr "Vyhledávač snímku ID hry"
 
 msgid "MultiDisk"
+msgstr ""
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
 msgstr ""
 
 msgid "Loading system config..."
@@ -4844,6 +4935,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "ZÁKLUZ"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "AUTOMATICKÁ ZBRAŇ"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "TICHÁ ZBRAŇ"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "TICHÁ AUTOMATICKÁ ZBRAŇ"
 
 #~ msgid "up/down"
 #~ msgstr "nahoru/dolů"

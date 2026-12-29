@@ -58,6 +58,12 @@ msgstr "SEARCH FOR"
 msgid "ACCEPT RESULT"
 msgstr "ACCEPT RESULT"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Full"
 
@@ -93,6 +99,9 @@ msgstr ""
 "WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
 "CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Preloading UI"
@@ -1190,6 +1199,9 @@ msgstr "Achievements (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% complete"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "GAME MEDIA"
 
@@ -1480,6 +1492,20 @@ msgstr "SHOW EMPTY SYSTEMS"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "UPDATE GAMELISTS"
 
@@ -1644,6 +1670,9 @@ msgstr ""
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1786,6 +1815,35 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "DEFAULT"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr ""
 
@@ -1918,26 +1976,20 @@ msgstr "Other (-8)"
 msgid "Other (-9)"
 msgstr "Other (-9)"
 
-msgid "RECOIL"
-msgstr "RECOIL"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DISABLED"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "GUN"
-
-msgid "MACHINE GUN"
-msgstr "MACHINE GUN"
-
-msgid "QUIET GUN"
-msgstr "QUITE GUN"
-
-msgid "QUIET MACHINE GUN"
-msgstr "QUITE MACHINE GUN"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODE"
+
+msgid "GUN"
+msgstr "GUN"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICK"
@@ -2309,6 +2361,9 @@ msgstr "random video"
 msgid "slideshow"
 msgstr "slideshow"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "suspend"
 
@@ -2338,6 +2393,12 @@ msgstr "SCREENSAVER TYPE"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "STOP MUSIC ON SCREENSAVE"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "RANDOM VIDEO SCREENSAVER SETTINGS"
@@ -2386,6 +2447,12 @@ msgstr "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "CUSTOM VIDEO FILE EXTENSIONS"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "SLIDESHOW SCREENSAVER SETTINGS"
@@ -2592,6 +2659,9 @@ msgstr "SERVICES"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "DISABLED"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (for real dmd)"
@@ -3053,6 +3123,9 @@ msgstr ""
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr ""
@@ -3516,6 +3589,9 @@ msgstr "IGNORE LEADING ARTICLES WHEN SORTING"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignore 'The' and 'A' if at the start."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "VOLUME"
 
@@ -3911,6 +3987,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr ""
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "SCRAPING"
 
@@ -4161,6 +4240,18 @@ msgid "Screenscraper Game ID"
 msgstr "Screenscraper Game ID"
 
 msgid "MultiDisk"
+msgstr ""
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
 msgstr ""
 
 msgid "Loading system config..."
@@ -4824,6 +4915,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "RECOIL"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "MACHINE GUN"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "QUITE GUN"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "QUITE MACHINE GUN"
 
 #~ msgid "up/down"
 #~ msgstr "up/down"

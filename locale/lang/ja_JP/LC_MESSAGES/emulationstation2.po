@@ -58,6 +58,12 @@ msgstr "検索"
 msgid "ACCEPT RESULT"
 msgstr "結果を適用"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "フルモード"
 
@@ -91,6 +97,9 @@ msgid ""
 msgstr ""
 "警告：システムBIOSがなく、ゲームが動作しない可能性があります\n"
 "実行しますか?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "プレロード(先読み)式 UI"
@@ -1207,6 +1216,9 @@ msgstr "Achievements (ハードコア)"
 msgid "%d%% complete"
 msgstr "%d%% 完了"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "ゲームメディア"
 
@@ -1504,6 +1516,20 @@ msgstr "全てのシステムを表示"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "システムが1つしかないグループは表示しない"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "ゲームリストを更新"
 
@@ -1669,6 +1695,9 @@ msgstr "グローバルホットキー"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "トラックボールとスピナー"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "ライトガン"
 
@@ -1811,6 +1840,35 @@ msgstr "ホットキー"
 msgid "DEFAULT"
 msgstr "標準"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "銃に関する通知を表示する"
 
@@ -1943,26 +2001,20 @@ msgstr "その他 (-8)"
 msgid "Other (-9)"
 msgstr "その他 (-9)"
 
-msgid "RECOIL"
-msgstr "トリガーの反動"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "無効"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "ガンコン"
-
-msgid "MACHINE GUN"
-msgstr "マシンガン"
-
-msgid "QUIET GUN"
-msgstr "サイレントガン(弱反動)"
-
-msgid "QUIET MACHINE GUN"
-msgstr "サイレントマシンガン(弱反動)"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "モード選択"
+
+msgid "GUN"
+msgstr "ガンコン"
 
 msgid "JOYSTICK"
 msgstr "ジョイスティック"
@@ -2334,6 +2386,9 @@ msgstr "動画再生(ゲーム動画)"
 msgid "slideshow"
 msgstr "スライドショー(ゲーム画像)"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "サスペンド"
 
@@ -2363,6 +2418,12 @@ msgstr "スクリーンセーバー種類"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "スクリーンセーバー実行時音楽を停止"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "映像スクリーンセーバー設定"
@@ -2411,6 +2472,12 @@ msgstr "カスタムディレクトリのサブフォルダの動画を使用"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "カスタム動画ファイル拡張子"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "スライドショーセーバー設定"
@@ -2617,6 +2684,9 @@ msgstr "サービス(その他の機能)"
 
 msgid "DMD"
 msgstr "ドットマトリクス表示(DMD)"
+
+msgid "DISABLED"
+msgstr "無効"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDサーバー (実際の dmd)"
@@ -3090,6 +3160,9 @@ msgstr "ROMM統合を有効"
 msgid "HARDWARE"
 msgstr "ハードウェア"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr "バッテリー充電"
 
@@ -3557,6 +3630,9 @@ msgstr "ソート時に「The,a,an」を無視"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "「The」と「A」を無視してソートします"
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "音量"
 
@@ -3953,6 +4029,9 @@ msgstr "A,AN,THE(英タイトル)"
 msgid "INVALID CREDENTIALS"
 msgstr "無効な資格情報"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "情報を取得中"
 
@@ -4204,6 +4283,18 @@ msgstr "スクリーンスクレイパー ゲームID"
 
 msgid "MultiDisk"
 msgstr "マルチディスク"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "システム設定を読み込んでいます…"
@@ -4859,6 +4950,18 @@ msgstr "%s：このプレイリストには再生できる項目がありませ�
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s からの応答がありません"
+
+#~ msgid "RECOIL"
+#~ msgstr "トリガーの反動"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "マシンガン"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "サイレントガン(弱反動)"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "サイレントマシンガン(弱反動)"
 
 #~ msgid "up/down"
 #~ msgstr "上 / 下"

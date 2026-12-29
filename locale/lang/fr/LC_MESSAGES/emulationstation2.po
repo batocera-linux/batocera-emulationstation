@@ -58,6 +58,12 @@ msgstr "CHERCHER"
 msgid "ACCEPT RESULT"
 msgstr "ACCEPTER LE RÉSULTAT"
 
+msgid "ATTRACT MODE"
+msgstr "MODE ATTRACTIF"
+
+msgid "PRESS ANY BUTTON"
+msgstr "APPUYEZ SUR UN BOUTON"
+
 msgid "Full"
 msgstr "Complet"
 
@@ -93,6 +99,9 @@ msgstr ""
 "ATTENTION : LE SYSTÈME A UN BIOS MANQUANT ET LE JEU PEUT NE PAS FONCTIONNER "
 "CORRECTEMENT.\n"
 "VOULEZ-VOUS LE LANCER QUAND MÊME ?"
+
+msgid "SELECT VERSION"
+msgstr "SÉLECTIONNER LA VERSION"
 
 msgid "Preloading UI"
 msgstr "Préchargement de l’interface"
@@ -1217,6 +1226,9 @@ msgstr "Succès (mode difficile)"
 msgid "%d%% complete"
 msgstr "%d%% terminé"
 
+msgid "DEFAULT VERSION"
+msgstr "VERSION PAR DÉFAUT"
+
 msgid "GAME MEDIA"
 msgstr "MÉDIAS DU JEU"
 
@@ -1514,6 +1526,24 @@ msgstr "AFFICHER LES SYSTÈMES SANS JEUX"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NE PAS AFFICHER LES GROUPES AVEC UN SEUL SYSTÈME"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr "REGROUPER LES CLONES/VERSIONS DE JEUX"
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+"Afficher une seule entrée pour les jeux avec clones / plusieurs versions"
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr "DEMANDER QUELLE VERSION LANCER"
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+"Afficher la liste des versions lors du lancement d'un jeu regroupé. Lorsque "
+"cette option est désactivée, la version par défaut choisie dans les options "
+"du jeu est lancée."
+
 msgid "UPDATE GAMELISTS"
 msgstr "METTRE À JOUR LES LISTES DE JEUX"
 
@@ -1679,6 +1709,9 @@ msgstr "RACCOURCIS GLOBAUX"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS ET SPINNERS"
 
+msgid "GYRO CALIBRATION"
+msgstr "CALIBRAGE DU GYROSCOPE"
+
 msgid "LIGHTGUNS"
 msgstr "PISTOLETS OPTIQUES"
 
@@ -1821,6 +1854,41 @@ msgstr "RACCOURCI"
 msgid "DEFAULT"
 msgstr "PAR DÉFAUT"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+"POSEZ L'APPAREIL SUR UNE SURFACE PLANE, CHOISISSEZ DÉMARRER ET LÂCHEZ-LE.\n"
+"\n"
+"SUIVEZ ENSUITE LES ÉTAPES AVEC L'APPAREIL EN MAIN. MAINTENEZ-LE IMMOBILE À "
+"CHAQUE ÉTAPE JUSQU'À CE QU'IL VIBRE OU ÉMETTE UN SON."
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr "LAISSEZ-LE SUR LA SURFACE PLANE"
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr "PRENEZ-LE ET TENEZ-LE DROIT, FACE À VOUS"
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr "TOURNEZ-LE DE 90 DEGRÉS VERS LA GAUCHE, COMME UN VOLANT"
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr "TOURNEZ-LE DANS L'AUTRE SENS, DE 90 DEGRÉS VERS LA DROITE"
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr "RETOURNEZ DÉLICATEMENT L'APPAREIL POUR QUE L'ÉCRAN SOIT FACE AU SOL"
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr "LE GYROSCOPE EST CALIBRÉ."
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+"LE GYROSCOPE N'A PAS ÉTÉ CALIBRÉ. L'APPAREIL DOIT ÊTRE MAINTENU IMMOBILE À "
+"CHAQUE ÉTAPE."
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "MONTRER LES NOTIFICATIONS DU PISTOLET"
 
@@ -1953,26 +2021,20 @@ msgstr "Autre (-8)"
 msgid "Other (-9)"
 msgstr "Autre (-9)"
 
-msgid "RECOIL"
-msgstr "RECUL"
+msgid "ENABLE RECOIL"
+msgstr "ACTIVER LE RECUL"
 
-msgid "DISABLED"
-msgstr "DÉSACTIVÉ"
+msgid "RECOIL STRENGTH"
+msgstr "FORCE DU RECUL"
 
-msgid "GUN"
-msgstr "PISTOLET"
-
-msgid "MACHINE GUN"
-msgstr "MITRAILLETTE"
-
-msgid "QUIET GUN"
-msgstr "PISTOLET SILENCIEUX"
-
-msgid "QUIET MACHINE GUN"
-msgstr "MITRAILLETTE SILENCIEUSE"
+msgid "RAPID FIRE DELAY"
+msgstr "DÉLAI DE TIR RAPIDE"
 
 msgid "MODE"
 msgstr "MODE"
+
+msgid "GUN"
+msgstr "PISTOLET"
 
 msgid "JOYSTICK"
 msgstr "MANETTE"
@@ -2345,6 +2407,9 @@ msgstr "vidéo aléatoire"
 msgid "slideshow"
 msgstr "diaporama"
 
+msgid "attract mode"
+msgstr "mode attractif"
+
 msgid "suspend"
 msgstr "suspendre"
 
@@ -2374,6 +2439,12 @@ msgstr "TYPE D’ÉCRAN DE VEILLE"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "ARRÊTER LA MUSIQUE EN VEILLE"
+
+msgid "GAME DURATION"
+msgstr "DURÉE DU JEU"
+
+msgid "GAMES PER SYSTEM"
+msgstr "JEUX PAR SYSTÈME"
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "PARAMÈTRES D’ÉCRAN DE VEILLE VIDÉO ALÉATOIRE"
@@ -2422,6 +2493,12 @@ msgstr "UTILISER LES VIDÉOS DES SOUS-RÉPERTOIRES"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "EXTENSIONS PERSONNALISÉES POUR LES VIDÉOS"
+
+msgid "ALL GAMES"
+msgstr "TOUS LES JEUX"
+
+msgid "GAMES SOURCE"
+msgstr "SOURCE DES JEUX"
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "PARAMÈTRES ÉCRAN DE VEILLE DIAPORAMA"
@@ -2628,6 +2705,9 @@ msgstr "SERVICES"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "DÉSACTIVÉ"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "SERVEUR DMD (pour les vrais dmds)"
@@ -3109,6 +3189,9 @@ msgstr "ACTIVER L’INTÉGRATION ROMM"
 msgid "HARDWARE"
 msgstr "MATÉRIEL"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr "AFFICHER L'OVERLAY LORSQUE LA LUMINOSITÉ CHANGE"
+
 msgid "BATTERY CHARGING"
 msgstr "RECHARGE DE LA BATTERIE"
 
@@ -3121,11 +3204,11 @@ msgstr "STANDARD"
 msgid "LONG LIFE"
 msgstr "LONGUE DURÉE"
 
-#, c-format
+#, fuzzy, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
-"Le mode longue durée limite la charge à environ 80 % afin de ralentir "
-"l’usure de la batterie."
+"Le mode longue durée limite la charge à environ 80% afin de ralentir l’usure "
+"de la batterie."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Définir la résolution d’écran pour EmulationStation."
@@ -3583,6 +3666,9 @@ msgstr "IGNORER LES ARTICLES LORS DU TRI"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignore 'The' et 'A' en début de titre."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr "AFFICHER L'ICÔNE DE VERSIONS MULTIPLES"
+
 msgid "VOLUME"
 msgstr "VOLUME"
 
@@ -3978,6 +4064,9 @@ msgstr "LE,LA,LES,L’,UN,UNE,DE,DES,D’,AU,A,AUX"
 msgid "INVALID CREDENTIALS"
 msgstr "IDENTIFIANTS INVALIDES"
 
+msgid "Requests limit exceeded"
+msgstr "Limite de requêtes dépassée"
+
 msgid "SCRAPING"
 msgstr "SCRAPE"
 
@@ -4229,6 +4318,18 @@ msgstr "Game ID Screenscraper"
 
 msgid "MultiDisk"
 msgstr "Multi-disque"
+
+msgid "Parent game"
+msgstr "Jeu parent"
+
+msgid "enter path to parent game"
+msgstr "entrer le chemin du jeu parent"
+
+msgid "Default version"
+msgstr "Version par défaut"
+
+msgid "version launched for this game"
+msgstr "version lancée pour ce jeu"
 
 msgid "Loading system config..."
 msgstr "Chargement de la configuration système…"
@@ -4892,6 +4993,18 @@ msgstr "%s : RIEN À LIRE DANS CETTE PLAYLIST"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NE RÉPOND PAS"
+
+#~ msgid "RECOIL"
+#~ msgstr "RECUL"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "MITRAILLETTE"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "PISTOLET SILENCIEUX"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "MITRAILLETTE SILENCIEUSE"
 
 #~ msgid "UNKNOWN ERROR"
 #~ msgstr "ERREUR INCONNUE"

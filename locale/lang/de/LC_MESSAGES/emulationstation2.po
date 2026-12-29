@@ -7,13 +7,13 @@ msgstr ""
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Loco-Source-Locale: de_DE\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Parser: loco_parse_po"
+"X-Loco-Parser: loco_parse_po\n"
 
 msgid "Searching"
 msgstr "Suche"
@@ -60,6 +60,12 @@ msgstr "SUCHE NACH"
 msgid "ACCEPT RESULT"
 msgstr "ERGEBNIS AKZEPTIEREN"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Vollständig"
 
@@ -95,6 +101,9 @@ msgstr ""
 "WARNUNG: ES FEHLT/FEHLEN BIOS-DATEI(EN) FÜR DIESES SYSTEM UND DAS SPIEL "
 "KÖNNTE DAHER NICHT RICHTIG FUNKTIONIEREN.\n"
 "WOLLEN SIE DAS SPIEL TROTZDEM STARTEN?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Vorladen des UI"
@@ -1216,6 +1225,9 @@ msgstr "Erfolge (Hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% abgeschlossen"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "SPIELEMEDIEN"
 
@@ -1516,6 +1528,20 @@ msgstr "LEERE SYSTEME ANZEIGEN"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "ZEIGE KEINE GRUPPEN MIT NUR EINEM SYSTEM"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "SPIELELISTEN UPDATEN"
 
@@ -1630,8 +1656,8 @@ msgstr "CONTROLLER TASTENBELEGUNG"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
-" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
+"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 "SIE FÜHREN NUN DIE TASTENZUORDNUNG EINES CONTROLLERS DURCH. WEISEN SIE DIE "
 "TASTEN NICHT AUFGRUND IHRER BEZEICHNUNG ZU SONDERN ENTSPRECHEND IHRER "
@@ -1681,6 +1707,9 @@ msgstr "GLOBALE HOTKEYS"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS UND SPINNER"
+
+msgid "GYRO CALIBRATION"
+msgstr ""
 
 msgid "LIGHTGUNS"
 msgstr "LICHTPISTOLEN"
@@ -1824,6 +1853,35 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "STANDARD"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "PISTOLEN-BENACHRICHTIGUNGEN ANZEIGEN"
 
@@ -1956,26 +2014,20 @@ msgstr "Andere (-8)"
 msgid "Other (-9)"
 msgstr "Andere (-9)"
 
-msgid "RECOIL"
-msgstr "RÜCKSTOSS"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DEAKTIVIERT"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOLE"
-
-msgid "MACHINE GUN"
-msgstr "MASCHINENGEWEHR"
-
-msgid "QUIET GUN"
-msgstr "LEISE PISTOLE"
-
-msgid "QUIET MACHINE GUN"
-msgstr "LEISES MASCHINENGEWEHR"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODUS"
+
+msgid "GUN"
+msgstr "PISTOLE"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICK"
@@ -2350,6 +2402,9 @@ msgstr "zufälliges Video"
 msgid "slideshow"
 msgstr "Diashow"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "aussetzen"
 
@@ -2379,6 +2434,12 @@ msgstr "BILDSCHIRMSCHONER TYP"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "MUSIK BEI BILDSCHIRMSCHONER STOPPEN"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "BILDSCHIRMSCHONER EINSTELLUNGEN BEI ZUFALLSVIDEO"
@@ -2427,6 +2488,12 @@ msgstr "VIDEOS IN UNTERORDNERN DES BENUTZERDEF. VERZEICHNISSES VERWENDEN"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "BENUTZERDEF. VIDEO DATEI-ERWEITERUNGEN"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "DIASHOW BILDSCHIRMSCHONER EINSTELLUNGEN"
@@ -2633,6 +2700,9 @@ msgstr "SERVICES"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "DEAKTIVIERT"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (für echtes DMD)"
@@ -2946,8 +3016,8 @@ msgstr "UI-ELEMENTE BEIM BOOTEN VORLADEN"
 msgid ""
 "Reduces lag when entering gamelists from the system menu, increases boot time"
 msgstr ""
-"Reduziert Verzögerungen bei der Eingabe von Spielelisten aus dem System-Menü,"
-" verlängert Boot-Zeit"
+"Reduziert Verzögerungen bei der Eingabe von Spielelisten aus dem System-"
+"Menü, verlängert Boot-Zeit"
 
 msgid "PRELOAD METADATA MEDIA ON BOOT"
 msgstr "MEDIEN-METADATEN BEIM BOOTEN VORLADEN"
@@ -3117,6 +3187,9 @@ msgstr "ROMM-INTEGRATION AKTIVIEREN"
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr "AKKU-LADEMODUS"
@@ -3599,6 +3672,9 @@ msgstr "VORANSTEHENDE ARTIKEL BEI DER SORTIERUNG IGNORIEREN"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Prefixe wie 'The' und 'A' bei Titelsortierung ignorieren."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "LAUTSTÄRKE"
 
@@ -3995,6 +4071,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "UNGÜLTIGE ANMELDEDATEN"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "SCRAPEN"
 
@@ -4247,6 +4326,18 @@ msgstr "Screenscraper Spiel-ID"
 msgid "MultiDisk"
 msgstr "MultiDisk"
 
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
+
 msgid "Loading system config..."
 msgstr "Lade Systemkonfiguration…"
 
@@ -4329,11 +4420,11 @@ msgid "INVALID CONTENT"
 msgstr "UNGÜLTIGER INHALT"
 
 msgid ""
-"A valid account is required. Please register an account on https:"
-"//retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
-"Ein gültiger Zugang wird benötigt. Bitte registriere dich auf https:"
-"//retroachievements.org"
+"Ein gültiger Zugang wird benötigt. Bitte registriere dich auf https://"
+"retroachievements.org"
 
 msgid "SLOW"
 msgstr "LANGSAM"
@@ -4910,3 +5001,15 @@ msgstr "%s: KEINE ABSPIELBAREN TITEL IN DIESER WIEDERGABELISTE"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s ANTWORTET NICHT"
+
+#~ msgid "RECOIL"
+#~ msgstr "RÜCKSTOSS"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "MASCHINENGEWEHR"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "LEISE PISTOLE"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "LEISES MASCHINENGEWEHR"

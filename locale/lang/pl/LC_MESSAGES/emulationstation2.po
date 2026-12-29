@@ -59,6 +59,12 @@ msgstr "SZUKAJ"
 msgid "ACCEPT RESULT"
 msgstr "AKCEPTUJ WYNIK"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Pełny"
 
@@ -92,6 +98,9 @@ msgid ""
 msgstr ""
 "OSTRZEŻENIE: BRAKUJĄCY PLIK BIOS'U, GRA MOŻE NIE DZIAŁAĆ POPRAWNIE.\n"
 "CZY CHCESZ POMIMO TEGO URUCHOMIĆ GRĘ?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Wstępne wczytywanie interfejsu"
@@ -1217,6 +1226,9 @@ msgstr "Osiągnięcia (hardcore)"
 msgid "%d%% complete"
 msgstr "Ukończone w %d%%"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "MEDIA GRY"
 
@@ -1513,6 +1525,20 @@ msgstr "POKAŻ PUSTE SYSTEMY"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NIE WYŚWIETLAJ GRUP Z JEDNYM SYSTEMEM"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "ZAKTUALIZUJ LISTY GIER"
 
@@ -1678,6 +1704,9 @@ msgstr "HOTKEY GLOBALNE"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLE I SPINERY"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "PISTOLETY"
 
@@ -1820,6 +1849,35 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "DOMYŚLNY"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "POKAŻ POWIADOMIENIA BRONI"
 
@@ -1952,26 +2010,20 @@ msgstr "Inne (-8)"
 msgid "Other (-9)"
 msgstr "Inne (-9)"
 
-msgid "RECOIL"
-msgstr "ODRZUT"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "WYŁĄCZONE"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOLET"
-
-msgid "MACHINE GUN"
-msgstr "KARABIN MASZYNOWY"
-
-msgid "QUIET GUN"
-msgstr "CICHY PISTOLET"
-
-msgid "QUIET MACHINE GUN"
-msgstr "CICHY KARABIN MASZYNOWY"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "TRYB"
+
+msgid "GUN"
+msgstr "PISTOLET"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICK"
@@ -2344,6 +2396,9 @@ msgstr "losowe wideo"
 msgid "slideshow"
 msgstr "pokaz slajdów"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "wstrzymaj"
 
@@ -2373,6 +2428,12 @@ msgstr "ZACHOWANIE WYGASZACZA"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "ZATRZYMAJ MUZYKĘ NA WYGASZACZU"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "USTAWIENIA WYGASZACZA LOSOWEGO"
@@ -2421,6 +2482,12 @@ msgstr "UŻYWAJ FILMÓW W PODFOLDERACH KATALOGU NIESTANDARDOWEGO"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "ROZSZERZENIA PLIKÓW FILMÓW NIESTANDARDOWYCH"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "USTAWIENIA WYGASZACZA Z POKAZEM SLAJDÓW"
@@ -2627,6 +2694,9 @@ msgstr "USŁUGI"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "WYŁĄCZONE"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "SERWER DMD (dla prawdziwego dmd)"
@@ -3109,6 +3179,9 @@ msgstr "WŁĄCZ INTEGRACJĘ Z ROMM"
 msgid "HARDWARE"
 msgstr "SPRZĘT"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr "ŁADOWANIE BATERII"
 
@@ -3583,6 +3656,9 @@ msgstr "IGNORUJ WIODĄCE PRZEDIMKI PODCZAS SORTOWANIA"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Zignoruj „The” i „A”, jeśli na początku."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "GŁOŚNOŚĆ"
 
@@ -3978,6 +4054,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "BŁĘDNE DANE DOSTĘPU"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "SCRAPE'OWANIE"
 
@@ -4229,6 +4308,18 @@ msgstr "Identyfikator gry Screenscraper"
 
 msgid "MultiDisk"
 msgstr "MultiDisk"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Wczytywanie konfiguracji systemowej…"
@@ -4899,6 +4990,18 @@ msgstr "%s: NA TEJ LIŚCIE NIE MA ŻADNYCH UTWORÓW"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NIE ODPOWIADA"
+
+#~ msgid "RECOIL"
+#~ msgstr "ODRZUT"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "KARABIN MASZYNOWY"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "CICHY PISTOLET"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "CICHY KARABIN MASZYNOWY"
 
 #~ msgid "up/down"
 #~ msgstr "góra/dół"

@@ -58,6 +58,12 @@ msgstr "PROCURAR POR"
 msgid "ACCEPT RESULT"
 msgstr "ACEITAR RESULTADOS"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Completo"
 
@@ -93,6 +99,9 @@ msgstr ""
 "AVISO: FALTA(M) FICHEIRO(S) DE BIOS NO SISTEMA E O JOGO PODE NÃO FUNCIONAR "
 "CORRETAMENTE.\n"
 "DESEJA INICIAR MESMO ASSIM ?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "A pré-carregar a interface"
@@ -1220,6 +1229,9 @@ msgstr "Conquistas (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% completo"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "MEDIA DE JOGO"
 
@@ -1516,6 +1528,20 @@ msgstr "MOSTRAR SISTEMAS VAZIOS"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NÃO MOSTRAR GRUPOS COM APENAS UM SISTEMA"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "ATUALIZAR LISTA DE JOGOS"
 
@@ -1680,6 +1706,9 @@ msgstr "TECLAS DE ATALHO GLOBAIS"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS E SPINNERS"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "PISTOLAS DE LUZ"
 
@@ -1822,6 +1851,35 @@ msgstr "TECLA DE ATALHO"
 msgid "DEFAULT"
 msgstr "PREDFINIÇÃO"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "MOSTRAR NOTIFICAÇÕES DA ARMA"
 
@@ -1954,26 +2012,20 @@ msgstr "Outro (-8)"
 msgid "Other (-9)"
 msgstr "Outro (-9)"
 
-msgid "RECOIL"
-msgstr "RECUO"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DESATIVADO"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOLA"
-
-msgid "MACHINE GUN"
-msgstr "METRALHADORA"
-
-msgid "QUIET GUN"
-msgstr "ARMA SILENCIOSA"
-
-msgid "QUIET MACHINE GUN"
-msgstr "METRALHADORA SILENCIOSA"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODO"
+
+msgid "GUN"
+msgstr "PISTOLA"
 
 msgid "JOYSTICK"
 msgstr "ANALÓGICO"
@@ -2349,6 +2401,9 @@ msgstr "vídeo aleatório"
 msgid "slideshow"
 msgstr "apresentação de slides"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "suspender"
 
@@ -2378,6 +2433,12 @@ msgstr "TIPO DE PROTEÇÃO DE ECRÃ"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "PARAR MÚSICA DO PROTETOR DE ECRÃ"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "DEFINIÇÕES DE VÍDEO NO PROTETOR DE ECRÃ"
@@ -2426,6 +2487,12 @@ msgstr "UTILIZAR VÍDEOS EM SUBPASTAS DO DIRETÓRIO PERSONALIZADO"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "EXTENSÕES DE FICHEIROS DE VÍDEO PERSONALIZADOS"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "PROTEÇÃO DE ECRÃ EM SLIDES"
@@ -2633,6 +2700,9 @@ msgstr "SERVIÇOS"
 msgid "DMD"
 msgstr "DMD"
 
+msgid "DISABLED"
+msgstr "DESATIVADO"
+
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (para dmd real)"
 
@@ -2733,8 +2803,8 @@ msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
-"A placa gráfica utilizada pelo EmulationStation e pelos jogos para apresentar os gráficos "
-"O ecrã permanece na placa à qual está ligado."
+"A placa gráfica utilizada pelo EmulationStation e pelos jogos para "
+"apresentar os gráficos O ecrã permanece na placa à qual está ligado."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR O LEITOR OMX (ACELERAÇÃO DE HARDWARE)"
@@ -3112,6 +3182,9 @@ msgstr "ATIVAR A INTEGRAÇÃO COM O ROMM"
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr "CARREGAMENTO DA BATERIA"
@@ -3586,6 +3659,9 @@ msgstr "IGNORE OS ARTIGOS PRINCIPAIS AO ORDENAR"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorar 'O/A' e 'Um/Uma' se estiver no início do nome do jogo."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "VOLUME"
 
@@ -3982,6 +4058,9 @@ msgstr "UM,UMA,O,A"
 msgid "INVALID CREDENTIALS"
 msgstr "CREDENCIAIS INVÁLIDAS"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "A PROCURAR"
 
@@ -4233,6 +4312,18 @@ msgstr "ID da informação do Jogo"
 
 msgid "MultiDisk"
 msgstr "Multidisco"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "A Carregar a configuração do sistema…"
@@ -4893,6 +4984,18 @@ msgstr "%s : NÃO EXISTE NADA PARA REPRODUZIR NESTA LISTA DE REPRODUÇÃO"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NÃO ESTÁ A RESPONDER"
+
+#~ msgid "RECOIL"
+#~ msgstr "RECUO"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "METRALHADORA"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "ARMA SILENCIOSA"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "METRALHADORA SILENCIOSA"
 
 #~ msgid ""
 #~ "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION "

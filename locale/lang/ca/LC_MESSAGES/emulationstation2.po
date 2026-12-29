@@ -60,6 +60,12 @@ msgstr "CERCA PER"
 msgid "ACCEPT RESULT"
 msgstr "ACCEPTA EL RESULTAT"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Completa"
 
@@ -94,6 +100,9 @@ msgstr ""
 "ADVERTÈNCIA: EL SISTEMA NO TÉ TOTS ELS ARXIUS DE BIOS I EL JOC POT NO "
 "FUNCIONAR CORRECTAMENT.\n"
 "VOL INICIAR-LO DE TOTES FORMES?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Pre-carregant IU"
@@ -1208,6 +1217,9 @@ msgstr "Trofeus (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% completat"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "CONTINGUTS DE JOC"
 
@@ -1504,6 +1516,20 @@ msgstr "MOSTRAR SISTEMES BUITS"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NO MOSTRAR GRUPS AMB UN SOL SISTEMA"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "ACTUALITZAR LLISTES DE JOCS"
 
@@ -1669,6 +1695,9 @@ msgstr "DRECERES GLOBALS"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS I SPINNERS"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "PISTOLES DE LLUM"
 
@@ -1811,6 +1840,35 @@ msgstr "BOTÓ DREÇERA"
 msgid "DEFAULT"
 msgstr "PER DEFECTE"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "MOSTRAR LES NOTIFICACIONS DE PISTOLA"
 
@@ -1943,26 +2001,20 @@ msgstr "Altres (-8)"
 msgid "Other (-9)"
 msgstr "Altres (-9)"
 
-msgid "RECOIL"
-msgstr "RETROCÉS"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DESACTIVAT"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOLA"
-
-msgid "MACHINE GUN"
-msgstr "METRALLADORA"
-
-msgid "QUIET GUN"
-msgstr "PISTOLA SILENCIADA"
-
-msgid "QUIET MACHINE GUN"
-msgstr "METRALLADORA SILENCIADA"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODE"
+
+msgid "GUN"
+msgstr "PISTOLA"
 
 msgid "JOYSTICK"
 msgstr "PALANCA"
@@ -2334,6 +2386,9 @@ msgstr "vídeo aleatori"
 msgid "slideshow"
 msgstr "presentació d’imatges"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "suspendre"
 
@@ -2363,6 +2418,12 @@ msgstr "COMPORTAMENT DE L'ESTALVI DE PANTALLA"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "ATURAR MÚSICA A L’ESTALVI DE PANTALLA"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "CONFIGURAR ESTALVI DE PANTALLA DE VÍDEO ALEATORI"
@@ -2411,6 +2472,12 @@ msgstr "USAR VIDEOS A SUBCARPETES DEL DIRECTORI PERSONALITZAT"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "PERSONALITZAR EXTENSIONES D'ARXIUS DE VIDEO"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "CONFIGURAR L’ESTALVI DE PANTALLA DE PRESENTACIÓ D’IMATGES"
@@ -2617,6 +2684,9 @@ msgstr "SERVEIS"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "DESACTIVAT"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (per a dmd real)"
@@ -3100,6 +3170,9 @@ msgstr "ACTIVAR INTEGRACIÓ ROMM"
 msgid "HARDWARE"
 msgstr "MAQUINARI"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr "CARREGANT BATERIA"
 
@@ -3576,6 +3649,9 @@ msgstr "IGNORAR ARTICLES DETERMINATS A L'ORDENAR"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorar 'El' i 'Un' al principi del nom."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "VOLUM"
 
@@ -3972,6 +4048,9 @@ msgstr "EL,LA"
 msgid "INVALID CREDENTIALS"
 msgstr "CREDENCIALS NO VÀLIDES"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "OBTENINT INFORMACIÓ DELS JOCS"
 
@@ -4223,6 +4302,18 @@ msgstr "ID de joc Screenscraper"
 
 msgid "MultiDisk"
 msgstr "MultiDisk"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Carregant configuració de sistema…"
@@ -4886,6 +4977,18 @@ msgstr "%s: RES A REPRODUÏR EN AQUESTA LLISTA"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NO RESPON"
+
+#~ msgid "RECOIL"
+#~ msgstr "RETROCÉS"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "METRALLADORA"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "PISTOLA SILENCIADA"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "METRALLADORA SILENCIADA"
 
 #~ msgid "up/down"
 #~ msgstr "amunt/avall"

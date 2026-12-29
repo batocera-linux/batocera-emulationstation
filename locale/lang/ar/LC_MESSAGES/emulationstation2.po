@@ -94,6 +94,12 @@ msgstr "البحث عن"
 msgid "ACCEPT RESULT"
 msgstr "قبول النتيجة"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "كامل"
 
@@ -127,6 +133,9 @@ msgid ""
 msgstr ""
 "انتباه:النظام يفتقر ملفات بايوس BIOS واللعبة \\‬\n"
 "قد لا تعمل بشكل صحيح‬ أتريد تشغيل اللعبة رغم ذلك؟"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "التحميل المسبق لواجهة المستخدم"
@@ -1238,6 +1247,9 @@ msgstr "الإنجازات (النواة الصلبة)"
 msgid "%d%% complete"
 msgstr "%d%% تم"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "وسائط اللعبة"
 
@@ -1528,6 +1540,20 @@ msgstr "عرض الأنظمة الفارغة (بدون ألعاب)"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "لا تعرض المجموعات التي تستخدم نظامًا واحدًا فقط"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "تحديث قائمة الألعاب"
 
@@ -1692,6 +1718,9 @@ msgstr "مفاتيح الاختصار العامة"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1834,6 +1863,35 @@ msgstr "مفتاح اختصار"
 msgid "DEFAULT"
 msgstr "افتراضي"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "إظهار إشعارات المسدس"
 
@@ -1966,26 +2024,20 @@ msgstr "أخرى (8-)"
 msgid "Other (-9)"
 msgstr "أخرى (9-)"
 
-msgid "RECOIL"
-msgstr "ارتداد"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "معطل"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "مسدس"
-
-msgid "MACHINE GUN"
-msgstr "رشاشة"
-
-msgid "QUIET GUN"
-msgstr "مسدس صامت"
-
-msgid "QUIET MACHINE GUN"
-msgstr "رشاشة صامتة"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "النمط"
+
+msgid "GUN"
+msgstr "مسدس"
 
 msgid "JOYSTICK"
 msgstr "ذراع التحكم"
@@ -2357,6 +2409,9 @@ msgstr "فيديو عشوائي"
 msgid "slideshow"
 msgstr "عرض الشرائح"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "تعليق"
 
@@ -2386,6 +2441,12 @@ msgstr "سلوك شاشة التوقف"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "إيقاف الموسيقى في أثناء تشغيل شاشة التوقف"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "إعدادات شاشة توقف الفيديو العشوائي"
@@ -2434,6 +2495,12 @@ msgstr "استعمال الفيديوهات الموجودة بالمجلدات 
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "امتدادات ملف الفيديو المخصصة"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "إعدادات شاشة توقف عرض الشرائح"
@@ -2640,6 +2707,9 @@ msgstr "خدمات"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "معطل"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "خادم DMDSERVER dmd (للـ dmd الحقيقي)"
@@ -3104,6 +3174,9 @@ msgstr ""
 msgid "HARDWARE"
 msgstr "العتاد"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr ""
 
@@ -3566,6 +3639,9 @@ msgstr "تجاهل أدوات التعريف في بداية الكلمات عن
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "تجاهل ('The'وَ'A') في بداية اسم اللعبة."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "مستوى الصوت"
 
@@ -3961,6 +4037,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "بيانات تحقق غير صالحة"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "جَلب"
 
@@ -4212,6 +4291,18 @@ msgstr "معرف اللعبة لجالب الشاشة"
 
 msgid "MultiDisk"
 msgstr "أقراص متعددة"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "جار تحميل إعدادات النظام…"
@@ -4909,6 +5000,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "ارتداد"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "رشاشة"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "مسدس صامت"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "رشاشة صامتة"
 
 #~ msgid "up/down"
 #~ msgstr "أعلى/أسفل"

@@ -60,6 +60,12 @@ msgstr "ZOEK NAAR"
 msgid "ACCEPT RESULT"
 msgstr "ACCEPTEER RESULTAAT"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Volledig"
 
@@ -95,6 +101,9 @@ msgstr ""
 "WAARSCHUWING: HET SYSTEEM MIST BIOS BESTANDEN EN HET SPEL ZOU NIET GOED "
 "KUNNEN WERKEN.\n"
 "WILT U HET TOCH STARTEN?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Voorladen Gebruikersinterface"
@@ -1198,6 +1207,9 @@ msgstr "Prestaties (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% voltooid"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "SPELMEDIA"
 
@@ -1486,6 +1498,20 @@ msgstr "TOON LEGE SYSTEMEN"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "TOON GEEN GROEPEN MET SLECHTS ÉÉN SYSTEEM"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "UPDATE DE SPELLIJSTEN"
 
@@ -1651,6 +1677,9 @@ msgstr "GLOBALE SNELTOETSEN"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1793,6 +1822,35 @@ msgstr "SNELTOETS"
 msgid "DEFAULT"
 msgstr "STANDAARD"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "TOON GUN-MELDINGEN"
 
@@ -1925,26 +1983,20 @@ msgstr "Ander (-8)"
 msgid "Other (-9)"
 msgstr "Ander (-9)"
 
-msgid "RECOIL"
-msgstr "TERUGSLAG"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "UITGESCHAKELD"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "GUN"
-
-msgid "MACHINE GUN"
-msgstr "MACHINEGEWEER"
-
-msgid "QUIET GUN"
-msgstr "STILLE GUN"
-
-msgid "QUIET MACHINE GUN"
-msgstr "STILLE MACHINEGEWEER"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODUS"
+
+msgid "GUN"
+msgstr "GUN"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICK"
@@ -2316,6 +2368,9 @@ msgstr "willekeurige video"
 msgid "slideshow"
 msgstr "diavoorstelling"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "slaapstand"
 
@@ -2345,6 +2400,12 @@ msgstr "SCHERMBEVEILIGING TYPE"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "STOP MUZIEK TIJDENS SCHERMBEVEILIGING"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "INSTELLINGEN VAN WILLEKEURIGE VIDEO SCHERMBEVEILIGING"
@@ -2393,6 +2454,12 @@ msgstr "GEBRUIK VIDEOS IN SUBMAPPEN VAN AAGEPASTE MAP"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "AANGEPASTE VIDEO BESTANDEXTENSIES"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "INSTELLINGEN VAN DIAVOORSTELLING SCHERMBEVEILIGING"
@@ -2599,6 +2666,9 @@ msgstr "SERVICES"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "UITGESCHAKELD"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (voor echte DMD)"
@@ -3082,6 +3152,9 @@ msgstr ""
 msgid "HARDWARE"
 msgstr "HARDWARE"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr ""
 
@@ -3555,6 +3628,9 @@ msgstr "NEGEER LEADING ARTIKELEN BIJ HET SORTEREN"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Negeer 'De' en 'Een' aan het begin."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "VOLUME"
 
@@ -3950,6 +4026,9 @@ msgstr "EEN,HET,DE"
 msgid "INVALID CREDENTIALS"
 msgstr "ONGELDIGE INLOGGEGEVENS"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "SCRAPEN"
 
@@ -4201,6 +4280,18 @@ msgstr "Screenscraper Spel ID"
 
 msgid "MultiDisk"
 msgstr "MultiDisk"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Systeemconfiguratie wordt geladen…"
@@ -4863,6 +4954,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "TERUGSLAG"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "MACHINEGEWEER"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "STILLE GUN"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "STILLE MACHINEGEWEER"
 
 #~ msgid "up/down"
 #~ msgstr "omhoog/omlaag"

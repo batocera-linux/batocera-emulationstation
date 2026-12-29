@@ -58,6 +58,12 @@ msgstr "ΑΝΑΖΗΤΗΣΗ ΓΙΑ"
 msgid "ACCEPT RESULT"
 msgstr "ΑΠΟΔΟΧΗ ΑΠΟΤΕΛΕΣΜΑΤΟΣ"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Ολοκληρο"
 
@@ -93,6 +99,9 @@ msgstr ""
 "ΠΡΟΣΟΧΗ: ΣΤΟ ΣΥΣΤΗΜΑ ΥΠΑΡΧΕΙ ΕΛΛΕΙΨΗ ΣΕ ΑΡΧΕΙΑ BIOS ΚΑΙ ΤΟ ΠΑΙΧΝΙΔΙ ΜΠΟΡΕΙ "
 "ΝΑ ΜΗΝ ΛΕΙΤΟΥΡΓΕΙ ΚΑΝΟΝΙΚΑ\n"
 "ΘΕΛΕΤΕ ΝΑ ΠΡΟΧΩΡΗΣΕΤΕ ?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Προφορτωση Περιβαλλοντος Χρηστη"
@@ -1192,6 +1201,9 @@ msgstr ""
 msgid "%d%% complete"
 msgstr "%d%% ολοκληρωμενο"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "ΜΕΣΑ ΠΑΙΧΝΙΔΙΟΥ"
 
@@ -1479,6 +1491,20 @@ msgstr "ΠΡΟΒΟΛΗ ΑΔΕΙΩΝ ΣΥΣΤΗΜΑΤΩΝ"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΩΝ"
 
@@ -1639,6 +1665,9 @@ msgstr ""
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1781,6 +1810,35 @@ msgstr "ΠΛΗΚΤΡΟ ΚΛΕΙΔΙ"
 msgid "DEFAULT"
 msgstr "ΠΡΟΚΑΘΟΡΙΣΜΕΝΟ"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr ""
 
@@ -1913,26 +1971,20 @@ msgstr "Αλλο (-8)"
 msgid "Other (-9)"
 msgstr "Αλλο (-9)"
 
-msgid "RECOIL"
+msgid "ENABLE RECOIL"
 msgstr ""
 
-msgid "DISABLED"
-msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΟ"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "ΠΙΣΤΟΛΙ"
-
-msgid "MACHINE GUN"
-msgstr "ΠΟΛΥΒΟΛΟ"
-
-msgid "QUIET GUN"
-msgstr "ΗΣΥΧΟ ΠΙΣΤΟΛΙ"
-
-msgid "QUIET MACHINE GUN"
-msgstr "ΗΣΥΧΟ ΠΟΛΥΒΟΛΟ"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr ""
+
+msgid "GUN"
+msgstr "ΠΙΣΤΟΛΙ"
 
 msgid "JOYSTICK"
 msgstr "ΧΕΙΡΙΣΤΗΡΙΟ"
@@ -2304,6 +2356,9 @@ msgstr "τυχαιο βιντεο"
 msgid "slideshow"
 msgstr "παρουσιαση διαφανειων"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "αναστολη"
 
@@ -2333,6 +2388,12 @@ msgstr "ΣΥΜΠΕΡΙΦΟΡΑ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "ΔΙΑΚΟΠΗ ΜΟΥΣΙΚΗΣ ΣΤΗΝ ΠΡΟΦΥΛΑΞΗ ΟΘΟΝΗΣ"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "ΤΥΧΑΙΕΣ ΡΥΘΜΙΣΕΙΣ ΒΙΝΤΕΟ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
@@ -2380,6 +2441,12 @@ msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
 msgstr ""
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
 msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
@@ -2587,6 +2654,9 @@ msgstr "ΥΠΗΡΕΣΙΕΣ"
 
 msgid "DMD"
 msgstr ""
+
+msgid "DISABLED"
+msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΟ"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr ""
@@ -3046,6 +3116,9 @@ msgstr ""
 msgid "HARDWARE"
 msgstr "ΥΛΙΚΟ"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr ""
 
@@ -3504,6 +3577,9 @@ msgstr "ΑΓΝΟΗΣΗ ΚΥΡΙΩΝ ΑΡΘΡΩΝ ΚΑΤΑ ΤΗΝ ΤΑΞΙΝΟΜ�
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "ΕΝΤΑΣΗ"
 
@@ -3900,6 +3976,9 @@ msgstr "ΕΝΑ,ΕΝΑ,ΤΟ"
 msgid "INVALID CREDENTIALS"
 msgstr ""
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "SCRAPING"
 
@@ -4150,6 +4229,18 @@ msgid "Screenscraper Game ID"
 msgstr "Κωδικος παιχνιδιου Screenscraper"
 
 msgid "MultiDisk"
+msgstr ""
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
 msgstr ""
 
 msgid "Loading system config..."
@@ -4814,6 +4905,15 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "ΠΟΛΥΒΟΛΟ"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "ΗΣΥΧΟ ΠΙΣΤΟΛΙ"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "ΗΣΥΧΟ ΠΟΛΥΒΟΛΟ"
 
 #~ msgid "up/down"
 #~ msgstr "πανω/κατω"

@@ -59,6 +59,12 @@ msgstr "ПОИСК ДЛЯ"
 msgid "ACCEPT RESULT"
 msgstr "ПРИНЯТЬ РЕЗУЛЬТАТ"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Полный"
 
@@ -92,6 +98,9 @@ msgid ""
 msgstr ""
 "ВНИМАНИЕ: В СИСТЕМЕ ОТСУТСТВУЕТ BIOS, ИГРА МОЖЕТ РАБОТАТЬ НЕПРАВИЛЬНО.\n"
 "ЗАПУСТИТЬ В ЛЮБОМ СЛУЧАЕ?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Предзагрузка интерфейса"
@@ -1207,6 +1216,9 @@ msgstr "Достижения (хардкор)"
 msgid "%d%% complete"
 msgstr "%d%% готово"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "МЕДИА ИГРЫ"
 
@@ -1503,6 +1515,20 @@ msgstr "ОТОБРАЖАТЬ ПУСТЫЕ СИСТЕМЫ"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "НЕ ПОКАЗЫВАТЬ ГРУППЫ С ОДНОЙ СИСТЕМОЙ"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "ОБНОВИТЬ СПИСОК ИГР"
 
@@ -1667,6 +1693,9 @@ msgstr "ГЛОБАЛЬНЫЕ ХОТКЕИ"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "ТРЕКБОЛЫ И СПИННЕРЫ"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1809,6 +1838,35 @@ msgstr "ГОРЯЧАЯ КНОПКА"
 msgid "DEFAULT"
 msgstr "ПО УМОЛЧАНИЮ"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "ПОКАЗЫВАТЬ GUN УВЕДОМЛЕНИЯ"
 
@@ -1941,26 +1999,20 @@ msgstr "Другой (-8)"
 msgid "Other (-9)"
 msgstr "Другой (-9)"
 
-msgid "RECOIL"
-msgstr "RECOIL"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "ОТКЛЮЧЕНО"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "GUN"
-
-msgid "MACHINE GUN"
-msgstr "MACHINE GUN"
-
-msgid "QUIET GUN"
-msgstr "QUIET GUN"
-
-msgid "QUIET MACHINE GUN"
-msgstr "QUIET MACHINE GUN"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "РЕЖИМ"
+
+msgid "GUN"
+msgstr "GUN"
 
 msgid "JOYSTICK"
 msgstr "ДЖОЙСТИК"
@@ -2332,6 +2384,9 @@ msgstr "случайное видео"
 msgid "slideshow"
 msgstr "слайдшоу"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "приостановить"
 
@@ -2361,6 +2416,12 @@ msgstr "ПОВЕДЕНИЕ ЗАСТАВКИ"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "ОТКЛЮЧИТЬ МУЗЫКУ В ЗАСТАВКЕ"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "НАСТРОЙКИ ВИДЕО ЗАСТАВКИ"
@@ -2409,6 +2470,12 @@ msgstr "ИСПОЛЬЗОВАТЬ ВИДЕО ИЗ ПОДПАПКИ ПОЛЬЗ. К
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "РАСШИРЕНИЕ ПОЛЬЗ. ВИДЕО"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "НАСТРОЙКИ СЛАЙДШОУ ЗАСТАВКИ"
@@ -2615,6 +2682,9 @@ msgstr "СЕРВИСЫ"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "ОТКЛЮЧЕНО"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (для настоящего dmd)"
@@ -3085,6 +3155,9 @@ msgstr "ВКЛЮЧИТЬ ИНТЕГРАЦИЮ С ROMM"
 msgid "HARDWARE"
 msgstr "ЖЕЛЕЗО"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr "ЗАРЯДКА БАТАРЕИ"
 
@@ -3553,6 +3626,9 @@ msgstr "ИГНОРИРОВАТЬ АРТИКЛЬ ПРИ СОРТИРОВКЕ"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Игнорует 'The' и 'A', если они находятся в начале."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "ГРОМКОСТЬ"
 
@@ -3948,6 +4024,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "НЕВЕРНЫЕ ЛОГИН/ПАРОЛЬ"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "ЗАГРУЗКА"
 
@@ -4199,6 +4278,18 @@ msgstr "ID игры Screenscraper"
 
 msgid "MultiDisk"
 msgstr "Мультидиск"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Загрузка системных настроек…"
@@ -4870,6 +4961,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "RECOIL"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "MACHINE GUN"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "QUIET GUN"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "QUIET MACHINE GUN"
 
 #~ msgid "up/down"
 #~ msgstr "вверх/вниз"

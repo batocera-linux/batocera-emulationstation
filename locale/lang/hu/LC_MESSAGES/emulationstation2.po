@@ -58,6 +58,12 @@ msgstr "KERESÉS"
 msgid "ACCEPT RESULT"
 msgstr "EREDMÉNYEK MENTÉSE"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Teljes"
 
@@ -93,6 +99,9 @@ msgstr ""
 "FIGYELEM: A RENDSZERBŐL HIÁNYOZNAK A BIOS-FÁJLOK, ÉS ELŐFORDULHAT, HOGY A "
 "JÁTÉK NEM MŰKÖDIK MEGFELELŐEN.\n"
 "MINDENKÉPPEN EL AKARJA INDÍTANI?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "UI előtöltés"
@@ -1193,6 +1202,9 @@ msgstr "Eredmények (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% teljesítve"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "JÁTÉK MÉDIA"
 
@@ -1485,6 +1497,20 @@ msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 "NE JELENÍTSE MEG AZOKAT A CSOPORTOKAT, AMELYEKBEN CSAK EGY RENDSZER VAN"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "JÁTÉKLISTÁK FRISSÍTÉSE"
 
@@ -1650,6 +1676,9 @@ msgstr "GLOBÁLIS GYORSBILLENTYŰK"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "FÉNYPISZTOLY"
 
@@ -1792,6 +1821,35 @@ msgstr "GYORSBILLENTYŰ"
 msgid "DEFAULT"
 msgstr "ALAPÉRTELMEZETT"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr ""
 
@@ -1925,26 +1983,20 @@ msgstr "Egyéb (-8)"
 msgid "Other (-9)"
 msgstr "Egyéb (-9)"
 
-msgid "RECOIL"
-msgstr "VISSZARÚGÁS"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "LETILTVA"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "FEGYVER"
-
-msgid "MACHINE GUN"
-msgstr "GÉPPUSKA"
-
-msgid "QUIET GUN"
-msgstr "CSENDES FEGYVER"
-
-msgid "QUIET MACHINE GUN"
-msgstr "CSENDES GÉPPUSKA"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "ÜZEMMÓD"
+
+msgid "GUN"
+msgstr "FEGYVER"
 
 msgid "JOYSTICK"
 msgstr "BOTKORMÁNY"
@@ -2316,6 +2368,9 @@ msgstr "véletlenszerű videó"
 msgid "slideshow"
 msgstr "diavetítés"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "felfüggeszt"
 
@@ -2345,6 +2400,12 @@ msgstr "KÉPERNYŐKÍMÉLŐ MÓDJA"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "KÉPERNYŐVÉDŐ FUTTATÁSAKOR ZENE KIKAPCSOLÁSA"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "VÉLETLEN VIDEÓK BEÁLLÍTÁSA KÉPERNYŐVÉDŐNEK"
@@ -2393,6 +2454,12 @@ msgstr "VIDEÓK HASZNÁLATA AZ EGYÉNI KÖNYVTÁR ALMAPPÁIBAN"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "EGYÉNI VIDEOFÁJLKITERJESZTÉSEK"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "DIAVETÍTÉSES KÉPERNYŐKÍMÉLŐ BEÁLLÍTÁSOK"
@@ -2599,6 +2666,9 @@ msgstr "SZOLGÁLTATÁSOK"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "LETILTVA"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (valódi dmd-hez)"
@@ -3079,6 +3149,9 @@ msgstr ""
 msgid "HARDWARE"
 msgstr "HARDVER"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr ""
 
@@ -3548,6 +3621,9 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
 "Hagyja figyelmen kívül a \"The\" és az \"A\" névelőt, ha az elején van."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "HANGERŐ"
 
@@ -3943,6 +4019,9 @@ msgstr "A,AZ,EZ"
 msgid "INVALID CREDENTIALS"
 msgstr "ÉRVÉNYTELEN HITELESÍTŐADATOK"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "LEKÉRDEZÉS"
 
@@ -4193,6 +4272,18 @@ msgid "Screenscraper Game ID"
 msgstr "Screenscaper játék ID"
 
 msgid "MultiDisk"
+msgstr ""
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
 msgstr ""
 
 msgid "Loading system config..."
@@ -4857,6 +4948,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NEM VÁLASZOL"
+
+#~ msgid "RECOIL"
+#~ msgstr "VISSZARÚGÁS"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "GÉPPUSKA"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "CSENDES FEGYVER"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "CSENDES GÉPPUSKA"
 
 #~ msgid "up/down"
 #~ msgstr "fel/le"

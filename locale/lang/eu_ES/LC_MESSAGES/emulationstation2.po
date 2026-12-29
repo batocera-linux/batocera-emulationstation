@@ -58,6 +58,12 @@ msgstr "BILAKETA"
 msgid "ACCEPT RESULT"
 msgstr "ONARTU EMAITZA"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Osoa"
 
@@ -93,6 +99,9 @@ msgstr ""
 "KONTUZ: SISTEMARI BIOS FITXATEGIREN BAT FALTA ZAIO, ETA BALITEKE JOKOAK ONDO "
 "EZ FUNTZIONATZEA.\n"
 "HALA ERE ABIARAZI NAHI DUZU?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Interfazea aurrez kargatzen"
@@ -1218,6 +1227,9 @@ msgstr "Lorpenak (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% osatuta"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "JOKOAREN MULTIMEDIA"
 
@@ -1514,6 +1526,20 @@ msgstr "ERAKUTSI SISTEMA HUTSAK"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "EZ ERAKUTSI SISTEMA BAKARREKO TALDEAK"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "EGUNERATU JOKO-ZERRENDAK"
 
@@ -1679,6 +1705,9 @@ msgstr "LASTER-TEKLA OROKORRAK"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLAK ETA SPINNERRAK"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "ARGI-PISTOLAK"
 
@@ -1821,6 +1850,35 @@ msgstr "LASTER-TEKLA"
 msgid "DEFAULT"
 msgstr "LEHENETSIA"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "ERAKUTSI PISTOLEN JAKINARAZPENAK"
 
@@ -1953,26 +2011,20 @@ msgstr "Bestelakoa (-8)"
 msgid "Other (-9)"
 msgstr "Bestelakoa (-9)"
 
-msgid "RECOIL"
-msgstr "ATZERA-KOLPEA"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DESGAITUTA"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOLA"
-
-msgid "MACHINE GUN"
-msgstr "METRAILETA"
-
-msgid "QUIET GUN"
-msgstr "PISTOLA ISILA"
-
-msgid "QUIET MACHINE GUN"
-msgstr "METRAILETA ISILA"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODUA"
+
+msgid "GUN"
+msgstr "PISTOLA"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICKA"
@@ -2344,6 +2396,9 @@ msgstr "ausazko bideoa"
 msgid "slideshow"
 msgstr "diapositiba-aurkezpena"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "eseki"
 
@@ -2373,6 +2428,12 @@ msgstr "PANTAILA-BABESLE MOTA"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "GELDITU MUSIKA PANTAILA-BABESLEAREKIN"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "AUSAZKO BIDEOEN PANTAILA-BABESLEAREN EZARPENAK"
@@ -2421,6 +2482,12 @@ msgstr "ERABILI KARPETA PERTSONALIZATUAREN AZPIKARPETETAKO BIDEOAK"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "BIDEO PERTSONALIZATUEN FITXATEGI-LUZAPENAK"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "DIAPOSITIBA-AURKEZPENAREN PANTAILA-BABESLEAREN EZARPENAK"
@@ -2628,6 +2695,9 @@ msgstr "ZERBITZUAK"
 msgid "DMD"
 msgstr "DMD"
 
+msgid "DISABLED"
+msgstr "DESGAITUTA"
+
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (benetako DMDrako)"
 
@@ -2729,7 +2799,9 @@ msgstr "TXARTEL GRAFIKOA"
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
-msgstr "EmulationStationek eta jokoek errendatzeko erabiltzen duten txartela. Pantaila konektatuta dagoen txartelean geratzen da."
+msgstr ""
+"EmulationStationek eta jokoek errendatzeko erabiltzen duten txartela. "
+"Pantaila konektatuta dagoen txartelean geratzen da."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ERABILI OMX PLAYER (HARDWARE BIDEZKO AZELERAZIOA)"
@@ -2756,7 +2828,9 @@ msgstr "SORTU LAGUNTZA-FITXATEGI BAT"
 msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
-msgstr "LAGUNTZA-FITXATEGI BAT SORTU? ERREGISTROAK, KONFIGURAZIO-FITXATEGIAK ETA SISTEMAREN INFORMAZIOA BARNE HARTZEN DITU (PASAHITZAK EZKUTATUTA DAUDE)."
+msgstr ""
+"LAGUNTZA-FITXATEGI BAT SORTU? ERREGISTROAK, KONFIGURAZIO-FITXATEGIAK ETA "
+"SISTEMAREN INFORMAZIOA BARNE HARTZEN DITU (PASAHITZAK EZKUTATUTA DAUDE)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3108,6 +3182,9 @@ msgstr "GAITU ROMM INTEGRAZIOA"
 
 msgid "HARDWARE"
 msgstr "HARDWAREA"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr "BATERIAREN KARGA"
@@ -3584,6 +3661,9 @@ msgstr "BAZTERTU HASIERAKO ARTIKULUAK ORDENATZEAN"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Baztertu 'The' eta 'A' hasieran badaude."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "BOLUMENA"
 
@@ -3980,6 +4060,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "KREDENTZIAL BALIOGABEAK"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "DATUAK BILTZEN"
 
@@ -4231,6 +4314,18 @@ msgstr "Screenscraper joko-IDa"
 
 msgid "MultiDisk"
 msgstr "Disko anitzekoa"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Sistemaren konfigurazioa kargatzen..."
@@ -4893,6 +4988,18 @@ msgstr "%s : EZ DAGO ERREPRODUZITZEKO EZER ZERRENDA HONETAN"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s EZ DA ERANTZUTEN ARI"
+
+#~ msgid "RECOIL"
+#~ msgstr "ATZERA-KOLPEA"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "METRAILETA"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "PISTOLA ISILA"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "METRAILETA ISILA"
 
 #~ msgid "up/down"
 #~ msgstr "gora/behera"

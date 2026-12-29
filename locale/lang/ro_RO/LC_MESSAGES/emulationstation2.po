@@ -59,6 +59,12 @@ msgstr "CAUTĂ DUPĂ"
 msgid "ACCEPT RESULT"
 msgstr "ACCEPTĂ REZULTATUL"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Complet"
 
@@ -94,6 +100,9 @@ msgstr ""
 "ATENȚIE: SISTEMUL ARE FIȘIERE BIOS LIPSĂ ȘI JOCUL POATE SĂ NU FUNCȚIONEZE "
 "CORECT.\n"
 "DOREȘTI SĂ-L LANSEZI ORICUM?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Se încarcă interfața în avans"
@@ -1218,6 +1227,9 @@ msgstr "Realizări (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% complet"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "FIȘIERE MEDIA JOCURI"
 
@@ -1514,6 +1526,20 @@ msgstr "ARATĂ SISTEMELE GOALE"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NU AFIȘA GRUPURI CARE CONȚIN UN SINGUR SISTEM"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "ACTUALIZEAZĂ LISTELE DE JOCURI"
 
@@ -1679,6 +1705,9 @@ msgstr "SCURTĂTURI GLOBALE"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLURI ȘI SPINNERE"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "PISTOALE LUMINOASE"
 
@@ -1821,6 +1850,35 @@ msgstr "TASTĂ RAPIDĂ"
 msgid "DEFAULT"
 msgstr "IMPLICIT"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "AFIȘEAZĂ NOTIFICĂRI PISTOL"
 
@@ -1953,26 +2011,20 @@ msgstr "Alta (-8)"
 msgid "Other (-9)"
 msgstr "Alta (-9)"
 
-msgid "RECOIL"
-msgstr "RECUL"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DEZACTIVAT"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOL"
-
-msgid "MACHINE GUN"
-msgstr "MITRALIERĂ"
-
-msgid "QUIET GUN"
-msgstr "PISTOL SILENȚIOS"
-
-msgid "QUIET MACHINE GUN"
-msgstr "MITRALIERĂ SILENȚIOASĂ"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MOD"
+
+msgid "GUN"
+msgstr "PISTOL"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICK"
@@ -2346,6 +2398,9 @@ msgstr "videoclip aleator"
 msgid "slideshow"
 msgstr "prezentare diapozitive"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "suspendă"
 
@@ -2375,6 +2430,12 @@ msgstr "TIP ECONOMIZOR DE ECRAN"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "OPREȘTE MUZICA LA APARIȚIA ECONOMIZORULUI DE ECRAN"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "SETĂRI VIDEOCLIP ALEATOR ECONOMIZOR DE ECRAN"
@@ -2423,6 +2484,12 @@ msgstr "FOLOSEȘTE VIDEOCLIPURILE DIN SUBDOSARELE DOSARULUI PERSONALIZAT"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "EXTENSIA FIȘIERELOR VIDEO PERSONALIZATE"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "SETĂRI PREZENTARE DIAPOZITIVE ECONOMIZOR DE ECRAN"
@@ -2629,6 +2696,9 @@ msgstr "SERVICII"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "DEZACTIVAT"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (pentru dmd real)"
@@ -3113,6 +3183,9 @@ msgstr "ACTIVEAZĂ INTEGRAREA ROMM"
 msgid "HARDWARE"
 msgstr "HARDWARE"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr "ÎNCĂRCARE BATERIE"
 
@@ -3587,6 +3660,9 @@ msgstr "IGNORĂ ARTICOLELE PREPUSE ÎN SORTARE"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignoră „The” și „A” dacă sunt la începutul numelui."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "VOLUM"
 
@@ -3982,6 +4058,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "ACREDITĂRI INVALIDE"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "PRELUARE DATE"
 
@@ -4233,6 +4312,18 @@ msgstr "ID joc Screenscraper"
 
 msgid "MultiDisk"
 msgstr "MultiDisk"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Se încarcă configurația de sistem…"
@@ -4905,6 +4996,18 @@ msgstr "%s : NIMIC DE REDAT ÎN ACEASTĂ LISTĂ"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NU RĂSPUNDE"
+
+#~ msgid "RECOIL"
+#~ msgstr "RECUL"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "MITRALIERĂ"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "PISTOL SILENȚIOS"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "MITRALIERĂ SILENȚIOASĂ"
 
 #~ msgid "up/down"
 #~ msgstr "sus/jos"

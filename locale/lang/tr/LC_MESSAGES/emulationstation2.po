@@ -58,6 +58,12 @@ msgstr "ARAMA YAP"
 msgid "ACCEPT RESULT"
 msgstr "SONUCU ONAYLA"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Tam"
 
@@ -92,6 +98,9 @@ msgid ""
 msgstr ""
 "UYARI: SİSTEMDE EKSİK BIOS DOSYALARI VAR VE OYUN DOĞRU ÇALIŞMAYABİLİR.\n"
 "YİNE DE BAŞLATMAK İSTER MİSİNİZ?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Arayüz önyükleniyor"
@@ -854,8 +863,7 @@ msgid "DOWNLOAD MEDIA AGAIN"
 msgstr "MEDYAYI YENİDEN İNDİR"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
-"BİR EŞİTLEME İŞLEMİ DEVAM EDİYOR. İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
+msgstr "BİR EŞİTLEME İŞLEMİ DEVAM EDİYOR. İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
 msgstr "EN AZ BİR MEDYA TÜRÜ SEÇİN."
@@ -1211,6 +1219,9 @@ msgstr "Başarımlar (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% tamamlandı"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "OYUN MEDYASI"
 
@@ -1507,6 +1518,20 @@ msgstr "BOŞ SİSTEMLERİ GÖSTER"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "SADECE BİR SİSTEME SAHİP GRUPLAR GÖSTERİLMESİN"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "OYUN LİSTELERİNİ GÜNCELLE"
 
@@ -1671,6 +1696,9 @@ msgstr "GENEL KISAYOL TUŞLARI"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "İZ TOPLARI VE KAYDIRMA TEKERLEKLERİ"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "IŞIK TABANCALARI"
 
@@ -1813,6 +1841,35 @@ msgstr "KISAYOL TUŞU"
 msgid "DEFAULT"
 msgstr "VARSAYILAN"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "SİLAH BİLDİRİMLERİNİ GÖSTER"
 
@@ -1945,26 +2002,20 @@ msgstr "Diğer (-8)"
 msgid "Other (-9)"
 msgstr "Diğer (-9)"
 
-msgid "RECOIL"
-msgstr "GERİ TEPME"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "PASİF"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "SİLAH"
-
-msgid "MACHINE GUN"
-msgstr "TARAMALI SİLAH"
-
-msgid "QUIET GUN"
-msgstr "SESSİZ SİLAH"
-
-msgid "QUIET MACHINE GUN"
-msgstr "SESSİZ TARAMALI SİLAH"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MOD"
+
+msgid "GUN"
+msgstr "SİLAH"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICK"
@@ -2339,6 +2390,9 @@ msgstr "RASGELE VİDEO"
 msgid "slideshow"
 msgstr "SLAYT GÖSTERİSİ"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "ASKIYA AL"
 
@@ -2368,6 +2422,12 @@ msgstr "EKRAN KORUYUCU TÜRÜ"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "EKRAN KORUYUCUDA MÜZİĞİ DURDUR"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "RASGELE VİDEO EKRAN KORUYUCU AYARLARI"
@@ -2416,6 +2476,12 @@ msgstr "ÖZEL KLASÖRÜN ALT KLASÖRÜ İÇİNDEKİ VİDEOLARI KULLAN"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "VİDEO ÖZEL DOSYA UZANTISI"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "EKRAN KORUYUCU AYARLARI"
@@ -2623,6 +2689,9 @@ msgstr "SERVİSLER"
 msgid "DMD"
 msgstr "DMD"
 
+msgid "DISABLED"
+msgstr "PASİF"
+
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSUNUCU (gerçek dmd için)"
 
@@ -2723,8 +2792,8 @@ msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
-"EmulationStation ve oyunların görüntü işlemeyi gerçekleştirdiği kart."
-"Ekran, takılı olduğu kart üzerinde kalır."
+"EmulationStation ve oyunların görüntü işlemeyi gerçekleştirdiği kart.Ekran, "
+"takılı olduğu kart üzerinde kalır."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYER KULLAN (DONANIM HIZLANDIRMALI)"
@@ -3101,6 +3170,9 @@ msgstr "ROMM ENTEGRASYONUNU ETKİNLEŞTİR"
 
 msgid "HARDWARE"
 msgstr "DONANIM"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr "PİL ŞARJI"
@@ -3578,6 +3650,9 @@ msgstr "SIRALAMADA ÖNCÜ MAKALELERİ YOKSAY"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Açılışta 'The' ve 'A' yı görmezden gel."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "SES"
 
@@ -3973,6 +4048,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "GEÇERSİZ KİMLİK BİLGİLERİ"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "BİLGİLER GETİRİLİYOR"
 
@@ -4224,6 +4302,18 @@ msgstr "Ekran bilgileri Oyun ID"
 
 msgid "MultiDisk"
 msgstr "Çoklu Disk"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Sistem yapılandırması yükleniyor..."
@@ -4897,6 +4987,18 @@ msgstr "%s : BU ÇALMA LİSTESİNDE ÇALINACAK BİR ŞEY YOK"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s YANIT VERMİYOR"
+
+#~ msgid "RECOIL"
+#~ msgstr "GERİ TEPME"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "TARAMALI SİLAH"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "SESSİZ SİLAH"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "SESSİZ TARAMALI SİLAH"
 
 #~ msgid "up/down"
 #~ msgstr "yukarı/aşağı"

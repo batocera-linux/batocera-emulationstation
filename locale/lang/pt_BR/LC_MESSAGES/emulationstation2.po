@@ -61,6 +61,12 @@ msgstr "PROCURAR POR"
 msgid "ACCEPT RESULT"
 msgstr "ACEITAR RESULTADOS"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Completo"
 
@@ -96,6 +102,9 @@ msgstr ""
 "ALERTA: FALTA(M) ARQUIVO(S) DE BIOS DO SISTEMA E O JOGO PODE NÃO FUNCIONAR "
 "CORRETAMENTE.\n"
 "VOCÊ QUER INICIÁ-LO MESMO ASSIM?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Pré-carregamento da interface"
@@ -1201,6 +1210,9 @@ msgstr "Conquistas (modo restrito)"
 msgid "%d%% complete"
 msgstr "%d%% concluído"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "MÍDIA DE JOGO"
 
@@ -1491,6 +1503,20 @@ msgstr "EXIBIR SISTEMAS VAZIOS"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NÃO MOSTRAR GRUPOS COM APENAS UM SISTEMA"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "ATUALIZAR A LISTA DE JOGOS"
 
@@ -1657,6 +1683,9 @@ msgstr "TECLAS DE ATALHO GLOBAIS"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1799,6 +1828,35 @@ msgstr "TECLA DE ATALHO"
 msgid "DEFAULT"
 msgstr "PADRÃO"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "MOSTRAR NOTIFICALÇÕES DE ARMAS"
 
@@ -1933,26 +1991,20 @@ msgstr "Outro (-8)"
 msgid "Other (-9)"
 msgstr "Outro (-9)"
 
-msgid "RECOIL"
-msgstr "RECUO"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DESATIVADO"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOLA"
-
-msgid "MACHINE GUN"
-msgstr "METRALHADORA"
-
-msgid "QUIET GUN"
-msgstr "SILENCIOSA"
-
-msgid "QUIET MACHINE GUN"
-msgstr "METRALHADORA SILENCIOSA"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODO"
+
+msgid "GUN"
+msgstr "PISTOLA"
 
 msgid "JOYSTICK"
 msgstr "CONTROLE"
@@ -2325,6 +2377,9 @@ msgstr "vídeo aleatório"
 msgid "slideshow"
 msgstr "apresentação de eslaides"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "suspender"
 
@@ -2354,6 +2409,12 @@ msgstr "TIPO DE PROTEÇÃO DE TELA"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "INTERROMPER MÚSICA"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "AJUSTES DE VÍDEO ALEATÓRIO PARA A PROTEÇÃO DE TELA"
@@ -2402,6 +2463,12 @@ msgstr "UTILIZAR VÍDEOS EM SUBPASTAS DO DIRETÓRIO PERSONALIZADO"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "EXTENSÕES DE ARQUIVOS DE VÍDEO PERSONALIZADOS"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "AJUSTES DE ESLAIDES PARA A PROTEÇÃO DE TELA"
@@ -2608,6 +2675,9 @@ msgstr "SERVIÇOS"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "DESATIVADO"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "SERVIDOR DMD (para dmd real)"
@@ -3090,6 +3160,9 @@ msgstr ""
 msgid "HARDWARE"
 msgstr "HARDWARE"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr ""
 
@@ -3558,6 +3631,9 @@ msgstr "IGNORAR ARTIGOS DEFINIDOS E INDEFINIDOS AO ORDENAR"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignora 'O/A' e 'Um/Uma' se estiver no início do nome do jogo."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "VOLUME"
 
@@ -3954,6 +4030,9 @@ msgstr "UM(A),UM(A),O(A)"
 msgid "INVALID CREDENTIALS"
 msgstr "CREDENCIAIS INVÁLIDAS"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "PROCURANDO MÍDIAS"
 
@@ -4205,6 +4284,18 @@ msgstr "ID da Mídia do Jogo"
 
 msgid "MultiDisk"
 msgstr "Múltiplos Discos"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Carregando a configuração do sistema…"
@@ -4868,6 +4959,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "RECUO"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "METRALHADORA"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "SILENCIOSA"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "METRALHADORA SILENCIOSA"
 
 #~ msgid "up/down"
 #~ msgstr "cima/baixo"

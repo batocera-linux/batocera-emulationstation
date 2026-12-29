@@ -62,6 +62,12 @@ msgstr ""
 msgid "ACCEPT RESULT"
 msgstr ""
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr ""
 
@@ -90,6 +96,9 @@ msgid ""
 "WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
 "CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+
+msgid "SELECT VERSION"
 msgstr ""
 
 msgid "Preloading UI"
@@ -1181,6 +1190,9 @@ msgstr ""
 msgid "%d%% complete"
 msgstr ""
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr ""
 
@@ -1466,6 +1478,20 @@ msgstr ""
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr ""
 
@@ -1626,6 +1652,9 @@ msgstr ""
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1768,6 +1797,35 @@ msgstr ""
 msgid "DEFAULT"
 msgstr ""
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr ""
 
@@ -1900,25 +1958,19 @@ msgstr ""
 msgid "Other (-9)"
 msgstr ""
 
-msgid "RECOIL"
+msgid "ENABLE RECOIL"
 msgstr ""
 
-msgid "DISABLED"
+msgid "RECOIL STRENGTH"
 msgstr ""
 
-msgid "GUN"
-msgstr ""
-
-msgid "MACHINE GUN"
-msgstr ""
-
-msgid "QUIET GUN"
-msgstr ""
-
-msgid "QUIET MACHINE GUN"
+msgid "RAPID FIRE DELAY"
 msgstr ""
 
 msgid "MODE"
+msgstr ""
+
+msgid "GUN"
 msgstr ""
 
 msgid "JOYSTICK"
@@ -2288,6 +2340,9 @@ msgstr ""
 msgid "slideshow"
 msgstr ""
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr ""
 
@@ -2316,6 +2371,12 @@ msgid "SCREENSAVER TYPE"
 msgstr ""
 
 msgid "STOP MUSIC ON SCREENSAVER"
+msgstr ""
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
 msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
@@ -2364,6 +2425,12 @@ msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
 msgstr ""
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr ""
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
 msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
@@ -2570,6 +2637,9 @@ msgid "SERVICES"
 msgstr ""
 
 msgid "DMD"
+msgstr ""
+
+msgid "DISABLED"
 msgstr ""
 
 msgid "DMDSERVER (for real dmd)"
@@ -3019,6 +3089,9 @@ msgid "ENABLE ROMM INTEGRATION"
 msgstr ""
 
 msgid "HARDWARE"
+msgstr ""
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
 msgstr ""
 
 msgid "BATTERY CHARGING"
@@ -3479,6 +3552,9 @@ msgstr ""
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr ""
 
@@ -3872,6 +3948,9 @@ msgstr ""
 msgid "INVALID CREDENTIALS"
 msgstr ""
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr ""
 
@@ -4122,6 +4201,18 @@ msgid "Screenscraper Game ID"
 msgstr ""
 
 msgid "MultiDisk"
+msgstr ""
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
 msgstr ""
 
 msgid "Loading system config..."

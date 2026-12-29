@@ -60,6 +60,12 @@ msgstr "검색"
 msgid "ACCEPT RESULT"
 msgstr "결과 동의"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "전체"
 
@@ -95,6 +101,9 @@ msgstr ""
 "경고: 시스템에 BIOS 파일이 없으므로 게임이 제대로 작동하지 않을 수 있습니"
 "다.\n"
 "그래도 실행할까요?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "사용자 인터페이스 미리 불러오는 중"
@@ -1187,6 +1196,9 @@ msgstr "도전과제 (하드코어)"
 msgid "%d%% complete"
 msgstr "%d%% 완료"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "게임 미디어"
 
@@ -1477,6 +1489,20 @@ msgstr "비어있는 시스템 표시"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "하나의 시스템만 있는 그룹을 표시하지 않기"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "게임목록 업데이트"
 
@@ -1641,6 +1667,9 @@ msgstr "글로벌 단축키"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1783,6 +1812,35 @@ msgstr "단축키"
 msgid "DEFAULT"
 msgstr "기본"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "총 알림 표시"
 
@@ -1915,26 +1973,20 @@ msgstr "기타 (-8)"
 msgid "Other (-9)"
 msgstr "기타 (-9)"
 
-msgid "RECOIL"
-msgstr "리코일"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "비활성화"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "건"
-
-msgid "MACHINE GUN"
-msgstr "머신건"
-
-msgid "QUIET GUN"
-msgstr "조용한 건"
-
-msgid "QUIET MACHINE GUN"
-msgstr "조용한 머신건"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "모드"
+
+msgid "GUN"
+msgstr "건"
 
 msgid "JOYSTICK"
 msgstr "조이스틱"
@@ -2306,6 +2358,9 @@ msgstr "무작위 비디오"
 msgid "slideshow"
 msgstr "슬라이드쇼"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "일시중지"
 
@@ -2335,6 +2390,12 @@ msgstr "화면 보호기 유형"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "화면 보호기 실행시 음악 중지"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "무작위 비디오 화면 보호기 설정"
@@ -2383,6 +2444,12 @@ msgstr "커스텀 디렉터리의 하위 폴더에 있는 비디오 사용"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "커스텀 비디오 파일 확장자"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "슬라이스쇼 화면 보호기 설정"
@@ -2589,6 +2656,9 @@ msgstr "서비스"
 
 msgid "DMD"
 msgstr "도트 매트릭스 디스플레이 (DMD)"
+
+msgid "DISABLED"
+msgstr "비활성화"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMD서버 (실제 dmd용)"
@@ -3052,6 +3122,9 @@ msgstr ""
 
 msgid "HARDWARE"
 msgstr "하드웨어"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr ""
@@ -3517,6 +3590,9 @@ msgstr "정렬 시 주요 항목 무시"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "'The', 'A' 관사를 무시합니다."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "볼륨"
 
@@ -3912,6 +3988,9 @@ msgstr "A,AN,THE (영어 제목)"
 msgid "INVALID CREDENTIALS"
 msgstr "잘못된 자격 증명"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "스크랩 중"
 
@@ -4163,6 +4242,18 @@ msgstr "스크린스크래퍼 게임 아이디"
 
 msgid "MultiDisk"
 msgstr "멀티디스크"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "시스템 구성 불러오는 중…"
@@ -4814,6 +4905,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "리코일"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "머신건"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "조용한 건"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "조용한 머신건"
 
 #~ msgid "up/down"
 #~ msgstr "위/아래"

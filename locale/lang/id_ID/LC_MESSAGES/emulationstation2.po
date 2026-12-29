@@ -58,6 +58,12 @@ msgstr "PENCARIAN UNTUK"
 msgid "ACCEPT RESULT"
 msgstr "DAPATKAN HASIL"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Penuh"
 
@@ -92,6 +98,9 @@ msgstr ""
 "PERINGATAN: FILE SISTEM MEMILIKI FILE BIOS YANG HILANG, DAN MUNGKIN GAME "
 "TIDAK AKAN BERJALAN GABENER.\n"
 "APAKAH TETAP INGIN COBA JALANKAN?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Pramuat UI"
@@ -1186,6 +1195,9 @@ msgstr "Capaian (hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% selesai"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "MEDIA GAME"
 
@@ -1476,6 +1488,20 @@ msgstr "TAMPILKAN SISTEM KOSONG"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "SEMBUNYIKAN GRUP DENGAN SISTEM TUNGGAL"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "PERBARUI LIST GAME"
 
@@ -1640,6 +1666,9 @@ msgstr "TOMBOL PINTAS GLOBAL"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1782,6 +1811,35 @@ msgstr "TOMBOL PINTAS"
 msgid "DEFAULT"
 msgstr "BAWAAN"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "TAMPILKAN NOTIFIKASI SENJATA"
 
@@ -1914,26 +1972,20 @@ msgstr "Lain-nya (-8)"
 msgid "Other (-9)"
 msgstr "Lain-nya (-9)"
 
-msgid "RECOIL"
-msgstr "HILANG"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "TIDAK AKTIF"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "SENJATA"
-
-msgid "MACHINE GUN"
-msgstr "SENJATA MESIN"
-
-msgid "QUIET GUN"
-msgstr "SENJATA PEREDAM"
-
-msgid "QUIET MACHINE GUN"
-msgstr "SENJATA MESIN PEREDAM"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODE"
+
+msgid "GUN"
+msgstr "SENJATA"
 
 msgid "JOYSTICK"
 msgstr "JOYSTIK"
@@ -2306,6 +2358,9 @@ msgstr "video acak"
 msgid "slideshow"
 msgstr "tampilan slide"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "suspend"
 
@@ -2335,6 +2390,12 @@ msgstr "JENIS SCREENSAVER"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "STOP MUSIC ON SCREENSAVER"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "PENGATURAN SCREENSAVER VIDEO ACAK"
@@ -2383,6 +2444,12 @@ msgstr "GUNAKAN VIDEO DALAM SUBFOLDER DIREKTORI KUSTOM"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "EKSTENSI FILE VIDEO KUSTOM"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "PENGATURAN SLIDESHOW SCREENSAVER"
@@ -2589,6 +2656,9 @@ msgstr "LAYANAN"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "TIDAK AKTIF"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (untuk dmd asli)"
@@ -3060,6 +3130,9 @@ msgstr ""
 msgid "HARDWARE"
 msgstr "HARDWARE"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr ""
 
@@ -3526,6 +3599,9 @@ msgstr "ABAIKAN ARTIKEL TERKEMUKA SAAT MENYORTIR"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Abaikan 'The' dan 'A' jika di awal."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "VOLUME"
 
@@ -3921,6 +3997,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "KREDENSIAL TIDAK VALID"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "HIMPUN"
 
@@ -4172,6 +4251,18 @@ msgstr "ID Game Screenscraper"
 
 msgid "MultiDisk"
 msgstr "BANYAK KASET / MULTI DISK"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Memuat konfigurasi sistem…"
@@ -4827,6 +4918,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "HILANG"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "SENJATA MESIN"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "SENJATA PEREDAM"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "SENJATA MESIN PEREDAM"
 
 #~ msgid "up/down"
 #~ msgstr "atas/bawah"

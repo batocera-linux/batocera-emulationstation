@@ -57,6 +57,12 @@ msgstr "CERCA PER"
 msgid "ACCEPT RESULT"
 msgstr "ACCETTA RISULTATO"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Completa"
 
@@ -92,6 +98,9 @@ msgstr ""
 "ATTENZIONE: IL SISTEMA NECESSITA DEL/I SUO(I) BIOS E IL GIOCOPOTREBBE NON "
 "FUNZIONARE CORRETTAMENTE.\n"
 "VUOI AVVIARLO COMUNQUE?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Precaricamento UI"
@@ -320,13 +329,15 @@ msgid "LEADERBOARDS"
 msgstr "CLASSIFICHE"
 
 msgid "Compete in high-score and best time leaderboards (requires hardcore)."
-msgstr "Competi nei tabelloni di punti massimi e migliori tempi (necessita hardcore)"
+msgstr ""
+"Competi nei tabelloni di punti massimi e migliori tempi (necessita hardcore)"
 
 msgid "VERBOSE MODE"
 msgstr "MODALITÀ VERBOSE"
 
 msgid "Show achievement progression on game launch and other notifications."
-msgstr "Mostra progressione delle conquiste al lancio dei giochi e altre notifiche"
+msgstr ""
+"Mostra progressione delle conquiste al lancio dei giochi e altre notifiche"
 
 msgid "RICH PRESENCE"
 msgstr "PRESENZA RICCA"
@@ -853,7 +864,8 @@ msgstr "SCEGLI ALMENO UN TIPO DI MEDIA."
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
-"SCARICA IL MEDIA SELEZIONATO DI NUOVO PER TUTTI I GIOCHI CHE NON SONO SU QUESTO DISPOSITIVO"
+"SCARICA IL MEDIA SELEZIONATO DI NUOVO PER TUTTI I GIOCHI CHE NON SONO SU "
+"QUESTO DISPOSITIVO"
 
 msgid "DOWNLOADING MEDIA AGAIN"
 msgstr "SCARICA NUOVAMENTE I MEDIA"
@@ -903,8 +915,8 @@ msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
-"Questo dispositivo sata' scoppiato da %s e le sue librerie rimosse dalle liste "
-"giochi. I giochi e salvataggi scaricati sono preservati."
+"Questo dispositivo sata' scoppiato da %s e le sue librerie rimosse dalle "
+"liste giochi. I giochi e salvataggi scaricati sono preservati."
 
 msgid "CHANGE AND PAIR"
 msgstr "CAMBIA E ACCOPPIA"
@@ -1056,9 +1068,9 @@ msgid ""
 "OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
 "AND WILL START AS A NEWLY RESET DEVICE."
 msgstr ""
-"BATOCERA VERRA' INSTALLATA ASSIEME A ANDROID, SENZA RIMPIAZZARLO. I DATI"
-"UTENTE DI ANDROID SARANNO CANCELLATI: APPS, GIOCHI, FOTO E TUTTI GLI ALTRI"
-"FILES MEMORIZZATI IN ANDROID VERRANNO PERSI. ANDROI RIMARRA' INSTALLATO "
+"BATOCERA VERRA' INSTALLATA ASSIEME A ANDROID, SENZA RIMPIAZZARLO. I "
+"DATIUTENTE DI ANDROID SARANNO CANCELLATI: APPS, GIOCHI, FOTO E TUTTI GLI "
+"ALTRIFILES MEMORIZZATI IN ANDROID VERRANNO PERSI. ANDROI RIMARRA' INSTALLATO "
 "E RIPARTIRA' COME UN DISPOSITIVO APPENA RESETTATO"
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
@@ -1196,6 +1208,9 @@ msgstr "Risultati (hardcore)"
 #, c-format
 msgid "%d%% complete"
 msgstr "%d%% completo"
+
+msgid "DEFAULT VERSION"
+msgstr ""
 
 msgid "GAME MEDIA"
 msgstr "MEDIA DEL GIOCO"
@@ -1340,16 +1355,16 @@ msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
-"Questi salvataggi in gioco sono fatti fuori dal hardcore mode su questi dispositivo"
-"Gioca comunque in hardcore mode?"
+"Questi salvataggi in gioco sono fatti fuori dal hardcore mode su questi "
+"dispositivoGioca comunque in hardcore mode?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
-"Questo salvataggio in gico e' fatto su %s. Gioca comunque in modalita'"
-"hardcore?"
+"Questo salvataggio in gico e' fatto su %s. Gioca comunque in "
+"modalita'hardcore?"
 
 msgid "PLAY"
 msgstr "GIOCA"
@@ -1492,6 +1507,20 @@ msgstr "MOSTRA SISTEMI VUOTI"
 
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NON MOSTRARE GRUPPI CON UN SOLO SISTEMA"
+
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
 
 msgid "UPDATE GAMELISTS"
 msgstr "AGGIORNA LISTA DEI GIOCHI"
@@ -1657,6 +1686,9 @@ msgstr "HOTKEYS GLOBALI"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr "TRACKBALLS E SPINNERS"
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr "LIGHTGUNS"
 
@@ -1799,6 +1831,35 @@ msgstr "HOTKEY"
 msgid "DEFAULT"
 msgstr "DEFAULT"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "MOSTRA NOTIFICHE PISTOLA"
 
@@ -1931,26 +1992,20 @@ msgstr "Altro (-8)"
 msgid "Other (-9)"
 msgstr "Altro (-9)"
 
-msgid "RECOIL"
-msgstr "RITORNO"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DISATTIVATO"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "PISTOLA"
-
-msgid "MACHINE GUN"
-msgstr "MITRAGLIATRICE"
-
-msgid "QUIET GUN"
-msgstr "SILENZIA PISTOLA"
-
-msgid "QUIET MACHINE GUN"
-msgstr "SILENZIA MITRAGLIATRICE"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODALITÀ"
+
+msgid "GUN"
+msgstr "PISTOLA"
 
 msgid "JOYSTICK"
 msgstr "JOYSTICK"
@@ -2322,6 +2377,9 @@ msgstr "video casuale"
 msgid "slideshow"
 msgstr "presentazione"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "sospendi"
 
@@ -2351,6 +2409,12 @@ msgstr "MODALITÀ SALVASCHERMO"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "FERMA MUSICA DURANTE IL SALVASCHERMO"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "OPZIONI VIDEO CASUALI SU SALVASCHERMO"
@@ -2399,6 +2463,12 @@ msgstr "USA VIDEO NELLA SOTTOCARTELLA DELLA DIRECTORY PERSON."
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "ESTENSIONI FILE VIDEO PERSONALIZZATE"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "OPZIONI SALVASCHERMO - PRESENTAZIONE"
@@ -2606,6 +2676,9 @@ msgstr "SERVIZI"
 msgid "DMD"
 msgstr "DMD"
 
+msgid "DISABLED"
+msgstr "DISATTIVATO"
+
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (per dmd reali)"
 
@@ -2706,8 +2779,8 @@ msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
-"La scheda su cui vengono renderizzati EmulationStation e i giochi. Lo schermo rimane sulla "
-"scheda a cui e' stato connesso." 
+"La scheda su cui vengono renderizzati EmulationStation e i giochi. Lo "
+"schermo rimane sulla scheda a cui e' stato connesso."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USA OMX PLAYER (ACCELERAZIONE HARDWARE)"
@@ -2735,8 +2808,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
-"CREA UN FILE DI SUPPORTO? INCLUDE LOGS, FILE DI CONFIGURAZIONE E INFORMAZIONI "
-"DI SISTEMA (LE PASSWORDS SONO MASCHERATE)."
+"CREA UN FILE DI SUPPORTO? INCLUDE LOGS, FILE DI CONFIGURAZIONE E "
+"INFORMAZIONI DI SISTEMA (LE PASSWORDS SONO MASCHERATE)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -2756,7 +2829,8 @@ msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "PULISCI LISTE GIOCHI & RIMUOVI MEDIA INUTILIZZATI"
 
 msgid "Remove unused entries, and clean references to missing medias."
-msgstr "Rimuovi i non-utilizzati e cancella le preferenze per i media mancanti."
+msgstr ""
+"Rimuovi i non-utilizzati e cancella le preferenze per i media mancanti."
 
 msgid "Cleaning"
 msgstr "Pulizia"
@@ -2883,7 +2957,8 @@ msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "ANALOGICO DESTRO CAMBIA IL VOLUME"
 
 msgid "Move the right stick up/down to raise or lower the audio volume."
-msgstr "Muovi l'analogico destri su/giu per aumentare o ridurre il volume audio."
+msgstr ""
+"Muovi l'analogico destri su/giu per aumentare o ridurre il volume audio."
 
 msgid "GUN MOVE TOLERENCE"
 msgstr "MUOVI LA TOLLERANZA DELLA PISTOLA"
@@ -2927,8 +3002,8 @@ msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
 msgstr ""
-"Massimo livello scansionato dentro ogni cartella ROM, per ignorare i subfolders "
-"con molti files."
+"Massimo livello scansionato dentro ogni cartella ROM, per ignorare i "
+"subfolders con molti files."
 
 msgid "THREADED LOADING"
 msgstr "CARICAMENTO ACCODATO"
@@ -3079,6 +3154,9 @@ msgstr "ABILITA INTEGRAZIONE ROMM"
 msgid "HARDWARE"
 msgstr "HARDWARE"
 
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
+
 msgid "BATTERY CHARGING"
 msgstr "BATTERIA IN RICARICA"
 
@@ -3093,7 +3171,8 @@ msgstr "LUNGA VITA"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
-msgstr "Carica per lunga vita fino al'80% per rallentare il deterioramento batteria"
+msgstr ""
+"Carica per lunga vita fino al'80% per rallentare il deterioramento batteria"
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Imposta la risuluzione schermo per emulationstation."
@@ -3105,7 +3184,8 @@ msgid "AUDIO PROFILE"
 msgstr "PROFILO AUDIO"
 
 msgid "Available options can change depending on current audio output."
-msgstr "Le opzioni disponibili possino cambiare a seconda dell'attuale uscita audio"
+msgstr ""
+"Le opzioni disponibili possino cambiare a seconda dell'attuale uscita audio"
 
 msgid "HDR"
 msgstr "HDR"
@@ -3264,7 +3344,8 @@ msgid "AUTO SAVE/LOAD"
 msgstr "AUTOSALVATAGGIO/CARICAMENTO"
 
 msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr "Carica l'ultimo salvataggio al lancio del gioco e salva prima di uscire."
+msgstr ""
+"Carica l'ultimo salvataggio al lancio del gioco e salva prima di uscire."
 
 msgid "INCREMENTAL SAVESTATES"
 msgstr "INCREMENTA SALVATAGGIO INSTANT."
@@ -3546,6 +3627,9 @@ msgstr "IGNORA GLI ARTICOLI DURANTE L'ORDINAMENTO"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "IGNORA 'The' e 'A' se all'inizio."
+
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
 
 msgid "VOLUME"
 msgstr "VOLUME"
@@ -3942,6 +4026,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr "CREDENZIALI INVALIDE"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "SCRAPING"
 
@@ -4193,6 +4280,18 @@ msgstr "ID gioco Screenscraper"
 
 msgid "MultiDisk"
 msgstr "MultiDisk"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "Caricamento configurazione di sistema…"
@@ -4856,6 +4955,18 @@ msgstr "%s : NIENTE DA GIOCARE IN QUESTA PLAYLIST!"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s  NON RISPONDE"
+
+#~ msgid "RECOIL"
+#~ msgstr "RITORNO"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "MITRAGLIATRICE"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "SILENZIA PISTOLA"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "SILENZIA MITRAGLIATRICE"
 
 #~ msgid "up/down"
 #~ msgstr "su/giù"

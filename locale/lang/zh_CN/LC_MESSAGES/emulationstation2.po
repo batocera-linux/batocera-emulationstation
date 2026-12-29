@@ -58,6 +58,12 @@ msgstr "搜索方式按"
 msgid "ACCEPT RESULT"
 msgstr "接受结果"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "完整"
 
@@ -91,6 +97,9 @@ msgid ""
 msgstr ""
 "警告：系统缺少BIOS文件，游戏可能无法正常运行。\n"
 "仍要启动它吗？"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "预加载 UI"
@@ -1182,6 +1191,9 @@ msgstr "成就（硬核）"
 msgid "%d%% complete"
 msgstr "%d%% 已完成"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "游戏媒体"
 
@@ -1472,6 +1484,20 @@ msgstr "显示空系统"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "不显示仅包含一个系统的组"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "更新游戏列表"
 
@@ -1635,6 +1661,9 @@ msgstr "全局热键"
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1777,6 +1806,35 @@ msgstr "热键"
 msgid "DEFAULT"
 msgstr "默认"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr "武器提示"
 
@@ -1909,26 +1967,20 @@ msgstr "其他（-8）"
 msgid "Other (-9)"
 msgstr "其他（-9）"
 
-msgid "RECOIL"
-msgstr "后坐力"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "禁用"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "光枪"
-
-msgid "MACHINE GUN"
-msgstr "机枪"
-
-msgid "QUIET GUN"
-msgstr "消音枪"
-
-msgid "QUIET MACHINE GUN"
-msgstr "消音机枪"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "模式"
+
+msgid "GUN"
+msgstr "光枪"
 
 msgid "JOYSTICK"
 msgstr "游戏摇杆"
@@ -2299,6 +2351,9 @@ msgstr "随机视频"
 msgid "slideshow"
 msgstr "幻灯片"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "暂停"
 
@@ -2328,6 +2383,12 @@ msgstr "屏保样式"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "屏保启动时停止音乐"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "屏保-随机视频设置"
@@ -2376,6 +2437,12 @@ msgstr "使用自定义目录的子目录中的视频"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "自定义视频文件扩展名"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "屏保-幻灯片设置"
@@ -2582,6 +2649,9 @@ msgstr "服务"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "禁用"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMD服务器(用于真正的DMD)"
@@ -3034,6 +3104,9 @@ msgstr ""
 
 msgid "HARDWARE"
 msgstr "硬件"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr ""
@@ -3496,6 +3569,9 @@ msgstr "排序时忽略前导"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "忽略开头的“The”和“A”。"
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "音量"
 
@@ -3891,6 +3967,9 @@ msgstr "A，AN，THE（英文单词）"
 msgid "INVALID CREDENTIALS"
 msgstr "无效凭据"
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "正在抓取"
 
@@ -4142,6 +4221,18 @@ msgstr "Screenscraper游戏ID"
 
 msgid "MultiDisk"
 msgstr "多光盘"
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
+msgstr ""
 
 msgid "Loading system config..."
 msgstr "正在载入系统配置…"
@@ -4794,6 +4885,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "后坐力"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "机枪"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "消音枪"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "消音机枪"
 
 #~ msgid "up/down"
 #~ msgstr "上/下"

@@ -60,6 +60,12 @@ msgstr "SØK ETTER"
 msgid "ACCEPT RESULT"
 msgstr "AKSEPTER RESULTAT"
 
+msgid "ATTRACT MODE"
+msgstr ""
+
+msgid "PRESS ANY BUTTON"
+msgstr ""
+
 msgid "Full"
 msgstr "Full"
 
@@ -95,6 +101,9 @@ msgstr ""
 "ADVARSEL: SYSTEMET MANGLER BIOS-FIL(ER), OG SPILLET FUNGERER KANSKJE IKKE "
 "RIKTIG.\n"
 "VIL DU KJØRE DET LIKEVEL?"
+
+msgid "SELECT VERSION"
+msgstr ""
 
 msgid "Preloading UI"
 msgstr "Forhåndslaster UI"
@@ -1191,6 +1200,9 @@ msgstr "Prestasjoner(hardcore)"
 msgid "%d%% complete"
 msgstr "%d%% ferdig"
 
+msgid "DEFAULT VERSION"
+msgstr ""
+
 msgid "GAME MEDIA"
 msgstr "SPILL MEDIA"
 
@@ -1478,6 +1490,20 @@ msgstr "VIS TOMME SPILLSYSTEM"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "IKKE VIS GRUPPER MED KUN ETT SYSTEM"
 
+msgid "GROUP GAME CLONES/VERSIONS"
+msgstr ""
+
+msgid "Show single entry for games with clones / multiple versions"
+msgstr ""
+
+msgid "ASK WHICH VERSION TO LAUNCH"
+msgstr ""
+
+msgid ""
+"Show the list of versions when launching a grouped game. When off, the "
+"default version chosen in the game options is launched."
+msgstr ""
+
 msgid "UPDATE GAMELISTS"
 msgstr "OPPDATER SPILLLISTE"
 
@@ -1642,6 +1668,9 @@ msgstr ""
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
 
+msgid "GYRO CALIBRATION"
+msgstr ""
+
 msgid "LIGHTGUNS"
 msgstr ""
 
@@ -1784,6 +1813,35 @@ msgstr ""
 msgid "DEFAULT"
 msgstr "STANDARD"
 
+msgid ""
+"PUT THE DEVICE ON A FLAT SURFACE, CHOOSE START AND LET GO.\n"
+"\n"
+"THEN FOLLOW THE STEPS WITH THE DEVICE IN YOUR HANDS. HOLD IT STILL IN EACH "
+"ONE UNTIL IT VIBRATES OR MAKES A SOUND."
+msgstr ""
+
+msgid "LEAVE IT ON THE FLAT SURFACE"
+msgstr ""
+
+msgid "PICK IT UP AND HOLD IT UPRIGHT, FACING YOU"
+msgstr ""
+
+msgid "ROTATE IT 90 DEGREES TO THE LEFT, LIKE A STEERING WHEEL"
+msgstr ""
+
+msgid "ROTATE IT THE OTHER WAY, 90 DEGREES TO THE RIGHT"
+msgstr ""
+
+msgid "CAREFULLY TURN THE DEVICE OVER SO THE SCREEN FACES THE FLOOR"
+msgstr ""
+
+msgid "THE GYRO IS CALIBRATED."
+msgstr ""
+
+msgid ""
+"THE GYRO WAS NOT CALIBRATED. THE DEVICE HAS TO BE HELD STILL IN EACH STEP."
+msgstr ""
+
 msgid "SHOW GUN NOTIFICATIONS"
 msgstr ""
 
@@ -1916,26 +1974,20 @@ msgstr "Annet (-8)"
 msgid "Other (-9)"
 msgstr "Annet (-9)"
 
-msgid "RECOIL"
-msgstr "REKYL"
+msgid "ENABLE RECOIL"
+msgstr ""
 
-msgid "DISABLED"
-msgstr "DEAKTIVERT"
+msgid "RECOIL STRENGTH"
+msgstr ""
 
-msgid "GUN"
-msgstr "VÅPEN"
-
-msgid "MACHINE GUN"
-msgstr "MASKINGEVÆR"
-
-msgid "QUIET GUN"
-msgstr "STILLE PISTOL"
-
-msgid "QUIET MACHINE GUN"
-msgstr "STILLE MASKINGEVÆR"
+msgid "RAPID FIRE DELAY"
+msgstr ""
 
 msgid "MODE"
 msgstr "MODUS"
+
+msgid "GUN"
+msgstr "VÅPEN"
 
 msgid "JOYSTICK"
 msgstr "JOYSTIKK"
@@ -2307,6 +2359,9 @@ msgstr "tilfeldig video"
 msgid "slideshow"
 msgstr "lysbildefremvisning"
 
+msgid "attract mode"
+msgstr ""
+
 msgid "suspend"
 msgstr "suspender"
 
@@ -2336,6 +2391,12 @@ msgstr "SKJERMSPARER OPPFØRSEL"
 
 msgid "STOP MUSIC ON SCREENSAVER"
 msgstr "STOPP MUSIKK PÅ SKJERMSPARER"
+
+msgid "GAME DURATION"
+msgstr ""
+
+msgid "GAMES PER SYSTEM"
+msgstr ""
 
 msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
 msgstr "TILFELDIGE VIDEO SKJERMSPARERINNSTILLINGER"
@@ -2384,6 +2445,12 @@ msgstr "BRUK VIDEOER I UNDERMAPPER AV EGENDEFINERT MAPPE"
 
 msgid "CUSTOM VIDEO FILE EXTENSIONS"
 msgstr "EGENDEFINERTE VIDEO FILENDELSER"
+
+msgid "ALL GAMES"
+msgstr ""
+
+msgid "GAMES SOURCE"
+msgstr ""
 
 msgid "SLIDESHOW SCREENSAVER SETTINGS"
 msgstr "INNSTILLINGER FOR SKJERMSPARER SLIDEVISNING"
@@ -2590,6 +2657,9 @@ msgstr "TJENESTER"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "DISABLED"
+msgstr "DEAKTIVERT"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (for ordentlig dmd)"
@@ -3053,6 +3123,9 @@ msgstr ""
 
 msgid "HARDWARE"
 msgstr "MASKINVARE"
+
+msgid "SHOW OVERLAY WHEN BRIGHTNESS CHANGES"
+msgstr ""
 
 msgid "BATTERY CHARGING"
 msgstr ""
@@ -3520,6 +3593,9 @@ msgstr "IGNORER LEDENDE ARTIKLER VED SORTERING"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorer 'The' og 'A' på starten."
 
+msgid "SHOW MULTIPLE VERSIONS ICON"
+msgstr ""
+
 msgid "VOLUME"
 msgstr "VOLUM"
 
@@ -3915,6 +3991,9 @@ msgstr "A,AN,THE"
 msgid "INVALID CREDENTIALS"
 msgstr ""
 
+msgid "Requests limit exceeded"
+msgstr ""
+
 msgid "SCRAPING"
 msgstr "SKRAPER"
 
@@ -4165,6 +4244,18 @@ msgid "Screenscraper Game ID"
 msgstr "Skjermskraper spill-ID"
 
 msgid "MultiDisk"
+msgstr ""
+
+msgid "Parent game"
+msgstr ""
+
+msgid "enter path to parent game"
+msgstr ""
+
+msgid "Default version"
+msgstr ""
+
+msgid "version launched for this game"
 msgstr ""
 
 msgid "Loading system config..."
@@ -4828,6 +4919,18 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "RECOIL"
+#~ msgstr "REKYL"
+
+#~ msgid "MACHINE GUN"
+#~ msgstr "MASKINGEVÆR"
+
+#~ msgid "QUIET GUN"
+#~ msgstr "STILLE PISTOL"
+
+#~ msgid "QUIET MACHINE GUN"
+#~ msgstr "STILLE MASKINGEVÆR"
 
 #~ msgid "up/down"
 #~ msgstr "opp/ned"
