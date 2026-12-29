@@ -310,7 +310,8 @@ void Settings::setDefaults()
 	mBoolMap["BrightnessPopup"] = Settings::_BrightnessPopup;
 	mBoolMap["RightStickVolume"] = true;
 
-	mIntMap["MusicVolume"] = 128;
+	mIntMap["MusicVolume"] = 100;
+	mIntMap["VideoVolume"] = 100;
 	mIntMap["audio.ingame_volume"] = 70;
 	mBoolMap["audio.stream_in_games"] = false;
 

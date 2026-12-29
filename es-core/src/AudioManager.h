@@ -3,6 +3,7 @@
 #define ES_CORE_AUDIO_MANAGER_H
 
 #include <SDL_audio.h>
+#include <atomic>
 #include <memory>
 #include <vector>
 #include "SDL_mixer.h"
@@ -20,6 +21,7 @@ class AudioManager
 {	
 private:
 	AudioManager();
+	inline static std::atomic<int> sVideoVolume{MIX_MAX_VOLUME};
 
 	static std::vector<std::shared_ptr<Sound>> sSoundVector;
 	static AudioManager* sInstance;
@@ -109,6 +111,8 @@ public:
 	static void setVideoPlaying(bool state);
 	static void update(int deltaTime);
 
+	static void updateVideoVolume();
+	static int getVideoVolume() { return sVideoVolume.load(); }
 	static int getMaxMusicVolume();
 
 	//  New function to get the full path of the currently playing song

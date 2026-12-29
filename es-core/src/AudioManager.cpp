@@ -764,6 +764,11 @@ void AudioManager::changePlaylist(const std::shared_ptr<ThemeData>& theme, bool 
 		playRandomMusic(false);
 }
 
+static bool shouldDuckMusic(bool videoPlaying)
+{
+	return videoPlaying && AudioManager::getVideoVolume() > 0;
+}
+
 void AudioManager::setVideoPlaying(bool state)
 {
 	if (sInstance == nullptr || !sInstance->mInitialized || !Settings::BackgroundMusic())
@@ -778,25 +783,44 @@ void AudioManager::setVideoPlaying(bool state)
 	sInstance->mVideoPlaying = state;
 }
 
-// The services take a volume in percent : follow the same curve as the local music
+// Use a logarithmic volume curve for more natural perceived loudness.
+// Map 1–100% to equal dB steps, reserving 0% for mute.
+// Round only when converting to the output device's volume scale.
+static double volumeGain(int percent)
+{
+	if (percent <= 0)
+		return 0.0;
+	if (percent >= 100)
+		return 1.0;
+
+	return std::pow(double(MIX_MAX_VOLUME), (percent - 100) / 99.0);
+}
+
 int AudioManager::streamVolume(int linearVolume)
 {
-	double logarithmicVolume = (linearVolume <= 0) ? 0 : std::pow(10.0, (std::min(linearVolume, 100) - 100) / 40.0) * 100;
-	return (int)std::round(logarithmicVolume);
+	return static_cast<int>(std::lround(volumeGain(linearVolume) * 100));
+}
+
+static int toMixerVolume(int percent)
+{
+	return static_cast<int>(std::lround(volumeGain(percent) * MIX_MAX_VOLUME));
+}
+
+void AudioManager::updateVideoVolume()
+{
+	static int lastPercent = 100;
+	const int percent = Settings::getInstance()->getInt("VideoVolume");
+	if (percent == lastPercent)
+		return;
+
+	lastPercent = percent;
+	// Convert on the UI thread so SDL's audio callback only reads the mixer level.
+	sVideoVolume = toMixerVolume(percent);
 }
 
 int AudioManager::getMaxMusicVolume()
 {
-	int linearVolume = Settings::getInstance()->getInt("MusicVolume");
-	double logarithmicVolume = (linearVolume == 0) ? 0 : std::pow(10.0, (linearVolume - 100) / 40.0) * MIX_MAX_VOLUME;
-	int ret = static_cast<int>(logarithmicVolume);
-	if (ret > MIX_MAX_VOLUME)
-		return MIX_MAX_VOLUME;
-
-	if (ret < 0)
-		return 0;
-
-	return ret;
+	return toMixerVolume(Settings::getInstance()->getInt("MusicVolume"));
 }
 
 // Hands the music over to the selected streaming service, false when it can't play (not linked, daemon down)
@@ -1038,7 +1062,9 @@ void AudioManager::updateStreamMusic()
 	}
 
 	int volume = streamVolume(Settings::getInstance()->getInt("MusicVolume"));
-	service->setVolume(mVideoPlaying ? volume / 5 : volume);
+	if (shouldDuckMusic(mVideoPlaying) && volume > 0)
+		volume = std::max(1, volume / 5);
+	service->setVolume(volume);
 
 	std::string title, cover;
 	if (service->takeTrackChange(title, cover) && title != mCurrentSong)
@@ -1052,6 +1078,8 @@ void AudioManager::updateStreamMusic()
 
 void AudioManager::update(int deltaTime)
 {
+	updateVideoVolume();
+
 	if (sInstance == nullptr || !sInstance->mInitialized || !Settings::BackgroundMusic())
 		return;
 
@@ -1068,7 +1096,8 @@ void AudioManager::update(int deltaTime)
 	if (maxVol > 0 && minVol == 0)
 		minVol = 1;
 
-	if (sInstance->mVideoPlaying && sInstance->mMusicVolume != minVol)
+	const bool duckMusic = shouldDuckMusic(sInstance->mVideoPlaying);
+	if (duckMusic && sInstance->mMusicVolume != minVol)
 	{		
 		if (sInstance->mMusicVolume > minVol)
 		{
@@ -1079,7 +1108,7 @@ void AudioManager::update(int deltaTime)
 
 		Mix_VolumeMusic((int)sInstance->mMusicVolume);
 	}
-	else if (!sInstance->mVideoPlaying && sInstance->mMusicVolume != maxVol)
+	else if (!duckMusic && sInstance->mMusicVolume != maxVol)
 	{
 		if (sInstance->mMusicVolume < maxVol)
 		{

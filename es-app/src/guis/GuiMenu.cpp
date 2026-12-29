@@ -4362,6 +4362,12 @@ void GuiMenu::openSoundSettings()
 		musicVolume->setOnValueChanged([](const float &newVal) { Settings::getInstance()->setInt("MusicVolume", (int)round(newVal)); });
 		s->addWithLabel(_("MUSIC VOLUME"), musicVolume);
 
+		// Video Volume
+		auto videoVolume = std::make_shared<SliderComponent>(mWindow, 0.f, 100.f, 1.f, "%");
+		videoVolume->setValue(Settings::getInstance()->getInt("VideoVolume"));
+		videoVolume->setOnValueChanged([](const float &newVal) { Settings::getInstance()->setInt("VideoVolume", (int)round(newVal)); });
+		s->addWithLabel(_("VIDEO VOLUME"), videoVolume);
+
 		s->addSwitch(_("SHOW OVERLAY WHEN VOLUME CHANGES"), "VolumePopup", true);
 	}
 

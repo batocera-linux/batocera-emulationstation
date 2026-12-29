@@ -542,6 +542,7 @@ bool VideoFFmpegComponent::shouldPlayAudio()
 
 void VideoFFmpegComponent::openDecoder()
 {
+	AudioManager::updateVideoVolume();
 	mAudioRequested = shouldPlayAudio();
 	FFmpegDecoder::Options options;
 	options.enableAudio = mAudioRequested;
