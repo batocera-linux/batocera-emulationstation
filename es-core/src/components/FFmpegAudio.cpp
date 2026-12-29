@@ -1,4 +1,5 @@
 #include "FFmpegAudio.h"
+#include "AudioManager.h"
 
 #include <algorithm>
 #include <cmath>
@@ -58,12 +59,13 @@ void FFmpegAudio::mix(Uint8* stream, int count)
 		mReadFrame = expected;
 	if (mReadFrame > expected + 2 * count) return;
 	int available = int(std::min<int64_t>(count, std::max<int64_t>(0, mWriteFrame - mReadFrame)));
-	for (int n = 0; n < available; )
+	const int volume = AudioManager::getVideoVolume();
+	for (int n = 0; volume && n < available; )
 	{
 		int offset = (mReadFrame + n) % capacityFrames();
 		int chunk = std::min(available - n, capacityFrames() - offset);
 		SDL_MixAudioFormat(stream + mBytesPerFrame * n, reinterpret_cast<Uint8*>(mBuffer.data() + mChannels * offset),
-			AUDIO_S16SYS, mBytesPerFrame * chunk, SDL_MIX_MAXVOLUME);
+			AUDIO_S16SYS, mBytesPerFrame * chunk, volume);
 		n += chunk;
 	}
 	mReadFrame += count;
