@@ -659,7 +659,6 @@ bool ApiSystem::enableWifi(std::string ssid, std::string key)
 }
 #endif
 
-#if !WIN32
 bool ApiSystem::configureWifi()
 {
 	return executeScript("batocera-wifi configure");
@@ -670,7 +669,6 @@ bool ApiSystem::connectWifi(const std::string& ssid)
 	const std::string escapedSSID = Utils::String::replace(ssid, "'", "'\\''");
 	return executeScript("batocera-wifi connect '" + escapedSSID + "'");
 }
-#endif
 
 bool ApiSystem::disableWifi() 
 {
