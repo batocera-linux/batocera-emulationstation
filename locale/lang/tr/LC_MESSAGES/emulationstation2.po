@@ -1246,7 +1246,7 @@ msgid "SYSTEM VOLUME"
 msgstr "SİSTEM SESİ"
 
 msgid "VIDEO VOLUME"
-msgstr ""
+msgstr "VİDEO SESİ"
 
 msgid "MUSIC VOLUME"
 msgstr "MÜZİK SESİ"
@@ -1660,7 +1660,7 @@ msgid "UPDATE GAMELISTS"
 msgstr "OYUN LİSTELERİNİ GÜNCELLE"
 
 msgid "VERSIONS"
-msgstr ""
+msgstr "SÜRÜMLER"
 
 msgid "GROUP GAME CLONES/VERSIONS"
 msgstr "GRUP OYUNU KLONLARI/SÜRÜMLERİ"
