@@ -20,8 +20,34 @@
 #include "Window.h"
 
 GuiThemeConfiguration::GuiThemeConfiguration(Window* window, const std::string& systemTheme)
-	: GuiSettings(window, (systemTheme.empty() ? _("THEME CONFIGURATION") : _("VIEW CUSTOMIZATION")).c_str()),
-	mSystem(ViewController::get()->getState().getSystem()), mSystemTheme(systemTheme)
+	: GuiSettings(window, (systemTheme.empty() ? _("THEME CONFIGURATION") : _("VIEW CUSTOMIZATION")).c_str(), true),
+	mSystem(ViewController::get()->getState().getSystem()), mSystemTheme(systemTheme), mReloadAll(false)
+{
+	auto theme = mSystem->getTheme();
+	auto themeSubSets = theme->getSubSets();
+
+	std::vector<std::string> tabsNames;
+	for (auto subset : themeSubSets)
+	{
+		if (!subset.tab.empty() && std::find(tabsNames.cbegin(), tabsNames.cend(), subset.tab) == tabsNames.cend())
+			tabsNames.push_back(subset.tab);
+	}
+
+	addTab(_("OPTIONS"));
+
+	if (tabsNames.size())
+	{
+		for (auto tab : tabsNames)
+			addTab(tab);
+	}
+
+	setOnTabIndexChanged([&] { loadActivePage(); });
+	loadActivePage();
+
+	onFinalize([this] { saveThemeSettings(); });
+}
+
+void GuiThemeConfiguration::loadActivePage()
 {
 	auto theme = mSystem->getTheme();
 
@@ -32,22 +58,37 @@ GuiThemeConfiguration::GuiThemeConfiguration(Window* window, const std::string& 
 		viewName = ViewController::get()->getGameListView(mSystem)->getName();
 		showGridFeatures = (viewName == "grid" || theme->getCustomViewBaseType(viewName) == "grid");
 	}
+	
+	saveThemeSettings(false);
 
-	addGamelistStyleOption(showGridFeatures);
-	addGridSizeOption(showGridFeatures);
-	addSubsetOptions(viewName);
+	clearSaveFuncs();
 
-	if (mSystemTheme.empty())
-		addResetEntry();
-	else
+	mMenu.clear();
+	mMenu.clearButtons();
+
+	switch (this->getTabIndex())
 	{
-		addSystemGamelistOptions();
-		addSystemIconOptions();
-		addFileExtensionsOption();
+	case 0:
+		addGamelistStyleOption(showGridFeatures);
+		addGridSizeOption(showGridFeatures);
+		addSubsetOptions(viewName);
+
+		if (mSystemTheme.empty())
+			addResetEntry();
+		else
+		{
+			addSystemGamelistOptions();
+			addSystemIconOptions();
+			addFileExtensionsOption();
+		}
+		break;
+	default:
+		auto tabName = mMenu.getSelectedTab();
+		addSubsetOptions(viewName, tabName);
+		break;
 	}
 
-	// Enregistré en dernier : il lit les variables posées par les autres
-	addSaveFunc([this] { saveThemeSettings(); });
+	mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
 }
 
 void GuiThemeConfiguration::addGamelistStyleOption(bool showGridFeatures)
@@ -117,7 +158,7 @@ void GuiThemeConfiguration::addGridSizeOption(bool showGridFeatures)
 	addWithLabel(_("DEFAULT GRID SIZE"), mGridSize);
 }
 
-void GuiThemeConfiguration::addSubsetOptions(const std::string& viewName)
+void GuiThemeConfiguration::addSubsetOptions(const std::string& viewName, const std::string& tabName)
 {
 	auto theme = mSystem->getTheme();
 	auto themeSubSets = theme->getSubSets();
@@ -156,6 +197,9 @@ void GuiThemeConfiguration::addSubsetOptions(const std::string& viewName)
 			mOptions[key] = ThemeConfigOption();
 			continue;
 		}
+
+		if (sets[0].tab != tabName)
+			continue;
 
 		auto selectedName = Settings::getInstance()->getString(key);
 		if (!mSystemTheme.empty() && selectedName.empty())
@@ -423,10 +467,12 @@ void GuiThemeConfiguration::addResetEntry()
 	});
 }
 
-void GuiThemeConfiguration::saveThemeSettings()
+void GuiThemeConfiguration::saveThemeSettings(bool allowReload)
 {
+	if (mMenu.size() == 0)
+		return;
+
 	const bool global = mSystemTheme.empty();
-	bool reloadAll = false;
 
 	for (const auto& option : mOptions)
 	{
@@ -451,7 +497,7 @@ void GuiThemeConfiguration::saveThemeSettings()
 		}
 
 		if (value != Settings::getInstance()->getString(option.first))
-			reloadAll |= Settings::getInstance()->setString(option.first, value);
+			mReloadAll |= Settings::getInstance()->setString(option.first, value);
 	}
 
 	Vector2f gridSizeOverride(0, 0);
@@ -470,20 +516,25 @@ void GuiThemeConfiguration::saveThemeSettings()
 
 	if (global)
 	{
-		reloadAll |= Settings::getInstance()->setString("DefaultGridSize", gridValue);
-		reloadAll |= Settings::getInstance()->setString("GamelistViewStyle", mGamelistStyle == nullptr ? "" : mGamelistStyle->getSelected());
+		mReloadAll |= Settings::getInstance()->setString("DefaultGridSize", gridValue);
+		mReloadAll |= Settings::getInstance()->setString("GamelistViewStyle", mGamelistStyle == nullptr ? "" : mGamelistStyle->getSelected());
 	}
 	else
 	{
 		std::string viewMode = mGamelistStyle == nullptr ? mSystem->getSystemViewMode() : mGamelistStyle->getSelected();
-		reloadAll |= mSystem->setSystemViewMode(viewMode, gridSizeOverride);
+		mReloadAll |= mSystem->setSystemViewMode(viewMode, gridSizeOverride);
 	}
 
 	if (getVariable("resetTheme"))
 		resetCustomizations();
 
-	if (!reloadAll && !getVariable("reloadAll"))
+	if (!mReloadAll && !getVariable("reloadAll"))
 		return;
+
+	if (!allowReload)
+		return;
+
+	mReloadAll = false;
 
 	if (getVariable("forceReloadGames"))
 		ViewController::reloadAllGames(mWindow, false);

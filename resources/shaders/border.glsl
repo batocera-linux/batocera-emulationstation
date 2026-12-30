@@ -70,17 +70,19 @@ uniform   vec2      outputSize;
 uniform   vec2      outputOffset;
 
 uniform   float      borderSize;
-uniform   vec4       borderColor;
+uniform   COMPAT_PRECISION vec4       borderColor;
 uniform   float      cornerRadius;
 uniform   float      innerShadowSize;
-uniform   vec4       innerShadowColor;
+uniform   COMPAT_PRECISION vec4       innerShadowColor;
 
 uniform   float      outerShadowSize;
-uniform   vec4       outerShadowColor;
+uniform   COMPAT_PRECISION vec4       outerShadowColor;
 
 uniform   float		saturation;
 
 uniform bool		bilinearFiltering;
+
+uniform COMPAT_PRECISION   vec4      colorize;
 
 vec4 sampleTexture(sampler2D tex, vec2 texCoord) 
 {
@@ -157,9 +159,14 @@ void main(void)
 		vec3 blend = mix(gray, sampledColor.rgb, saturation);
 		sampledColor = vec4(blend, sampledColor.a);
 	}
-				
+		
+
 	sampledColor *= v_col;
-				 
+					
+	if (colorize != vec4(0)) {
+		sampledColor *= colorize;
+	}			 
+	
 	vec2 middle = vec2(abs(outputSize.x), abs(outputSize.y)) / 2.0;
 	vec2 center = abs(v_pos - outputOffset - middle);
 	vec2 q = center - middle + cornerSize;
@@ -189,8 +196,7 @@ void main(void)
 		sampledColor.a *= pixelValue;
 		sampledColor.rgb *= pixelValue;
 	}
-	
-	
-	FragColor = sampledColor;
+			
+	FragColor = sampledColor;	
 }
 #endif

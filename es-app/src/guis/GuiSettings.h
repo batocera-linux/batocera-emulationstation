@@ -139,6 +139,7 @@ public:
 	void addTab(const std::string label, const std::string value = "", bool setCursorHere = false) { mMenu.addTab(label, value, setCursorHere); }
 	void setOnTabIndexChanged(const std::function<void()>& callback);
 	int getTabIndex();
+	std::string getSelectedTab() { return mMenu.getSelectedTab(); }
 
 	void clearSaveFuncs() { mSaveFuncs.clear(); }
 
