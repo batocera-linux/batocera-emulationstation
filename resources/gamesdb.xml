@@ -6084,11 +6084,11 @@
     </game>
   </system>
   <system id="gx4000">
-    <game id="skeeshoot">
-      <gun type="phaser"/>
+    <game id="skeetshoot">
+      <gun type="trojan_phazer"/>
     </game>
-    <game id="theenforcer">
-      <gun type="phaser"/>
+    <game id="enforcer">
+      <gun type="trojan_phazer"/>
     </game>
   </system>
   <system id="mastersystem">
