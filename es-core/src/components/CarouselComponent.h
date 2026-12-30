@@ -179,6 +179,23 @@ private:
 	unsigned int    mColorEnd;
 	bool			mColorGradientHorizontal;
 
+	// Défilement inertiel (souris / tactile)
+	void	scrollCamTo(float position, const CursorState& state);
+	void	settleCamera();
+	float	getReleaseVelocity();
+	void	startInertia(float velocity);
+	void	updateInertia(int deltaTime);
+	void	stopInertia();
+
+	std::vector<std::pair<unsigned int, float>> mDragSamples; // (ticks, déplacement)
+	unsigned int	mPressedTicks;
+	bool			mInertiaActive;
+	float			mInertiaPosition;
+	float			mInertiaTarget;
+	int				mInertiaCursor;
+	int				mInertiaElapsed;
+	int				mInertiaDuration;
+
 public:
 	bool isHorizontalCarousel() { return mType == CarouselType::HORIZONTAL || mType == CarouselType::HORIZONTAL_WHEEL; }
 };

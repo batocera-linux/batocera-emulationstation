@@ -8,10 +8,20 @@
 #include "Window.h"
 #include "Log.h"
 #include "BindingManager.h"
+#include <SDL_timer.h>
+#include <cmath>
 
 // buffer values for scrolling velocity (left, stopped, right)
 const int logoBuffersLeft[] = { -5, -2, -1 };
 const int logoBuffersRight[] = { 1, 2, 5 };
+
+// Inertial scrolling (mouse / touch). Distances are in logos, times in milliseconds.
+#define CAROUSEL_INERTIA_TIME_CONSTANT	300.0f	// higher = longer glide (distance and duration)
+#define CAROUSEL_INERTIA_MIN_DURATION	250
+#define CAROUSEL_INERTIA_MAX_DURATION	1200
+#define CAROUSEL_INERTIA_MIN_VELOCITY	0.002f	// below this (2 logos/s), no glide
+#define CAROUSEL_INERTIA_MAX_DISTANCE	40.0f	// longest possible glide
+#define CAROUSEL_VELOCITY_WINDOW		100		// only the last moves give the release speed
 
 CarouselComponent::CarouselComponent(Window* window) :
 	IList<CarouselComponentData, IBindable*>(window, LIST_SCROLL_STYLE_SLOW, LIST_ALWAYS_LOOP)
@@ -36,6 +46,11 @@ CarouselComponent::CarouselComponent(Window* window) :
 		
 	mPressedPoint = Vector2i(-1, -1);
 	mPressedCursor = -1;
+	mPressedTicks = 0;
+	mInertiaActive = false;
+	mInertiaPosition = mInertiaTarget = 0;
+	mInertiaElapsed = mInertiaDuration = 0;
+	mInertiaCursor = -1;
 	
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
@@ -69,6 +84,8 @@ void CarouselComponent::clearEntries()
 {
 	mWasRendered = false;
 	mLogoStoryboardsRunning = false;
+	mInertiaActive = false;
+	mDragSamples.clear();
 	mEntries.clear();
 }
 
@@ -94,6 +111,9 @@ bool CarouselComponent::input(InputConfig* config, Input input)
 {
 	if(input.value != 0)
 	{	
+		if (mInertiaActive)
+			stopInertia();
+
 		switch (mType)
 		{
 		case CarouselType::VERTICAL:
@@ -179,7 +199,8 @@ void CarouselComponent::getLogoRange(int& first, int& last)
 	int logoCount = Math::min(mMaxLogoCount, (int)mEntries.size());
 
 	// Adding texture loading buffers depending on scrolling speed and status
-	int bufferIndex = Math::max(0, Math::min(2, getScrollingVelocity() + 1));
+	int velocity = mInertiaActive ? (mInertiaTarget > mInertiaPosition ? 1 : -1) : getScrollingVelocity();
+	int bufferIndex = Math::max(0, Math::min(2, velocity + 1));
 	int bufferLeft = logoBuffersLeft[bufferIndex];
 	int bufferRight = logoBuffersRight[bufferIndex];
 
@@ -195,6 +216,8 @@ void CarouselComponent::getLogoRange(int& first, int& last)
 
 void CarouselComponent::update(int deltaTime)
 {
+	updateInertia(deltaTime);
+
 	const int count = (int)mEntries.size();
 	if (count > 0)
 	{
@@ -748,6 +771,12 @@ void CarouselComponent::onHide()
 {
 	GuiComponent::onHide();	
 
+	if (mInertiaActive)
+	{
+		mInertiaActive = false;
+		mCamOffset = (float)mCursor;
+	}
+
 	for (int i = 0; i < mEntries.size(); i++)
 	{
 		auto logo = mEntries.at(i).data.logo;
@@ -928,8 +957,15 @@ bool CarouselComponent::onMouseClick(int button, bool pressed, int x, int y)
 	
 	if (pressed)
 	{
+		// Touching a gliding carousel only stops it : it must not select the item
+		bool wasGliding = mInertiaActive;
+		mInertiaActive = false;
+		stopAllAnimations();
+
 		mPressedPoint = Vector2i(x, y);
-		mPressedCursor = mCursor;
+		mPressedCursor = wasGliding ? -1 : mCursor;
+		mPressedTicks = SDL_GetTicks();
+		mDragSamples.clear();
 		mWindow->setMouseCapture(this);
 	}
 	else if (mWindow->hasMouseCapture(this))
@@ -938,12 +974,11 @@ bool CarouselComponent::onMouseClick(int button, bool pressed, int x, int y)
 
 		mPressedPoint = Vector2i(-1, -1);
 
-		if (mCamOffset != mCursor)
-		{
-			mLastCursor = -1;
-			mLastCursorState = CursorState::CURSOR_STOPPED;
-			onCursorChanged(CursorState::CURSOR_STOPPED);
-		}
+		float velocity = getReleaseVelocity();
+		if (mEntries.size() > 1 && std::fabs(velocity) >= CAROUSEL_INERTIA_MIN_VELOCITY)
+			startInertia(velocity);
+		else
+			settleCamera();
 
 		if (mPressedCursor == mCursor)
 			InputManager::getInstance()->sendMouseClick(mWindow, 1);
@@ -960,57 +995,19 @@ void CarouselComponent::onMouseMove(int x, int y)
 	{
 		mPressedCursor = -1;
 
-		if (isHorizontalCarousel())
-		{
-			float speed = CAROUSEL_MOUSE_SPEED;
-			if (mMaxLogoCount > 1)
-				speed = mSize.x() / mMaxLogoCount;
+		bool horizontal = isHorizontalCarousel();
 
-			if (mType == CarouselType::HORIZONTAL_WHEEL)
-				speed *= 2;
+		float speed = CAROUSEL_MOUSE_SPEED;
+		if (mMaxLogoCount > 1)
+			speed = (horizontal ? mSize.x() : mSize.y()) / mMaxLogoCount;
 
-			mCamOffset += (mPressedPoint.x() - x) / speed;
-		}
-		else
-		{
-			float speed = CAROUSEL_MOUSE_SPEED;
-			if (mMaxLogoCount > 1)
-				speed = mSize.y() / mMaxLogoCount;
+		if (mType == CarouselType::HORIZONTAL_WHEEL || mType == CarouselType::VERTICAL_WHEEL)
+			speed *= 2;
 
-			if (mType == CarouselType::VERTICAL_WHEEL)
-				speed *= 2;
+		float delta = (horizontal ? mPressedPoint.x() - x : mPressedPoint.y() - y) / speed;
+		mDragSamples.push_back(std::make_pair((unsigned int)SDL_GetTicks(), delta));
 
-			mCamOffset += (mPressedPoint.y() - y) / speed;
-		}
-
-		int itemCount = mEntries.size();
-
-		if (mCamOffset < 0)
-			mCamOffset += itemCount;
-		else if (mCamOffset >= itemCount)
-			mCamOffset = mCamOffset - (float) itemCount;
-
-		int offset = (int) Math::round(mCamOffset);
-		if (offset < 0)
-			offset += (int)itemCount;
-		else if (offset >= (int)itemCount)
-			offset -= (int)itemCount;
-
-		if (mCursor != offset)
-		{
-			float camOffset = mCamOffset;
-
-			if (mLastCursor == offset)
-				mLastCursor = -1;
-
-			mCursor = offset;
-
-			onCursorChanged(CursorState::CURSOR_STOPPED);
-			stopAllAnimations();
-
-			mCursor = offset;
-			mCamOffset = camOffset;
-		}
+		scrollCamTo(mCamOffset + delta, CursorState::CURSOR_STOPPED);
 
 		mPressedPoint = Vector2i(x, y);
 	}
@@ -1018,9 +1015,128 @@ void CarouselComponent::onMouseMove(int x, int y)
 
 bool CarouselComponent::onMouseWheel(int delta)
 {
+	if (mInertiaActive)
+		stopInertia();
+
 	listInput(-delta);
 	mScrollVelocity = 0;
 	return true;
+}
+
+// Moves the camera to any position (looping), and keeps the cursor on the closest logo
+void CarouselComponent::scrollCamTo(float position, const CursorState& state)
+{
+	int itemCount = (int)mEntries.size();
+	if (itemCount == 0)
+		return;
+
+	float camOffset = std::fmod(position, (float)itemCount);
+	if (camOffset < 0)
+		camOffset += itemCount;
+
+	mCamOffset = camOffset;
+
+	int offset = (int)Math::round(camOffset) % itemCount;
+	if (mCursor != offset)
+	{
+		if (mLastCursor == offset)
+			mLastCursor = -1;
+
+		mCursor = offset;
+
+		onCursorChanged(state);
+		stopAllAnimations();
+
+		mCursor = offset;
+		mCamOffset = camOffset;
+	}
+}
+
+// Aligns the camera on the cursor and notifies that the scrolling has stopped
+void CarouselComponent::settleCamera()
+{
+	if (mCamOffset != mCursor)
+	{
+		mLastCursor = -1;
+		mLastCursorState = CursorState::CURSOR_STOPPED;
+		onCursorChanged(CursorState::CURSOR_STOPPED);
+	}
+	else if (mLastCursorState != CursorState::CURSOR_STOPPED)
+		onCursorChanged(CursorState::CURSOR_STOPPED);
+}
+
+// Speed of the finger when it was lifted, in logos per millisecond
+float CarouselComponent::getReleaseVelocity()
+{
+	unsigned int now = SDL_GetTicks();
+
+	float distance = 0;
+	for (const auto& sample : mDragSamples)
+		if (now - sample.first <= CAROUSEL_VELOCITY_WINDOW)
+			distance += sample.second;
+
+	mDragSamples.clear();
+
+	// At least one frame, so that a very short flick does not give a huge speed
+	int duration = Math::max(16, Math::min(CAROUSEL_VELOCITY_WINDOW, (int)(now - mPressedTicks)));
+	return distance / duration;
+}
+
+void CarouselComponent::startInertia(float velocity)
+{
+	float travel = velocity * CAROUSEL_INERTIA_TIME_CONSTANT;
+	travel = Math::max(-CAROUSEL_INERTIA_MAX_DISTANCE, Math::min(CAROUSEL_INERTIA_MAX_DISTANCE, travel));
+
+	// The landing point is a whole logo, so there is no final jump
+	float target = Math::round(mCamOffset + travel);
+
+	// Never go backwards
+	if (velocity > 0)
+		target = Math::max(target, (float)std::ceil(mCamOffset));
+	else
+		target = Math::min(target, (float)std::floor(mCamOffset));
+
+	mInertiaPosition = mCamOffset; // start of the glide
+	mInertiaTarget = target;
+
+	// With a cubic ease out, duration = 3 * distance / speed keeps the speed of the finger
+	int duration = (int)(3.0f * std::fabs(target - mCamOffset) / std::fabs(velocity));
+	mInertiaDuration = Math::max(CAROUSEL_INERTIA_MIN_DURATION, Math::min(CAROUSEL_INERTIA_MAX_DURATION, duration));
+	mInertiaElapsed = 0;
+	mInertiaCursor = mCursor;
+	mInertiaActive = true;
+}
+
+void CarouselComponent::updateInertia(int deltaTime)
+{
+	if (!mInertiaActive)
+		return;
+
+	// The cursor has been changed from outside : let that change win
+	if (mCursor != mInertiaCursor || mEntries.size() == 0)
+	{
+		mInertiaActive = false;
+		return;
+	}
+
+	mInertiaElapsed += deltaTime;
+	bool finished = mInertiaElapsed >= mInertiaDuration;
+
+	// Cubic ease out : the speed reaches zero exactly on the target, so there is no final jump
+	float remaining = finished ? 0.0f : 1.0f - (float)mInertiaElapsed / mInertiaDuration;
+	float position = mInertiaTarget - (mInertiaTarget - mInertiaPosition) * remaining * remaining * remaining;
+
+	scrollCamTo(position, CursorState::CURSOR_SCROLLING);
+	mInertiaCursor = mCursor;
+
+	if (finished)
+		stopInertia();
+}
+
+void CarouselComponent::stopInertia()
+{
+	mInertiaActive = false;
+	settleCamera();
 }
 
 std::shared_ptr<GuiComponent> CarouselComponent::getLogo(int index)
