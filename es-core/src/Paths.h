@@ -12,6 +12,9 @@ public:
 
 	// config storage
 	static std::string& getSystemConfFilePath() { return getInstance()->mSystemConfFilePath; }
+
+	// Settings of systems & games (GameSettings). When empty: they are in SystemConf
+	static std::string& getGameSettingsFilePath() { return getInstance()->mGameSettingsFilePath; }
 	
 	// Logs
 	static std::string& getLogPath() { return getInstance()->mLogPath; }
@@ -86,6 +89,7 @@ private:
 
 	std::string mRootPath;
 	std::string mSystemConfFilePath;
+	std::string mGameSettingsFilePath;
 	std::string mLogPath;
 	std::string mScreenShotsPath;
 	std::string mSaveStatesPath;

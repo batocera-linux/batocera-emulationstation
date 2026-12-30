@@ -12,6 +12,7 @@
 #include "GuiLoading.h"
 #include <cstring>
 #include "SystemConf.h"
+#include "GameSettings.h"
 
 #define WINDOW_WIDTH (float)Math::min(Renderer::getScreenHeight() * 1.125f, Renderer::getScreenWidth() * 0.90f)
 
@@ -39,16 +40,16 @@ void GuiBezelInstaller::OnContentInstalled(int contentType, std::string contentN
 		auto global = SystemConf::getInstance()->get("global.bezel");
 
 		// When installed, set thebezelproject as default decorations for the system, if the global setting is not set to "AUTO"
-		auto current = SystemConf::getInstance()->get(contentName + ".bezel");
+		auto current = GameSettings::getInstance()->get(contentName + ".bezel");
 		if ((current == "" || current == "AUTO") && global != "" && global != "AUTO")
-			SystemConf::getInstance()->set(contentName + ".bezel", "thebezelproject");
+			GameSettings::getInstance()->set(contentName + ".bezel", "thebezelproject");
 	}
 	else if (contentType == ContentInstaller::CONTENT_BEZEL_UNINSTALL && success)
 	{
 		// When uninstalled, set "auto" as default decorations for the system, if it was thebezelproject before
-		auto current = SystemConf::getInstance()->get(contentName + ".bezel");
+		auto current = GameSettings::getInstance()->get(contentName + ".bezel");
 		if (current == "thebezelproject")
-			SystemConf::getInstance()->set(contentName + ".bezel", "");
+			GameSettings::getInstance()->set(contentName + ".bezel", "");
 	}
 
 	if (contentType == ContentInstaller::CONTENT_BEZEL_INSTALL || contentType == ContentInstaller::CONTENT_BEZEL_UNINSTALL)
@@ -66,7 +67,10 @@ void GuiBezelInstaller::update(int deltaTime)
 		mReloadList = 0;
 
 		if (silent)
+		{
+			GameSettings::getInstance()->save();
 			loadList();
+		}
 		else
 			loadBezelsAsync();
 	}

@@ -21,6 +21,7 @@
 #include "views/UIModeController.h"
 #include <assert.h>
 #include "SystemConf.h"
+#include "GameSettings.h"
 #include "InputManager.h"
 #include "scrapers/ThreadedScraper.h"
 #include "Gamelist.h" 
@@ -1843,7 +1844,7 @@ const std::string FileData::getCore(bool resolveDefault)
 #if WIN32 && !_DEBUG
 	std::string core = getMetadata(MetaDataId::Core);
 #else
-	std::string core = SystemConf::getInstance()->get(getConfigurationName() + ".core");	
+	std::string core = GameSettings::getInstance()->get(getConfigurationName() + ".core");
 #endif
 
 	if (core == "auto")
@@ -1893,7 +1894,7 @@ const std::string FileData::getEmulator(bool resolveDefault)
 #if WIN32 && !_DEBUG
 	std::string emulator = getMetadata(MetaDataId::Emulator);
 #else
-	std::string emulator = SystemConf::getInstance()->get(getConfigurationName() + ".emulator");
+	std::string emulator = GameSettings::getInstance()->get(getConfigurationName() + ".emulator");
 #endif
 
 	if (emulator == "auto")
@@ -1922,7 +1923,7 @@ void FileData::setCore(const std::string value)
 #if WIN32 && !_DEBUG
 	setMetadata(MetaDataId::Core, value == "auto" ? "" : value);
 #else
-	SystemConf::getInstance()->set(getConfigurationName() + ".core", value);
+	GameSettings::getInstance()->set(getConfigurationName() + ".core", value);
 #endif
 }
 
@@ -1931,7 +1932,7 @@ void FileData::setEmulator(const std::string value)
 #if WIN32 && !_DEBUG
 	setMetadata(MetaDataId::Emulator, value == "auto" ? "" : value);
 #else
-	SystemConf::getInstance()->set(getConfigurationName() + ".emulator", value);
+	GameSettings::getInstance()->set(getConfigurationName() + ".emulator", value);
 #endif
 }
 
@@ -2251,11 +2252,11 @@ std::string FileData::getCurrentGameSetting(const std::string& settingName)
 {
 	FileData* src = getSourceFileData();
 
-	std::string value = SystemConf::getInstance()->get(getConfigurationName() + "." + settingName);
+	std::string value = GameSettings::getInstance()->get(getConfigurationName() + "." + settingName);
 	if (!value.empty() && value != "auto")
 		return value;
 
-	value = SystemConf::getInstance()->get(src->getSystem()->getName() + "." + settingName);
+	value = GameSettings::getInstance()->get(src->getSystem()->getName() + "." + settingName);
 	if (!value.empty() && value != "auto")
 		return value;
 

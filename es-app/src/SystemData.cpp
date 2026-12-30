@@ -2,6 +2,7 @@
 #include "romm/RommCatalog.h"
 
 #include "SystemConf.h"
+#include "GameSettings.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/ThreadPool.h"
 #include "CollectionSystemManager.h"
@@ -1897,11 +1898,7 @@ SystemData* SystemData::getParentGroupSystem()
 
 std::string SystemData::getEmulator(bool resolveDefault)
 {
-#if WIN32 && !_DEBUG
-	std::string emulator = Settings::getInstance()->getString(getName() + ".emulator");
-#else
-	std::string emulator = SystemConf::getInstance()->get(getName() + ".emulator");
-#endif
+	std::string emulator = GameSettings::getInstance()->get(getName() + ".emulator");
 
 	for (auto emul : mEmulators)
 		if (emul.name == emulator)
@@ -1915,11 +1912,7 @@ std::string SystemData::getEmulator(bool resolveDefault)
 
 std::string SystemData::getCore(bool resolveDefault)
 {
-#if WIN32 && !_DEBUG
-	std::string core = Settings::getInstance()->getString(getName() + ".core");
-#else
-	std::string core = SystemConf::getInstance()->get(getName() + ".core");
-#endif
+	std::string core = GameSettings::getInstance()->get(getName() + ".core");
 
 	if (!core.empty() && core != "auto")
 	{
