@@ -8,6 +8,8 @@
 #include "Log.h"
 #include "Sound.h"
 #include <memory>
+#include <cmath>
+#include <SDL_timer.h>
 #include "components/ScrollbarComponent.h"
 #include "Settings.h"
 #include "Window.h"
@@ -20,6 +22,15 @@
 #include "components/TextComponent.h"
 
 #define HOLD_TIME 1000
+
+// Inertial scrolling (mouse / touch). Times in milliseconds
+#define TEXTLIST_INERTIA_TIME_CONSTANT	300.0f	// higher = longer glide (distance and duration)
+#define TEXTLIST_INERTIA_MIN_DURATION	250
+#define TEXTLIST_INERTIA_MAX_DURATION	1200
+#define TEXTLIST_INERTIA_MIN_VELOCITY	0.3f	// pixels per ms : below this, no glide
+#define TEXTLIST_INERTIA_MAX_PAGES		4.0f	// longest possible glide, in list heights
+#define TEXTLIST_VELOCITY_WINDOW		100		// only the last moves give the release speed
+#define TEXTLIST_DRAG_THRESHOLD			10		// pixels : above this, it's a drag and not a click
 
 class TextCache;
 
@@ -265,6 +276,21 @@ private:
 	int		  mPressedRow;
 	Vector2i  mPressedPoint;
 	int		  mTimeHoldingButton;
+
+	// Inertial scrolling
+	void	updateGlide(int deltaTime);
+	float	getReleaseVelocity();
+	void	startGlide(float velocity);
+
+	std::vector<std::pair<unsigned int, float>> mDragSamples; // (ticks, move)
+	unsigned int	mPressedTicks = 0;
+	float	mDragDistance = 0;
+	bool	mGliding = false;
+	float	mGlideStart = 0;
+	float	mGlideDistance = 0;
+	float	mGlideCamera = 0;
+	int		mGlideElapsed = 0;
+	int		mGlideDuration = 0;
 
 	// Handle pointer types derived from IBindable
 	template <typename U = T>
@@ -547,6 +573,8 @@ bool TextListComponent<T>::input(InputConfig* config, Input input)
 	{
 		if (input.value != 0)
 		{
+			mGliding = false;
+
 			if (config->isMappedLike("down", input))
 			{
 				listInput(1);
@@ -602,6 +630,7 @@ void TextListComponent<T>::update(int deltaTime)
 	mScrollbar.update(deltaTime);
 
 	ensureLayout();
+	updateGlide(deltaTime);
 
 	for (auto& group : mGroups)
 		if (group.component != nullptr)
@@ -1002,12 +1031,19 @@ bool TextListComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 
 		if (pressed)
 		{
-			if (mHotRow == mCursor)
+			// Touching a gliding list only stops it : no selection, no click
+			const bool wasGliding = mGliding;
+			mGliding = false;
+			mPressedTicks = SDL_GetTicks();
+			mDragSamples.clear();
+			mDragDistance = 0;
+
+			if (!wasGliding && mHotRow == mCursor)
 				mPressedRow = mHotRow;
 			else
 				mPressedRow = -1;
 
-			if (mHotRow >= 0)
+			if (!wasGliding && mHotRow >= 0)
 			{
 				float camOffset = mCameraOffset;
 				mCursor = mHotRow;
@@ -1029,7 +1065,11 @@ bool TextListComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 			mPressedPoint = Vector2i(-1, -1);
 			mTimeHoldingButton = -1;
 
-			if (row == mHotRow && mCursor == row)
+			const bool dragged = mDragDistance > TEXTLIST_DRAG_THRESHOLD;
+			if (dragged)
+				startGlide(getReleaseVelocity());
+
+			if (!dragged && row >= 0 && row == mHotRow && mCursor == row)
 				InputManager::getInstance()->sendMouseClick(mWindow, 1);
 		}
 
@@ -1052,7 +1092,11 @@ void TextListComponent<T>::onMouseMove(int x, int y)
 		if (yOffset <= 0)
 			return;
 
-		mCameraOffset += mPressedPoint.y() - y;
+		const float delta = mPressedPoint.y() - y;
+		mDragDistance += std::fabs(delta);
+		mDragSamples.push_back(std::make_pair((unsigned int)SDL_GetTicks(), delta));
+
+		mCameraOffset += delta;
 
 		if (mCameraOffset < 0)
 			mCameraOffset = 0;
@@ -1064,9 +1108,73 @@ void TextListComponent<T>::onMouseMove(int x, int y)
 	}
 }
 
+// Speed of the finger when it was lifted, in pixels per millisecond
+template <typename T>
+float TextListComponent<T>::getReleaseVelocity()
+{
+	const unsigned int now = SDL_GetTicks();
+
+	float distance = 0;
+	for (const auto& sample : mDragSamples)
+		if (now - sample.first <= TEXTLIST_VELOCITY_WINDOW)
+			distance += sample.second;
+
+	mDragSamples.clear();
+
+	const int duration = Math::max(16, Math::min(TEXTLIST_VELOCITY_WINDOW, (int)(now - mPressedTicks)));
+	return distance / duration;
+}
+
+template <typename T>
+void TextListComponent<T>::startGlide(float velocity)
+{
+	const float maxCamera = getTotalRowHeight() - mSize.y();
+	if (maxCamera <= 0 || std::fabs(velocity) < TEXTLIST_INERTIA_MIN_VELOCITY)
+		return;
+
+	const float maxTravel = TEXTLIST_INERTIA_MAX_PAGES * mSize.y();
+	const float travel = Math::max(-maxTravel, Math::min(maxTravel, velocity * TEXTLIST_INERTIA_TIME_CONSTANT));
+	const float target = Math::max(0.0f, Math::min(mCameraOffset + travel, maxCamera));
+
+	mGlideStart = mGlideCamera = mCameraOffset;
+	mGlideDistance = target - mCameraOffset;
+	if (mGlideDistance == 0)
+		return;
+
+	// With a cubic ease out, duration = 3 * distance / speed keeps the speed of the finger
+	const int duration = (int)(3.0f * std::fabs(mGlideDistance) / std::fabs(velocity));
+	mGlideDuration = Math::max(TEXTLIST_INERTIA_MIN_DURATION, Math::min(TEXTLIST_INERTIA_MAX_DURATION, duration));
+	mGlideElapsed = 0;
+	mGliding = true;
+}
+
+template <typename T>
+void TextListComponent<T>::updateGlide(int deltaTime)
+{
+	if (!mGliding)
+		return;
+
+	// The camera has been moved from outside (cursor, size, layout) : let that change win
+	if (mCameraOffset != mGlideCamera)
+	{
+		mGliding = false;
+		return;
+	}
+
+	mGlideElapsed += deltaTime;
+	if (mGlideElapsed >= mGlideDuration)
+		mGliding = false;
+
+	// Cubic ease out : the speed reaches zero exactly on the target
+	const float remaining = mGliding ? 1.0f - (float)mGlideElapsed / mGlideDuration : 0.0f;
+	mCameraOffset = mGlideStart + mGlideDistance * (1.0f - remaining * remaining * remaining);
+	mGlideCamera = mCameraOffset;
+}
+
 template <typename T>
 bool TextListComponent<T>::onMouseWheel(int delta)
 {
+	mGliding = false;
 	listInput(-delta);
 	mScrollVelocity = 0;
 	mTimeHoldingButton = -1;
@@ -1124,6 +1232,7 @@ template<typename T>
 void TextListComponent<T>::onHide()
 {
 	IList<TextListData, T>::onHide();
+	mGliding = false;
 
 	for (auto& group : mGroups)
 		if (group.component != nullptr)
@@ -1408,6 +1517,7 @@ void TextListComponent<T>::clear()
 	mGroups.clear();
 	mRowTop.clear();
 	mGroupedHeight = 0;
+	mGliding = false;
 	IList<TextListData, T>::clear();
 }
 

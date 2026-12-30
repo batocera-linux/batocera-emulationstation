@@ -218,10 +218,7 @@ namespace Renderer
 
 		unsigned int windowFlags = (Settings::getInstance()->getBool("Windowed") ? 0 : (Settings::getInstance()->getBool("FullscreenBorderless") ? SDL_WINDOW_BORDERLESS : SDL_WINDOW_FULLSCREEN)) | getWindowFlags();
 
-		bool overlayWindow = false;
-#ifdef BATOCERA
-		overlayWindow = Settings::getInstance()->getBool("OverlayWindow");
-#endif
+		bool overlayWindow = Settings::getInstance()->getBool("OverlayWindow");
 		if (overlayWindow)
 		{
 			transparentWindow = Settings::getInstance()->getBool("OverlayTransparent");
