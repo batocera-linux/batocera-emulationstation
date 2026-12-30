@@ -386,6 +386,10 @@ void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::stri
 		{
 			std::string fn = Utils::String::toLower(Utils::FileSystem::getFileName(filePath));
 
+			// Index subfolder depth limit (maxDepth = 2 -> roms/<system>/<game>/<subfolder>/ is scanned, nothing deeper)
+			if (maxDepth > 0 && depth >= maxDepth)
+				continue;
+
 			// Never look in "artwork", reserved for mame roms artwork
 			if (fn == "artwork")
 				continue;
@@ -420,10 +424,6 @@ void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::stri
 			// Hardcoded optimisation : vpinball 'roms' subfolder must be excluded
 			if (mMetadata.name == "vpinball" && fn == "roms")
 				continue;			
-
-			// Index subfolder depth limit (maxDepth = 2 -> roms/<system>/<game>/<subfolder>/ is scanned, nothing deeper)
-			if (maxDepth > 0 && depth >= maxDepth)
-				continue;
 
 			FolderData* newFolder = new FolderData(filePath, this);
 			populateFolder(newFolder, fileMap, depth + 1, maxDepth);

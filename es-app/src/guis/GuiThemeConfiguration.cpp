@@ -518,7 +518,13 @@ void GuiThemeConfiguration::resetCustomizations()
 	{
 		system->setSystemViewMode("automatic", Vector2f(0, 0));
 
-		for (auto key : { ".FavoritesFirst", ".ShowHiddenFiles", ".IndexDirectoryDepth", ".FolderViewMode", ".ShowFilenames", ".ShowParentFolder" })
+		if (settings->setString(system->getName() + ".IndexDirectoryDepth", ""))
+		{
+			setVariable("reloadAll", true);
+			setVariable("forceReloadGames", true);
+		}
+
+		for (auto key : { ".FavoritesFirst", ".ShowHiddenFiles", ".FolderViewMode", ".ShowFilenames", ".ShowParentFolder" })
 			settings->setString(system->getName() + key, "");
 	}
 
