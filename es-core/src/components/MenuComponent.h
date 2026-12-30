@@ -58,6 +58,8 @@ public:
 	inline int size() const { return mList->size(); }
 	std::string getSelected() { return mList->getSelected(); }
 
+	std::string getSelectedTab() { return mTabs == nullptr ? "" : mTabs->getSelected(); }
+
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 
 	void onShow() override;

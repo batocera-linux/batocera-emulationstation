@@ -16,6 +16,8 @@ public:
 	GuiThemeConfiguration(Window* window, const std::string& systemTheme);
 
 private:
+	void loadActivePage();
+
 	typedef std::shared_ptr<OptionListComponent<std::string>> OptionList;
 
 	struct ThemeConfigOption
@@ -27,7 +29,7 @@ private:
 
 	void addGamelistStyleOption(bool showGridFeatures);
 	void addGridSizeOption(bool showGridFeatures);
-	void addSubsetOptions(const std::string& viewName);
+	void addSubsetOptions(const std::string& viewName, const std::string& tabName = "");
 	void addSystemGamelistOptions();
 	void addSystemIconOptions();
 	void addFileExtensionsOption();
@@ -37,7 +39,7 @@ private:
 	void addSystemBoolOption(const std::string& title, const std::string& key, bool defaultValue,
 		const std::function<void()>& onChanged = nullptr);
 
-	void saveThemeSettings();
+	void saveThemeSettings(bool allowReload = true);
 	void resetCustomizations();
 
 	SystemData* mSystem;
@@ -45,4 +47,6 @@ private:
 	std::map<std::string, ThemeConfigOption> mOptions;
 	OptionList mGamelistStyle;
 	OptionList mGridSize;
+
+	bool mReloadAll;
 };

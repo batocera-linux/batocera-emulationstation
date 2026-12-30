@@ -95,12 +95,13 @@ struct ThemeSet
 
 struct Subset
 {
-	Subset(const std::string& set, const std::string& nm, const std::string& dn, const std::string& ssdn)
+	Subset(const std::string& set, const std::string& nm, const std::string& dn, const std::string& ssdn, const std::string& tabSet)
 	{
 		subset = set;
 		name = nm;
 		displayName = dn;
 		subSetDisplayName = ssdn;
+		tab = tabSet;
 	}
 
 	std::string subset;
@@ -111,6 +112,8 @@ struct Subset
 	std::vector<std::string> appliesTo;
 
 	std::string subSetDisplayName;
+
+	std::string tab;
 };
 
 struct GridElement
