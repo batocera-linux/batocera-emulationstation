@@ -45,8 +45,6 @@ private:
 	void openSystemInformations();
 	void openServicesSettings();
 	void openDeveloperSettings();
-	void openNetplaySettings();
-	void openRetroachievementsSettings();
 	void openMissingBiosSettings();
 	void exitKidMode();
 

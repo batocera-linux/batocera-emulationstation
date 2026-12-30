@@ -12,47 +12,87 @@
 #include "scrapers/ThreadedScraper.h"
 #include "GuiMenu.h"
 #include "GuiRetroAchievements.h"
-#include "GuiRetroAchievementsSettings.h"
-#include "GuiNetPlaySettings.h"
+#include "GuiHashStart.h"
+#include "GuiNetPlay.h"
+#include "RetroAchievements.h"
 #include "GuiBios.h"
 #include "GuiKeyMappingEditor.h"
 #include "components/SliderComponent.h"
+#include "resources/ResourceManager.h"
+#include "utils/FileSystemUtil.h"
+#include "utils/StringUtil.h"
+#include "Log.h"
+#include <pugixml/src/pugixml.hpp>
 
-GuiGamesSettings::GuiGamesSettings(Window* window) : GuiSettings(window, _("GAME SETTINGS").c_str())
+#define fake_gettext_paris _("PARIS")
+#define fake_gettext_osaka _("OSAKA")
+#define fake_gettext_seoul _("SEOUL")
+
+GuiGamesSettings::GuiGamesSettings(Window* window) : GuiSettings(window, _("GAME SETTINGS").c_str(), true)
 {
-	auto theme = ThemeData::getMenuTheme();
-	std::shared_ptr<Font> font = theme->Text.font;
-	unsigned int color = theme->Text.color;
+	addTab(_("SETTINGS"));
+	mPages.push_back(Page::SETTINGS);
 
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
+	{
+		addTab(_("RETROACHIEVEMENTS"));
+		mPages.push_back(Page::RETROACHIEVEMENTS);
+	}
+
+	if (SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY))
+	{
+		addTab(_("NETPLAY"));
+		mPages.push_back(Page::NETPLAY);
+	}
+
+
+	setOnTabIndexChanged([this] { loadActivePage(); });
+	loadActivePage();
+}
+
+GuiGamesSettings::~GuiGamesSettings()
+{
+	mWindow->unregisterPostedFunctions(this);
+}
+
+void GuiGamesSettings::loadActivePage()
+{
+	// Apply the pending changes of the page being left
+	save();
+	clearSaveFuncs();
+
+	mMenu.clear();
+	mMenu.clearButtons();
+
+	const int index = getTabIndex();
+	if (index < 0 || index >= (int)mPages.size())
+		return;
+
+	switch (mPages[index])
+	{
+	case Page::SETTINGS:
+		addSettingsOptions();
+		break;
+	case Page::RETROACHIEVEMENTS:
+		addRetroachievementsOptions();
+		break;
+	case Page::NETPLAY:
+		addNetplayOptions();
+		break;
+	}
+
+	mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
+}
+
+void GuiGamesSettings::addSettingsOptions()
+{
+	Window* window = mWindow;
 	auto s = this;
 
 	addGroup(_("TOOLS"));
 
 	// Game List Update
 	addEntry(_("UPDATE GAMELISTS"), false, [this, window] { GuiMenu::updateGameLists(window); });
-
-	if (SystemConf::getInstance()->getBool("global.retroachievements") && !Settings::getInstance()->getBool("RetroachievementsMenuitem") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
-	{
-		addEntry(_("RETROACHIEVEMENTS").c_str(), true, [this]
-			{
-				if (!checkNetwork())
-					return;
-
-				GuiRetroAchievements::show(mWindow);
-			});
-	}
-
-
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS) || (SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY)))
-		addGroup(_("ACCOUNTS"));
-
-	// Retroachievements
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
-		addEntry(_("RETROACHIEVEMENTS SETTINGS"), true, [this] { openRetroachievementsSettings(); });
-
-	// Netplay
-	if (SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY))
-		addEntry(_("NETPLAY SETTINGS"), true, [this] { openNetplaySettings(); }, "iconNetplay");
 
 	// Missing Bios
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BIOSINFORMATION))
@@ -376,20 +416,292 @@ GuiGamesSettings::GuiGamesSettings(Window* window) : GuiSettings(window, _("GAME
 
 }
 
+void GuiGamesSettings::addRetroachievementsOptions()
+{
+	Window* window = mWindow;
+
+	if (SystemConf::getInstance()->getBool("global.retroachievements") && !Settings::getInstance()->getBool("RetroachievementsMenuitem") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
+	{
+		addEntry(_("RETROACHIEVEMENTS").c_str(), true, [this]
+			{
+				if (!checkNetwork())
+					return;
+
+				GuiRetroAchievements::show(mWindow);
+			});
+	}
+
+	addGroup(_("SETTINGS"));
+
+	bool retroachievementsEnabled = SystemConf::getInstance()->getBool("global.retroachievements");
+	std::string username = SystemConf::getInstance()->get("global.retroachievements.username");
+	std::string password = SystemConf::getInstance()->get("global.retroachievements.password");
+
+	// retroachievements_enable
+	auto retroachievements_enabled = std::make_shared<SwitchComponent>(mWindow);
+	retroachievements_enabled->setState(retroachievementsEnabled);
+	addWithLabel(_("RETROACHIEVEMENTS"), retroachievements_enabled);
+	
+	// retroachievements, username, password
+	addInputTextConfigRow(_("USERNAME"), "global.retroachievements.username", false);
+	addInputTextConfigRow(_("PASSWORD"), "global.retroachievements.password", true);
+
+	addGroup(_("OPTIONS"));
+
+	addSwitch(_("HARDCORE MODE"), _("Disable loading states, rewind and cheats for more points."), "global.retroachievements.hardcore", false, nullptr, false);
+	addSwitch(_("LEADERBOARDS"), _("Compete in high-score and best time leaderboards (requires hardcore)."), "global.retroachievements.leaderboards", false, nullptr, false);
+	addSwitch(_("VERBOSE MODE"), _("Show achievement progression on game launch and other notifications."), "global.retroachievements.verbose", false, nullptr, false);
+	addSwitch(_("RICH PRESENCE"), "global.retroachievements.richpresence", false);
+	addSwitch(_("ENCORE MODE"), _("Unlocked achievements can be earned again."), "global.retroachievements.encore", false, nullptr, false);
+	addSwitch(_("AUTOMATIC SCREENSHOT"), _("Automatically take a screenshot when an achievement is earned."), "global.retroachievements.screenshot", false, nullptr, false);
+	addSwitch(_("CHALLENGE INDICATORS"), _("Shows icons in the bottom right corner when eligible achievements can be earned."), "global.retroachievements.challenge_indicators", false, nullptr, false);
+	addSwitch(_("UNOFFICIAL ACHIEVEMENTS"), _("Enable unlocking of unofficial achievements."), "global.retroachievements.unofficial", false, nullptr, false);
+
+	// Unlock sound
+	auto installedRSounds = ApiSystem::getInstance()->getRetroachievementsSoundsList();
+	if (installedRSounds.size() > 0)
+	{
+		std::string currentSound = SystemConf::getInstance()->get("global.retroachievements.sound");
+
+		auto rsounds_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("RETROACHIEVEMENTS UNLOCK SOUND"), false);
+		rsounds_choices->add(_("none"), "none", currentSound.empty() || currentSound == "none");
+
+		for (auto snd : installedRSounds)
+			rsounds_choices->add(_(Utils::String::toUpper(snd).c_str()), snd, currentSound == snd);
+
+		if (!rsounds_choices->hasSelection())
+			rsounds_choices->selectFirstItem();
+
+		addWithLabel(_("UNLOCK SOUND"), rsounds_choices);
+		addSaveFunc([rsounds_choices] { SystemConf::getInstance()->set("global.retroachievements.sound", rsounds_choices->getSelected()); });
+	}
+
+	// retroachievements_hardcore_mode
+	addSwitch(_("SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"), _("View your RetroAchievements stats right from the main menu!"), "RetroachievementsMenuitem", true, nullptr);
+
+	addGroup(_("GAME INDEXES"));
+	addSwitch(_("INDEX NEW GAMES AT STARTUP"), "CheevosCheckIndexesAtStart", true);
+	addEntry(_("INDEX GAMES"), true, [this]
+	{
+		if (ThreadedHasher::checkCloseIfRunning(mWindow))
+			mWindow->pushGui(new GuiHashStart(mWindow, ThreadedHasher::HASH_CHEEVOS_MD5));
+	});
+
+	addSaveFunc([retroachievementsEnabled, retroachievements_enabled, username, password, window]
+	{
+		bool newState = retroachievements_enabled->getState();
+		std::string newUsername = SystemConf::getInstance()->get("global.retroachievements.username");
+		std::string newPassword = SystemConf::getInstance()->get("global.retroachievements.password");
+		std::string token = SystemConf::getInstance()->get("global.retroachievements.token");
+
+		if (newState && (!retroachievementsEnabled || username != newUsername || password != newPassword || token.empty()))
+		{
+			std::string tokenOrError;
+			if (RetroAchievements::testAccount(newUsername, newPassword, tokenOrError))
+			{
+				SystemConf::getInstance()->set("global.retroachievements.token", tokenOrError);
+			}
+			else
+			{
+				SystemConf::getInstance()->set("global.retroachievements.token", "");
+
+				window->pushGui(new GuiMsgBox(window, _("UNABLE TO ACTIVATE RETROACHIEVEMENTS:") + "\n" + tokenOrError, _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+				retroachievements_enabled->setState(false);
+				newState = false;
+			}
+		}
+		else if (!newState)
+			SystemConf::getInstance()->set("global.retroachievements.token", "");
+
+		if (SystemConf::getInstance()->setBool("global.retroachievements", newState))
+			if (!ThreadedHasher::isRunning() && newState)
+				ThreadedHasher::start(window, ThreadedHasher::HASH_CHEEVOS_MD5, false, true);
+	});
+}
+
+static std::vector<std::pair<std::string, std::string>> communityRelayServers;
+
+static void loadCommunityRelayServers()
+{
+	communityRelayServers.clear();
+
+	std::string xmlpath = ResourceManager::getInstance()->getResourcePath(":/community_relay_servers.xml");
+	if (!Utils::FileSystem::exists(xmlpath))
+		return;
+
+	LOG(LogInfo) << "Parsing XML file \"" << xmlpath << "\"...";
+
+	pugi::xml_document doc;
+	pugi::xml_parse_result result = doc.load_file(WINSTRINGW(xmlpath).c_str());
+
+	if (!result)
+	{
+		LOG(LogError) << "Error parsing XML file \"" << xmlpath << "\"!\n	" << result.description();
+		return;
+	}
+
+	pugi::xml_node root = doc.child("community_relay_servers");
+	if (!root)
+	{
+		LOG(LogError) << "Could not find <community_relay_servers> node in \"" << xmlpath << "\"!";
+		return;
+	}
+
+	for (pugi::xml_node server = root.child("server"); server; server = server.next_sibling("server"))
+	{
+		if (!server.attribute("id"))
+			continue;
+
+		std::string id = server.attribute("id").as_string();
+		if (id.empty())
+			continue;
+
+		if (!server.attribute("address"))
+			continue;
+
+		std::string address = server.attribute("address").as_string();
+		if (address.empty())
+			continue;
+
+		communityRelayServers.emplace_back(id, address);
+		LOG(LogInfo) << "Loaded community relay server: id=\"" << id << "\", address=\"" << address << "\"";
+	}
+}
+
+void GuiGamesSettings::addNetplayOptions()
+{
+	std::string port = SystemConf::getInstance()->get("global.netplay.port");
+	if (port.empty())
+		SystemConf::getInstance()->set("global.netplay.port", "55435");
+
+	addGroup(_("SETTINGS"));
+
+	auto enableNetplay = std::make_shared<SwitchComponent>(mWindow);
+	enableNetplay->setState(SystemConf::getInstance()->getBool("global.netplay"));
+	addWithLabel(_("ENABLE NETPLAY"), enableNetplay);
+	addInputTextConfigRow(_("NICKNAME"), "global.netplay.nickname", false);
+
+	addGroup(_("OPTIONS"));
+
+	addInputTextConfigRow(_("PORT"), "global.netplay.port", false);
+
+	addRelayServerOptions();
+
+	addSwitch(_("AUTOMATICALLY CREATE LOBBY"), _("Automatically creates a Netplay lobby when starting a game."), "NetPlayAutomaticallyCreateLobby", true, nullptr);
+	addSwitch(_("SHOW RELAY SERVER GAMES ONLY"), _("Relay server games have a higher chance of successful entry."), "NetPlayShowOnlyRelayServerGames", true, nullptr);
+	addSwitch(_("SHOW UNAVAILABLE GAMES"), _("Show rooms for games not present on this machine."), "NetPlayShowMissingGames", true, nullptr);
+
+	addGroup(_("GAME INDEXES"));
+
+	addSwitch(_("INDEX NEW GAMES AT STARTUP"), "NetPlayCheckIndexesAtStart", true);
+	addEntry(_("INDEX GAMES"), true, [this]
+	{
+		if (ThreadedHasher::checkCloseIfRunning(mWindow))
+			mWindow->pushGui(new GuiHashStart(mWindow, ThreadedHasher::HASH_NETPLAY_CRC));
+	});
+
+	Window* wnd = mWindow;
+	addSaveFunc([wnd, enableNetplay]
+	{
+		if (SystemConf::getInstance()->setBool("global.netplay", enableNetplay->getState()))
+		{
+			if (!ThreadedHasher::isRunning() && enableNetplay->getState())
+			{
+				ThreadedHasher::start(wnd, ThreadedHasher::HASH_NETPLAY_CRC, false, true);
+			}
+		}
+	});
+}
+
+void GuiGamesSettings::addRelayServerOptions()
+{
+	if (communityRelayServers.empty())
+		loadCommunityRelayServers();
+
+	const std::string customRelayServerAddress = SystemConf::getInstance()->get("global.netplay.customserver");
+	std::string selectedRelayServer = SystemConf::getInstance()->get("global.netplay.relay");
+	if (selectedRelayServer == "custom")
+	{
+		for (const auto& kv : communityRelayServers)
+		{
+			if (kv.second != customRelayServerAddress)
+				continue;
+
+			selectedRelayServer = kv.first;
+			break;
+		}
+	}
+
+	auto relayServer = std::make_shared<OptionListComponent<std::string>>(mWindow, _("USE RELAY SERVER"), false);
+	relayServer->add(_("NONE"), "", selectedRelayServer.empty());
+
+	// Official RetroArch relay servers
+	relayServer->add(_("NEW YORK"), "nyc", selectedRelayServer == "nyc");
+	relayServer->add(_("MADRID"), "madrid", selectedRelayServer == "madrid");
+	relayServer->add(_("MONTREAL"), "montreal", selectedRelayServer == "montreal");
+	relayServer->add(_("SAO PAULO"), "saopaulo", selectedRelayServer == "saopaulo");
+
+	// User Community relay servers
+	for (auto& kv : communityRelayServers)
+	{
+		std::string serverName = kv.first;
+		std::string upperName = Utils::String::toUpper(serverName.c_str());
+		relayServer->add(_(upperName.c_str()), serverName, selectedRelayServer == serverName);
+	}
+
+	// Custom relay server
+	relayServer->add(_("CUSTOM"), "custom", selectedRelayServer == "custom");
+
+	if (!relayServer->hasSelection())
+		relayServer->selectFirstItem();
+
+	addWithLabel(_("USE RELAY SERVER"), relayServer, mSelectRelayServer);
+	mSelectRelayServer = false;
+
+	relayServer->setSelectedChangedCallback([this](const std::string& newRelayServer)
+	{
+		std::string originalCustomServerAddress = SystemConf::getInstance()->get("global.netplay.customserver");
+		std::string backupCustomServerAddress = SystemConf::getInstance()->get("global.netplay.customserver.backup");
+
+		auto it = std::find_if(communityRelayServers.begin(), communityRelayServers.end(), [&](const auto& kv) { return kv.first == newRelayServer; });
+		if (it != communityRelayServers.end())
+		{
+			SystemConf::getInstance()->set("global.netplay.relay", "custom");
+			SystemConf::getInstance()->set("global.netplay.customserver", it->second);
+
+			bool foundOriginal = std::any_of(communityRelayServers.begin(), communityRelayServers.end(), [&](const auto& kv) { return kv.second == originalCustomServerAddress; });
+			if (!foundOriginal)
+				SystemConf::getInstance()->set("global.netplay.customserver.backup", originalCustomServerAddress);
+		}
+		else if (newRelayServer == "custom")
+		{
+			SystemConf::getInstance()->set("global.netplay.relay", newRelayServer);
+
+			if (!backupCustomServerAddress.empty())
+				SystemConf::getInstance()->set("global.netplay.customserver", backupCustomServerAddress);
+			else if (std::any_of(communityRelayServers.begin(), communityRelayServers.end(), [&](const auto& kv) { return kv.second == originalCustomServerAddress; }))
+				SystemConf::getInstance()->set("global.netplay.customserver", "");
+		}
+		else
+		{
+			SystemConf::getInstance()->set("global.netplay.relay", newRelayServer);
+		}
+		
+		// Deferred : reloading the page destroys the component which is calling us
+		mWindow->postToUiThread([this]
+		{
+			mSelectRelayServer = true;
+			loadActivePage();
+		}, this);
+	});
+
+	if (selectedRelayServer == "custom" && std::find_if(communityRelayServers.begin(), communityRelayServers.end(), [&](const auto& kv) { return kv.second == customRelayServerAddress; }) == communityRelayServers.end())
+		addInputTextConfigRow(_("CUSTOM RELAY SERVER"), "global.netplay.customserver", false);
+}
 
 bool GuiGamesSettings::hasGlobalFeature(const std::string& name)
 {
 	return CustomFeatures::GlobalFeatures.hasGlobalFeature(name);
-}
-
-void GuiGamesSettings::openRetroachievementsSettings()
-{
-	mWindow->pushGui(new GuiRetroAchievementsSettings(mWindow));
-}
-
-void GuiGamesSettings::openNetplaySettings()
-{
-	mWindow->pushGui(new GuiNetPlaySettings(mWindow));
 }
 
 void GuiGamesSettings::openMissingBiosSettings()

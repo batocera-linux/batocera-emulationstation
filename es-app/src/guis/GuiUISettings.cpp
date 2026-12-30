@@ -54,6 +54,8 @@ void GuiUISettings::loadActivePage()
 		addIconOptions();
 		break;
 	}
+
+	mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
 }
 
 void GuiUISettings::addAppearanceOptions()

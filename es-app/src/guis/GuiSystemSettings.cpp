@@ -7,8 +7,6 @@
 #include "guis/GuiInstallStart.h"
 #include "guis/GuiRommSettings.h"
 #include "guis/GuiDeveloperSettings.h"
-#include "guis/GuiRetroAchievementsSettings.h"
-#include "guis/GuiNetPlaySettings.h"
 #include "guis/GuiBios.h"
 #include "guis/GuiSystemInformation.h"
 #include "guis/GuiUnmountDriveSettings.h"
@@ -681,22 +679,6 @@ void GuiSystemSettings::addScreenOptions()
 		}
 		SystemConf::getInstance()->saveSystemConf();
 	});
-#else
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
-		return;
-
-	// Retroachievements
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
-		addEntry(_("RETROACHIEVEMENTS SETTINGS"), true, [this] { openRetroachievementsSettings(); });
-
-	if (SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY))
-		addEntry(_("NETPLAY SETTINGS"), true, [this] { openNetplaySettings(); }, "iconNetplay");
-
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BIOSINFORMATION))
-	{
-		addEntry(_("MISSING BIOS CHECK"), true, [this] { openMissingBiosSettings(); });
-		addSwitch(_("CHECK BIOS FILES BEFORE RUNNING A GAME"), "CheckBiosesAtLaunch", true);
-	}
 #endif
 }
 
@@ -1057,16 +1039,6 @@ void GuiSystemSettings::openServicesSettings()
 	}
 
 	mWindow->pushGui(s);
-}
-
-void GuiSystemSettings::openRetroachievementsSettings()
-{
-	mWindow->pushGui(new GuiRetroAchievementsSettings(mWindow));
-}
-
-void GuiSystemSettings::openNetplaySettings()
-{
-	mWindow->pushGui(new GuiNetPlaySettings(mWindow));
 }
 
 void GuiSystemSettings::openSystemInformations()

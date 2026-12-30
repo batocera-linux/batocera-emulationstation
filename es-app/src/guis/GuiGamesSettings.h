@@ -10,6 +10,7 @@ class GuiGamesSettings : public GuiSettings
 {
 public:
 	GuiGamesSettings(Window* window);
+	~GuiGamesSettings();
 
 	static void popSystemConfigurationGui(Window* mWindow, SystemData* systemData);
 	static void popGameConfigurationGui(Window* mWindow, FileData* fileData);
@@ -17,8 +18,14 @@ public:
 	static void editKeyboardMappings(Window* window, IKeyboardMapContainer* mapping, bool editable);
 
 private:
-	void openRetroachievementsSettings();
-	void openNetplaySettings();
+	enum class Page { SETTINGS, RETROACHIEVEMENTS, NETPLAY };
+
+	void loadActivePage();
+	void addSettingsOptions();
+	void addRetroachievementsOptions();
+	void addNetplayOptions();
+	void addRelayServerOptions();
+
 	void openMissingBiosSettings();
 
 	static void popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData* systemData, FileData* fileData, bool selectCoreLine = false);
@@ -33,4 +40,7 @@ private:
 	static void createDecorationItemTemplate(Window* window, std::vector<DecorationSetInfo> sets, std::string data, ComponentListRow& row);
 
 	static std::string getFeatureMenuDescription(const std::string& configName, const VectorEx<CustomFeature>& items);
+
+	std::vector<Page> mPages;
+	bool mSelectRelayServer = false;
 };
