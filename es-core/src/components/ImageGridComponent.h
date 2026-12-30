@@ -24,6 +24,16 @@
 #include "utils/Delegate.h"
 #include "BindingManager.h"
 #include "components/ListGrouping.h"
+#include <SDL_timer.h>
+#include <cmath>
+
+// Inertial scrolling (mouse / touch). Times in milliseconds
+#define GRID_INERTIA_TIME_CONSTANT	300.0f	// higher = longer glide (distance and duration)
+#define GRID_INERTIA_MIN_DURATION	250
+#define GRID_INERTIA_MAX_DURATION	1200
+#define GRID_INERTIA_MIN_VELOCITY	0.3f	// pixels per ms : below this, no glide
+#define GRID_INERTIA_MAX_PAGES		4.0f	// longest possible glide, in grid sizes
+#define GRID_VELOCITY_WINDOW		100		// only the last moves give the release speed
 
 #define EXTRAITEMS 2
 #define ALLOWANIMATIONS (Settings::PowerSaverMode() != "instant" && Settings::TransitionStyle() != "instant")
@@ -360,7 +370,7 @@ private:
 	bool isInBandWindow(int i);
 	void animateBandTo(int band, float targetX, bool animate);
 	int getBandAtScreenY(int y);
-	void dragBand(int dx);
+	void dragBand(float dx);
 	void endBandDrag();
 
 	int mDragAxis;							  // mouse drag in band mode: 0 = undecided, 1 = horizontal, 2 = vertical
@@ -440,6 +450,24 @@ private:
 
 	float mTotalHeight;
 	float mCameraOffset;
+
+	// Inertial scrolling
+	void	dragCamera(float delta, const CursorState& state);
+	float	getReleaseVelocity();
+	bool	startGlide(float velocity, bool band);
+	void	updateGlide(int deltaTime);
+	void	stopGlide();
+
+	std::vector<std::pair<unsigned int, float>> mDragSamples; // (ticks, move)
+	unsigned int	mPressedTicks = 0;
+	bool	mGliding = false;
+	bool	mGlideInterrupted = false;
+	bool	mGlideBand = false;
+	float	mGlideDistance = 0;
+	float	mGlideDone = 0;
+	int		mGlideElapsed = 0;
+	int		mGlideDuration = 0;
+	int		mGlideCursor = -1;
 
 	std::map<int, std::shared_ptr<GridTileComponent>> mScrollLoopTiles;
 
@@ -869,7 +897,7 @@ int ImageGridComponent<T>::getBandAtScreenY(int y)
 
 // Horizontal drag: the band follows the finger / mouse, bounded at its ends
 template<typename T>
-void ImageGridComponent<T>::dragBand(int dx)
+void ImageGridComponent<T>::dragBand(float dx)
 {
 	if (mDragBand < 0 || mDragBand >= (int)mGroups.size())
 		return;
@@ -1378,6 +1406,9 @@ bool ImageGridComponent<T>::input(InputConfig* config, Input input)
 {
 	if (input.value != 0)
 	{
+		if (mGliding)
+			stopGlide();
+
 		int idx = isVertical() ? 0 : 1;
 		float dimScrollable = isVertical() ? mGridDimension.y() - 2 * EXTRAITEMS : mGridDimension.x() - 2 * EXTRAITEMS;
 
@@ -1482,6 +1513,8 @@ void ImageGridComponent<T>::update(int deltaTime)
 
 	mScrollbar.update(deltaTime);
 
+	updateGlide(deltaTime);
+
 	listUpdate(deltaTime);
 
 	if (mEntriesDirty)
@@ -1533,6 +1566,8 @@ template<typename T>
 void ImageGridComponent<T>::onHide()
 {
 	GuiComponent::onHide();
+
+	mGliding = false;
 
 	for (auto entry : mEntries)
 		if (entry.data.tile != nullptr)
@@ -2335,6 +2370,8 @@ void ImageGridComponent<T>::loadTile(std::shared_ptr<GridTileComponent> tile, ty
 template<typename T>
 void ImageGridComponent<T>::resetGrid()
 {
+	mGliding = false;
+	mDragSamples.clear();
 	mVisibleTiles.clear();
 	mLayoutDirty = true;
 	mGroupCamera = 0;
@@ -2470,8 +2507,246 @@ bool ImageGridComponent<T>::hitTest(int x, int y, Transform4x4f& parentTransform
 }
 
 template<typename T>
+void ImageGridComponent<T>::dragCamera(float delta, const CursorState& state)
+{
+	mCameraOffset += delta;
+
+	if (mCenterSelection == CenterSelection::NEVER)
+	{
+		if (mCameraOffset < 0)
+			mCameraOffset = 0;
+
+		if (mCameraOffset > mTotalHeight)
+			mCameraOffset = mTotalHeight;
+	}
+	else
+	{
+
+		float dimScrollable = isVertical() ? mGridDimension.y() - 2 * EXTRAITEMS : mGridDimension.x() - 2 * EXTRAITEMS;
+		float dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
+		float tileDist = isVertical() ? (mTileSize + mMargin).y() : (mTileSize + mMargin).x();
+
+		float min = tileDist * (float)(int)(dimScrollable / 2);
+
+		int totalToScroll = mTotalHeight + tileDist;
+
+		if (mScrollLoop)
+		{
+			if (mCameraOffset < -min)
+				mCameraOffset += totalToScroll + tileDist;
+
+			if (mCameraOffset > totalToScroll - min)
+				mCameraOffset -= totalToScroll + tileDist;
+		}
+		else
+		{
+			if (mCameraOffset < -min)
+				mCameraOffset = -min;
+
+			if (mCameraOffset > mTotalHeight)
+				mCameraOffset = mTotalHeight;
+		}
+
+		int newCursor = ((mCameraOffset + tileDist * dimScrollable / 2.0f)  * dimOpposite) / tileDist;
+
+		if (mCursor != newCursor && newCursor >= 0 && newCursor < mEntries.size())
+		{
+			mCursor = newCursor;
+			if (mCursor >= 0 && mCursor < mEntries.size() && mEntries[mCursor].data.tile != nullptr)
+			{
+				auto selectedTile = getSelectedTile();
+				while (selectedTile != nullptr)
+				{
+					selectedTile->setSelected(false, true, nullptr, true);
+					selectedTile = getSelectedTile();
+				}
+
+				Vector3f oldPos = Vector3f::Zero();
+				mEntries[mCursor].data.tile->setSelected(true, true, mAnimateSelection ? nullptr : &oldPos, true, false);
+			}
+
+			if (mCursorChangedCallback)
+				mCursorChangedCallback(state);
+
+			mLastCursor = mCursor;
+		}
+	}
+
+	mGroupCamera = mCameraOffset;
+	mEntriesDirty = true;
+}
+
+// Speed of the finger when it was lifted, in pixels per millisecond
+template<typename T>
+float ImageGridComponent<T>::getReleaseVelocity()
+{
+	const unsigned int now = SDL_GetTicks();
+
+	float distance = 0;
+	for (const auto& sample : mDragSamples)
+		if (now - sample.first <= GRID_VELOCITY_WINDOW)
+			distance += sample.second;
+
+	mDragSamples.clear();
+
+	const int duration = Math::max(16, Math::min(GRID_VELOCITY_WINDOW, (int)(now - mPressedTicks)));
+	return distance / duration;
+}
+
+template<typename T>
+bool ImageGridComponent<T>::startGlide(float velocity, bool band)
+{
+	if (mEntries.size() == 0 || std::fabs(velocity) < GRID_INERTIA_MIN_VELOCITY)
+		return false;
+
+	if (band && (mDragBand < 0 || mDragBand >= (int)mGroups.size()))
+		return false;
+
+	const bool vertical = !band && isVertical();
+	const float tileDist = vertical ? mTileSize.y() + mMargin.y() : mTileSize.x() + mMargin.x();
+	if (tileDist <= 0)
+		return false;
+
+	const float maxTravel = GRID_INERTIA_MAX_PAGES * (vertical ? mSize.y() : mSize.x());
+	const float travel = Math::max(-maxTravel, Math::min(maxTravel, velocity * GRID_INERTIA_TIME_CONSTANT));
+
+	const float start = band ? mGroups[mDragBand].scrollX : mCameraOffset;
+	float target = start + travel;
+
+	if (band)
+	{
+		// Lands exactly on a column
+		const int maxCol = Math::max(0, mGroups[mDragBand].count - Math::max(1, mGridDimension.x()));
+		const int col = (int)std::floor(target / tileDist + 0.5f);
+		target = Math::max(0, Math::min(col, maxCol)) * tileDist;
+	}
+	else if (mCenterSelection == CenterSelection::NEVER)
+		target = Math::max(0.0f, Math::min(target, mTotalHeight));
+	else if (!hasGroups())
+	{
+		// Lands exactly on a row, so that nothing has to be re-centered afterwards
+		const int dimScrollable = (isVertical() ? mGridDimension.y() : mGridDimension.x()) - 2 * EXTRAITEMS;
+		const int dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
+		const int lastRow = ((int)mEntries.size() - 1) / dimOpposite;
+
+		int row = (int)std::floor(target / tileDist + 0.5f);
+
+		if (!mScrollLoop)
+		{
+			int minRow = -(dimScrollable / 2);
+			int maxRow = lastRow - (dimScrollable / 2);
+
+			if (mCenterSelection == CenterSelection::PARTIAL)
+			{
+				minRow = 0;
+				maxRow = Math::max(0, lastRow + 1 - dimScrollable);
+			}
+
+			row = Math::max(minRow, Math::min(row, maxRow));
+		}
+
+		target = row * tileDist;
+	}
+
+	// Already at the end of the list
+	if ((velocity > 0 && target <= start) || (velocity < 0 && target >= start))
+		return false;
+
+	mGlideBand = band;
+	mGlideDistance = target - start;
+	mGlideDone = 0;
+	mGlideElapsed = 0;
+
+	// With a cubic ease out, duration = 3 * distance / speed keeps the speed of the finger
+	const int duration = (int)(3.0f * std::fabs(mGlideDistance) / std::fabs(velocity));
+	mGlideDuration = Math::max(GRID_INERTIA_MIN_DURATION, Math::min(GRID_INERTIA_MAX_DURATION, duration));
+
+	mGlideCursor = mCursor;
+	mGliding = true;
+	return true;
+}
+
+template<typename T>
+void ImageGridComponent<T>::updateGlide(int deltaTime)
+{
+	if (!mGliding)
+		return;
+
+	// The cursor has been changed from outside : let that change win
+	if (mCursor != mGlideCursor || mEntries.size() == 0)
+	{
+		mGliding = false;
+		return;
+	}
+
+	mGlideElapsed += deltaTime;
+	const bool finished = mGlideElapsed >= mGlideDuration;
+
+	// Cubic ease out : the speed reaches zero exactly on the target
+	const float remaining = finished ? 0.0f : 1.0f - (float)mGlideElapsed / mGlideDuration;
+	const float done = mGlideDistance * (1.0f - remaining * remaining * remaining);
+
+	// Moves are applied step by step, so that loops and limits work as during the drag
+	if (mGlideBand)
+		dragBand(done - mGlideDone);
+	else
+		dragCamera(done - mGlideDone, CURSOR_SCROLLING);
+
+	mGlideDone = done;
+	mGlideCursor = mCursor;
+
+	if (finished)
+		stopGlide();
+}
+
+template<typename T>
+void ImageGridComponent<T>::stopGlide()
+{
+	mGliding = false;
+
+	if (mGlideBand)
+	{
+		endBandDrag();
+		return;
+	}
+
+	// NEVER mode : the camera stays where it is, the selection did not move
+	if (mCenterSelection == CenterSelection::NEVER || mEntries.size() == 0)
+		return;
+
+	if (hasGroups())
+	{
+		mLastCursor = -9999;
+		onCursorChanged(CURSOR_STOPPED);
+	}
+	else
+	{
+		const float tileDist = isVertical() ? mTileSize.y() + mMargin.y() : mTileSize.x() + mMargin.x();
+		const int dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
+		const int row = (int)std::floor(mCameraOffset / tileDist + 0.5f);
+
+		mCameraOffset = row * tileDist;
+		mStartPosition = row * dimOpposite;
+		mGroupCamera = mCameraOffset;
+		mEntriesDirty = true;
+
+		if (mCursor >= 0 && mCursor < (int)mEntries.size() && mEntries[mCursor].data.tile != nullptr)
+			mEntries[mCursor].data.tile->startVideo();
+
+		mLastCursor = mCursor;
+		mLastCursorState = CURSOR_STOPPED;
+	}
+
+	if (mCursorChangedCallback)
+		mCursorChangedCallback(CURSOR_STOPPED);
+}
+
+template<typename T>
 bool ImageGridComponent<T>::onMouseWheel(int delta)
 {
+	if (mGliding)
+		stopGlide();
+
 	float dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
 
 	auto newCursor = hasGroups() ? moveByRows(-delta) : mCursor - delta * dimOpposite;
@@ -2517,6 +2792,16 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 		{
 			mPressedCursor = -1;
 
+			// Touching a gliding grid only stops it : no selection, no click
+			mGlideInterrupted = mGliding;
+			mGliding = false;
+
+			if (mGlideInterrupted && mGlideBand)
+				endBandDrag(); // aligns the band which was gliding on a column
+
+			mPressedTicks = SDL_GetTicks();
+			mDragSamples.clear();
+
 			std::shared_ptr<GridTileComponent> hotTile;
 
 			int tileIndex = 0;
@@ -2532,7 +2817,7 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 				tileIndex++;
 			}
 
-			if (hotTile)
+			if (hotTile && !mGlideInterrupted)
 			{
 				auto cursor = tileIndex;
 				if (cursor != mCursor && mCenterSelection == CenterSelection::NEVER)
@@ -2577,7 +2862,17 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 			mPressedCursor = -1;
 			mPressedPoint = Vector2i(-1, -1);
 
-			if (hasBands() && mDragAxis == 1)
+			const bool bandDrag = hasBands() && mDragAxis == 1;
+
+			// Flick : the grid keeps going, the alignment is done at the end of the glide
+			if (mIsDragging && startGlide(getReleaseVelocity(), bandDrag))
+			{
+				mIsDragging = false;
+				mDragAxis = 0;
+				return true;
+			}
+
+			if (bandDrag)
 				endBandDrag();
 
 			mDragAxis = 0;
@@ -2600,6 +2895,9 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 					mLastCursor = -9999;
 					mStartPosition = -9999;
 					onCursorChanged(CURSOR_STOPPED);
+
+					if (mGlideInterrupted && mCursorChangedCallback)
+						mCursorChangedCallback(CURSOR_STOPPED);
 				}
 			}
 
@@ -2643,85 +2941,24 @@ void ImageGridComponent<T>::onMouseMove(int x, int y)
 				mIsDragging = true;
 				mTimeHoldingButton = -1;
 
+				mDragSamples.push_back(std::make_pair((unsigned int)SDL_GetTicks(), (float)dx));
 				dragBand(dx);
 				mPressedPoint = Vector2i(x, y);
 				return;
 			}
 		}
 
+		if (!mIsDragging)
+			((GuiComponent*)this)->cancelAnimation(2); // stops the camera animation
+
 		mIsDragging = true;
 		mTimeHoldingButton = -1;
 
-		if (isVertical())
-			mCameraOffset += mPressedPoint.y() - y;
-		else
-			mCameraOffset += mPressedPoint.x() - x;
+		const float delta = isVertical() ? mPressedPoint.y() - y : mPressedPoint.x() - x;
+		mDragSamples.push_back(std::make_pair((unsigned int)SDL_GetTicks(), delta));
 
-		if (mCenterSelection == CenterSelection::NEVER)
-		{
-			if (mCameraOffset < 0)
-				mCameraOffset = 0;
+		dragCamera(delta, CURSOR_STOPPED);
 
-			if (mCameraOffset > mTotalHeight)
-				mCameraOffset = mTotalHeight;
-		}
-		else
-		{
-
-			float dimScrollable = isVertical() ? mGridDimension.y() - 2 * EXTRAITEMS : mGridDimension.x() - 2 * EXTRAITEMS;
-			float dimOpposite = Math::max(1, isVertical() ? mGridDimension.x() : mGridDimension.y());
-			float tileDist = isVertical() ? (mTileSize + mMargin).y() : (mTileSize + mMargin).x();
-
-			float min = tileDist * (float)(int)(dimScrollable / 2);
-
-			int totalToScroll = mTotalHeight + tileDist;
-
-			if (mScrollLoop)
-			{
-				if (mCameraOffset < -min)
-					mCameraOffset += totalToScroll + tileDist;
-
-				if (mCameraOffset > totalToScroll - min)
-					mCameraOffset -= totalToScroll + tileDist;
-			}
-			else
-			{
-				if (mCameraOffset < -min)
-					mCameraOffset = -min;
-
-				if (mCameraOffset > mTotalHeight)
-					mCameraOffset = mTotalHeight;
-			}
-
-			int newCursor = ((mCameraOffset + tileDist * dimScrollable / 2.0f)  * dimOpposite) / tileDist;
-
-			if (mCursor != newCursor && newCursor >= 0 && newCursor < mEntries.size())
-			{
-				mCursor = newCursor;
-				if (mCursor >= 0 && mCursor < mEntries.size() && mEntries[mCursor].data.tile != nullptr)
-				{
-					auto selectedTile = getSelectedTile();
-					while (selectedTile != nullptr)
-					{
-						selectedTile->setSelected(false, true, nullptr, true);
-						selectedTile = getSelectedTile();
-					}
-
-					Vector3f oldPos = Vector3f::Zero();
-					mEntries[mCursor].data.tile->setSelected(true, true, mAnimateSelection ? nullptr : &oldPos, true, false);
-				}
-
-				if (mCursorChangedCallback)
-					mCursorChangedCallback(CURSOR_STOPPED);
-
-				mLastCursor = mCursor;
-			}
-		}
-
-
-		mGroupCamera = mCameraOffset;
-
-		mEntriesDirty = true;
 		mPressedPoint = Vector2i(x, y);
 	}
 }
