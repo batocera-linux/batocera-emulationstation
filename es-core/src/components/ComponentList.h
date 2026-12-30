@@ -150,6 +150,20 @@ private:
 	Vector2i  mPressedPoint;
 	bool	  mIsDragging;
 	bool	  mReadOnly;
+
+	// Inertial scrolling
+	void	updateGlide(int deltaTime);
+	float	getReleaseVelocity();
+	void	startGlide(float velocity);
+
+	std::vector<std::pair<unsigned int, float>> mDragSamples; // (ticks, move)
+	unsigned int	mPressedTicks = 0;
+	bool	mGliding = false;
+	float	mGlideStart = 0;
+	float	mGlideDistance = 0;
+	float	mGlideCamera = 0;
+	int		mGlideElapsed = 0;
+	int		mGlideDuration = 0;
 };
 
 #endif // ES_CORE_COMPONENTS_COMPONENT_LIST_H

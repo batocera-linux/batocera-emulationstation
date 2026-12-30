@@ -7,8 +7,18 @@
 #include "components/SliderComponent.h"
 #include "components/OptionListComponent.h"
 #include "InputManager.h"
+#include <SDL_timer.h>
+#include <cmath>
 
 #define TOTAL_HORIZONTAL_PADDING_PX 20
+
+// Inertial scrolling (mouse / touch). Times in milliseconds
+#define LIST_INERTIA_TIME_CONSTANT	300.0f	// higher = longer glide (distance and duration)
+#define LIST_INERTIA_MIN_DURATION	250
+#define LIST_INERTIA_MAX_DURATION	1200
+#define LIST_INERTIA_MIN_VELOCITY	0.3f	// pixels per ms : below this, no glide
+#define LIST_INERTIA_MAX_PAGES		4.0f	// longest possible glide, in list heights
+#define LIST_VELOCITY_WINDOW		100		// only the last moves give the release speed
 
 ComponentList::ComponentList(Window* window) : IList<ComponentListRow, std::string>(window, LIST_SCROLL_STYLE_SLOW, LIST_NEVER_LOOP), mScrollbar(window)
 {
@@ -144,6 +154,9 @@ bool ComponentList::input(InputConfig* config, Input input)
 	if (mReadOnly || size() == 0)
 		return false;
 
+	if (input.value != 0)
+		mGliding = false;
+
 	// give it to the current row's input handler
 	if(mEntries.at(mCursor).data.input_handler)
 	{
@@ -190,6 +203,7 @@ void ComponentList::update(int deltaTime)
 	mScrollbar.update(deltaTime);
 
 	listUpdate(deltaTime);
+	updateGlide(deltaTime);
 
 	if(size())
 	{
@@ -638,7 +652,13 @@ bool ComponentList::onMouseClick(int button, bool pressed, int x, int y)
 	{
 		if (pressed)
 		{
-			if (mHotRow >= 0)
+			// Touching a gliding list only stops it : no selection, no click
+			const bool wasGliding = mGliding;
+			mGliding = false;
+			mPressedTicks = SDL_GetTicks();
+			mDragSamples.clear();
+
+			if (!wasGliding && mHotRow >= 0)
 			{
 				float camOffset = mCameraOffset;
 				mCursor = mHotRow;
@@ -662,7 +682,10 @@ bool ComponentList::onMouseClick(int button, bool pressed, int x, int y)
 			auto dragging = mIsDragging;
 			mIsDragging = false;
 
-			if (!dragging && row == mHotRow && mCursor == row)
+			if (dragging)
+				startGlide(getReleaseVelocity());
+
+			if (!dragging && row >= 0 && row == mHotRow && mCursor == row)
 				InputManager::getInstance()->sendMouseClick(mWindow, 1);				
 		}
 
@@ -687,7 +710,10 @@ void ComponentList::onMouseMove(int x, int y)
 		if (yOffset <= 0)
 			return;
 
-		mCameraOffset += mPressedPoint.y() - y;
+		const float delta = mPressedPoint.y() - y;
+		mDragSamples.push_back(std::make_pair((unsigned int)SDL_GetTicks(), delta));
+
+		mCameraOffset += delta;
 
 		if (mCameraOffset < 0 )
 			mCameraOffset = 0;
@@ -699,8 +725,70 @@ void ComponentList::onMouseMove(int x, int y)
 	}
 }
 
+// Speed of the finger when it was lifted, in pixels per millisecond
+float ComponentList::getReleaseVelocity()
+{
+	const unsigned int now = SDL_GetTicks();
+
+	float distance = 0;
+	for (const auto& sample : mDragSamples)
+		if (now - sample.first <= LIST_VELOCITY_WINDOW)
+			distance += sample.second;
+
+	mDragSamples.clear();
+
+	const int duration = Math::max(16, Math::min(LIST_VELOCITY_WINDOW, (int)(now - mPressedTicks)));
+	return distance / duration;
+}
+
+void ComponentList::startGlide(float velocity)
+{
+	const float maxCamera = getTotalRowHeight() - mSize.y();
+	if (maxCamera <= 0 || std::fabs(velocity) < LIST_INERTIA_MIN_VELOCITY)
+		return;
+
+	const float maxTravel = LIST_INERTIA_MAX_PAGES * mSize.y();
+	const float travel = Math::max(-maxTravel, Math::min(maxTravel, velocity * LIST_INERTIA_TIME_CONSTANT));
+	const float target = Math::max(0.0f, Math::min(mCameraOffset + travel, maxCamera));
+
+	mGlideStart = mGlideCamera = mCameraOffset;
+	mGlideDistance = target - mCameraOffset;
+	if (mGlideDistance == 0)
+		return;
+
+	// With a cubic ease out, duration = 3 * distance / speed keeps the speed of the finger
+	const int duration = (int)(3.0f * std::fabs(mGlideDistance) / std::fabs(velocity));
+	mGlideDuration = Math::max(LIST_INERTIA_MIN_DURATION, Math::min(LIST_INERTIA_MAX_DURATION, duration));
+	mGlideElapsed = 0;
+	mGliding = true;
+}
+
+void ComponentList::updateGlide(int deltaTime)
+{
+	if (!mGliding)
+		return;
+
+	// The list has been emptied, or the camera moved from outside (cursor, size) : stop here
+	if (size() == 0 || mCameraOffset != mGlideCamera)
+	{
+		mGliding = false;
+		return;
+	}
+
+	mGlideElapsed += deltaTime;
+	if (mGlideElapsed >= mGlideDuration)
+		mGliding = false;
+
+	// Cubic ease out : the speed reaches zero exactly on the target
+	const float remaining = mGliding ? 1.0f - (float)mGlideElapsed / mGlideDuration : 0.0f;
+	mCameraOffset = mGlideStart + mGlideDistance * (1.0f - remaining * remaining * remaining);
+	mGlideCamera = mCameraOffset;
+}
+
 bool ComponentList::onMouseWheel(int delta)
 {
+	mGliding = false;
+
 	int newCursor = mCursor - delta;
 	
 	if (newCursor < 0)
