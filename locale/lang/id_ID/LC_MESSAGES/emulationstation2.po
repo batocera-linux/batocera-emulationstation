@@ -1317,6 +1317,261 @@ msgstr "TEMA TIDAK BERHASIL DIPASANG"
 msgid "CURRENT THEME"
 msgstr "TEMA SAAT INI"
 
+msgid "GAME SETTINGS"
+msgstr "PENGATURAN GAME"
+
+msgid "TOOLS"
+msgstr "PERALATAN"
+
+msgid "UPDATE GAMELISTS"
+msgstr "PERBARUI LIST GAME"
+
+msgid "ACCOUNTS"
+msgstr "AKUN"
+
+msgid "NETPLAY SETTINGS"
+msgstr "PENGATURAN NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "PENGATURAN BIOS"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "PERIKSA FILE BIOS SEBELUM MENJALANKAN GAME"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "SAVE/LOAD OTOMATIS"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr "Muat status terbaru di awal game dan simpan status di akhir game."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "SIMPAN STATUS SECARA BERTAHAP"
+
+msgid "INCREMENT PER SAVE"
+msgstr "TAHAP PER SAVE"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Jangan pernah menimpa status save lama, selalu buat yang baru."
+
+msgid "INCREMENT SLOT"
+msgstr "PENAMBAHAN SLOT"
+
+msgid "Increment slot on a new game."
+msgstr "Penambahan slot pada game baru."
+
+msgid "DO NOT INCREMENT"
+msgstr "JANGAN TAMBAHKAN"
+
+msgid "Use current slot on a new game."
+msgstr "Gunakan slot saat ini di game baru."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "TAMPILKAN MANAJER PENYIMPANAN"
+
+msgid "ALWAYS"
+msgstr "SELALU"
+
+msgid "IF NOT EMPTY"
+msgstr "JIKA TIDAK KOSONG"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Tampilkan pengelola penyimpanan sebelum meluncurkan game."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "PENGATURAN GLOBAL DEFAULT"
+
+msgid "GAME ASPECT RATIO"
+msgstr "ASPEK RASIO GAME"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Paksa game untuk merender di rasio ini."
+
+msgid "VIDEO MODE"
+msgstr "MODE VIDEO"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "Mengatur resolusi tampilan. Tidak memengaruhi resolusi rendering."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "GAME HALUS (FILTERING BILINEAR)"
+
+msgid "ON"
+msgstr "NYALA"
+
+msgid "OFF"
+msgstr "MATI"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Simpan status masa lalu untuk mundur secara real time, jika core mendukung."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "INTEGER SCALING (PIXEL PERFECT)"
+
+msgid "SHADER SET"
+msgstr "SET SHADER"
+
+msgid "VIDEO FILTER"
+msgstr "FILTER VIDEO"
+
+msgid "DECORATIONS"
+msgstr "DEKORASI"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "RENTANG LAYAR (4K & ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "TAMPILKAN WM DI ATAS LAYAR"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "KONTROL SISTEM"
+
+msgid "CUSTOM IMAGE"
+msgstr "GAMBAR KUSTOM"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Tampilkan gambar yang di atas layar."
+
+msgid "TATTOO CORNER"
+msgstr "WM DI SUDUT"
+
+msgid "NORTH WEST"
+msgstr "BARAT LAUT"
+
+msgid "NORTH EAST"
+msgstr "TIMUR LAUT"
+
+msgid "SOUTH EAST"
+msgstr "TENGGARA"
+
+msgid "SOUTH WEST"
+msgstr "BARAT DAYA"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "LOKASI GAMBAR KUSTOM .PNG"
+
+msgid "RESIZE TATTOO"
+msgstr "UBAH UKURAN WM"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Perkecil/perbesar WM agar pas dengan tepi layar."
+
+msgid "LATENCY REDUCTION"
+msgstr "KURANGI LATENSI"
+
+msgid "AI GAME TRANSLATION"
+msgstr "TERJEMAHAN GAME AI"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "AKTIFKAN LAYANAN PENERJEMAHAN AI"
+
+msgid "TARGET LANGUAGE"
+msgstr "TARGET BAHASA"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "URL LAYANAN PENERJEMAHAN AI"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "JEDA PADA LAYAR TERJEMAHAN"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "KONTROL KONFIGURASI OTOMATIS"
+
+msgid "SYSTEM SETTINGS"
+msgstr "PENGATURAN SISTEM"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "KONFIGURASI LANJUTAN PER SISTEM"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "MAJUKAN FRAME"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Angka yang tinggi dapat menyebabkan jitter yang terlihat."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "GUNAKAN INSTANCE KEDUA UNTUK MAJUKAN"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Dapat mencegah lompatan audio saat menekan tombol."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "PENUNDAAN FRAME OTOMATIS"
+
+msgid "AUTO FRAME DELAY"
+msgstr "TUNDA FRAME OTOMATIS"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Otomatis kurangi frame delay untuk mencegah drop frame. Dapat menyebabkan "
+"masalah."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "TINGKAT VARIABEL REFRESH (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "TINGKAT VARIABEL REFRESH"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Jangan menyimpang dari waktu core yang diminta. G-Sync, FreeSync, HDMI 2.1 "
+"VRR."
+
+msgid "Current setting"
+msgstr "Pengaturan saat ini"
+
+msgid "DECORATION SET"
+msgstr "SET DEKORASI"
+
+msgid "Emulator"
+msgstr "Emulator"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "SAVE/LOAD OTOMATIS SAAT PELUNCURAN GAME"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "TAMPILKAN KONTROLER MENYELURUH"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "GAMBAR .PNG KUSTOM"
+
+msgid "OVERLAY CORNER"
+msgstr "TAMPILKAN DI POJOK"
+
+msgid "COLORIZATION"
+msgstr "PEWARNAAN"
+
+msgid "FULL BOOT"
+msgstr "BOOT LENGKAP"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMULASI WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "UBAH TATA LETAK LAYOUT"
+
+msgid "LARGE SCREEN"
+msgstr "LAYAR PENUH"
+
+msgid "SIDE BY SIDE"
+msgstr "BERDAMPINGAN"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "RESOLUSI BAGIAN DALAM"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "EDIT PROFIL PADTOKEY"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "BUAT PROFIL PADTOKEY"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "JALANKAN GAME INI SAAT MULAI"
+
 msgid "Points"
 msgstr "Poin"
 
@@ -1453,12 +1708,6 @@ msgstr "TAMBAHKAN KE KOLEKSI KUSTOM…"
 
 msgid "SCRAPE"
 msgstr "SCRAPE"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "EDIT PROFIL PADTOKEY"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "BUAT PROFIL PADTOKEY"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "OPSI GAME LANJUTAN"
@@ -1626,9 +1875,6 @@ msgstr "TAMPILKAN SISTEM KOSONG"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "SEMBUNYIKAN GRUP DENGAN SISTEM TUNGGAL"
 
-msgid "UPDATE GAMELISTS"
-msgstr "PERBARUI LIST GAME"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1687,12 +1933,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "NYALA"
-
-msgid "OFF"
-msgstr "MATI"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2155,6 +2395,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "KONFIGURASI TEMA"
+
+msgid "GAMELIST STYLE"
+msgstr "GAYA LISTGAME"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "UKURAN GRID DEFAULT"
+
+msgid "THEME OPTIONS"
+msgstr "PILIHAN TEMA"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "PILIHAN TEMA LISTGAME"
+
+msgid "DEFAULT VALUE"
+msgstr "NILAI DEFAULT"
+
+msgid "GAMELIST OPTIONS"
+msgstr "OPSI LISTGAME"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "TAMPILKAN FAVORIT DI ATAS"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "TAMPILKAN FILE TERSEMBUNYI"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "TAMPILKAN FOLDER"
+
+msgid "always"
+msgstr "selalu"
+
+msgid "never"
+msgstr "tidak pernah"
+
+msgid "having multiple games"
+msgstr "memiliki banyak permainan"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "TAMPILKAN '..' FOLDER INDUK"
+
+msgid "ICONS"
+msgstr "IKON"
+
+msgid "SHOW TAGS ICONS"
+msgstr "TAMPILKAN IKON LABEL"
+
+msgid "AFTER NAME"
+msgstr "NAMA SETELAHNYA"
+
+msgid "BEFORE NAME"
+msgstr "NAMA SEBELUMNYA"
+
+msgid "SHOW REGION FLAG"
+msgstr "TAMPILKAN BENDERA WILAYAH"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "TAMPILKAN IKON PENYIMPANAN"
+
+msgid "SHOW MANUAL ICON"
+msgstr "TAMPILKAN IKON SECARA MANUAL"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "TAMPILKAN IKON RETROACHIEVEMENTS"
+
+msgid "SHOW GUN ICON"
+msgstr "TAMPILKAN IKON GUN"
+
+msgid "SHOW WHEEL ICON"
+msgstr "TAMPILKAN IKON WHEEL"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "TAMPILKAN IKON TRACKBALL"
+
+msgid "SHOW SPINNER ICON"
+msgstr "TAMPILKAN IKON SPINNER"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "TAMPILKAN NAMA FILE SEHARUSNYA"
+
+msgid "FILE EXTENSIONS"
+msgstr "EKSTENSI FILE"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "RESET KUSTOMISASI"
+
 msgid "FAVORITE SONGS"
 msgstr "LAGU FAVORIT"
 
@@ -2195,9 +2525,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "GUNAKAN OMX PLAYER (DIBANTU HARDWARE)"
-
-msgid "TOOLS"
-msgstr "PERALATAN"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "BERHENTI MELUNCURKAN GAME INI SAAT MULAI"
@@ -2405,9 +2732,6 @@ msgstr ""
 "Mengurangi lag saat menggulir sepenuhnya daftar game yang yang terhimpu "
 "meningkatkan waktu boot"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2569,9 +2893,6 @@ msgstr "OSAKA"
 msgid "SEOUL"
 msgstr "SEOUL"
 
-msgid "NETPLAY SETTINGS"
-msgstr "PENGATURAN NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "AKTIFKAN NETPLAY"
 
@@ -2624,17 +2945,8 @@ msgstr "PENGATURAN ANTARMUKA PENGGUNA"
 msgid "APPEARANCE"
 msgstr "TAMPILAN"
 
-msgid "GAMELIST OPTIONS"
-msgstr "OPSI LISTGAME"
-
-msgid "ICONS"
-msgstr "IKON"
-
 msgid "THEME SET"
 msgstr "SET TEMA"
-
-msgid "THEME CONFIGURATION"
-msgstr "KONFIGURASI TEMA"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "PENGATURAN SCREENSAVER"
@@ -2684,32 +2996,8 @@ msgstr "IKON"
 msgid "ICON AND TEXT"
 msgstr "IKON DAN TEKS"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "TAMPILKAN FAVORIT DI ATAS"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "TAMPILKAN FILE TERSEMBUNYI"
-
-msgid "SHOW FOLDERS"
-msgstr "TAMPILKAN FOLDER"
-
-msgid "always"
-msgstr "selalu"
-
-msgid "never"
-msgstr "tidak pernah"
-
-msgid "having multiple games"
-msgstr "memiliki banyak permainan"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "TAMPILKAN FOLDER DULU"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "TAMPILKAN '..' FOLDER INDUK"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "TAMPILKAN NAMA FILE SEHARUSNYA"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "ABAIKAN ARTIKEL TERKEMUKA SAAT MENYORTIR"
@@ -2717,41 +3005,8 @@ msgstr "ABAIKAN ARTIKEL TERKEMUKA SAAT MENYORTIR"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Abaikan 'The' dan 'A' jika di awal."
 
-msgid "SHOW TAGS ICONS"
-msgstr "TAMPILKAN IKON LABEL"
-
-msgid "BEFORE NAME"
-msgstr "NAMA SEBELUMNYA"
-
-msgid "AFTER NAME"
-msgstr "NAMA SETELAHNYA"
-
-msgid "SHOW REGION FLAG"
-msgstr "TAMPILKAN BENDERA WILAYAH"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "TAMPILKAN IKON PENYIMPANAN"
-
-msgid "SHOW MANUAL ICON"
-msgstr "TAMPILKAN IKON SECARA MANUAL"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "TAMPILKAN IKON RETROACHIEVEMENTS"
-
-msgid "SHOW GUN ICON"
-msgstr "TAMPILKAN IKON GUN"
-
-msgid "SHOW WHEEL ICON"
-msgstr "TAMPILKAN IKON WHEEL"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "TAMPILKAN IKON TRACKBALL"
-
-msgid "SHOW SPINNER ICON"
-msgstr "TAMPILKAN IKON SPINNER"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "PEMBARUAN & UNDUHAN"
@@ -2815,9 +3070,6 @@ msgstr "STATUS PENGUNDUHAN"
 
 msgid "SCRAPER"
 msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr "AKUN"
 
 msgid "SCRAPING DATABASE"
 msgstr "DATABASE SCRAPING"
@@ -3146,9 +3398,6 @@ msgstr "TEMA"
 msgid "VIDEO OUTPUT"
 msgstr "KELUARAN VIDEO"
 
-msgid "VIDEO MODE"
-msgstr "MODE VIDEO"
-
 msgid "Sets the display's resolution."
 msgstr "Atur resolusi layer."
 
@@ -3172,9 +3421,6 @@ msgstr "ROTASI LAYAR"
 
 msgid "DMD SCREEN"
 msgstr "LAYAR DMD"
-
-msgid "SYSTEM SETTINGS"
-msgstr "PENGATURAN SISTEM"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "TAMPILKAN JAM DALAM FORMAT 12 JAM"
@@ -3291,9 +3537,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "TINGKAT VARIABEL REFRESH"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3312,9 +3555,6 @@ msgstr "GAMBAR SPLASH BATOCERA"
 
 msgid "SPLASH SETTING"
 msgstr "PENGATURAN SPLASH"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "PERIKSA FILE BIOS SEBELUM MENJALANKAN GAME"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "KUNCI MULTIMEDIA"
@@ -3520,9 +3760,6 @@ msgstr "MENU UTAMA"
 msgid "KODI MEDIA CENTER"
 msgstr "PUSAT MEDIA KODI"
 
-msgid "GAME SETTINGS"
-msgstr "PENGATURAN GAME"
-
 msgid "CONFIGURE INPUT"
 msgstr "KONFIGURASI INPUT"
 
@@ -3541,183 +3778,6 @@ msgstr "ANDA YAKIN INGIN MENGKONFIGURASI INPUT?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "MASUKKAN KODE UNTUK MEMBUKA"
 
-msgid "LATENCY REDUCTION"
-msgstr "KURANGI LATENSI"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "MAJUKAN FRAME"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Angka yang tinggi dapat menyebabkan jitter yang terlihat."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "GUNAKAN INSTANCE KEDUA UNTUK MAJUKAN"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Dapat mencegah lompatan audio saat menekan tombol."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "PENUNDAAN FRAME OTOMATIS"
-
-msgid "AUTO FRAME DELAY"
-msgstr "TUNDA FRAME OTOMATIS"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Otomatis kurangi frame delay untuk mencegah drop frame. Dapat menyebabkan "
-"masalah."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "TINGKAT VARIABEL REFRESH (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Jangan menyimpang dari waktu core yang diminta. G-Sync, FreeSync, HDMI 2.1 "
-"VRR."
-
-msgid "DECORATION SET"
-msgstr "SET DEKORASI"
-
-msgid "Current setting"
-msgstr "Pengaturan saat ini"
-
-msgid "BIOS SETTINGS"
-msgstr "PENGATURAN BIOS"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "SAVE/LOAD OTOMATIS"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr "Muat status terbaru di awal game dan simpan status di akhir game."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "SIMPAN STATUS SECARA BERTAHAP"
-
-msgid "INCREMENT PER SAVE"
-msgstr "TAHAP PER SAVE"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Jangan pernah menimpa status save lama, selalu buat yang baru."
-
-msgid "INCREMENT SLOT"
-msgstr "PENAMBAHAN SLOT"
-
-msgid "Increment slot on a new game."
-msgstr "Penambahan slot pada game baru."
-
-msgid "DO NOT INCREMENT"
-msgstr "JANGAN TAMBAHKAN"
-
-msgid "Use current slot on a new game."
-msgstr "Gunakan slot saat ini di game baru."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "TAMPILKAN MANAJER PENYIMPANAN"
-
-msgid "ALWAYS"
-msgstr "SELALU"
-
-msgid "IF NOT EMPTY"
-msgstr "JIKA TIDAK KOSONG"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Tampilkan pengelola penyimpanan sebelum meluncurkan game."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "PENGATURAN GLOBAL DEFAULT"
-
-msgid "GAME ASPECT RATIO"
-msgstr "ASPEK RASIO GAME"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Paksa game untuk merender di rasio ini."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "Mengatur resolusi tampilan. Tidak memengaruhi resolusi rendering."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "GAME HALUS (FILTERING BILINEAR)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Simpan status masa lalu untuk mundur secara real time, jika core mendukung."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "INTEGER SCALING (PIXEL PERFECT)"
-
-msgid "SHADER SET"
-msgstr "SET SHADER"
-
-msgid "VIDEO FILTER"
-msgstr "FILTER VIDEO"
-
-msgid "DECORATIONS"
-msgstr "DEKORASI"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "RENTANG LAYAR (4K & ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "TAMPILKAN WM DI ATAS LAYAR"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "KONTROL SISTEM"
-
-msgid "CUSTOM IMAGE"
-msgstr "GAMBAR KUSTOM"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Tampilkan gambar yang di atas layar."
-
-msgid "TATTOO CORNER"
-msgstr "WM DI SUDUT"
-
-msgid "NORTH WEST"
-msgstr "BARAT LAUT"
-
-msgid "NORTH EAST"
-msgstr "TIMUR LAUT"
-
-msgid "SOUTH EAST"
-msgstr "TENGGARA"
-
-msgid "SOUTH WEST"
-msgstr "BARAT DAYA"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "LOKASI GAMBAR KUSTOM .PNG"
-
-msgid "RESIZE TATTOO"
-msgstr "UBAH UKURAN WM"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Perkecil/perbesar WM agar pas dengan tepi layar."
-
-msgid "AI GAME TRANSLATION"
-msgstr "TERJEMAHAN GAME AI"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "AKTIFKAN LAYANAN PENERJEMAHAN AI"
-
-msgid "TARGET LANGUAGE"
-msgstr "TARGET BAHASA"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "URL LAYANAN PENERJEMAHAN AI"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "JEDA PADA LAYAR TERJEMAHAN"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "KONTROL KONFIGURASI OTOMATIS"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "KONFIGURASI LANJUTAN PER SISTEM"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "SCRAPER SEDANG BERJALAN. INGIN MENGHENTIKANNYA?"
 
@@ -3727,41 +3787,11 @@ msgstr "HASHING GAME SEDANG BERJALAN. INGIN MENGHENTIKANNYA?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "BENERAN UPDATE LISTGAME?"
 
-msgid "Emulator"
-msgstr "Emulator"
-
 msgid "Core"
 msgstr "Inti"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "ANDA HARUS MENERAPKAN TEMA SEBELUM MENGUBAH KONFIGURASI"
-
-msgid "GAMELIST STYLE"
-msgstr "GAYA LISTGAME"
-
-msgid "basic"
-msgstr "biasa"
-
-msgid "detailed"
-msgstr "sangat detail"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "UKURAN GRID DEFAULT"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "PILIHAN TEMA LISTGAME"
-
-msgid "THEME OPTIONS"
-msgstr "PILIHAN TEMA"
-
-msgid "DEFAULT VALUE"
-msgstr "NILAI DEFAULT"
-
-msgid "FILE EXTENSIONS"
-msgstr "EKSTENSI FILE"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "RESET KUSTOMISASI"
 
 msgid "QUICK ACCESS"
 msgstr "AKSES CEPAT"
@@ -3822,42 +3852,6 @@ msgstr "KELUAR EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "YAKIN KELUAR?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "SAVE/LOAD OTOMATIS SAAT PELUNCURAN GAME"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "TAMPILKAN KONTROLER MENYELURUH"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "GAMBAR .PNG KUSTOM"
-
-msgid "OVERLAY CORNER"
-msgstr "TAMPILKAN DI POJOK"
-
-msgid "COLORIZATION"
-msgstr "PEWARNAAN"
-
-msgid "FULL BOOT"
-msgstr "BOOT LENGKAP"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMULASI WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "UBAH TATA LETAK LAYOUT"
-
-msgid "LARGE SCREEN"
-msgstr "LAYAR PENUH"
-
-msgid "SIDE BY SIDE"
-msgstr "BERDAMPINGAN"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "RESOLUSI BAGIAN DALAM"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "JALANKAN GAME INI SAAT MULAI"
 
 msgid "EDIT METADATA"
 msgstr "UBAH METADATA"
@@ -4918,6 +4912,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "biasa"
+
+#~ msgid "detailed"
+#~ msgstr "sangat detail"
 
 #~ msgid "video"
 #~ msgstr "video"

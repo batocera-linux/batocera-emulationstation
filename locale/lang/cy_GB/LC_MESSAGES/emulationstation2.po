@@ -1325,6 +1325,256 @@ msgstr "THEMA WEDI'I DADOSOD YN LLWYDDIANNUS"
 msgid "CURRENT THEME"
 msgstr "THEMA PRESENNOL"
 
+msgid "GAME SETTINGS"
+msgstr ""
+
+msgid "TOOLS"
+msgstr "OFFER"
+
+msgid "UPDATE GAMELISTS"
+msgstr ""
+
+msgid "ACCOUNTS"
+msgstr ""
+
+msgid "NETPLAY SETTINGS"
+msgstr "GOSODIADAU NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr ""
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "GWIRIO BIOS CYN RHEDEG GÊM"
+
+msgid "AUTO SAVE/LOAD"
+msgstr ""
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr ""
+
+msgid "INCREMENT PER SAVE"
+msgstr ""
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr ""
+
+msgid "INCREMENT SLOT"
+msgstr ""
+
+msgid "Increment slot on a new game."
+msgstr ""
+
+msgid "DO NOT INCREMENT"
+msgstr ""
+
+msgid "Use current slot on a new game."
+msgstr ""
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr ""
+
+msgid "IF NOT EMPTY"
+msgstr ""
+
+msgid "Display savestate manager before launching a game."
+msgstr ""
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr ""
+
+msgid "GAME ASPECT RATIO"
+msgstr ""
+
+msgid "Force the game to render in this aspect ratio."
+msgstr ""
+
+msgid "VIDEO MODE"
+msgstr "MODD FIDEO"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr ""
+
+msgid "ON"
+msgstr "YMLAEN"
+
+msgid "OFF"
+msgstr "BANT"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "GRADDFA CYFANRIF (PIXEL PERFFAITH)"
+
+msgid "SHADER SET"
+msgstr "SET CYSGODYDD"
+
+msgid "VIDEO FILTER"
+msgstr ""
+
+msgid "DECORATIONS"
+msgstr "ADDURNIADAU"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "YMESTYN GWEFLAU (4K A LLYDAN IAWN)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr ""
+
+msgid "SYSTEM CONTROLLERS"
+msgstr ""
+
+msgid "CUSTOM IMAGE"
+msgstr ""
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr ""
+
+msgid "TATTOO CORNER"
+msgstr ""
+
+msgid "NORTH WEST"
+msgstr ""
+
+msgid "NORTH EAST"
+msgstr ""
+
+msgid "SOUTH EAST"
+msgstr ""
+
+msgid "SOUTH WEST"
+msgstr ""
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr ""
+
+msgid "RESIZE TATTOO"
+msgstr ""
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr ""
+
+msgid "LATENCY REDUCTION"
+msgstr "LLEIHAU HWYRNI"
+
+msgid "AI GAME TRANSLATION"
+msgstr "CYFIEITHU AI GÊM"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr ""
+
+msgid "TARGET LANGUAGE"
+msgstr "IAITH TARGED"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr ""
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "SAIB AR SGRIN CYFIEITHU"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "AWTO-TRAWSWEDDU RHEOLYDDION"
+
+msgid "SYSTEM SETTINGS"
+msgstr "GOSODIADAU SYSTEM"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "FFURFWEDDU UWCH I BOB SYSTEM"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "FFRAMAU RHEDEG-YMLAEN"
+
+msgid "High numbers can result in visible jitter."
+msgstr ""
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr ""
+
+msgid "Can prevent audio skips on button presses."
+msgstr ""
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr ""
+
+msgid "AUTO FRAME DELAY"
+msgstr ""
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr ""
+
+msgid "VARIABLE REFRESH RATE"
+msgstr ""
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+
+msgid "Current setting"
+msgstr ""
+
+msgid "DECORATION SET"
+msgstr ""
+
+msgid "Emulator"
+msgstr "Efelychwr"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "AWTO ARBED / LLWYTH"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr ""
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr ""
+
+msgid "OVERLAY CORNER"
+msgstr ""
+
+msgid "COLORIZATION"
+msgstr "COLORIZATION"
+
+msgid "FULL BOOT"
+msgstr "BOOT LLAWN"
+
+msgid "EMULATED WIIMOTES"
+msgstr "WIIMOTES WEDI'I EFELYCHU"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "NEWID GOSODIAD SGRIN"
+
+msgid "LARGE SCREEN"
+msgstr "SGRIN FAWR"
+
+msgid "SIDE BY SIDE"
+msgstr "OCHR WRTH OCHR"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "CYDRANIAD MEWNOL"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr ""
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr ""
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr ""
+
 msgid "Points"
 msgstr "Pwyntiau"
 
@@ -1458,12 +1708,6 @@ msgstr ""
 
 msgid "SCRAPE"
 msgstr "CRAFU"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr ""
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr ""
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "OPSIYNAU GÊM UWCH"
@@ -1631,9 +1875,6 @@ msgstr ""
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
-msgid "UPDATE GAMELISTS"
-msgstr ""
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1692,12 +1933,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "YMLAEN"
-
-msgid "OFF"
-msgstr "BANT"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2156,6 +2391,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "TRAWSWEDDIAD THEMA"
+
+msgid "GAMELIST STYLE"
+msgstr "STEIL RHESTR GEMAU"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "MAINT GRID RHAGOSODEDIG"
+
+msgid "THEME OPTIONS"
+msgstr "OPSIYNAU THEMA"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "OPSIYNAU THEMA RHESTR GEMAU"
+
+msgid "DEFAULT VALUE"
+msgstr "GWERTH RHAGOSODEDIG"
+
+msgid "GAMELIST OPTIONS"
+msgstr "OPSIYNAU RHESTR GEMAU"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "DANGOS FFEFRYNNAU AR Y TOP"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "DANGOS FFEILIAU CUDD"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "DANGOS FFOLDERI"
+
+msgid "always"
+msgstr "bob tro"
+
+msgid "never"
+msgstr "byth"
+
+msgid "having multiple games"
+msgstr "cael gemau lluosog"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "DANGOS '..' FFOLDER RHIENI"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr ""
+
+msgid "BEFORE NAME"
+msgstr ""
+
+msgid "SHOW REGION FLAG"
+msgstr ""
+
+msgid "SHOW SAVESTATE ICON"
+msgstr ""
+
+msgid "SHOW MANUAL ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr ""
+
+msgid "SHOW GUN ICON"
+msgstr ""
+
+msgid "SHOW WHEEL ICON"
+msgstr ""
+
+msgid "SHOW TRACKBALL ICON"
+msgstr ""
+
+msgid "SHOW SPINNER ICON"
+msgstr ""
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "DANGOS ENWAU FFEILIAU MEWN RHESTR"
+
+msgid "FILE EXTENSIONS"
+msgstr "ESTYNIADAU FFEIL"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr ""
+
 msgid "FAVORITE SONGS"
 msgstr "HOFF GANIADAU"
 
@@ -2196,9 +2521,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr ""
-
-msgid "TOOLS"
-msgstr "OFFER"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr ""
@@ -2391,9 +2713,6 @@ msgid ""
 "time"
 msgstr ""
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2555,9 +2874,6 @@ msgstr ""
 msgid "SEOUL"
 msgstr ""
 
-msgid "NETPLAY SETTINGS"
-msgstr "GOSODIADAU NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "GALLUOGI NETPLAY"
 
@@ -2609,17 +2925,8 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr ""
 
-msgid "GAMELIST OPTIONS"
-msgstr "OPSIYNAU RHESTR GEMAU"
-
-msgid "ICONS"
-msgstr ""
-
 msgid "THEME SET"
 msgstr "SET THEMA"
-
-msgid "THEME CONFIGURATION"
-msgstr "TRAWSWEDDIAD THEMA"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "GOSODIADAU ARBEDYDD SGRIN"
@@ -2669,32 +2976,8 @@ msgstr "EICON"
 msgid "ICON AND TEXT"
 msgstr "EICON A THESTUN"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "DANGOS FFEFRYNNAU AR Y TOP"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "DANGOS FFEILIAU CUDD"
-
-msgid "SHOW FOLDERS"
-msgstr "DANGOS FFOLDERI"
-
-msgid "always"
-msgstr "bob tro"
-
-msgid "never"
-msgstr "byth"
-
-msgid "having multiple games"
-msgstr "cael gemau lluosog"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr ""
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "DANGOS '..' FFOLDER RHIENI"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "DANGOS ENWAU FFEILIAU MEWN RHESTR"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr ""
@@ -2702,40 +2985,7 @@ msgstr ""
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
 
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr ""
-
-msgid "AFTER NAME"
-msgstr ""
-
-msgid "SHOW REGION FLAG"
-msgstr ""
-
-msgid "SHOW SAVESTATE ICON"
-msgstr ""
-
-msgid "SHOW MANUAL ICON"
-msgstr ""
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
-
-msgid "SHOW GUN ICON"
-msgstr ""
-
-msgid "SHOW WHEEL ICON"
-msgstr ""
-
-msgid "SHOW TRACKBALL ICON"
-msgstr ""
-
-msgid "SHOW SPINNER ICON"
 msgstr ""
 
 msgid "UPDATES & DOWNLOADS"
@@ -2800,9 +3050,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "CRAFWR"
-
-msgid "ACCOUNTS"
-msgstr ""
 
 msgid "SCRAPING DATABASE"
 msgstr ""
@@ -3128,9 +3375,6 @@ msgstr ""
 msgid "VIDEO OUTPUT"
 msgstr "ALLBWN FIDEO"
 
-msgid "VIDEO MODE"
-msgstr "MODD FIDEO"
-
 msgid "Sets the display's resolution."
 msgstr ""
 
@@ -3154,9 +3398,6 @@ msgstr ""
 
 msgid "DMD SCREEN"
 msgstr ""
-
-msgid "SYSTEM SETTINGS"
-msgstr "GOSODIADAU SYSTEM"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr ""
@@ -3266,9 +3507,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr ""
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3287,9 +3525,6 @@ msgstr ""
 
 msgid "SPLASH SETTING"
 msgstr ""
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "GWIRIO BIOS CYN RHEDEG GÊM"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "ALLWEDDAU AMLGYFRWNG"
@@ -3493,9 +3728,6 @@ msgstr "PRIF DDEWISLEN"
 msgid "KODI MEDIA CENTER"
 msgstr "CANOLFAN CYFRYNGAU KODI"
 
-msgid "GAME SETTINGS"
-msgstr ""
-
 msgid "CONFIGURE INPUT"
 msgstr "FFURFWEDDU MEWNBWN"
 
@@ -3514,178 +3746,6 @@ msgstr ""
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr ""
 
-msgid "LATENCY REDUCTION"
-msgstr "LLEIHAU HWYRNI"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "FFRAMAU RHEDEG-YMLAEN"
-
-msgid "High numbers can result in visible jitter."
-msgstr ""
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr ""
-
-msgid "Can prevent audio skips on button presses."
-msgstr ""
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr ""
-
-msgid "AUTO FRAME DELAY"
-msgstr ""
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr ""
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-
-msgid "DECORATION SET"
-msgstr ""
-
-msgid "Current setting"
-msgstr ""
-
-msgid "BIOS SETTINGS"
-msgstr ""
-
-msgid "AUTO SAVE/LOAD"
-msgstr ""
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr ""
-
-msgid "INCREMENT PER SAVE"
-msgstr ""
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr ""
-
-msgid "INCREMENT SLOT"
-msgstr ""
-
-msgid "Increment slot on a new game."
-msgstr ""
-
-msgid "DO NOT INCREMENT"
-msgstr ""
-
-msgid "Use current slot on a new game."
-msgstr ""
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr ""
-
-msgid "ALWAYS"
-msgstr ""
-
-msgid "IF NOT EMPTY"
-msgstr ""
-
-msgid "Display savestate manager before launching a game."
-msgstr ""
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr ""
-
-msgid "GAME ASPECT RATIO"
-msgstr ""
-
-msgid "Force the game to render in this aspect ratio."
-msgstr ""
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr ""
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "GRADDFA CYFANRIF (PIXEL PERFFAITH)"
-
-msgid "SHADER SET"
-msgstr "SET CYSGODYDD"
-
-msgid "VIDEO FILTER"
-msgstr ""
-
-msgid "DECORATIONS"
-msgstr "ADDURNIADAU"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "YMESTYN GWEFLAU (4K A LLYDAN IAWN)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr ""
-
-msgid "SYSTEM CONTROLLERS"
-msgstr ""
-
-msgid "CUSTOM IMAGE"
-msgstr ""
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr ""
-
-msgid "TATTOO CORNER"
-msgstr ""
-
-msgid "NORTH WEST"
-msgstr ""
-
-msgid "NORTH EAST"
-msgstr ""
-
-msgid "SOUTH EAST"
-msgstr ""
-
-msgid "SOUTH WEST"
-msgstr ""
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr ""
-
-msgid "RESIZE TATTOO"
-msgstr ""
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr ""
-
-msgid "AI GAME TRANSLATION"
-msgstr "CYFIEITHU AI GÊM"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr ""
-
-msgid "TARGET LANGUAGE"
-msgstr "IAITH TARGED"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr ""
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "SAIB AR SGRIN CYFIEITHU"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "AWTO-TRAWSWEDDU RHEOLYDDION"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "FFURFWEDDU UWCH I BOB SYSTEM"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 
@@ -3695,40 +3755,10 @@ msgstr "HASHIO GÊM YN RHEDEG. A YDYCH AM EI STOPIO?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr ""
 
-msgid "Emulator"
-msgstr "Efelychwr"
-
 msgid "Core"
 msgstr "Craidd"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
-msgstr ""
-
-msgid "GAMELIST STYLE"
-msgstr "STEIL RHESTR GEMAU"
-
-msgid "basic"
-msgstr "syml"
-
-msgid "detailed"
-msgstr "manwl"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "MAINT GRID RHAGOSODEDIG"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "OPSIYNAU THEMA RHESTR GEMAU"
-
-msgid "THEME OPTIONS"
-msgstr "OPSIYNAU THEMA"
-
-msgid "DEFAULT VALUE"
-msgstr "GWERTH RHAGOSODEDIG"
-
-msgid "FILE EXTENSIONS"
-msgstr "ESTYNIADAU FFEIL"
-
-msgid "RESET CUSTOMIZATIONS"
 msgstr ""
 
 msgid "QUICK ACCESS"
@@ -3790,42 +3820,6 @@ msgstr "GADAEL EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "GADAEL GO IAWN?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "AWTO ARBED / LLWYTH"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr ""
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr ""
-
-msgid "OVERLAY CORNER"
-msgstr ""
-
-msgid "COLORIZATION"
-msgstr "COLORIZATION"
-
-msgid "FULL BOOT"
-msgstr "BOOT LLAWN"
-
-msgid "EMULATED WIIMOTES"
-msgstr "WIIMOTES WEDI'I EFELYCHU"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "NEWID GOSODIAD SGRIN"
-
-msgid "LARGE SCREEN"
-msgstr "SGRIN FAWR"
-
-msgid "SIDE BY SIDE"
-msgstr "OCHR WRTH OCHR"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "CYDRANIAD MEWNOL"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr ""
 
 msgid "EDIT METADATA"
 msgstr "GOLYGU METADATA"
@@ -4922,6 +4916,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "syml"
+
+#~ msgid "detailed"
+#~ msgstr "manwl"
 
 #~ msgid "video"
 #~ msgstr "fideo"

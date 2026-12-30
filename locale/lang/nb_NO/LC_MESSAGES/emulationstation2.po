@@ -1322,6 +1322,264 @@ msgstr "TEMA UINSTALLASJON VAR VELLYKKET"
 msgid "CURRENT THEME"
 msgstr "NÅVÆRENDE TEMA"
 
+msgid "GAME SETTINGS"
+msgstr "SPILLINNSTILLINGER"
+
+msgid "TOOLS"
+msgstr "VERKTØY"
+
+msgid "UPDATE GAMELISTS"
+msgstr "OPPDATER SPILLLISTE"
+
+msgid "ACCOUNTS"
+msgstr "KONTOER"
+
+msgid "NETPLAY SETTINGS"
+msgstr "NETPLAY INNSTILLINGER"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS INNSTILLINGER"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "SJEKK BIOS FILER FØR START AV SPILL"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "AUTO LAGRE/LAST"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Last inn siste lagringstilstand ved spillstart og lagringstilstand når du "
+"avslutter spillet."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "ØK LAGRINGSTILSTAND"
+
+msgid "INCREMENT PER SAVE"
+msgstr "ØK HVER LAGRING"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Aldri skriv over gamle lagringstilstander, alltid lag nye."
+
+msgid "INCREMENT SLOT"
+msgstr "ØK LOMME"
+
+msgid "Increment slot on a new game."
+msgstr "Øk plass på et nytt spill."
+
+msgid "DO NOT INCREMENT"
+msgstr "IKKE INKREMENTER"
+
+msgid "Use current slot on a new game."
+msgstr "Bruk gjeldende plass på et nytt spill."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "VIS LAGRINGSTILSTAND MANAGER"
+
+msgid "ALWAYS"
+msgstr "ALLTID"
+
+msgid "IF NOT EMPTY"
+msgstr "HVIS IKKE TOMT"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Vis lagringstilstand manager før du starter et spill."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "STANDARD GLOBALE INNSTILLILNGER"
+
+msgid "GAME ASPECT RATIO"
+msgstr "SPILL STØRRELSEFORHOLD"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Tving spillet til å gjengi i dette sideforholdet."
+
+msgid "VIDEO MODE"
+msgstr "VIDEO MODUS"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Stiller inn skjermens oppløsning. Påvirker ikke gjengivelsesoppløsningen."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "GLATTE SPILL (BILINEÆRT FILTER)"
+
+msgid "ON"
+msgstr "PÅ"
+
+msgid "OFF"
+msgstr "AV"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Lagre tidligere tilstander for å spole tilbake til i sanntid, hvis kjernen "
+"støtter det."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "HELTALL SKALERING (PIKSEL PERFEKT)"
+
+msgid "SHADER SET"
+msgstr "SKYGGELEGGER SETT"
+
+msgid "VIDEO FILTER"
+msgstr "VIDEO FILTER"
+
+msgid "DECORATIONS"
+msgstr "DEKORASJONER"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "STREKK RAMME (4K & ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "VIS TATOVERING OVER RAMME"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "SYSTEM KONTROLLERE"
+
+msgid "CUSTOM IMAGE"
+msgstr "EGENDEFINERT BILDE"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Vis et bilde lagt på toppen av rammen."
+
+msgid "TATTOO CORNER"
+msgstr "TATTOVERINGSHJØRNE"
+
+msgid "NORTH WEST"
+msgstr "NORD WEST"
+
+msgid "NORTH EAST"
+msgstr "NORD ØST"
+
+msgid "SOUTH EAST"
+msgstr "SØR ØST"
+
+msgid "SOUTH WEST"
+msgstr "SØR WEST"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "EGENDEFINERT .PNG BILDE STI"
+
+msgid "RESIZE TATTOO"
+msgstr "ENDRE STØRRELSE TATOVERING"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Krymp/utvid tatovering for å passe innenfor rammens kant."
+
+msgid "LATENCY REDUCTION"
+msgstr "LATENCY REDUKSJON"
+
+msgid "AI GAME TRANSLATION"
+msgstr "AI SPILL OVERSETTELSE"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "AKTIVER AI OVERSETTELSE TJENESTE"
+
+msgid "TARGET LANGUAGE"
+msgstr "MÅLSPRÅK"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "AI OVERSETTELSE SERVICE URL"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PAUSE PÅ OVERSATT SKJERM"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "AUTOKONFIGURER SPILLKONTROLLER"
+
+msgid "SYSTEM SETTINGS"
+msgstr "SYSTEM INSTILLINGER"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "PER SYSTEM AVANSERT KONFIGURASJON"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "RUN-AHEAD BILDER"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Høye tall kan resultere i synlig jitter."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "BRUK ANDRE INSTANS FOR RUN-AHEAD"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Kan forhindre lydhopp ved knappetrykk."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "AUTOMATISK BILDEFORSINKELSE"
+
+msgid "AUTO FRAME DELAY"
+msgstr "AUTO BILDEFORSINKELSE"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Automatisk reduser bildeforsinkelse midlertidig for å forhindre at "
+"bildefrekvensen faller. Kan introdusere stamming."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "VARIABEL OPPDATERINGSFREKVENS (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "VARIABEL OPPDATERINGSFREKVENS"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Ikke avvik fra kjernens forespurte timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "Nåværende innstilling"
+
+msgid "DECORATION SET"
+msgstr "DEKORASJONSSETT"
+
+msgid "Emulator"
+msgstr "Emulator"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "AUTO LAGRE/LASTE"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "VIS KONTROLLOVERLEGG"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "EGENDEFINERT .PNG BILDE"
+
+msgid "OVERLAY CORNER"
+msgstr "OVERLEGG HJØRNE"
+
+msgid "COLORIZATION"
+msgstr "FARGELEGGING"
+
+msgid "FULL BOOT"
+msgstr "FULL OMSTART"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMULERTE WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "ENDRE SKJERMLAYOUT"
+
+msgid "LARGE SCREEN"
+msgstr "STOR SKJERM"
+
+msgid "SIDE BY SIDE"
+msgstr "SIDE VED SIDE"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "INTERN OPPLØSNING"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "REDIGER PADTOKEY PROFIL"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "LAG PADTOKEY PROFIL"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "START DETTE SPILLET VED OPPSTART"
+
 msgid "Points"
 msgstr "Poeng"
 
@@ -1455,12 +1713,6 @@ msgstr "LAGT TIL EGENDEFINERT SAMLING."
 
 msgid "SCRAPE"
 msgstr "SØK"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "REDIGER PADTOKEY PROFIL"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "LAG PADTOKEY PROFIL"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "AVANSERTE SPILLVALG"
@@ -1628,9 +1880,6 @@ msgstr "VIS TOMME SPILLSYSTEM"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "IKKE VIS GRUPPER MED KUN ETT SYSTEM"
 
-msgid "UPDATE GAMELISTS"
-msgstr "OPPDATER SPILLLISTE"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1689,12 +1938,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "PÅ"
-
-msgid "OFF"
-msgstr "AV"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2157,6 +2400,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "TEMA KONFIGURASJON"
+
+msgid "GAMELIST STYLE"
+msgstr "SPILLELISTE STIL"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "STANDARD RUTENETTSTØRRELSE"
+
+msgid "THEME OPTIONS"
+msgstr "TEMAVALG"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "SPILLELISTE TEMAVALG"
+
+msgid "DEFAULT VALUE"
+msgstr "STANDARDVERDI"
+
+msgid "GAMELIST OPTIONS"
+msgstr "SPILLELISTE-VALG"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "VIS FAVORITTER PÅ TOPPEN"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "VIS SKJULTE FILER"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "VIS MAPPER"
+
+msgid "always"
+msgstr "alltid"
+
+msgid "never"
+msgstr "aldri"
+
+msgid "having multiple games"
+msgstr "har flere spill"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "VIS '..' FORELDRMAPPE"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr "ETTERNAVN"
+
+msgid "BEFORE NAME"
+msgstr "FØR NAVN"
+
+msgid "SHOW REGION FLAG"
+msgstr "VIS REGION FLAGG"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "VIS LAGRINGSTILSTAND IKON"
+
+msgid "SHOW MANUAL ICON"
+msgstr "VIS MANUAL IKON"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "VIS RETROACHIEVEMENTS IKON"
+
+msgid "SHOW GUN ICON"
+msgstr "VIS PISTOL IKON"
+
+msgid "SHOW WHEEL ICON"
+msgstr "VIS WHEEL ICON"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "VIS TRACKBALL IKON"
+
+msgid "SHOW SPINNER ICON"
+msgstr "VIS SPINNER IKON"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "VIS FILNAVN ISTEDET"
+
+msgid "FILE EXTENSIONS"
+msgstr "FILENDELSER"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "NULLSTILL TILPASNINGER"
+
 msgid "FAVORITE SONGS"
 msgstr "FAVORITTSANGER"
 
@@ -2197,9 +2530,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "BRUK OMX PLAYER (HARDWARE ACCELERATED)"
-
-msgid "TOOLS"
-msgstr "VERKTØY"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "SLUTT Å KJØRE DETTE SPILLET VED OPPSTART"
@@ -2401,9 +2731,6 @@ msgstr ""
 "Reduserer etterslep når du blar gjennom en fullstendig skrapet spillliste, "
 "øker oppstartstiden"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2565,9 +2892,6 @@ msgstr ""
 msgid "SEOUL"
 msgstr ""
 
-msgid "NETPLAY SETTINGS"
-msgstr "NETPLAY INNSTILLINGER"
-
 msgid "ENABLE NETPLAY"
 msgstr "AKTIVER NETPLAY"
 
@@ -2619,17 +2943,8 @@ msgstr "BRUKERGRENSESNITT INNSTILLINGER"
 msgid "APPEARANCE"
 msgstr "UTSEENDE"
 
-msgid "GAMELIST OPTIONS"
-msgstr "SPILLELISTE-VALG"
-
-msgid "ICONS"
-msgstr ""
-
 msgid "THEME SET"
 msgstr "TEMA INSTILLINGER"
-
-msgid "THEME CONFIGURATION"
-msgstr "TEMA KONFIGURASJON"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "SKJERMSPARERINNSTILLINGER"
@@ -2679,32 +2994,8 @@ msgstr "IKON"
 msgid "ICON AND TEXT"
 msgstr "IKON OG TEKST"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "VIS FAVORITTER PÅ TOPPEN"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "VIS SKJULTE FILER"
-
-msgid "SHOW FOLDERS"
-msgstr "VIS MAPPER"
-
-msgid "always"
-msgstr "alltid"
-
-msgid "never"
-msgstr "aldri"
-
-msgid "having multiple games"
-msgstr "har flere spill"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "VIS MAPPER FØRST"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "VIS '..' FORELDRMAPPE"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "VIS FILNAVN ISTEDET"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "IGNORER LEDENDE ARTIKLER VED SORTERING"
@@ -2712,41 +3003,8 @@ msgstr "IGNORER LEDENDE ARTIKLER VED SORTERING"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorer 'The' og 'A' på starten."
 
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr "FØR NAVN"
-
-msgid "AFTER NAME"
-msgstr "ETTERNAVN"
-
-msgid "SHOW REGION FLAG"
-msgstr "VIS REGION FLAGG"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "VIS LAGRINGSTILSTAND IKON"
-
-msgid "SHOW MANUAL ICON"
-msgstr "VIS MANUAL IKON"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "VIS RETROACHIEVEMENTS IKON"
-
-msgid "SHOW GUN ICON"
-msgstr "VIS PISTOL IKON"
-
-msgid "SHOW WHEEL ICON"
-msgstr "VIS WHEEL ICON"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "VIS TRACKBALL IKON"
-
-msgid "SHOW SPINNER ICON"
-msgstr "VIS SPINNER IKON"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "OPPDATERINGER & NEDLASTNINGER"
@@ -2810,9 +3068,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "INFODATABASE"
-
-msgid "ACCOUNTS"
-msgstr "KONTOER"
 
 msgid "SCRAPING DATABASE"
 msgstr "SKRAPER DATABASE"
@@ -3141,9 +3396,6 @@ msgstr "TEMA"
 msgid "VIDEO OUTPUT"
 msgstr "VIDEOUTGANG"
 
-msgid "VIDEO MODE"
-msgstr "VIDEO MODUS"
-
 msgid "Sets the display's resolution."
 msgstr "Stiller inn skjermens oppløsning."
 
@@ -3167,9 +3419,6 @@ msgstr "SKJERM ROTASJON"
 
 msgid "DMD SCREEN"
 msgstr "DMD SKJERM"
-
-msgid "SYSTEM SETTINGS"
-msgstr "SYSTEM INSTILLINGER"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "VIS KLOKKE I 12 TIMERS FORMAT"
@@ -3284,9 +3533,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "VARIABEL OPPDATERINGSFREKVENS"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3305,9 +3551,6 @@ msgstr "BATOCERA SPLASH BILDE"
 
 msgid "SPLASH SETTING"
 msgstr "SPLASH INNSTILLINGER"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "SJEKK BIOS FILER FØR START AV SPILL"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTIMEDIA TASTER"
@@ -3511,9 +3754,6 @@ msgstr "HOVEDMENY"
 msgid "KODI MEDIA CENTER"
 msgstr "KODI MEDIA CENTER"
 
-msgid "GAME SETTINGS"
-msgstr "SPILLINNSTILLINGER"
-
 msgid "CONFIGURE INPUT"
 msgstr "KONFIGUER INNDATA"
 
@@ -3532,186 +3772,6 @@ msgstr "ER DU SIKKER PÅ AT DU VIL KONFIGURERE INPUT?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "LEGG INN KODE NÅ FOR Å LÅSE OPP"
 
-msgid "LATENCY REDUCTION"
-msgstr "LATENCY REDUKSJON"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "RUN-AHEAD BILDER"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Høye tall kan resultere i synlig jitter."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "BRUK ANDRE INSTANS FOR RUN-AHEAD"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Kan forhindre lydhopp ved knappetrykk."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "AUTOMATISK BILDEFORSINKELSE"
-
-msgid "AUTO FRAME DELAY"
-msgstr "AUTO BILDEFORSINKELSE"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Automatisk reduser bildeforsinkelse midlertidig for å forhindre at "
-"bildefrekvensen faller. Kan introdusere stamming."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "VARIABEL OPPDATERINGSFREKVENS (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Ikke avvik fra kjernens forespurte timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "DEKORASJONSSETT"
-
-msgid "Current setting"
-msgstr "Nåværende innstilling"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS INNSTILLINGER"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "AUTO LAGRE/LAST"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Last inn siste lagringstilstand ved spillstart og lagringstilstand når du "
-"avslutter spillet."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "ØK LAGRINGSTILSTAND"
-
-msgid "INCREMENT PER SAVE"
-msgstr "ØK HVER LAGRING"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Aldri skriv over gamle lagringstilstander, alltid lag nye."
-
-msgid "INCREMENT SLOT"
-msgstr "ØK LOMME"
-
-msgid "Increment slot on a new game."
-msgstr "Øk plass på et nytt spill."
-
-msgid "DO NOT INCREMENT"
-msgstr "IKKE INKREMENTER"
-
-msgid "Use current slot on a new game."
-msgstr "Bruk gjeldende plass på et nytt spill."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "VIS LAGRINGSTILSTAND MANAGER"
-
-msgid "ALWAYS"
-msgstr "ALLTID"
-
-msgid "IF NOT EMPTY"
-msgstr "HVIS IKKE TOMT"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Vis lagringstilstand manager før du starter et spill."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "STANDARD GLOBALE INNSTILLILNGER"
-
-msgid "GAME ASPECT RATIO"
-msgstr "SPILL STØRRELSEFORHOLD"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Tving spillet til å gjengi i dette sideforholdet."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-"Stiller inn skjermens oppløsning. Påvirker ikke gjengivelsesoppløsningen."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "GLATTE SPILL (BILINEÆRT FILTER)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Lagre tidligere tilstander for å spole tilbake til i sanntid, hvis kjernen "
-"støtter det."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "HELTALL SKALERING (PIKSEL PERFEKT)"
-
-msgid "SHADER SET"
-msgstr "SKYGGELEGGER SETT"
-
-msgid "VIDEO FILTER"
-msgstr "VIDEO FILTER"
-
-msgid "DECORATIONS"
-msgstr "DEKORASJONER"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "STREKK RAMME (4K & ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "VIS TATOVERING OVER RAMME"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "SYSTEM KONTROLLERE"
-
-msgid "CUSTOM IMAGE"
-msgstr "EGENDEFINERT BILDE"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Vis et bilde lagt på toppen av rammen."
-
-msgid "TATTOO CORNER"
-msgstr "TATTOVERINGSHJØRNE"
-
-msgid "NORTH WEST"
-msgstr "NORD WEST"
-
-msgid "NORTH EAST"
-msgstr "NORD ØST"
-
-msgid "SOUTH EAST"
-msgstr "SØR ØST"
-
-msgid "SOUTH WEST"
-msgstr "SØR WEST"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "EGENDEFINERT .PNG BILDE STI"
-
-msgid "RESIZE TATTOO"
-msgstr "ENDRE STØRRELSE TATOVERING"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Krymp/utvid tatovering for å passe innenfor rammens kant."
-
-msgid "AI GAME TRANSLATION"
-msgstr "AI SPILL OVERSETTELSE"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "AKTIVER AI OVERSETTELSE TJENESTE"
-
-msgid "TARGET LANGUAGE"
-msgstr "MÅLSPRÅK"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "AI OVERSETTELSE SERVICE URL"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PAUSE PÅ OVERSATT SKJERM"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "AUTOKONFIGURER SPILLKONTROLLER"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "PER SYSTEM AVANSERT KONFIGURASJON"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
 
@@ -3721,41 +3781,11 @@ msgstr "SPILL HASHING KJØRER. ØNSKER DU Å STOPPE DET?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "VIRKELIG OPPDATERE SPILLLISTER?"
 
-msgid "Emulator"
-msgstr "Emulator"
-
 msgid "Core"
 msgstr "Kjerne"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "DU MÅ BRUKE TEMAET FØR DU REDIGERER KONFIGURASJONEN"
-
-msgid "GAMELIST STYLE"
-msgstr "SPILLELISTE STIL"
-
-msgid "basic"
-msgstr "grunnleggende"
-
-msgid "detailed"
-msgstr "detaljert"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "STANDARD RUTENETTSTØRRELSE"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "SPILLELISTE TEMAVALG"
-
-msgid "THEME OPTIONS"
-msgstr "TEMAVALG"
-
-msgid "DEFAULT VALUE"
-msgstr "STANDARDVERDI"
-
-msgid "FILE EXTENSIONS"
-msgstr "FILENDELSER"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "NULLSTILL TILPASNINGER"
 
 msgid "QUICK ACCESS"
 msgstr "RASK TILGANG"
@@ -3816,42 +3846,6 @@ msgstr "AVSLUTT EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "VIRKELIG AVSLUTTE?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "AUTO LAGRE/LASTE"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "VIS KONTROLLOVERLEGG"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "EGENDEFINERT .PNG BILDE"
-
-msgid "OVERLAY CORNER"
-msgstr "OVERLEGG HJØRNE"
-
-msgid "COLORIZATION"
-msgstr "FARGELEGGING"
-
-msgid "FULL BOOT"
-msgstr "FULL OMSTART"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMULERTE WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "ENDRE SKJERMLAYOUT"
-
-msgid "LARGE SCREEN"
-msgstr "STOR SKJERM"
-
-msgid "SIDE BY SIDE"
-msgstr "SIDE VED SIDE"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "INTERN OPPLØSNING"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "START DETTE SPILLET VED OPPSTART"
 
 msgid "EDIT METADATA"
 msgstr "ENDRE METADATA"
@@ -4919,6 +4913,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "grunnleggende"
+
+#~ msgid "detailed"
+#~ msgstr "detaljert"
 
 #~ msgid "video"
 #~ msgstr "video"

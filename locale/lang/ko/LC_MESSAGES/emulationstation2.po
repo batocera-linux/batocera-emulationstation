@@ -1318,6 +1318,258 @@ msgstr "테마가 성공적으로 제거됨"
 msgid "CURRENT THEME"
 msgstr "현재 테마"
 
+msgid "GAME SETTINGS"
+msgstr "게임 설정"
+
+msgid "TOOLS"
+msgstr "도구"
+
+msgid "UPDATE GAMELISTS"
+msgstr "게임목록 업데이트"
+
+msgid "ACCOUNTS"
+msgstr "계정"
+
+msgid "NETPLAY SETTINGS"
+msgstr "넷플레이 설정"
+
+msgid "BIOS SETTINGS"
+msgstr "바이오스 설정"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "게임을 실행하기 전에 바이오스 파일을 확인"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "자동 저장/불러오기"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr "게임 실행 시 최근 상태저장을 불러오고 종료 시 상태저장합니다."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "추가하는 상태저장"
+
+msgid "INCREMENT PER SAVE"
+msgstr "저장 마다 증가"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "지난 상태저장을 덮어씌우지 않고 항상 새 저장을 만듭니다."
+
+msgid "INCREMENT SLOT"
+msgstr "슬롯 추가"
+
+msgid "Increment slot on a new game."
+msgstr "새 게임마다 슬롯을 추가합니다."
+
+msgid "DO NOT INCREMENT"
+msgstr "추가 안함"
+
+msgid "Use current slot on a new game."
+msgstr "새 게임에 현재 슬롯을 사용합니다."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "상태저장 매니저 표시"
+
+msgid "ALWAYS"
+msgstr "항상"
+
+msgid "IF NOT EMPTY"
+msgstr "비어있지 않은 경우"
+
+msgid "Display savestate manager before launching a game."
+msgstr "게임 실행전 상태저장 매니저를 보입니다."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "기본 글로벌 설정"
+
+msgid "GAME ASPECT RATIO"
+msgstr "게임 화면비"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "게임을 다음 화면 비율로 강제 렌더링 합니다."
+
+msgid "VIDEO MODE"
+msgstr "비디오 모드"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "화면 해상도를 설정합니다. 렌더링 해상도에는 영향을 주지 않습니다."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "부드러운 게임 (이중선형 필터링)"
+
+msgid "ON"
+msgstr "켜짐"
+
+msgid "OFF"
+msgstr "꺼짐"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr "코어가 지원하면 실시간 되감기 기능을 위해 지난 상태를 저장합니다."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "정수단위 해상도 조정 (픽셀 일치)"
+
+msgid "SHADER SET"
+msgstr "셰이더 설정"
+
+msgid "VIDEO FILTER"
+msgstr "비디오 필터"
+
+msgid "DECORATIONS"
+msgstr "꾸미기"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "베젤 늘리기 (4K & 울트라 와이드)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "베젤 위에 컨트롤러 매핑 각인 표시"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "시스템 컨트롤러"
+
+msgid "CUSTOM IMAGE"
+msgstr "커스텀 이미지"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "베젤 위에 겹쳐진 이미지 표시합니다."
+
+msgid "TATTOO CORNER"
+msgstr "컨트롤러 매핑 각인 코너"
+
+msgid "NORTH WEST"
+msgstr "↖"
+
+msgid "NORTH EAST"
+msgstr "↗"
+
+msgid "SOUTH EAST"
+msgstr "↘"
+
+msgid "SOUTH WEST"
+msgstr "↙"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "커스텀 .PNG 이미지 경로"
+
+msgid "RESIZE TATTOO"
+msgstr "컨트롤러 매핑 각인 크기조절"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "베젤 테두리에 맞게 컨트롤러 매핑 각인을 축소/확대합니다."
+
+msgid "LATENCY REDUCTION"
+msgstr "지연시간 개선"
+
+msgid "AI GAME TRANSLATION"
+msgstr "AI 게임 번역"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "AI 번역 서비스 활성화"
+
+msgid "TARGET LANGUAGE"
+msgstr "대상 언어"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "AI 번역 서비스 URL"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "번역화면 일시정지"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "컨트롤러 자동구성"
+
+msgid "SYSTEM SETTINGS"
+msgstr "시스템 설정"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "시스템별 고급 구성"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "프레임 미리 실행"
+
+msgid "High numbers can result in visible jitter."
+msgstr "값이 높으면 지터가 발생할 수 있습니다."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "미리 실행을 위해 두 번째 인스턴스 사용"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "버튼을 눌러 오디오를 건너뛰는 걸 방지할 수 있습니다."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "자동 프레임 지연"
+
+msgid "AUTO FRAME DELAY"
+msgstr "자동 프레임 지연"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"프레임 지연을 일시적으로 자동으로 줄여 프레임이 떨어지는 것을 방지합니다.끊"
+"김 현상이 발생할 수 있습니다."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "가변 주사율 (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "가변 주사율"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr "리퀘스트 타이밍을 벗어나지 마십시오. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "현재 설정"
+
+msgid "DECORATION SET"
+msgstr "꾸미기 설정"
+
+msgid "Emulator"
+msgstr "에뮬레이터"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "게임 시작 시 자동 저장/불러오기"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "컨트롤러 오버레이 표시"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "커스텀 .PNG 이미지"
+
+msgid "OVERLAY CORNER"
+msgstr "오버레이 코너"
+
+msgid "COLORIZATION"
+msgstr "채색"
+
+msgid "FULL BOOT"
+msgstr "완전한 부팅"
+
+msgid "EMULATED WIIMOTES"
+msgstr "위모트 에뮬레이트"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "화면 레이아웃 변경"
+
+msgid "LARGE SCREEN"
+msgstr "큰 화면"
+
+msgid "SIDE BY SIDE"
+msgstr "나란히"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "내부 해상도"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "패드-키 프로파일 편집"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "패드-키 프로파일 만들기"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "시작 시 현재 게임을 실행"
+
 msgid "Points"
 msgstr "포인트"
 
@@ -1454,12 +1706,6 @@ msgstr "커스텀 컬렉션에 추가…"
 
 msgid "SCRAPE"
 msgstr "스크랩"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "패드-키 프로파일 편집"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "패드-키 프로파일 만들기"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "고급 게임 옵션"
@@ -1627,9 +1873,6 @@ msgstr "비어있는 시스템 표시"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "하나의 시스템만 있는 그룹을 표시하지 않기"
 
-msgid "UPDATE GAMELISTS"
-msgstr "게임목록 업데이트"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1688,12 +1931,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "켜짐"
-
-msgid "OFF"
-msgstr "꺼짐"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2156,6 +2393,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "테마 구성"
+
+msgid "GAMELIST STYLE"
+msgstr "게임목록 방식"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "기본 격자 크기"
+
+msgid "THEME OPTIONS"
+msgstr "테마 옵션"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "게임목록 테마 옵션"
+
+msgid "DEFAULT VALUE"
+msgstr "기본값"
+
+msgid "GAMELIST OPTIONS"
+msgstr "게임목록 옵션"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "상단에 즐겨찾기 표시"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "숨김 파일 표시"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "인덱싱할 디렉토리 구조"
+
+msgid "SHOW FOLDERS"
+msgstr "폴더 표시"
+
+msgid "always"
+msgstr "항상"
+
+msgid "never"
+msgstr "사용 안 함"
+
+msgid "having multiple games"
+msgstr "게임이 다수 있을 시"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "'..' 상위 폴더 표시"
+
+msgid "ICONS"
+msgstr "아이콘"
+
+msgid "SHOW TAGS ICONS"
+msgstr "태그 아이콘 표시"
+
+msgid "AFTER NAME"
+msgstr "이름 뒤"
+
+msgid "BEFORE NAME"
+msgstr "이름 앞"
+
+msgid "SHOW REGION FLAG"
+msgstr "목록에 지역 깃발 표시"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "목록에 상태저장 아이콘 표시"
+
+msgid "SHOW MANUAL ICON"
+msgstr "목록에 매뉴얼 아이콘 표시"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "레트로도전과제 아이콘 표시"
+
+msgid "SHOW GUN ICON"
+msgstr "건 아이콘 표시"
+
+msgid "SHOW WHEEL ICON"
+msgstr "휠 아이콘 표시"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "트랙볼 아이콘 표시"
+
+msgid "SHOW SPINNER ICON"
+msgstr "스피너 아이콘 표시"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "목록에 파일이름 표시"
+
+msgid "FILE EXTENSIONS"
+msgstr "파일 확장자"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "커스텀 재설정"
+
 msgid "FAVORITE SONGS"
 msgstr "좋아하는 노래"
 
@@ -2196,9 +2523,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX 플레이어 사용 (하드웨어 가속)"
-
-msgid "TOOLS"
-msgstr "도구"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "시작 시 현재 게임 실행 중지"
@@ -2398,9 +2722,6 @@ msgid ""
 msgstr ""
 "완전히 스크렙한 게임 리스트를 스크롤링 할 때 지연을 감소, 부팅 시간 증가"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "인덱싱할 디렉토리 구조"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2564,9 +2885,6 @@ msgstr "오사카"
 msgid "SEOUL"
 msgstr "서울"
 
-msgid "NETPLAY SETTINGS"
-msgstr "넷플레이 설정"
-
 msgid "ENABLE NETPLAY"
 msgstr "넷플레이 활성화"
 
@@ -2618,17 +2936,8 @@ msgstr "사용자 인터페이스 설정"
 msgid "APPEARANCE"
 msgstr "모양"
 
-msgid "GAMELIST OPTIONS"
-msgstr "게임목록 옵션"
-
-msgid "ICONS"
-msgstr "아이콘"
-
 msgid "THEME SET"
 msgstr "테마 설정"
-
-msgid "THEME CONFIGURATION"
-msgstr "테마 구성"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "화면 보호기 설정"
@@ -2678,32 +2987,8 @@ msgstr "아이콘"
 msgid "ICON AND TEXT"
 msgstr "아이콘 및 텍스트"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "상단에 즐겨찾기 표시"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "숨김 파일 표시"
-
-msgid "SHOW FOLDERS"
-msgstr "폴더 표시"
-
-msgid "always"
-msgstr "항상"
-
-msgid "never"
-msgstr "사용 안 함"
-
-msgid "having multiple games"
-msgstr "게임이 다수 있을 시"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "폴더를 먼저 표시"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "'..' 상위 폴더 표시"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "목록에 파일이름 표시"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "정렬 시 주요 항목 무시"
@@ -2711,41 +2996,8 @@ msgstr "정렬 시 주요 항목 무시"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "'The', 'A' 관사를 무시합니다."
 
-msgid "SHOW TAGS ICONS"
-msgstr "태그 아이콘 표시"
-
-msgid "BEFORE NAME"
-msgstr "이름 앞"
-
-msgid "AFTER NAME"
-msgstr "이름 뒤"
-
-msgid "SHOW REGION FLAG"
-msgstr "목록에 지역 깃발 표시"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "목록에 상태저장 아이콘 표시"
-
-msgid "SHOW MANUAL ICON"
-msgstr "목록에 매뉴얼 아이콘 표시"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "레트로도전과제 아이콘 표시"
-
-msgid "SHOW GUN ICON"
-msgstr "건 아이콘 표시"
-
-msgid "SHOW WHEEL ICON"
-msgstr "휠 아이콘 표시"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "트랙볼 아이콘 표시"
-
-msgid "SHOW SPINNER ICON"
-msgstr "스피너 아이콘 표시"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "업데이트 & 다운로드"
@@ -2809,9 +3061,6 @@ msgstr "다운로드 상태"
 
 msgid "SCRAPER"
 msgstr "스크랩"
-
-msgid "ACCOUNTS"
-msgstr "계정"
 
 msgid "SCRAPING DATABASE"
 msgstr "데이터베이스 스크랩핑"
@@ -3140,9 +3389,6 @@ msgstr "테마"
 msgid "VIDEO OUTPUT"
 msgstr "비디오 출력"
 
-msgid "VIDEO MODE"
-msgstr "비디오 모드"
-
 msgid "Sets the display's resolution."
 msgstr "디스플레이의 해상도를 설정합니다."
 
@@ -3166,9 +3412,6 @@ msgstr "화면 회전"
 
 msgid "DMD SCREEN"
 msgstr "DMD 화면"
-
-msgid "SYSTEM SETTINGS"
-msgstr "시스템 설정"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "시간을 12시간 형식으로 표시"
@@ -3284,9 +3527,6 @@ msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 "Moonlight HDR 스트림과 같은 HDR 콘텐츠를 디스플레이로 전송할 수 있게 합니다."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "가변 주사율"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3306,9 +3546,6 @@ msgstr "바토세라 스플래시 이미지"
 
 msgid "SPLASH SETTING"
 msgstr "스플래시 설정"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "게임을 실행하기 전에 바이오스 파일을 확인"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "멀티미디어 키"
@@ -3514,9 +3751,6 @@ msgstr "메인 메뉴"
 msgid "KODI MEDIA CENTER"
 msgstr "KODI 미디어 센터"
 
-msgid "GAME SETTINGS"
-msgstr "게임 설정"
-
 msgid "CONFIGURE INPUT"
 msgstr "입력 구성"
 
@@ -3535,180 +3769,6 @@ msgstr "입력 구성을 진행할까요?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "지금 코드를 입력하여 잠금 해제"
 
-msgid "LATENCY REDUCTION"
-msgstr "지연시간 개선"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "프레임 미리 실행"
-
-msgid "High numbers can result in visible jitter."
-msgstr "값이 높으면 지터가 발생할 수 있습니다."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "미리 실행을 위해 두 번째 인스턴스 사용"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "버튼을 눌러 오디오를 건너뛰는 걸 방지할 수 있습니다."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "자동 프레임 지연"
-
-msgid "AUTO FRAME DELAY"
-msgstr "자동 프레임 지연"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"프레임 지연을 일시적으로 자동으로 줄여 프레임이 떨어지는 것을 방지합니다.끊"
-"김 현상이 발생할 수 있습니다."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "가변 주사율 (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr "리퀘스트 타이밍을 벗어나지 마십시오. G-Sync, FreeSync, HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "꾸미기 설정"
-
-msgid "Current setting"
-msgstr "현재 설정"
-
-msgid "BIOS SETTINGS"
-msgstr "바이오스 설정"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "자동 저장/불러오기"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr "게임 실행 시 최근 상태저장을 불러오고 종료 시 상태저장합니다."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "추가하는 상태저장"
-
-msgid "INCREMENT PER SAVE"
-msgstr "저장 마다 증가"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "지난 상태저장을 덮어씌우지 않고 항상 새 저장을 만듭니다."
-
-msgid "INCREMENT SLOT"
-msgstr "슬롯 추가"
-
-msgid "Increment slot on a new game."
-msgstr "새 게임마다 슬롯을 추가합니다."
-
-msgid "DO NOT INCREMENT"
-msgstr "추가 안함"
-
-msgid "Use current slot on a new game."
-msgstr "새 게임에 현재 슬롯을 사용합니다."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "상태저장 매니저 표시"
-
-msgid "ALWAYS"
-msgstr "항상"
-
-msgid "IF NOT EMPTY"
-msgstr "비어있지 않은 경우"
-
-msgid "Display savestate manager before launching a game."
-msgstr "게임 실행전 상태저장 매니저를 보입니다."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "기본 글로벌 설정"
-
-msgid "GAME ASPECT RATIO"
-msgstr "게임 화면비"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "게임을 다음 화면 비율로 강제 렌더링 합니다."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "화면 해상도를 설정합니다. 렌더링 해상도에는 영향을 주지 않습니다."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "부드러운 게임 (이중선형 필터링)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr "코어가 지원하면 실시간 되감기 기능을 위해 지난 상태를 저장합니다."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "정수단위 해상도 조정 (픽셀 일치)"
-
-msgid "SHADER SET"
-msgstr "셰이더 설정"
-
-msgid "VIDEO FILTER"
-msgstr "비디오 필터"
-
-msgid "DECORATIONS"
-msgstr "꾸미기"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "베젤 늘리기 (4K & 울트라 와이드)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "베젤 위에 컨트롤러 매핑 각인 표시"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "시스템 컨트롤러"
-
-msgid "CUSTOM IMAGE"
-msgstr "커스텀 이미지"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "베젤 위에 겹쳐진 이미지 표시합니다."
-
-msgid "TATTOO CORNER"
-msgstr "컨트롤러 매핑 각인 코너"
-
-msgid "NORTH WEST"
-msgstr "↖"
-
-msgid "NORTH EAST"
-msgstr "↗"
-
-msgid "SOUTH EAST"
-msgstr "↘"
-
-msgid "SOUTH WEST"
-msgstr "↙"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "커스텀 .PNG 이미지 경로"
-
-msgid "RESIZE TATTOO"
-msgstr "컨트롤러 매핑 각인 크기조절"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "베젤 테두리에 맞게 컨트롤러 매핑 각인을 축소/확대합니다."
-
-msgid "AI GAME TRANSLATION"
-msgstr "AI 게임 번역"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "AI 번역 서비스 활성화"
-
-msgid "TARGET LANGUAGE"
-msgstr "대상 언어"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "AI 번역 서비스 URL"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "번역화면 일시정지"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "컨트롤러 자동구성"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "시스템별 고급 구성"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "스크랩 실행중입니다. 중지할까요?"
 
@@ -3718,41 +3778,11 @@ msgstr "게임 해시 구성이 실행 중입니다. 중지할까요?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "정말 게임목록을 업데이트할까요?"
 
-msgid "Emulator"
-msgstr "에뮬레이터"
-
 msgid "Core"
 msgstr "코어"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "구성을 편집하기 전에 테마를 적용해야 함"
-
-msgid "GAMELIST STYLE"
-msgstr "게임목록 방식"
-
-msgid "basic"
-msgstr "기본"
-
-msgid "detailed"
-msgstr "상세"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "기본 격자 크기"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "게임목록 테마 옵션"
-
-msgid "THEME OPTIONS"
-msgstr "테마 옵션"
-
-msgid "DEFAULT VALUE"
-msgstr "기본값"
-
-msgid "FILE EXTENSIONS"
-msgstr "파일 확장자"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "커스텀 재설정"
 
 msgid "QUICK ACCESS"
 msgstr "빠른 연결"
@@ -3813,42 +3843,6 @@ msgstr "에뮬레이션스테이션 종료"
 
 msgid "REALLY QUIT?"
 msgstr "정말 종료할까요?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "게임 시작 시 자동 저장/불러오기"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "컨트롤러 오버레이 표시"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "커스텀 .PNG 이미지"
-
-msgid "OVERLAY CORNER"
-msgstr "오버레이 코너"
-
-msgid "COLORIZATION"
-msgstr "채색"
-
-msgid "FULL BOOT"
-msgstr "완전한 부팅"
-
-msgid "EMULATED WIIMOTES"
-msgstr "위모트 에뮬레이트"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "화면 레이아웃 변경"
-
-msgid "LARGE SCREEN"
-msgstr "큰 화면"
-
-msgid "SIDE BY SIDE"
-msgstr "나란히"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "내부 해상도"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "시작 시 현재 게임을 실행"
 
 msgid "EDIT METADATA"
 msgstr "메타데이터 편집"
@@ -4905,6 +4899,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "기본"
+
+#~ msgid "detailed"
+#~ msgstr "상세"
 
 #~ msgid "video"
 #~ msgstr "비디오"

@@ -1349,6 +1349,264 @@ msgstr "TEMA A FOST DEZINSTALATĂ CU SUCCES"
 msgid "CURRENT THEME"
 msgstr "TEMA CURENTĂ"
 
+msgid "GAME SETTINGS"
+msgstr "SETĂRI JOCURI"
+
+msgid "TOOLS"
+msgstr "UNELTE"
+
+msgid "UPDATE GAMELISTS"
+msgstr "ACTUALIZEAZĂ LISTELE DE JOCURI"
+
+msgid "ACCOUNTS"
+msgstr "CONTURI"
+
+msgid "NETPLAY SETTINGS"
+msgstr "SETĂRI NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "SETĂRI BIOS"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "VERIFICĂ FIȘIERELE BIOS ÎNAINTE DE A RULA UN JOC"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "SALVEAZĂ/ÎNCARCĂ AUTOMAT"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Încarcă ultima stare salvată la lansarea jocului și salvează starea la "
+"închiderea acestuia."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "INCREMENTARE"
+
+msgid "INCREMENT PER SAVE"
+msgstr "LA FIECARE SALVARE"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr ""
+"Nu suprascrie niciodată stările salvate anterior, creează mereu unele noi."
+
+msgid "INCREMENT SLOT"
+msgstr "PER SESIUNE"
+
+msgid "Increment slot on a new game."
+msgstr "Incrementează slotul la o sesiune de joc nouă."
+
+msgid "DO NOT INCREMENT"
+msgstr "FĂRĂ INCREMENTARE"
+
+msgid "Use current slot on a new game."
+msgstr "Folosește slotul curent la o sesiune de joc nouă."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "ARATĂ MANAGERUL DE SALVĂRI"
+
+msgid "ALWAYS"
+msgstr "MEREU"
+
+msgid "IF NOT EMPTY"
+msgstr "DACĂ NU ESTE GOL"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Arată managerul de stări salvate înainte de lansarea unui joc."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "SETĂRI GLOBALE IMPLICITE"
+
+msgid "GAME ASPECT RATIO"
+msgstr "RAPORT ASPECT JOC"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Forțează jocul să fie redat în acest raport de aspect."
+
+msgid "VIDEO MODE"
+msgstr "MOD VIDEO"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "Setează rezoluția ecranului. Nu afectează rezoluția de redare."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "NETEZEȘTE JOCURILE (FILTRARE BILINEARĂ)"
+
+msgid "ON"
+msgstr "PORNIT"
+
+msgid "OFF"
+msgstr "OPRIT"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Stochează stările trecute pentru a te putea întoarce în trecut în timp real, "
+"dacă este suportat de nucleu."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "SCALARE ÎNTREAGĂ (POTRIVIRE PERFECTĂ)"
+
+msgid "SHADER SET"
+msgstr "PACHET SHADERE"
+
+msgid "VIDEO FILTER"
+msgstr "FILTRU VIDEO"
+
+msgid "DECORATIONS"
+msgstr "RAME"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "ÎNTINDE RAMELE (4K ȘI ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "AFIȘEAZĂ TATUAJ PESTE RAMĂ"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "CONTROLERE SISTEM"
+
+msgid "CUSTOM IMAGE"
+msgstr "IMAGINE PERSONALIZATĂ"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Afișează o imagine suprapusă peste ramă."
+
+msgid "TATTOO CORNER"
+msgstr "POZIȚIA TATUAJELOR"
+
+msgid "NORTH WEST"
+msgstr "NORD VEST"
+
+msgid "NORTH EAST"
+msgstr "NORD EST"
+
+msgid "SOUTH EAST"
+msgstr "SUD EST"
+
+msgid "SOUTH WEST"
+msgstr "SUD VEST"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "CALE IMAGINE PERSONALIZATĂ .PNG"
+
+msgid "RESIZE TATTOO"
+msgstr "REDIMENSIONEAZĂ TATUAJUL"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Micșorează/mărește tatuajul pentru a se potrivi pe marginea ramei."
+
+msgid "LATENCY REDUCTION"
+msgstr "REDUCEREA LATENȚEI"
+
+msgid "AI GAME TRANSLATION"
+msgstr "TRADUCERE JOC CU IA"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "ACTIVEAZĂ SERVICIUL DE TRADUCERE CU IA"
+
+msgid "TARGET LANGUAGE"
+msgstr "LIMBĂ ȚINTĂ"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "URL SERVICIU DE TRADUCERE IA"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "FĂ O PAUZĂ PE ECRANUL TRADUS"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "AUTOCONFIGUREAZĂ CONTROLERELE"
+
+msgid "SYSTEM SETTINGS"
+msgstr "SETĂRI SISTEM"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "CONFIGURĂRI AVANSATE PER SISTEM"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "PRE-RULEAZĂ CADRELE"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Valorile ridicate pot duce la fluctuații."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "FOLOSEȘTE A DOUA INSTANȚĂ DE PRE-RULARE"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Poate preveni omiterile de sunet la apăsarea pe butoane."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "ÎNTÂRZIEREA AUTOMATĂ A CADRELOR"
+
+msgid "AUTO FRAME DELAY"
+msgstr "AUTO-ÎNTÂRZIERE CADRE"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Scade automat întârzierea cadrelor temporar pentru a preveni pierderile de "
+"cadre. Poate introduce bâlbâială."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "RATĂ DE REÎMPROSPĂTARE VARIABILĂ (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "RATĂ DE REÎMPROSPĂTARE VARIABILĂ"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Nu devia de la temporizarea cerută de nucleu. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "Setare curentă"
+
+msgid "DECORATION SET"
+msgstr "PACHET DE RAME"
+
+msgid "Emulator"
+msgstr "Emulator"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "SALVEAZĂ/ÎNCARCĂ AUTOMAT LA LANSARE"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "AFIȘEAZĂ GHIDUL CONTROLERULUI"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "IMAGINE PERSONALIZATĂ .PNG"
+
+msgid "OVERLAY CORNER"
+msgstr "COLȚUL RAMELOR"
+
+msgid "COLORIZATION"
+msgstr "COLORIZARE"
+
+msgid "FULL BOOT"
+msgstr "BOOT-ARE COMPLETĂ"
+
+msgid "EMULATED WIIMOTES"
+msgstr "TELECOMENZI WII EMULATE"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "SCHIMBĂ DISPUNEREA ECRANULUI"
+
+msgid "LARGE SCREEN"
+msgstr "ECRAN MARE"
+
+msgid "SIDE BY SIDE"
+msgstr "UNUL LÂNGĂ ALTUL"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "REZOLUȚIA INTERNĂ"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "EDITEAZĂ PROFILUL PADTOKEY"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "CREEAZĂ UN PROFIL PADTOKEY"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "LANSEAZĂ ACEST JOC LA PORNIRE"
+
 msgid "Points"
 msgstr "Puncte"
 
@@ -1485,12 +1743,6 @@ msgstr "ADAUGĂ LA O COLECȚIE PERSONALIZATĂ…"
 
 msgid "SCRAPE"
 msgstr "PREIA DATE"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "EDITEAZĂ PROFILUL PADTOKEY"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "CREEAZĂ UN PROFIL PADTOKEY"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "OPȚIUNI AVANSATE JOC"
@@ -1664,9 +1916,6 @@ msgstr "ARATĂ SISTEMELE GOALE"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NU AFIȘA GRUPURI CARE CONȚIN UN SINGUR SISTEM"
 
-msgid "UPDATE GAMELISTS"
-msgstr "ACTUALIZEAZĂ LISTELE DE JOCURI"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1725,12 +1974,6 @@ msgstr "Fișierul nu a fost găsit"
 
 msgid "Unsupported document"
 msgstr "Document nesuportat"
-
-msgid "ON"
-msgstr "PORNIT"
-
-msgid "OFF"
-msgstr "OPRIT"
 
 msgid "Nothing playing"
 msgstr "Nimic jucat"
@@ -2194,6 +2437,96 @@ msgstr "SCANEAZĂ CODUL CU TELEFONUL SAU DESCHIDE"
 msgid "WAITING FOR APPROVAL..."
 msgstr "SE AȘTEAPTĂ APROBAREA..."
 
+msgid "THEME CONFIGURATION"
+msgstr "CONFIGURARE TEMĂ"
+
+msgid "GAMELIST STYLE"
+msgstr "STIL LISTĂ DE JOCURI"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "MĂRIME IMPLICITĂ GRILĂ"
+
+msgid "THEME OPTIONS"
+msgstr "OPȚIUNI TEMĂ"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "OPȚIUNI TEMĂ LISTĂ DE JOCURI"
+
+msgid "DEFAULT VALUE"
+msgstr "VALOARE IMPLICITĂ"
+
+msgid "GAMELIST OPTIONS"
+msgstr "OPȚIUNI LISTĂ DE JOCURI"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "ARATĂ JOCURILE FAVORITE LA ÎNCEPUT"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "ARATĂ FIȘIERELE ASCUNSE"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "ADÂNCIMEA DOSARELOR DE INDEXAT"
+
+msgid "SHOW FOLDERS"
+msgstr "ARATĂ DOSARELE"
+
+msgid "always"
+msgstr "mereu"
+
+msgid "never"
+msgstr "niciodată"
+
+msgid "having multiple games"
+msgstr "când conțin mai multe jocuri"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "ARATĂ DOSARUL PĂRINTE „..”"
+
+msgid "ICONS"
+msgstr "PICTOGRAME"
+
+msgid "SHOW TAGS ICONS"
+msgstr "ARATĂ PICTOGRAME ETICHETE"
+
+msgid "AFTER NAME"
+msgstr "DUPĂ NUME"
+
+msgid "BEFORE NAME"
+msgstr "ÎNAINTEA NUMELUI"
+
+msgid "SHOW REGION FLAG"
+msgstr "ARATĂ STEAGUL REGIUNII"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ARATĂ PICTOGRAMĂ STARE SALVATĂ"
+
+msgid "SHOW MANUAL ICON"
+msgstr "ARATĂ PICTOGRAMĂ MANUAL"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "ARATĂ PICTOGRAMĂ RETROREALIZĂRI"
+
+msgid "SHOW GUN ICON"
+msgstr "ARATĂ PICTOGRAMĂ PISTOL"
+
+msgid "SHOW WHEEL ICON"
+msgstr "ARATĂ PICTOGRAMĂ VOLAN"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "ARATĂ PICROGRAMĂ TRACKBALL"
+
+msgid "SHOW SPINNER ICON"
+msgstr "ARATĂ PICROGRAMĂ SPINNER"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "ARATĂ NUMELE DE FIȘIERE ÎN LOC"
+
+msgid "FILE EXTENSIONS"
+msgstr "EXTENSII FIȘIERE"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "RESETEAZĂ SETĂRILE"
+
 msgid "FAVORITE SONGS"
 msgstr "MELODII FAVORITE"
 
@@ -2238,9 +2571,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "FOLOSEȘTE OMX PLAYER (CU ACCELERARE HARDWARE)"
-
-msgid "TOOLS"
-msgstr "UNELTE"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "NU MAI LANSA ACEST JOC LA PORNIRE"
@@ -2451,9 +2781,6 @@ msgstr ""
 "Micșorează latența când se derulează o listă de jocuri completă cu metadate, "
 "dar mărește timpul de boot"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "ADÂNCIMEA DOSARELOR DE INDEXAT"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2617,9 +2944,6 @@ msgstr "OSAKA"
 msgid "SEOUL"
 msgstr "SEOUL"
 
-msgid "NETPLAY SETTINGS"
-msgstr "SETĂRI NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "ACTIVEAZĂ NETPLAY"
 
@@ -2673,17 +2997,8 @@ msgstr "SETĂRI INTERFAȚĂ"
 msgid "APPEARANCE"
 msgstr "ASPECT"
 
-msgid "GAMELIST OPTIONS"
-msgstr "OPȚIUNI LISTĂ DE JOCURI"
-
-msgid "ICONS"
-msgstr "PICTOGRAME"
-
 msgid "THEME SET"
 msgstr "PACHET TEMATIC"
-
-msgid "THEME CONFIGURATION"
-msgstr "CONFIGURARE TEMĂ"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "SETĂRI ECONOMIZOR DE ECRAN"
@@ -2733,32 +3048,8 @@ msgstr "PICTOGRAMĂ"
 msgid "ICON AND TEXT"
 msgstr "PICTOGRAMĂ ȘI TEXT"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "ARATĂ JOCURILE FAVORITE LA ÎNCEPUT"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "ARATĂ FIȘIERELE ASCUNSE"
-
-msgid "SHOW FOLDERS"
-msgstr "ARATĂ DOSARELE"
-
-msgid "always"
-msgstr "mereu"
-
-msgid "never"
-msgstr "niciodată"
-
-msgid "having multiple games"
-msgstr "când conțin mai multe jocuri"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "ARATĂ DOSARELE LA ÎNCEPUT"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "ARATĂ DOSARUL PĂRINTE „..”"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "ARATĂ NUMELE DE FIȘIERE ÎN LOC"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "IGNORĂ ARTICOLELE PREPUSE ÎN SORTARE"
@@ -2766,41 +3057,8 @@ msgstr "IGNORĂ ARTICOLELE PREPUSE ÎN SORTARE"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignoră „The” și „A” dacă sunt la începutul numelui."
 
-msgid "SHOW TAGS ICONS"
-msgstr "ARATĂ PICTOGRAME ETICHETE"
-
-msgid "BEFORE NAME"
-msgstr "ÎNAINTEA NUMELUI"
-
-msgid "AFTER NAME"
-msgstr "DUPĂ NUME"
-
-msgid "SHOW REGION FLAG"
-msgstr "ARATĂ STEAGUL REGIUNII"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ARATĂ PICTOGRAMĂ STARE SALVATĂ"
-
-msgid "SHOW MANUAL ICON"
-msgstr "ARATĂ PICTOGRAMĂ MANUAL"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "ARATĂ PICTOGRAMĂ RETROREALIZĂRI"
-
-msgid "SHOW GUN ICON"
-msgstr "ARATĂ PICTOGRAMĂ PISTOL"
-
-msgid "SHOW WHEEL ICON"
-msgstr "ARATĂ PICTOGRAMĂ VOLAN"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "ARATĂ PICROGRAMĂ TRACKBALL"
-
-msgid "SHOW SPINNER ICON"
-msgstr "ARATĂ PICROGRAMĂ SPINNER"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "ACTUALIZĂRI ȘI DESCĂRCĂRI"
@@ -2864,9 +3122,6 @@ msgstr "STARE DESCĂRCARE"
 
 msgid "SCRAPER"
 msgstr "PRELUARE INFORMAȚII"
-
-msgid "ACCOUNTS"
-msgstr "CONTURI"
 
 msgid "SCRAPING DATABASE"
 msgstr "BAZA DE DATE PENTRU INFORMAȚII"
@@ -3195,9 +3450,6 @@ msgstr "TEMĂ"
 msgid "VIDEO OUTPUT"
 msgstr "IEȘIRE VIDEO"
 
-msgid "VIDEO MODE"
-msgstr "MOD VIDEO"
-
 msgid "Sets the display's resolution."
 msgstr "Setează rezoluția ecranului."
 
@@ -3221,9 +3473,6 @@ msgstr "ROTAȚIE ECRAN"
 
 msgid "DMD SCREEN"
 msgstr "ECRAN DMD"
-
-msgid "SYSTEM SETTINGS"
-msgstr "SETĂRI SISTEM"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "ARATĂ CEASUL ÎN FORMAT 12 ORE"
@@ -3346,9 +3595,6 @@ msgstr "HDR"
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr "Permite conținut HDR cum ar fi fluxurile Moonlight HDR către ecran."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "RATĂ DE REÎMPROSPĂTARE VARIABILĂ"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3369,9 +3615,6 @@ msgstr "IMAGINE BATOCERA"
 
 msgid "SPLASH SETTING"
 msgstr "SETĂRI ECRAN DE PORNIRE"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "VERIFICĂ FIȘIERELE BIOS ÎNAINTE DE A RULA UN JOC"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "TASTE MULTIMEDIA"
@@ -3578,9 +3821,6 @@ msgstr "MENIU PRINCIPAL"
 msgid "KODI MEDIA CENTER"
 msgstr "CENTRU MEDIA KODI"
 
-msgid "GAME SETTINGS"
-msgstr "SETĂRI JOCURI"
-
 msgid "CONFIGURE INPUT"
 msgstr "CONFIGUREAZĂ INTRARE"
 
@@ -3599,186 +3839,6 @@ msgstr "EȘTI SIGUR CĂ DOREȘTI SĂ CONFIGUREZI INTRAREA?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "INTRODU CODUL PENTRU DEBLOCARE"
 
-msgid "LATENCY REDUCTION"
-msgstr "REDUCEREA LATENȚEI"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "PRE-RULEAZĂ CADRELE"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Valorile ridicate pot duce la fluctuații."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "FOLOSEȘTE A DOUA INSTANȚĂ DE PRE-RULARE"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Poate preveni omiterile de sunet la apăsarea pe butoane."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "ÎNTÂRZIEREA AUTOMATĂ A CADRELOR"
-
-msgid "AUTO FRAME DELAY"
-msgstr "AUTO-ÎNTÂRZIERE CADRE"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Scade automat întârzierea cadrelor temporar pentru a preveni pierderile de "
-"cadre. Poate introduce bâlbâială."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "RATĂ DE REÎMPROSPĂTARE VARIABILĂ (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Nu devia de la temporizarea cerută de nucleu. G-Sync, FreeSync, HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "PACHET DE RAME"
-
-msgid "Current setting"
-msgstr "Setare curentă"
-
-msgid "BIOS SETTINGS"
-msgstr "SETĂRI BIOS"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "SALVEAZĂ/ÎNCARCĂ AUTOMAT"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Încarcă ultima stare salvată la lansarea jocului și salvează starea la "
-"închiderea acestuia."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "INCREMENTARE"
-
-msgid "INCREMENT PER SAVE"
-msgstr "LA FIECARE SALVARE"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr ""
-"Nu suprascrie niciodată stările salvate anterior, creează mereu unele noi."
-
-msgid "INCREMENT SLOT"
-msgstr "PER SESIUNE"
-
-msgid "Increment slot on a new game."
-msgstr "Incrementează slotul la o sesiune de joc nouă."
-
-msgid "DO NOT INCREMENT"
-msgstr "FĂRĂ INCREMENTARE"
-
-msgid "Use current slot on a new game."
-msgstr "Folosește slotul curent la o sesiune de joc nouă."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "ARATĂ MANAGERUL DE SALVĂRI"
-
-msgid "ALWAYS"
-msgstr "MEREU"
-
-msgid "IF NOT EMPTY"
-msgstr "DACĂ NU ESTE GOL"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Arată managerul de stări salvate înainte de lansarea unui joc."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "SETĂRI GLOBALE IMPLICITE"
-
-msgid "GAME ASPECT RATIO"
-msgstr "RAPORT ASPECT JOC"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Forțează jocul să fie redat în acest raport de aspect."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "Setează rezoluția ecranului. Nu afectează rezoluția de redare."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "NETEZEȘTE JOCURILE (FILTRARE BILINEARĂ)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Stochează stările trecute pentru a te putea întoarce în trecut în timp real, "
-"dacă este suportat de nucleu."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "SCALARE ÎNTREAGĂ (POTRIVIRE PERFECTĂ)"
-
-msgid "SHADER SET"
-msgstr "PACHET SHADERE"
-
-msgid "VIDEO FILTER"
-msgstr "FILTRU VIDEO"
-
-msgid "DECORATIONS"
-msgstr "RAME"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "ÎNTINDE RAMELE (4K ȘI ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "AFIȘEAZĂ TATUAJ PESTE RAMĂ"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "CONTROLERE SISTEM"
-
-msgid "CUSTOM IMAGE"
-msgstr "IMAGINE PERSONALIZATĂ"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Afișează o imagine suprapusă peste ramă."
-
-msgid "TATTOO CORNER"
-msgstr "POZIȚIA TATUAJELOR"
-
-msgid "NORTH WEST"
-msgstr "NORD VEST"
-
-msgid "NORTH EAST"
-msgstr "NORD EST"
-
-msgid "SOUTH EAST"
-msgstr "SUD EST"
-
-msgid "SOUTH WEST"
-msgstr "SUD VEST"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "CALE IMAGINE PERSONALIZATĂ .PNG"
-
-msgid "RESIZE TATTOO"
-msgstr "REDIMENSIONEAZĂ TATUAJUL"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Micșorează/mărește tatuajul pentru a se potrivi pe marginea ramei."
-
-msgid "AI GAME TRANSLATION"
-msgstr "TRADUCERE JOC CU IA"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "ACTIVEAZĂ SERVICIUL DE TRADUCERE CU IA"
-
-msgid "TARGET LANGUAGE"
-msgstr "LIMBĂ ȚINTĂ"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "URL SERVICIU DE TRADUCERE IA"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "FĂ O PAUZĂ PE ECRANUL TRADUS"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "AUTOCONFIGUREAZĂ CONTROLERELE"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "CONFIGURĂRI AVANSATE PER SISTEM"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "PRELUAREA INFORMAȚIILOR ESTE ÎN CURS. DOREȘTI SĂ O OPREȘTI?"
 
@@ -3788,41 +3848,11 @@ msgstr "SE CALCULEAZĂ HASH-URILE JOCURILOR. DOREȘTI SĂ OPREȘTI PROCESUL?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "DOREȘTI ACTUALIZAREA LISTELOR DE JOCURI?"
 
-msgid "Emulator"
-msgstr "Emulator"
-
 msgid "Core"
 msgstr "Nucleu"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "TREBUIE SĂ APLICI TEMA ÎNAINTE DE A-I EDITA CONFIGURAȚIA"
-
-msgid "GAMELIST STYLE"
-msgstr "STIL LISTĂ DE JOCURI"
-
-msgid "basic"
-msgstr "de bază"
-
-msgid "detailed"
-msgstr "detaliat"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "MĂRIME IMPLICITĂ GRILĂ"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "OPȚIUNI TEMĂ LISTĂ DE JOCURI"
-
-msgid "THEME OPTIONS"
-msgstr "OPȚIUNI TEMĂ"
-
-msgid "DEFAULT VALUE"
-msgstr "VALOARE IMPLICITĂ"
-
-msgid "FILE EXTENSIONS"
-msgstr "EXTENSII FIȘIERE"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "RESETEAZĂ SETĂRILE"
 
 msgid "QUICK ACCESS"
 msgstr "ACCES RAPID"
@@ -3883,42 +3913,6 @@ msgstr "ÎNCHIDE EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "DOREȘTI SĂ ÎNCHIZI?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "SALVEAZĂ/ÎNCARCĂ AUTOMAT LA LANSARE"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "AFIȘEAZĂ GHIDUL CONTROLERULUI"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "IMAGINE PERSONALIZATĂ .PNG"
-
-msgid "OVERLAY CORNER"
-msgstr "COLȚUL RAMELOR"
-
-msgid "COLORIZATION"
-msgstr "COLORIZARE"
-
-msgid "FULL BOOT"
-msgstr "BOOT-ARE COMPLETĂ"
-
-msgid "EMULATED WIIMOTES"
-msgstr "TELECOMENZI WII EMULATE"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "SCHIMBĂ DISPUNEREA ECRANULUI"
-
-msgid "LARGE SCREEN"
-msgstr "ECRAN MARE"
-
-msgid "SIDE BY SIDE"
-msgstr "UNUL LÂNGĂ ALTUL"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "REZOLUȚIA INTERNĂ"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "LANSEAZĂ ACEST JOC LA PORNIRE"
 
 msgid "EDIT METADATA"
 msgstr "EDITEAZĂ METADATELE"
@@ -4996,6 +4990,12 @@ msgstr "%s : NIMIC DE REDAT ÎN ACEASTĂ LISTĂ"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NU RĂSPUNDE"
+
+#~ msgid "basic"
+#~ msgstr "de bază"
+
+#~ msgid "detailed"
+#~ msgstr "detaliat"
 
 #~ msgid "video"
 #~ msgstr "video"

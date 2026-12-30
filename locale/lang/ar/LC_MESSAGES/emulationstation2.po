@@ -1369,6 +1369,258 @@ msgstr "تم حذف السمة بنجاح"
 msgid "CURRENT THEME"
 msgstr "السمة الحالية"
 
+msgid "GAME SETTINGS"
+msgstr "إٍِِِعدادات الألعاب"
+
+msgid "TOOLS"
+msgstr "الأدوات"
+
+msgid "UPDATE GAMELISTS"
+msgstr "تحديث قائمة الألعاب"
+
+msgid "ACCOUNTS"
+msgstr "حسابات"
+
+msgid "NETPLAY SETTINGS"
+msgstr "اعدادات اللعب عبر الانترنت (نت بلاي) NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "إعدادات النظام الأساسي والإخراج"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "تفقد ملفات البايوس قبل تشغيل لعبة"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "الحفظ/التحميل التلقائي"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr "تحميل آخر مِلف حفظ حين تشغيل اللعبة وحفظ حالة اللعبة حين الخروج."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "حالات حفظ متزايدة"
+
+msgid "INCREMENT PER SAVE"
+msgstr "زيادة حسب حالة الحفظ"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "عدم استبدال حالات الحفظ القديمة، دوما أنشئ حالات جديدة."
+
+msgid "INCREMENT SLOT"
+msgstr "زيادة الفتحة (SLOT)"
+
+msgid "Increment slot on a new game."
+msgstr "زيادة فُتحة (slot) عند بدئ لُعبة جديدة."
+
+msgid "DO NOT INCREMENT"
+msgstr "لا تزيد"
+
+msgid "Use current slot on a new game."
+msgstr "استعمل الفُتحة (slot) الحالية عند بدئ لُعبة جديدة."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "عرض مدير حالات الحفظ"
+
+msgid "ALWAYS"
+msgstr "دائماً"
+
+msgid "IF NOT EMPTY"
+msgstr "ان لم تكن فارغة"
+
+msgid "Display savestate manager before launching a game."
+msgstr "عرض مدير حالات الحفظ قبل تشغيل لعبة."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "الإعدادات العامة الافتراضية"
+
+msgid "GAME ASPECT RATIO"
+msgstr "نسبة ارتفاع عرض الشاشة"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "إرغام اللعبة على العرض (render) بنسبة ارتفاع الشاشة هذه."
+
+msgid "VIDEO MODE"
+msgstr "وضع الفيديو"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "تغيير دقة الشاشة.لن يؤثر على دقة شاشة التَّصيِيِر."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "الألعاب السلسة (التصفية الخطية الثنائية)"
+
+msgid "ON"
+msgstr "تشغيل"
+
+msgid "OFF"
+msgstr "تعطيل"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr "بحفظ حالات الحفظ السابقة يمكنك الترجيع آنيًا، اذا كانت النواة تدعم ذلك."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "تحجيم عددي (بكسل برفكت)"
+
+msgid "SHADER SET"
+msgstr "مظللات الفيديو"
+
+msgid "VIDEO FILTER"
+msgstr "مرشح الفيديو"
+
+msgid "DECORATIONS"
+msgstr "التزيينات"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "تمديد الحواف (جودة 4K وَ ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "عرض الوشم على الحواف"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "لوحات تحكم النظام"
+
+msgid "CUSTOM IMAGE"
+msgstr "صورة مخصصة"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "عرض صورة فوق الحواف."
+
+msgid "TATTOO CORNER"
+msgstr "زاوية الوشم"
+
+msgid "NORTH WEST"
+msgstr "شمال غرب"
+
+msgid "NORTH EAST"
+msgstr "شمال شرق"
+
+msgid "SOUTH EAST"
+msgstr "جنوب شرق"
+
+msgid "SOUTH WEST"
+msgstr "جنوب غرب"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "مسار صورة PNG. مخصص"
+
+msgid "RESIZE TATTOO"
+msgstr "تصغير الوشم"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "انكماش/اتساع الوشم ليتوافق مع إطار الحواف."
+
+msgid "LATENCY REDUCTION"
+msgstr "خفض الاستجابة"
+
+msgid "AI GAME TRANSLATION"
+msgstr "مترجم اللعبة بالذكاء الصناعي"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "تفعيل خدمة الترجمة الآلية بالذكاء الصناعي"
+
+msgid "TARGET LANGUAGE"
+msgstr "اللغة المطلوبة"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "رابط خدمة الترجمة الآلية بالذكاء الصناعي"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "توقف مؤقت للشاشة المترجمة"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "إعداد تلقائي لجهاز التحكم"
+
+msgid "SYSTEM SETTINGS"
+msgstr "إعدادات النظام"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "إعدادات متقدمة لكل نظام"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "معالجة الإطارات بميزة RUN-AHEAD"
+
+msgid "High numbers can result in visible jitter."
+msgstr "قد تتسبب قيم عالية في تشوه مرئي."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "للتخفيف من بطئ تفاعل الأزرار مع الألعاب"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "يعطل تخطي الصوت عند الضغط على زر ما."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "تأخير إطار تلقائي"
+
+msgid "AUTO FRAME DELAY"
+msgstr "تأخير إطار تلقائي"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"تنقيص تباطؤ الإطار تلقائياً موقتاً لمنع الدروب فريم (frame drops)، قد يسبب "
+"تقطيع."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "نسبة التحديث المتغيرة (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "إنعاش المعدل متغير"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr "لا تحيد عن التوقيت المتطلب من النواة .G-Sync، FreeSync، HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "الإعدادات الحالية"
+
+msgid "DECORATION SET"
+msgstr "اختيار التزيين"
+
+msgid "Emulator"
+msgstr "المحاكي"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "حفظ/تحميل تلقائي"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "عرض تراكبات (OVERLAYS) وحدة التحكم"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "صورة PNG. مخصصة"
+
+msgid "OVERLAY CORNER"
+msgstr "زاوية التراكب (OVERLAY CORNER)"
+
+msgid "COLORIZATION"
+msgstr "تلوين"
+
+msgid "FULL BOOT"
+msgstr "إقلاع كامل"
+
+msgid "EMULATED WIIMOTES"
+msgstr "عصي ويمو (WIIMOTES) محاكاة"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "تغيير شاشة العرض"
+
+msgid "LARGE SCREEN"
+msgstr "شاشة كبيرة"
+
+msgid "SIDE BY SIDE"
+msgstr "جنبا إلى جنب"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "دقة الشاشة الداخلية"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "تعديل الملف الشخصي لوحدة التحكم إلى لوحة المفاتيح"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "إنشاء ملف شخصي لوحدة التحكم إلى لوحة المفاتيح"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "تشغيل هذه اللعبة عند بداية التشغيل"
+
 msgid "Points"
 msgstr "النقاط"
 
@@ -1505,12 +1757,6 @@ msgstr "إضافة إلى المجموعة المخصصة…"
 
 msgid "SCRAPE"
 msgstr "جلب"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "تعديل الملف الشخصي لوحدة التحكم إلى لوحة المفاتيح"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "إنشاء ملف شخصي لوحدة التحكم إلى لوحة المفاتيح"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "خيارات اللعبة المتقدمة"
@@ -1678,9 +1924,6 @@ msgstr "عرض الأنظمة الفارغة (بدون ألعاب)"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "لا تعرض المجموعات التي تستخدم نظامًا واحدًا فقط"
 
-msgid "UPDATE GAMELISTS"
-msgstr "تحديث قائمة الألعاب"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1739,12 +1982,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "تشغيل"
-
-msgid "OFF"
-msgstr "تعطيل"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2207,6 +2444,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "خصائص السِمَة"
+
+msgid "GAMELIST STYLE"
+msgstr "نمط قائمة الألعاب"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "حجم المصفوفة الإفتراضي"
+
+msgid "THEME OPTIONS"
+msgstr "خيارات السمة"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "خيارات سِمَة قائمة الألعاب"
+
+msgid "DEFAULT VALUE"
+msgstr "قيمة إفتراضية"
+
+msgid "GAMELIST OPTIONS"
+msgstr "خيارات قائمة الألعاب"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "عرض المفضلة بالأعلى"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "عرض الملفات المخفية"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "عمق الدليل للفهرس"
+
+msgid "SHOW FOLDERS"
+msgstr "عرض المجلدات"
+
+msgid "always"
+msgstr "دائماً"
+
+msgid "never"
+msgstr "أبداً"
+
+msgid "having multiple games"
+msgstr "تمتلك عدة العاب"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "عرض '..' للمجلد الرئيسي PARENT"
+
+msgid "ICONS"
+msgstr "الأيقونات"
+
+msgid "SHOW TAGS ICONS"
+msgstr "إظهار أيقونات اللأوسمة"
+
+msgid "AFTER NAME"
+msgstr "بعد الاسم"
+
+msgid "BEFORE NAME"
+msgstr "قبل الاسم"
+
+msgid "SHOW REGION FLAG"
+msgstr "عرض عَلَم المنطقة"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "عرض أيقونة حالة الحفظ"
+
+msgid "SHOW MANUAL ICON"
+msgstr "إظهار أيقونة دليل الاستخدام"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "إظهار أيقونة RETROACHIEVEMENTS"
+
+msgid "SHOW GUN ICON"
+msgstr "إظهار أيقونة البندقية"
+
+msgid "SHOW WHEEL ICON"
+msgstr "إظهار أيقونة المِقْوَد"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "إظهار أيقونة كرة التتبع"
+
+msgid "SHOW SPINNER ICON"
+msgstr "إظهار رمز الدوار"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "عرض اسم الملف في القائمة"
+
+msgid "FILE EXTENSIONS"
+msgstr "إمتدادات الملفات"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "إعادة تعيين الإعدادات"
+
 msgid "FAVORITE SONGS"
 msgstr "الأغاني المفضلة"
 
@@ -2247,9 +2574,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "استعمال قارئ OMX (مُسرَّع بالأجهزة)"
-
-msgid "TOOLS"
-msgstr "الأدوات"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "إيقاف تشغيل هذه اللعبة حين بدئ تشغيل النظام"
@@ -2448,9 +2772,6 @@ msgstr ""
 "يقلل من التباطؤ (التهنيج) عند التمرير عبر قائمة الألعاب المجلوب محتواها ، "
 "يزيد من مدة الإقلاع"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "عمق الدليل للفهرس"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2614,9 +2935,6 @@ msgstr "أوساكا"
 msgid "SEOUL"
 msgstr "سول-كوريا"
 
-msgid "NETPLAY SETTINGS"
-msgstr "اعدادات اللعب عبر الانترنت (نت بلاي) NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "تفعيل اللعب عبر الانترنت (نت بلاي) NETPLAY"
 
@@ -2668,17 +2986,8 @@ msgstr "إعدادات واجهة المستخدم"
 msgid "APPEARANCE"
 msgstr "المظهر"
 
-msgid "GAMELIST OPTIONS"
-msgstr "خيارات قائمة الألعاب"
-
-msgid "ICONS"
-msgstr "الأيقونات"
-
 msgid "THEME SET"
 msgstr "السِمَة"
-
-msgid "THEME CONFIGURATION"
-msgstr "خصائص السِمَة"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "إعدادات شاشة التوقف"
@@ -2728,32 +3037,8 @@ msgstr "أيقونة"
 msgid "ICON AND TEXT"
 msgstr "أيقونة ونَص"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "عرض المفضلة بالأعلى"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "عرض الملفات المخفية"
-
-msgid "SHOW FOLDERS"
-msgstr "عرض المجلدات"
-
-msgid "always"
-msgstr "دائماً"
-
-msgid "never"
-msgstr "أبداً"
-
-msgid "having multiple games"
-msgstr "تمتلك عدة العاب"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "إظهار المجلدات أولاً"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "عرض '..' للمجلد الرئيسي PARENT"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "عرض اسم الملف في القائمة"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "تجاهل أدوات التعريف في بداية الكلمات عند الترتيب"
@@ -2761,41 +3046,8 @@ msgstr "تجاهل أدوات التعريف في بداية الكلمات عن
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "تجاهل ('The'وَ'A') في بداية اسم اللعبة."
 
-msgid "SHOW TAGS ICONS"
-msgstr "إظهار أيقونات اللأوسمة"
-
-msgid "BEFORE NAME"
-msgstr "قبل الاسم"
-
-msgid "AFTER NAME"
-msgstr "بعد الاسم"
-
-msgid "SHOW REGION FLAG"
-msgstr "عرض عَلَم المنطقة"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "عرض أيقونة حالة الحفظ"
-
-msgid "SHOW MANUAL ICON"
-msgstr "إظهار أيقونة دليل الاستخدام"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "إظهار أيقونة RETROACHIEVEMENTS"
-
-msgid "SHOW GUN ICON"
-msgstr "إظهار أيقونة البندقية"
-
-msgid "SHOW WHEEL ICON"
-msgstr "إظهار أيقونة المِقْوَد"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "إظهار أيقونة كرة التتبع"
-
-msgid "SHOW SPINNER ICON"
-msgstr "إظهار رمز الدوار"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "تحديثات و تنزيلات"
@@ -2859,9 +3111,6 @@ msgstr "حالة التحميل"
 
 msgid "SCRAPER"
 msgstr "الجالِب"
-
-msgid "ACCOUNTS"
-msgstr "حسابات"
 
 msgid "SCRAPING DATABASE"
 msgstr "جلب قاعدة البيانات"
@@ -3190,9 +3439,6 @@ msgstr "السِمَة"
 msgid "VIDEO OUTPUT"
 msgstr "مخرج الفيديو"
 
-msgid "VIDEO MODE"
-msgstr "وضع الفيديو"
-
 msgid "Sets the display's resolution."
 msgstr "تعيين دقة العرض."
 
@@ -3216,9 +3462,6 @@ msgstr "تدوير الشاشة"
 
 msgid "DMD SCREEN"
 msgstr "شاشة DMD"
-
-msgid "SYSTEM SETTINGS"
-msgstr "إعدادات النظام"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "عرض الساعة بنمط 12 بدل 24"
@@ -3334,9 +3577,6 @@ msgstr "النطاق الديناميكي العالي HDR"
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr "يسمح بعرض محتوى HDR مثل بثوث Moonlight HDR على الشاشة."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "إنعاش المعدل متغير"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3355,9 +3595,6 @@ msgstr "صورة إقلاع باتوسيرا"
 
 msgid "SPLASH SETTING"
 msgstr "خصائص شاشة الافتتاحية"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "تفقد ملفات البايوس قبل تشغيل لعبة"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "ازرار الوسائط المتعددة"
@@ -3563,9 +3800,6 @@ msgstr "القائمة الرئيسية"
 msgid "KODI MEDIA CENTER"
 msgstr "مشغل الوسائط كودي KODI"
 
-msgid "GAME SETTINGS"
-msgstr "إٍِِِعدادات الألعاب"
-
 msgid "CONFIGURE INPUT"
 msgstr "إعدادات الإدخال"
 
@@ -3584,180 +3818,6 @@ msgstr "أمتأكد أنك ترغب في تهيئة الإدخال؟"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "أدخل الكود الآن للفتح"
 
-msgid "LATENCY REDUCTION"
-msgstr "خفض الاستجابة"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "معالجة الإطارات بميزة RUN-AHEAD"
-
-msgid "High numbers can result in visible jitter."
-msgstr "قد تتسبب قيم عالية في تشوه مرئي."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "للتخفيف من بطئ تفاعل الأزرار مع الألعاب"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "يعطل تخطي الصوت عند الضغط على زر ما."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "تأخير إطار تلقائي"
-
-msgid "AUTO FRAME DELAY"
-msgstr "تأخير إطار تلقائي"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"تنقيص تباطؤ الإطار تلقائياً موقتاً لمنع الدروب فريم (frame drops)، قد يسبب "
-"تقطيع."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "نسبة التحديث المتغيرة (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr "لا تحيد عن التوقيت المتطلب من النواة .G-Sync، FreeSync، HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "اختيار التزيين"
-
-msgid "Current setting"
-msgstr "الإعدادات الحالية"
-
-msgid "BIOS SETTINGS"
-msgstr "إعدادات النظام الأساسي والإخراج"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "الحفظ/التحميل التلقائي"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr "تحميل آخر مِلف حفظ حين تشغيل اللعبة وحفظ حالة اللعبة حين الخروج."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "حالات حفظ متزايدة"
-
-msgid "INCREMENT PER SAVE"
-msgstr "زيادة حسب حالة الحفظ"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "عدم استبدال حالات الحفظ القديمة، دوما أنشئ حالات جديدة."
-
-msgid "INCREMENT SLOT"
-msgstr "زيادة الفتحة (SLOT)"
-
-msgid "Increment slot on a new game."
-msgstr "زيادة فُتحة (slot) عند بدئ لُعبة جديدة."
-
-msgid "DO NOT INCREMENT"
-msgstr "لا تزيد"
-
-msgid "Use current slot on a new game."
-msgstr "استعمل الفُتحة (slot) الحالية عند بدئ لُعبة جديدة."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "عرض مدير حالات الحفظ"
-
-msgid "ALWAYS"
-msgstr "دائماً"
-
-msgid "IF NOT EMPTY"
-msgstr "ان لم تكن فارغة"
-
-msgid "Display savestate manager before launching a game."
-msgstr "عرض مدير حالات الحفظ قبل تشغيل لعبة."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "الإعدادات العامة الافتراضية"
-
-msgid "GAME ASPECT RATIO"
-msgstr "نسبة ارتفاع عرض الشاشة"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "إرغام اللعبة على العرض (render) بنسبة ارتفاع الشاشة هذه."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "تغيير دقة الشاشة.لن يؤثر على دقة شاشة التَّصيِيِر."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "الألعاب السلسة (التصفية الخطية الثنائية)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr "بحفظ حالات الحفظ السابقة يمكنك الترجيع آنيًا، اذا كانت النواة تدعم ذلك."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "تحجيم عددي (بكسل برفكت)"
-
-msgid "SHADER SET"
-msgstr "مظللات الفيديو"
-
-msgid "VIDEO FILTER"
-msgstr "مرشح الفيديو"
-
-msgid "DECORATIONS"
-msgstr "التزيينات"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "تمديد الحواف (جودة 4K وَ ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "عرض الوشم على الحواف"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "لوحات تحكم النظام"
-
-msgid "CUSTOM IMAGE"
-msgstr "صورة مخصصة"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "عرض صورة فوق الحواف."
-
-msgid "TATTOO CORNER"
-msgstr "زاوية الوشم"
-
-msgid "NORTH WEST"
-msgstr "شمال غرب"
-
-msgid "NORTH EAST"
-msgstr "شمال شرق"
-
-msgid "SOUTH EAST"
-msgstr "جنوب شرق"
-
-msgid "SOUTH WEST"
-msgstr "جنوب غرب"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "مسار صورة PNG. مخصص"
-
-msgid "RESIZE TATTOO"
-msgstr "تصغير الوشم"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "انكماش/اتساع الوشم ليتوافق مع إطار الحواف."
-
-msgid "AI GAME TRANSLATION"
-msgstr "مترجم اللعبة بالذكاء الصناعي"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "تفعيل خدمة الترجمة الآلية بالذكاء الصناعي"
-
-msgid "TARGET LANGUAGE"
-msgstr "اللغة المطلوبة"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "رابط خدمة الترجمة الآلية بالذكاء الصناعي"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "توقف مؤقت للشاشة المترجمة"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "إعداد تلقائي لجهاز التحكم"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "إعدادات متقدمة لكل نظام"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "الجالِب يعمل حالياً. أترغب في إيقافه؟"
 
@@ -3767,41 +3827,11 @@ msgstr "تجزئة اللعبة تعمل حالياً. هل تريد ايقاف�
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "أترغب حقا في تحديث قائمة الألعاب؟"
 
-msgid "Emulator"
-msgstr "المحاكي"
-
 msgid "Core"
 msgstr "النواة"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "عليك باستعمال السِمَة قبل تعديل خصائصها"
-
-msgid "GAMELIST STYLE"
-msgstr "نمط قائمة الألعاب"
-
-msgid "basic"
-msgstr "أساسي"
-
-msgid "detailed"
-msgstr "مفصّل"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "حجم المصفوفة الإفتراضي"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "خيارات سِمَة قائمة الألعاب"
-
-msgid "THEME OPTIONS"
-msgstr "خيارات السمة"
-
-msgid "DEFAULT VALUE"
-msgstr "قيمة إفتراضية"
-
-msgid "FILE EXTENSIONS"
-msgstr "إمتدادات الملفات"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "إعادة تعيين الإعدادات"
 
 msgid "QUICK ACCESS"
 msgstr "الوصول السريع"
@@ -3862,42 +3892,6 @@ msgstr "خروج من المُحاكي"
 
 msgid "REALLY QUIT?"
 msgstr "هل فعلا تريد الخروج؟"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "حفظ/تحميل تلقائي"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "عرض تراكبات (OVERLAYS) وحدة التحكم"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "صورة PNG. مخصصة"
-
-msgid "OVERLAY CORNER"
-msgstr "زاوية التراكب (OVERLAY CORNER)"
-
-msgid "COLORIZATION"
-msgstr "تلوين"
-
-msgid "FULL BOOT"
-msgstr "إقلاع كامل"
-
-msgid "EMULATED WIIMOTES"
-msgstr "عصي ويمو (WIIMOTES) محاكاة"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "تغيير شاشة العرض"
-
-msgid "LARGE SCREEN"
-msgstr "شاشة كبيرة"
-
-msgid "SIDE BY SIDE"
-msgstr "جنبا إلى جنب"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "دقة الشاشة الداخلية"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "تشغيل هذه اللعبة عند بداية التشغيل"
 
 msgid "EDIT METADATA"
 msgstr "تعديل بيانات التعريف"
@@ -5000,6 +4994,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "أساسي"
+
+#~ msgid "detailed"
+#~ msgstr "مفصّل"
 
 #~ msgid "video"
 #~ msgstr "الفيديو"

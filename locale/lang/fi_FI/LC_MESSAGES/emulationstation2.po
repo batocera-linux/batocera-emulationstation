@@ -1327,6 +1327,262 @@ msgstr "TEEMAN POISTO ONNISTUI"
 msgid "CURRENT THEME"
 msgstr "NYKYINEN TEEMA"
 
+msgid "GAME SETTINGS"
+msgstr "PELIASETUKSET"
+
+msgid "TOOLS"
+msgstr "TYÖKALUT"
+
+msgid "UPDATE GAMELISTS"
+msgstr "PÄIVITÄ PELILISTA"
+
+msgid "ACCOUNTS"
+msgstr ""
+
+msgid "NETPLAY SETTINGS"
+msgstr "VERKKOPELIN ASETUKSET"
+
+msgid "BIOS SETTINGS"
+msgstr ""
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "TARKISTA BIOS-TIEDOSTOT ENNEN PELIN KÄYNNISTYSTÄ"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "AUTOMAATTINEN TALLENNUS/LATAUS"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Lataa viimeisin tilatallennus käynnistyksessä ja tallenna tilatallennus "
+"poistuttaessa pelistä."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr ""
+
+msgid "INCREMENT PER SAVE"
+msgstr ""
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr ""
+
+msgid "INCREMENT SLOT"
+msgstr ""
+
+msgid "Increment slot on a new game."
+msgstr ""
+
+msgid "DO NOT INCREMENT"
+msgstr ""
+
+msgid "Use current slot on a new game."
+msgstr ""
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "AINA"
+
+msgid "IF NOT EMPTY"
+msgstr "JOS EI TYHJÄ"
+
+msgid "Display savestate manager before launching a game."
+msgstr ""
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "JÄRJESTELMÄNLAAJUISET OLETUSASETUKSET"
+
+msgid "GAME ASPECT RATIO"
+msgstr "PELIN KUVASUHDE"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Pakota peli renderöitäväksi tällä kuvasuhteella."
+
+msgid "VIDEO MODE"
+msgstr "RESOLUUTIO"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "Aseta näytön resoluutio. Ei vaikuta renderöitävään resoluution."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr ""
+
+msgid "ON"
+msgstr "PÄÄLLÄ"
+
+msgid "OFF"
+msgstr "POIS"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Mikäli ydin sitä tukee, tallentaa pelintilaa, jotta sitä voidaan kelata "
+"takaisin reaaliajassa."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "SKAALAA KOKONAISLUVUIN (PIKSELIN TARKKUUDELLA)"
+
+msgid "SHADER SET"
+msgstr "VARJOSTIN LAJITELMA"
+
+msgid "VIDEO FILTER"
+msgstr ""
+
+msgid "DECORATIONS"
+msgstr "KORISTEET"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "VENYTÄ KEHYKSIÄ (4K & ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr ""
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "JÄRJESTELMÄN OHJAIMET"
+
+msgid "CUSTOM IMAGE"
+msgstr ""
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr ""
+
+msgid "TATTOO CORNER"
+msgstr ""
+
+msgid "NORTH WEST"
+msgstr ""
+
+msgid "NORTH EAST"
+msgstr ""
+
+msgid "SOUTH EAST"
+msgstr ""
+
+msgid "SOUTH WEST"
+msgstr ""
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr ""
+
+msgid "RESIZE TATTOO"
+msgstr ""
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr ""
+
+msgid "LATENCY REDUCTION"
+msgstr "VIIVEEN VÄHENTÄMINEN"
+
+msgid "AI GAME TRANSLATION"
+msgstr "PELIN KÄÄNNÖS TEKOÄLYLLÄ"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "OTA KÄYTTÖÖN TEKOÄLYN KÄÄNNÖS"
+
+msgid "TARGET LANGUAGE"
+msgstr "KOHDEKIELI"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "TEKOÄLYKÄÄNNÖSPALVELUN URL"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "TAUOTA KÄÄNNETYLLÄ RUUDULLA"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr ""
+
+msgid "SYSTEM SETTINGS"
+msgstr "JÄRJESTELMÄN ASETUKSET"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "EDISTYNEET JÄRJESTELMÄKOHTAISET ASETUKSET"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "EDELLÄAJON KUVAT"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Suurempi määrä johtaa näkyvään viiveen vaihteluun."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "KÄYTÄ TOISTA INSTANSSIA EDELLÄAJOSSA"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Saattaa estää äänen hyppimisen näppäintä painaessa."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "AUTOMAATTINEN KUVAN VIIVE"
+
+msgid "AUTO FRAME DELAY"
+msgstr "AUTOMAATTINEN KUVAN VIIVE"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Automaattisesti vähennä kuvan viivettä, estääksesi kuvien putoaminen. "
+"Saattaa aiheuttaa nykimistä."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr ""
+
+msgid "VARIABLE REFRESH RATE"
+msgstr ""
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+
+msgid "Current setting"
+msgstr "Nykyinen asetus"
+
+msgid "DECORATION SET"
+msgstr "KORISTE LAJITELMA"
+
+msgid "Emulator"
+msgstr "Emulaattori"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "TALLENNA/LATAA PELI AUTOMAATTISESTI KÄYNNISTYKSESSÄ"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr ""
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "MUKAUTETTU .PNG KUVA"
+
+msgid "OVERLAY CORNER"
+msgstr ""
+
+msgid "COLORIZATION"
+msgstr ""
+
+msgid "FULL BOOT"
+msgstr "TÄYSI KÄYNNISTYS"
+
+msgid "EMULATED WIIMOTES"
+msgstr ""
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr ""
+
+msgid "LARGE SCREEN"
+msgstr ""
+
+msgid "SIDE BY SIDE"
+msgstr ""
+
+msgid "INTERNAL RESOLUTION"
+msgstr "SISÄINEN RESOLUUTIO"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "MUOKAA OHJAIMESTA-NÄPPÄIMISTÖÖN PROFIILIA"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "LUO OHJAIMESTA-NÄPPÄIMISTÖÖN PROFIILI"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "ALOITA TÄMÄ PELI KÄYNNISTYESSÄ"
+
 msgid "Points"
 msgstr "Pisteet"
 
@@ -1460,12 +1716,6 @@ msgstr "LISÄÄ MUKAUTETTUUN KOKOELMAAN…"
 
 msgid "SCRAPE"
 msgstr "ETSI TIETOA"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "MUOKAA OHJAIMESTA-NÄPPÄIMISTÖÖN PROFIILIA"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "LUO OHJAIMESTA-NÄPPÄIMISTÖÖN PROFIILI"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "EDISTYNEET PELIASETUKSET"
@@ -1633,9 +1883,6 @@ msgstr "NÄYTÄ TYHJÄT JÄRJESTELMÄT"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
-msgid "UPDATE GAMELISTS"
-msgstr "PÄIVITÄ PELILISTA"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1694,12 +1941,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "PÄÄLLÄ"
-
-msgid "OFF"
-msgstr "POIS"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2158,6 +2399,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "TEEMAN ASETUKSET"
+
+msgid "GAMELIST STYLE"
+msgstr "PELILISTAN TYYLI"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "RUUDUKON OLETUSKOKO"
+
+msgid "THEME OPTIONS"
+msgstr "TEEMAN ASETUKSET"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "PELILISTAN TEEMAN ASETUKSET"
+
+msgid "DEFAULT VALUE"
+msgstr "OLETUSARVO"
+
+msgid "GAMELIST OPTIONS"
+msgstr "PELILISTAN ASETUKSET"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "NÄYTÄ SUOSIKIT YLIMPÄNÄ"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "NÄYTÄ PIILOTETUT TIEDOSTOT"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "NÄYTÄ KANSIOT"
+
+msgid "always"
+msgstr "aina"
+
+msgid "never"
+msgstr "ei koskaan"
+
+msgid "having multiple games"
+msgstr "joissa on useita pelejä"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "NÄYTÄ \"..\" YLÄKANSIO"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr "NIMEN JÄLKEEN"
+
+msgid "BEFORE NAME"
+msgstr "ENNEN NIMEÄ"
+
+msgid "SHOW REGION FLAG"
+msgstr "NÄYTÄ ALUEEN LIPPU"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "NÄYTÄ TILATALLENNUKSEN KUVAKE"
+
+msgid "SHOW MANUAL ICON"
+msgstr "NÄYTÄ OHJEKIRJAN KUVAKE"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr ""
+
+msgid "SHOW GUN ICON"
+msgstr ""
+
+msgid "SHOW WHEEL ICON"
+msgstr ""
+
+msgid "SHOW TRACKBALL ICON"
+msgstr ""
+
+msgid "SHOW SPINNER ICON"
+msgstr ""
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "NÄYTÄ TIEDOSTONIMET MIELUUMMIN"
+
+msgid "FILE EXTENSIONS"
+msgstr "TIEDOSTOPÄÄTTEET"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "NOLLAA MUOKKAUKSET"
+
 msgid "FAVORITE SONGS"
 msgstr "SUOSIKKIKAPPALEET"
 
@@ -2199,9 +2530,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "KÄYTÄ OMX-SOITINTA (LAITTEISTO KIIHDYTETTY)"
-
-msgid "TOOLS"
-msgstr "TYÖKALUT"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "LOPETA TÄMÄN PELIN KÄYNNISTYS JÄRJESTELMÄN KÄYNNISTYESSÄ"
@@ -2398,9 +2726,6 @@ msgid ""
 "time"
 msgstr ""
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2562,9 +2887,6 @@ msgstr ""
 msgid "SEOUL"
 msgstr ""
 
-msgid "NETPLAY SETTINGS"
-msgstr "VERKKOPELIN ASETUKSET"
-
 msgid "ENABLE NETPLAY"
 msgstr "OTA VERKKOPELI KÄYTTÖÖN"
 
@@ -2616,17 +2938,8 @@ msgstr "KÄYTTÖLIITTYMÄN ASETUKSET"
 msgid "APPEARANCE"
 msgstr "ULKOASU"
 
-msgid "GAMELIST OPTIONS"
-msgstr "PELILISTAN ASETUKSET"
-
-msgid "ICONS"
-msgstr ""
-
 msgid "THEME SET"
 msgstr "TEEMA"
-
-msgid "THEME CONFIGURATION"
-msgstr "TEEMAN ASETUKSET"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "NÄYTÖNSÄÄSTÄJÄN ASETUKSET"
@@ -2676,32 +2989,8 @@ msgstr "KUVAKE"
 msgid "ICON AND TEXT"
 msgstr "KUVAKE JA TEKSTI"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "NÄYTÄ SUOSIKIT YLIMPÄNÄ"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "NÄYTÄ PIILOTETUT TIEDOSTOT"
-
-msgid "SHOW FOLDERS"
-msgstr "NÄYTÄ KANSIOT"
-
-msgid "always"
-msgstr "aina"
-
-msgid "never"
-msgstr "ei koskaan"
-
-msgid "having multiple games"
-msgstr "joissa on useita pelejä"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr ""
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "NÄYTÄ \"..\" YLÄKANSIO"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "NÄYTÄ TIEDOSTONIMET MIELUUMMIN"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "OHITA ALKUARTIKKELIT LAJITELTAESSA"
@@ -2709,40 +2998,7 @@ msgstr "OHITA ALKUARTIKKELIT LAJITELTAESSA"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Älä huomioi 'The' ja 'A' nimen alussa."
 
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr "ENNEN NIMEÄ"
-
-msgid "AFTER NAME"
-msgstr "NIMEN JÄLKEEN"
-
-msgid "SHOW REGION FLAG"
-msgstr "NÄYTÄ ALUEEN LIPPU"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "NÄYTÄ TILATALLENNUKSEN KUVAKE"
-
-msgid "SHOW MANUAL ICON"
-msgstr "NÄYTÄ OHJEKIRJAN KUVAKE"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
-
-msgid "SHOW GUN ICON"
-msgstr ""
-
-msgid "SHOW WHEEL ICON"
-msgstr ""
-
-msgid "SHOW TRACKBALL ICON"
-msgstr ""
-
-msgid "SHOW SPINNER ICON"
 msgstr ""
 
 msgid "UPDATES & DOWNLOADS"
@@ -2807,9 +3063,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "TIEDONETSIJÄ"
-
-msgid "ACCOUNTS"
-msgstr ""
 
 msgid "SCRAPING DATABASE"
 msgstr "TIEDONETSIJÄN TIETOKANTA"
@@ -3135,9 +3388,6 @@ msgstr ""
 msgid "VIDEO OUTPUT"
 msgstr "VIDEON ULOSTULO"
 
-msgid "VIDEO MODE"
-msgstr "RESOLUUTIO"
-
 msgid "Sets the display's resolution."
 msgstr ""
 
@@ -3161,9 +3411,6 @@ msgstr "NÄYTÖN KIERTO"
 
 msgid "DMD SCREEN"
 msgstr ""
-
-msgid "SYSTEM SETTINGS"
-msgstr "JÄRJESTELMÄN ASETUKSET"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "NÄYTÄ KELLO 12 TUNNIN MUODOSSA"
@@ -3280,9 +3527,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr ""
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3301,9 +3545,6 @@ msgstr "BATOCERAN ANIMAATIOKUVA"
 
 msgid "SPLASH SETTING"
 msgstr "ANIMAATION ASETUKSET"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "TARKISTA BIOS-TIEDOSTOT ENNEN PELIN KÄYNNISTYSTÄ"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTIMEDIA NÄPPÄIMET"
@@ -3507,9 +3748,6 @@ msgstr "PÄÄVALIKKO"
 msgid "KODI MEDIA CENTER"
 msgstr "KODI-MEDIAKESKUS"
 
-msgid "GAME SETTINGS"
-msgstr "PELIASETUKSET"
-
 msgid "CONFIGURE INPUT"
 msgstr "MÄÄRITTELE SYÖTE"
 
@@ -3528,184 +3766,6 @@ msgstr "OLETKO VARMA ETTÄ HALUAT MUOKATA SYÖTETTÄ?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "AVATAKSESI, SYÖTÄ KOODI NYT"
 
-msgid "LATENCY REDUCTION"
-msgstr "VIIVEEN VÄHENTÄMINEN"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "EDELLÄAJON KUVAT"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Suurempi määrä johtaa näkyvään viiveen vaihteluun."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "KÄYTÄ TOISTA INSTANSSIA EDELLÄAJOSSA"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Saattaa estää äänen hyppimisen näppäintä painaessa."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "AUTOMAATTINEN KUVAN VIIVE"
-
-msgid "AUTO FRAME DELAY"
-msgstr "AUTOMAATTINEN KUVAN VIIVE"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Automaattisesti vähennä kuvan viivettä, estääksesi kuvien putoaminen. "
-"Saattaa aiheuttaa nykimistä."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr ""
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-
-msgid "DECORATION SET"
-msgstr "KORISTE LAJITELMA"
-
-msgid "Current setting"
-msgstr "Nykyinen asetus"
-
-msgid "BIOS SETTINGS"
-msgstr ""
-
-msgid "AUTO SAVE/LOAD"
-msgstr "AUTOMAATTINEN TALLENNUS/LATAUS"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Lataa viimeisin tilatallennus käynnistyksessä ja tallenna tilatallennus "
-"poistuttaessa pelistä."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr ""
-
-msgid "INCREMENT PER SAVE"
-msgstr ""
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr ""
-
-msgid "INCREMENT SLOT"
-msgstr ""
-
-msgid "Increment slot on a new game."
-msgstr ""
-
-msgid "DO NOT INCREMENT"
-msgstr ""
-
-msgid "Use current slot on a new game."
-msgstr ""
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr ""
-
-msgid "ALWAYS"
-msgstr "AINA"
-
-msgid "IF NOT EMPTY"
-msgstr "JOS EI TYHJÄ"
-
-msgid "Display savestate manager before launching a game."
-msgstr ""
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "JÄRJESTELMÄNLAAJUISET OLETUSASETUKSET"
-
-msgid "GAME ASPECT RATIO"
-msgstr "PELIN KUVASUHDE"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Pakota peli renderöitäväksi tällä kuvasuhteella."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "Aseta näytön resoluutio. Ei vaikuta renderöitävään resoluution."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr ""
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Mikäli ydin sitä tukee, tallentaa pelintilaa, jotta sitä voidaan kelata "
-"takaisin reaaliajassa."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "SKAALAA KOKONAISLUVUIN (PIKSELIN TARKKUUDELLA)"
-
-msgid "SHADER SET"
-msgstr "VARJOSTIN LAJITELMA"
-
-msgid "VIDEO FILTER"
-msgstr ""
-
-msgid "DECORATIONS"
-msgstr "KORISTEET"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "VENYTÄ KEHYKSIÄ (4K & ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr ""
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "JÄRJESTELMÄN OHJAIMET"
-
-msgid "CUSTOM IMAGE"
-msgstr ""
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr ""
-
-msgid "TATTOO CORNER"
-msgstr ""
-
-msgid "NORTH WEST"
-msgstr ""
-
-msgid "NORTH EAST"
-msgstr ""
-
-msgid "SOUTH EAST"
-msgstr ""
-
-msgid "SOUTH WEST"
-msgstr ""
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr ""
-
-msgid "RESIZE TATTOO"
-msgstr ""
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr ""
-
-msgid "AI GAME TRANSLATION"
-msgstr "PELIN KÄÄNNÖS TEKOÄLYLLÄ"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "OTA KÄYTTÖÖN TEKOÄLYN KÄÄNNÖS"
-
-msgid "TARGET LANGUAGE"
-msgstr "KOHDEKIELI"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "TEKOÄLYKÄÄNNÖSPALVELUN URL"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "TAUOTA KÄÄNNETYLLÄ RUUDULLA"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr ""
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "EDISTYNEET JÄRJESTELMÄKOHTAISET ASETUKSET"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 
@@ -3715,41 +3775,11 @@ msgstr ""
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr ""
 
-msgid "Emulator"
-msgstr "Emulaattori"
-
 msgid "Core"
 msgstr "Ydin"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr ""
-
-msgid "GAMELIST STYLE"
-msgstr "PELILISTAN TYYLI"
-
-msgid "basic"
-msgstr "perus"
-
-msgid "detailed"
-msgstr "yksityiskohtainen"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "RUUDUKON OLETUSKOKO"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "PELILISTAN TEEMAN ASETUKSET"
-
-msgid "THEME OPTIONS"
-msgstr "TEEMAN ASETUKSET"
-
-msgid "DEFAULT VALUE"
-msgstr "OLETUSARVO"
-
-msgid "FILE EXTENSIONS"
-msgstr "TIEDOSTOPÄÄTTEET"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "NOLLAA MUOKKAUKSET"
 
 msgid "QUICK ACCESS"
 msgstr ""
@@ -3810,42 +3840,6 @@ msgstr "LOPETA EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "LOPETETAANKO?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "TALLENNA/LATAA PELI AUTOMAATTISESTI KÄYNNISTYKSESSÄ"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr ""
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "MUKAUTETTU .PNG KUVA"
-
-msgid "OVERLAY CORNER"
-msgstr ""
-
-msgid "COLORIZATION"
-msgstr ""
-
-msgid "FULL BOOT"
-msgstr "TÄYSI KÄYNNISTYS"
-
-msgid "EMULATED WIIMOTES"
-msgstr ""
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr ""
-
-msgid "LARGE SCREEN"
-msgstr ""
-
-msgid "SIDE BY SIDE"
-msgstr ""
-
-msgid "INTERNAL RESOLUTION"
-msgstr "SISÄINEN RESOLUUTIO"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "ALOITA TÄMÄ PELI KÄYNNISTYESSÄ"
 
 msgid "EDIT METADATA"
 msgstr "MUOKKAA METATIETOJA"
@@ -4908,6 +4902,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "perus"
+
+#~ msgid "detailed"
+#~ msgstr "yksityiskohtainen"
 
 #~ msgid "grid"
 #~ msgstr "ruudukko"

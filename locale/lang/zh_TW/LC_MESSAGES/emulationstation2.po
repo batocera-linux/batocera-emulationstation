@@ -1315,6 +1315,256 @@ msgstr "佈景主題解除安裝成功"
 msgid "CURRENT THEME"
 msgstr "目前的佈景主題"
 
+msgid "GAME SETTINGS"
+msgstr "遊戲設定"
+
+msgid "TOOLS"
+msgstr "工具"
+
+msgid "UPDATE GAMELISTS"
+msgstr "更新遊戲清單"
+
+msgid "ACCOUNTS"
+msgstr "帳戶"
+
+msgid "NETPLAY SETTINGS"
+msgstr "多人遊戲設定"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS 設定"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "在遊戲執行前檢查 BIOS 檔案"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "自動儲存/載入"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr "在遊戲啟動時載入最近的即時存檔，並在離開遊戲時儲存即時存檔。"
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "遞增即時存檔"
+
+msgid "INCREMENT PER SAVE"
+msgstr "依存檔遞增"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "永遠不要覆寫舊的即時存檔，總是儲存為新的。"
+
+msgid "INCREMENT SLOT"
+msgstr "增加存檔槽"
+
+msgid "Increment slot on a new game."
+msgstr "開始新遊戲時才增加存檔槽。"
+
+msgid "DO NOT INCREMENT"
+msgstr "不要增加"
+
+msgid "Use current slot on a new game."
+msgstr "將目前的存檔槽用於新遊戲。"
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "顯示即時存檔管理員"
+
+msgid "ALWAYS"
+msgstr "總是"
+
+msgid "IF NOT EMPTY"
+msgstr "若不為空時"
+
+msgid "Display savestate manager before launching a game."
+msgstr "在遊戲啟動前顯示即時存檔管理員。"
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "預設全域設定"
+
+msgid "GAME ASPECT RATIO"
+msgstr "遊戲畫面比例"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "強制讓遊戲以這個畫面比例渲染。"
+
+msgid "VIDEO MODE"
+msgstr "影像模式"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "指定顯示裝置的解析度。不會影響渲染解析度。"
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "平滑遊戲畫面（雙線性過濾）"
+
+msgid "ON"
+msgstr "開"
+
+msgid "OFF"
+msgstr "關"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr "如果模擬器核心支援的話，儲存過去的狀態用以即時倒帶。"
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "整數縮放 (完美像素)"
+
+msgid "SHADER SET"
+msgstr "著色器設定集"
+
+msgid "VIDEO FILTER"
+msgstr "影片篩選"
+
+msgid "DECORATIONS"
+msgstr "裝飾框"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "延展框體 (4K & ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "在框體上方顯示彩繪"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "遊戲平台控制器"
+
+msgid "CUSTOM IMAGE"
+msgstr "自訂影像"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "在框體頂部覆蓋影像。"
+
+msgid "TATTOO CORNER"
+msgstr "彩繪邊角"
+
+msgid "NORTH WEST"
+msgstr "西北"
+
+msgid "NORTH EAST"
+msgstr "東北"
+
+msgid "SOUTH EAST"
+msgstr "東南"
+
+msgid "SOUTH WEST"
+msgstr "西南"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "自訂 .PNG 圖片路徑"
+
+msgid "RESIZE TATTOO"
+msgstr "調整彩繪大小"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "縮小/擴大彩繪以適應框體的邊框。"
+
+msgid "LATENCY REDUCTION"
+msgstr "降低延遲"
+
+msgid "AI GAME TRANSLATION"
+msgstr "AI 遊戲翻譯"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "啟動 AI 翻譯服務"
+
+msgid "TARGET LANGUAGE"
+msgstr "目標語言"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "AI 翻譯服務網址"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "在已翻譯的畫面上暫停"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "自動設定遊戲控制器"
+
+msgid "SYSTEM SETTINGS"
+msgstr "系統設定"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "遊戲平台個別進階設定"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "預先執行畫格"
+
+msgid "High numbers can result in visible jitter."
+msgstr "較大的數字會造成可見的畫面抖動。"
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "使用第二個實例處理預先執行"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "可避免在按下按鈕時造成音訊斷斷續續。"
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "自動化畫格延遲"
+
+msgid "AUTO FRAME DELAY"
+msgstr "自動畫格延遲"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr "自動地暫時性減少畫格延遲以防止畫面跳格。可能會使遊戲斷斷續續。"
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "可變動更新率 (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "可變動更新率"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr "不要偏離核心所要求的時間點。G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "目前設定"
+
+msgid "DECORATION SET"
+msgstr "裝飾框集"
+
+msgid "Emulator"
+msgstr "模擬器"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "遊戲啟動時自動儲存/讀取"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "顯示遊戲控制器覆層"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "自訂 .PNG 圖片"
+
+msgid "OVERLAY CORNER"
+msgstr "覆層邊角"
+
+msgid "COLORIZATION"
+msgstr "著色"
+
+msgid "FULL BOOT"
+msgstr "完全開機"
+
+msgid "EMULATED WIIMOTES"
+msgstr "模擬 WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "變更螢幕排版"
+
+msgid "LARGE SCREEN"
+msgstr "大螢幕"
+
+msgid "SIDE BY SIDE"
+msgstr "並排"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "內部解析度"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "編輯手把轉鍵盤設定檔"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "建立手把轉鍵盤設定檔"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "在啟動期間執行這個遊戲"
+
 msgid "Points"
 msgstr "點數"
 
@@ -1448,12 +1698,6 @@ msgstr "新增至自定義合輯…"
 
 msgid "SCRAPE"
 msgstr "資料搜刮"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "編輯手把轉鍵盤設定檔"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "建立手把轉鍵盤設定檔"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "進階遊戲選項"
@@ -1621,9 +1865,6 @@ msgstr "顯示空的遊戲平台"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "不要顯示只有一個系統的群組"
 
-msgid "UPDATE GAMELISTS"
-msgstr "更新遊戲清單"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1682,12 +1923,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "開"
-
-msgid "OFF"
-msgstr "關"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2149,6 +2384,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "佈景主題設定"
+
+msgid "GAMELIST STYLE"
+msgstr "遊戲清單樣式"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "預設網格比例"
+
+msgid "THEME OPTIONS"
+msgstr "佈景主題選項"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "遊戲清單主題選項"
+
+msgid "DEFAULT VALUE"
+msgstr "預設值"
+
+msgid "GAMELIST OPTIONS"
+msgstr "遊戲清單選項"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "將我的最愛遊戲顯示在頂部"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "顯示隱藏檔案"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "顯示資料夾"
+
+msgid "always"
+msgstr "總是"
+
+msgid "never"
+msgstr "從未"
+
+msgid "having multiple games"
+msgstr "多人遊戲"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "顯示「..」上層資料夾"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr "在名字後面"
+
+msgid "BEFORE NAME"
+msgstr "在名字前面"
+
+msgid "SHOW REGION FLAG"
+msgstr "在清單中顯示語言旗幟"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "在清單中顯示存檔狀態旗幟"
+
+msgid "SHOW MANUAL ICON"
+msgstr "在清單中顯示手冊圖示"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "顯示RETROACHIEVEMENTS復古成就圖示"
+
+msgid "SHOW GUN ICON"
+msgstr "顯示光槍圖示"
+
+msgid "SHOW WHEEL ICON"
+msgstr "顯示方向盤圖示"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "顯示軌跡球圖示"
+
+msgid "SHOW SPINNER ICON"
+msgstr "顯示旋轉盤圖示"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "在清單中顯示檔案名稱"
+
+msgid "FILE EXTENSIONS"
+msgstr "檔案類型"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "重設自定義選項"
+
 msgid "FAVORITE SONGS"
 msgstr "最愛歌曲"
 
@@ -2189,9 +2514,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "使用 OMX 播放器（硬體加速）"
-
-msgid "TOOLS"
-msgstr "工具"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "不要在啟動期間執行這個遊戲"
@@ -2384,9 +2706,6 @@ msgid ""
 "time"
 msgstr "藉由完全擷取遊戲清單來減少捲動時的卡頓，會增加啟動時間"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2548,9 +2867,6 @@ msgstr ""
 msgid "SEOUL"
 msgstr ""
 
-msgid "NETPLAY SETTINGS"
-msgstr "多人遊戲設定"
-
 msgid "ENABLE NETPLAY"
 msgstr "啟用多人遊戲"
 
@@ -2602,17 +2918,8 @@ msgstr "使用者介面設定"
 msgid "APPEARANCE"
 msgstr "外觀"
 
-msgid "GAMELIST OPTIONS"
-msgstr "遊戲清單選項"
-
-msgid "ICONS"
-msgstr ""
-
 msgid "THEME SET"
 msgstr "佈景主題"
-
-msgid "THEME CONFIGURATION"
-msgstr "佈景主題設定"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "螢幕保護程式設定"
@@ -2662,32 +2969,8 @@ msgstr "圖示"
 msgid "ICON AND TEXT"
 msgstr "圖示與文字"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "將我的最愛遊戲顯示在頂部"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "顯示隱藏檔案"
-
-msgid "SHOW FOLDERS"
-msgstr "顯示資料夾"
-
-msgid "always"
-msgstr "總是"
-
-msgid "never"
-msgstr "從未"
-
-msgid "having multiple games"
-msgstr "多人遊戲"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "優先顯示資料夾"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "顯示「..」上層資料夾"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "在清單中顯示檔案名稱"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "排序時忽略冠詞"
@@ -2695,41 +2978,8 @@ msgstr "排序時忽略冠詞"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "如果 'The' 和 'A' 在最前面則忽略它們。"
 
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr "在名字前面"
-
-msgid "AFTER NAME"
-msgstr "在名字後面"
-
-msgid "SHOW REGION FLAG"
-msgstr "在清單中顯示語言旗幟"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "在清單中顯示存檔狀態旗幟"
-
-msgid "SHOW MANUAL ICON"
-msgstr "在清單中顯示手冊圖示"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "顯示RETROACHIEVEMENTS復古成就圖示"
-
-msgid "SHOW GUN ICON"
-msgstr "顯示光槍圖示"
-
-msgid "SHOW WHEEL ICON"
-msgstr "顯示方向盤圖示"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "顯示軌跡球圖示"
-
-msgid "SHOW SPINNER ICON"
-msgstr "顯示旋轉盤圖示"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "更新＆下載"
@@ -2793,9 +3043,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "資料搜刮器"
-
-msgid "ACCOUNTS"
-msgstr "帳戶"
 
 msgid "SCRAPING DATABASE"
 msgstr "搜刮資料庫"
@@ -3123,9 +3370,6 @@ msgstr "主題"
 msgid "VIDEO OUTPUT"
 msgstr "影像輸出"
 
-msgid "VIDEO MODE"
-msgstr "影像模式"
-
 msgid "Sets the display's resolution."
 msgstr "設定顯示解析度"
 
@@ -3149,9 +3393,6 @@ msgstr "螢幕旋轉"
 
 msgid "DMD SCREEN"
 msgstr "DMD螢幕"
-
-msgid "SYSTEM SETTINGS"
-msgstr "系統設定"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "將時鐘顯示為 12 小時制"
@@ -3264,9 +3505,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "可變動更新率"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3285,9 +3523,6 @@ msgstr "BATOCERA 開機畫面圖片"
 
 msgid "SPLASH SETTING"
 msgstr "開機畫面設定"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "在遊戲執行前檢查 BIOS 檔案"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "多媒體功能鍵"
@@ -3491,9 +3726,6 @@ msgstr "主選單"
 msgid "KODI MEDIA CENTER"
 msgstr "KODI 多媒體中心"
 
-msgid "GAME SETTINGS"
-msgstr "遊戲設定"
-
 msgid "CONFIGURE INPUT"
 msgstr "輸入設定"
 
@@ -3512,178 +3744,6 @@ msgstr "您確定要對輸入做設定嗎？"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "現在輸入代碼來解鎖"
 
-msgid "LATENCY REDUCTION"
-msgstr "降低延遲"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "預先執行畫格"
-
-msgid "High numbers can result in visible jitter."
-msgstr "較大的數字會造成可見的畫面抖動。"
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "使用第二個實例處理預先執行"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "可避免在按下按鈕時造成音訊斷斷續續。"
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "自動化畫格延遲"
-
-msgid "AUTO FRAME DELAY"
-msgstr "自動畫格延遲"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr "自動地暫時性減少畫格延遲以防止畫面跳格。可能會使遊戲斷斷續續。"
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "可變動更新率 (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr "不要偏離核心所要求的時間點。G-Sync, FreeSync, HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "裝飾框集"
-
-msgid "Current setting"
-msgstr "目前設定"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS 設定"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "自動儲存/載入"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr "在遊戲啟動時載入最近的即時存檔，並在離開遊戲時儲存即時存檔。"
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "遞增即時存檔"
-
-msgid "INCREMENT PER SAVE"
-msgstr "依存檔遞增"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "永遠不要覆寫舊的即時存檔，總是儲存為新的。"
-
-msgid "INCREMENT SLOT"
-msgstr "增加存檔槽"
-
-msgid "Increment slot on a new game."
-msgstr "開始新遊戲時才增加存檔槽。"
-
-msgid "DO NOT INCREMENT"
-msgstr "不要增加"
-
-msgid "Use current slot on a new game."
-msgstr "將目前的存檔槽用於新遊戲。"
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "顯示即時存檔管理員"
-
-msgid "ALWAYS"
-msgstr "總是"
-
-msgid "IF NOT EMPTY"
-msgstr "若不為空時"
-
-msgid "Display savestate manager before launching a game."
-msgstr "在遊戲啟動前顯示即時存檔管理員。"
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "預設全域設定"
-
-msgid "GAME ASPECT RATIO"
-msgstr "遊戲畫面比例"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "強制讓遊戲以這個畫面比例渲染。"
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "指定顯示裝置的解析度。不會影響渲染解析度。"
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "平滑遊戲畫面（雙線性過濾）"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr "如果模擬器核心支援的話，儲存過去的狀態用以即時倒帶。"
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "整數縮放 (完美像素)"
-
-msgid "SHADER SET"
-msgstr "著色器設定集"
-
-msgid "VIDEO FILTER"
-msgstr "影片篩選"
-
-msgid "DECORATIONS"
-msgstr "裝飾框"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "延展框體 (4K & ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "在框體上方顯示彩繪"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "遊戲平台控制器"
-
-msgid "CUSTOM IMAGE"
-msgstr "自訂影像"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "在框體頂部覆蓋影像。"
-
-msgid "TATTOO CORNER"
-msgstr "彩繪邊角"
-
-msgid "NORTH WEST"
-msgstr "西北"
-
-msgid "NORTH EAST"
-msgstr "東北"
-
-msgid "SOUTH EAST"
-msgstr "東南"
-
-msgid "SOUTH WEST"
-msgstr "西南"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "自訂 .PNG 圖片路徑"
-
-msgid "RESIZE TATTOO"
-msgstr "調整彩繪大小"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "縮小/擴大彩繪以適應框體的邊框。"
-
-msgid "AI GAME TRANSLATION"
-msgstr "AI 遊戲翻譯"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "啟動 AI 翻譯服務"
-
-msgid "TARGET LANGUAGE"
-msgstr "目標語言"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "AI 翻譯服務網址"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "在已翻譯的畫面上暫停"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "自動設定遊戲控制器"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "遊戲平台個別進階設定"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "搜刮器正在執行中。您要終止它嗎？"
 
@@ -3693,41 +3753,11 @@ msgstr "遊戲校驗正在進行中。您想要終止嗎？"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "確定要更新遊戲清單嗎？"
 
-msgid "Emulator"
-msgstr "模擬器"
-
 msgid "Core"
 msgstr "核心"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "在編輯主題設定之前必須先套用該佈景主題"
-
-msgid "GAMELIST STYLE"
-msgstr "遊戲清單樣式"
-
-msgid "basic"
-msgstr "基本樣式"
-
-msgid "detailed"
-msgstr "詳細樣式"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "預設網格比例"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "遊戲清單主題選項"
-
-msgid "THEME OPTIONS"
-msgstr "佈景主題選項"
-
-msgid "DEFAULT VALUE"
-msgstr "預設值"
-
-msgid "FILE EXTENSIONS"
-msgstr "檔案類型"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "重設自定義選項"
 
 msgid "QUICK ACCESS"
 msgstr "快速存取"
@@ -3788,42 +3818,6 @@ msgstr "退出 EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "確定要退出？"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "遊戲啟動時自動儲存/讀取"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "顯示遊戲控制器覆層"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "自訂 .PNG 圖片"
-
-msgid "OVERLAY CORNER"
-msgstr "覆層邊角"
-
-msgid "COLORIZATION"
-msgstr "著色"
-
-msgid "FULL BOOT"
-msgstr "完全開機"
-
-msgid "EMULATED WIIMOTES"
-msgstr "模擬 WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "變更螢幕排版"
-
-msgid "LARGE SCREEN"
-msgstr "大螢幕"
-
-msgid "SIDE BY SIDE"
-msgstr "並排"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "內部解析度"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "在啟動期間執行這個遊戲"
 
 msgid "EDIT METADATA"
 msgstr "編輯中繼資料"
@@ -4880,6 +4874,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "基本樣式"
+
+#~ msgid "detailed"
+#~ msgstr "詳細樣式"
 
 #~ msgid "video"
 #~ msgstr "影片"

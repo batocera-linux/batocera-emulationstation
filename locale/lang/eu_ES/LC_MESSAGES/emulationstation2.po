@@ -1349,6 +1349,265 @@ msgstr "GAIA BEHAR BEZALA DESINSTALATU DA"
 msgid "CURRENT THEME"
 msgstr "UNEKO GAIA"
 
+msgid "GAME SETTINGS"
+msgstr "JOKOEN EZARPENAK"
+
+msgid "TOOLS"
+msgstr "TRESNAK"
+
+msgid "UPDATE GAMELISTS"
+msgstr "EGUNERATU JOKO-ZERRENDAK"
+
+msgid "ACCOUNTS"
+msgstr "KONTUAK"
+
+msgid "NETPLAY SETTINGS"
+msgstr "SAREKO JOKOAREN EZARPENAK"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS EZARPENAK"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "EGIAZTATU BIOS FITXATEGIAK JOKO BAT EXEKUTATU AURRETIK"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "GORDE/KARGATU AUTOMATIKOKI"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Kargatu azken gordetako egoera jokoa abiaraztean, eta gorde egoera jokotik "
+"irtetean."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "GORDETAKO EGOERA GEHIKORRAK"
+
+msgid "INCREMENT PER SAVE"
+msgstr "GEHITU GORDETZE BAKOITZEAN"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Ez gainidatzi inoiz gordetako egoera zaharrak; sortu beti berriak."
+
+msgid "INCREMENT SLOT"
+msgstr "GEHITU ZIRRIKITUA"
+
+msgid "Increment slot on a new game."
+msgstr "Gehitu zirrikitua joko berri batean."
+
+msgid "DO NOT INCREMENT"
+msgstr "EZ GEHITU"
+
+msgid "Use current slot on a new game."
+msgstr "Erabili uneko zirrikitua joko berri batean."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "ERAKUTSI GORDETAKO EGOEREN KUDEATZAILEA"
+
+msgid "ALWAYS"
+msgstr "BETI"
+
+msgid "IF NOT EMPTY"
+msgstr "HUTSIK EZ BADAGO"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Erakutsi gordetako egoeren kudeatzailea joko bat abiarazi aurretik."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "EZARPEN OROKOR LEHENETSIAK"
+
+msgid "GAME ASPECT RATIO"
+msgstr "JOKOAREN ASPEKTU-ERLAZIOA"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Behartu jokoa aspektu-erlazio honetan errendatzera."
+
+msgid "VIDEO MODE"
+msgstr "BIDEO MODUA"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Pantailaren bereizmena ezartzen du. Ez dio errendatze-bereizmenari eragiten."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "JOKO LEUNAK (IRAGAZKI BILINEALA)"
+
+msgid "ON"
+msgstr "AKTIBATUTA"
+
+msgid "OFF"
+msgstr "DESAKTIBATUTA"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Gorde iraganeko egoerak denbora errealean atzera egin ahal izateko, nukleoak "
+"onartzen badu."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "ESKALATZE OSOA (PIXEL PERFECT)"
+
+msgid "SHADER SET"
+msgstr "SHADER MULTZOA"
+
+msgid "VIDEO FILTER"
+msgstr "BIDEO-IRAGAZKIA"
+
+msgid "DECORATIONS"
+msgstr "DEKORAZIOAK"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "LUZATU MARKOAK (4K ETA ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "ERAKUTSI TATUAIA MARKOAREN GAINEAN"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "SISTEMAREN AGINTE-KONTROLAK"
+
+msgid "CUSTOM IMAGE"
+msgstr "IRUDI PERTSONALIZATUA"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Erakutsi irudi bat markoaren gainean."
+
+msgid "TATTOO CORNER"
+msgstr "TATUAIAREN IZKINA"
+
+msgid "NORTH WEST"
+msgstr "IPAR-MENDEBALDEA"
+
+msgid "NORTH EAST"
+msgstr "IPAR-EKIALDEA"
+
+msgid "SOUTH EAST"
+msgstr "HEGO-EKIALDEA"
+
+msgid "SOUTH WEST"
+msgstr "HEGO-MENDEBALDEA"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr ".PNG IRUDI PERTSONALIZATUAREN BIDEA"
+
+msgid "RESIZE TATTOO"
+msgstr "TATUAIAREN TAMAINA EGOKITU"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Txikitu/handitu tatuaia, markoaren ertzaren barruan sar dadin."
+
+msgid "LATENCY REDUCTION"
+msgstr "LATENTZIA MURRIZTEA"
+
+msgid "AI GAME TRANSLATION"
+msgstr "JOKOEN ITZULPENA AA BIDEZ"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "GAITU AA BIDEZKO ITZULPEN-ZERBITZUA"
+
+msgid "TARGET LANGUAGE"
+msgstr "HELBURU-HIZKUNTZA"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "AA BIDEZKO ITZULPEN-ZERBITZUAREN URLA"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PAUSATU ITZULITAKO PANTAILAN"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "KONFIGURATU AGINTE-KONTROLAK AUTOMATIKOKI"
+
+msgid "SYSTEM SETTINGS"
+msgstr "SISTEMAREN EZARPENAK"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "SISTEMA BAKOITZEKO KONFIGURAZIO AURRERATUA"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "AURREZ EXEKUTATUTAKO FOTOGRAMAK (RUN-AHEAD)"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Balio altuek dardara ikusgarria eragin dezakete."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "ERABILI BIGARREN INSTANTZIA RUN-AHEAD-ERAKO"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Botoiak sakatzean audioan etenak saihets ditzake."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "FOTOGRAMA-ATZERAPEN AUTOMATIKOA"
+
+msgid "AUTO FRAME DELAY"
+msgstr "FOTOGRAMA-ATZERAPEN AUTOMATIKOA"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Fotograma-atzerapena aldi baterako automatikoki murrizten du, fotogramak gal "
+"ez daitezen. Etenaldiak eragin ditzake."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "FRESKATZE-MAIZTASUN ALDAKORRA (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "FRESKATZE-MAIZTASUN ALDAKORRA"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Ez aldendu nukleoak eskatutako denboraketatik. G-Sync, FreeSync, HDMI 2.1 "
+"VRR."
+
+msgid "Current setting"
+msgstr "Uneko ezarpena"
+
+msgid "DECORATION SET"
+msgstr "DEKORAZIO-MULTZOA"
+
+msgid "Emulator"
+msgstr "Emuladorea"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "GORDE/KARGATU AUTOMATIKOKI JOKOA ABIARAZTEAN"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "ERAKUTSI AGINTE-KONTROLEN GAINJARTZEAK"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr ".PNG IRUDI PERTSONALIZATUA"
+
+msgid "OVERLAY CORNER"
+msgstr "GAINJARTZEAREN IZKINA"
+
+msgid "COLORIZATION"
+msgstr "KOLOREZTATZEA"
+
+msgid "FULL BOOT"
+msgstr "ABIARAZTE OSOA"
+
+msgid "EMULATED WIIMOTES"
+msgstr "WIIMOTE EMULATUAK"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "ALDATU PANTAILAREN ANTOLAMENDUA"
+
+msgid "LARGE SCREEN"
+msgstr "PANTAILA HANDIA"
+
+msgid "SIDE BY SIDE"
+msgstr "ALBOZ ALBO"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "BARNE-BEREIZMENA"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "EDITATU AGINTE-KONTROLETIK TEKLATURAKO PROFILA"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "SORTU AGINTE-KONTROLETIK TEKLATURAKO PROFILA"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "ABIARAZI JOKO HAU SISTEMA PIZTEAN"
+
 msgid "Points"
 msgstr "Puntuak"
 
@@ -1485,12 +1744,6 @@ msgstr "GEHITU BILDUMA PERTSONALIZATU BATI..."
 
 msgid "SCRAPE"
 msgstr "BILDU DATUAK"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "EDITATU AGINTE-KONTROLETIK TEKLATURAKO PROFILA"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "SORTU AGINTE-KONTROLETIK TEKLATURAKO PROFILA"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "JOKOAREN AUKERA AURRERATUAK"
@@ -1664,9 +1917,6 @@ msgstr "ERAKUTSI SISTEMA HUTSAK"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "EZ ERAKUTSI SISTEMA BAKARREKO TALDEAK"
 
-msgid "UPDATE GAMELISTS"
-msgstr "EGUNERATU JOKO-ZERRENDAK"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1725,12 +1975,6 @@ msgstr "Ez da fitxategia aurkitu"
 
 msgid "Unsupported document"
 msgstr "Onartzen ez den dokumentua"
-
-msgid "ON"
-msgstr "AKTIBATUTA"
-
-msgid "OFF"
-msgstr "DESAKTIBATUTA"
 
 msgid "Nothing playing"
 msgstr "Ez da ezer erreproduzitzen"
@@ -2194,6 +2438,96 @@ msgstr "ESKANEATU KODEA ZURE TELEFONOAREKIN, EDO IREKI"
 msgid "WAITING FOR APPROVAL..."
 msgstr "ONARPENAREN ZAIN..."
 
+msgid "THEME CONFIGURATION"
+msgstr "GAIAREN KONFIGURAZIOA"
+
+msgid "GAMELIST STYLE"
+msgstr "JOKO-ZERRENDAREN ESTILOA"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "SARETAREN TAMAINA LEHENETSIA"
+
+msgid "THEME OPTIONS"
+msgstr "GAIAREN AUKERAK"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "JOKO-ZERRENDAREN GAI-AUKERAK"
+
+msgid "DEFAULT VALUE"
+msgstr "BALIO LEHENETSIA"
+
+msgid "GAMELIST OPTIONS"
+msgstr "JOKO-ZERRENDAREN AUKERAK"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "ERAKUTSI GOGOKOAK GOIAN"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "ERAKUTSI FITXATEGI EZKUTUAK"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "INDEXATZEKO KARPETA-SAKONERA"
+
+msgid "SHOW FOLDERS"
+msgstr "ERAKUTSI KARPETAK"
+
+msgid "always"
+msgstr "beti"
+
+msgid "never"
+msgstr "inoiz ez"
+
+msgid "having multiple games"
+msgstr "joko bat baino gehiago dutenak"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "ERAKUTSI '..' KARPETA GURASOA"
+
+msgid "ICONS"
+msgstr "IKONOAK"
+
+msgid "SHOW TAGS ICONS"
+msgstr "ERAKUTSI ETIKETEN IKONOAK"
+
+msgid "AFTER NAME"
+msgstr "IZENAREN ONDOREN"
+
+msgid "BEFORE NAME"
+msgstr "IZENAREN AURRETIK"
+
+msgid "SHOW REGION FLAG"
+msgstr "ERAKUTSI ESKUALDEAREN BANDERA"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ERAKUTSI GORDETAKO EGOERAREN IKONOA"
+
+msgid "SHOW MANUAL ICON"
+msgstr "ERAKUTSI ESKULIBURUAREN IKONOA"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "ERAKUTSI RETROACHIEVEMENTS IKONOA"
+
+msgid "SHOW GUN ICON"
+msgstr "ERAKUTSI PISTOLAREN IKONOA"
+
+msgid "SHOW WHEEL ICON"
+msgstr "ERAKUTSI BOLANTEAREN IKONOA"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "ERAKUTSI TRACKBALLAREN IKONOA"
+
+msgid "SHOW SPINNER ICON"
+msgstr "ERAKUTSI SPINNERRAREN IKONOA"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "ERAKUTSI FITXATEGI-IZENAK HORREN ORDEZ"
+
+msgid "FILE EXTENSIONS"
+msgstr "FITXATEGI-LUZAPENAK"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "BERREZARRI PERTSONALIZAZIOAK"
+
 msgid "FAVORITE SONGS"
 msgstr "GOGOKO ABESTIAK"
 
@@ -2238,9 +2572,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ERABILI OMX PLAYER (HARDWARE BIDEZKO AZELERAZIOA)"
-
-msgid "TOOLS"
-msgstr "TRESNAK"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "EZ ABIARAZI JOKO HAU SISTEMA PIZTEAN"
@@ -2454,9 +2785,6 @@ msgstr ""
 "Datu guztiak bilduta dituen joko-zerrenda batean mugitzean atzerapena "
 "murrizten du, baina abiarazte-denbora luzatzen du"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "INDEXATZEKO KARPETA-SAKONERA"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2620,9 +2948,6 @@ msgstr "OSAKA"
 msgid "SEOUL"
 msgstr "SEUL"
 
-msgid "NETPLAY SETTINGS"
-msgstr "SAREKO JOKOAREN EZARPENAK"
-
 msgid "ENABLE NETPLAY"
 msgstr "GAITU SAREKO JOKOA"
 
@@ -2674,17 +2999,8 @@ msgstr "ERABILTZAILE-INTERFAZEAREN EZARPENAK"
 msgid "APPEARANCE"
 msgstr "ITXURA"
 
-msgid "GAMELIST OPTIONS"
-msgstr "JOKO-ZERRENDAREN AUKERAK"
-
-msgid "ICONS"
-msgstr "IKONOAK"
-
 msgid "THEME SET"
 msgstr "GAI-MULTZOA"
-
-msgid "THEME CONFIGURATION"
-msgstr "GAIAREN KONFIGURAZIOA"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "PANTAILA-BABESLEAREN EZARPENAK"
@@ -2734,32 +3050,8 @@ msgstr "IKONOA"
 msgid "ICON AND TEXT"
 msgstr "IKONOA ETA TESTUA"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "ERAKUTSI GOGOKOAK GOIAN"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "ERAKUTSI FITXATEGI EZKUTUAK"
-
-msgid "SHOW FOLDERS"
-msgstr "ERAKUTSI KARPETAK"
-
-msgid "always"
-msgstr "beti"
-
-msgid "never"
-msgstr "inoiz ez"
-
-msgid "having multiple games"
-msgstr "joko bat baino gehiago dutenak"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "ERAKUTSI KARPETAK LEHENIK"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "ERAKUTSI '..' KARPETA GURASOA"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "ERAKUTSI FITXATEGI-IZENAK HORREN ORDEZ"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "BAZTERTU HASIERAKO ARTIKULUAK ORDENATZEAN"
@@ -2767,41 +3059,8 @@ msgstr "BAZTERTU HASIERAKO ARTIKULUAK ORDENATZEAN"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Baztertu 'The' eta 'A' hasieran badaude."
 
-msgid "SHOW TAGS ICONS"
-msgstr "ERAKUTSI ETIKETEN IKONOAK"
-
-msgid "BEFORE NAME"
-msgstr "IZENAREN AURRETIK"
-
-msgid "AFTER NAME"
-msgstr "IZENAREN ONDOREN"
-
-msgid "SHOW REGION FLAG"
-msgstr "ERAKUTSI ESKUALDEAREN BANDERA"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ERAKUTSI GORDETAKO EGOERAREN IKONOA"
-
-msgid "SHOW MANUAL ICON"
-msgstr "ERAKUTSI ESKULIBURUAREN IKONOA"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "ERAKUTSI RETROACHIEVEMENTS IKONOA"
-
-msgid "SHOW GUN ICON"
-msgstr "ERAKUTSI PISTOLAREN IKONOA"
-
-msgid "SHOW WHEEL ICON"
-msgstr "ERAKUTSI BOLANTEAREN IKONOA"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "ERAKUTSI TRACKBALLAREN IKONOA"
-
-msgid "SHOW SPINNER ICON"
-msgstr "ERAKUTSI SPINNERRAREN IKONOA"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "EGUNERATZEAK ETA DESKARGAK"
@@ -2865,9 +3124,6 @@ msgstr "DESKARGAREN EGOERA"
 
 msgid "SCRAPER"
 msgstr "DATU-BILTZAILEA"
-
-msgid "ACCOUNTS"
-msgstr "KONTUAK"
 
 msgid "SCRAPING DATABASE"
 msgstr "DATU-BILKETARAKO DATU-BASEA"
@@ -3196,9 +3452,6 @@ msgstr "GAIA"
 msgid "VIDEO OUTPUT"
 msgstr "BIDEO-IRTEERA"
 
-msgid "VIDEO MODE"
-msgstr "BIDEO MODUA"
-
 msgid "Sets the display's resolution."
 msgstr "Pantailaren bereizmena ezartzen du."
 
@@ -3222,9 +3475,6 @@ msgstr "PANTAILAREN BIRAKETA"
 
 msgid "DMD SCREEN"
 msgstr "DMD PANTAILA"
-
-msgid "SYSTEM SETTINGS"
-msgstr "SISTEMAREN EZARPENAK"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "ERAKUTSI ERLOJUA 12 ORDUKO FORMATUAN"
@@ -3347,9 +3597,6 @@ msgstr ""
 "HDR edukia pantailara bidaltzea ahalbidetzen du, adibidez Moonlight HDR "
 "jarioak."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "FRESKATZE-MAIZTASUN ALDAKORRA"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3370,9 +3617,6 @@ msgstr "BATOCERAREN ABIARAZTE-IRUDIA"
 
 msgid "SPLASH SETTING"
 msgstr "ABIARAZTE-PANTAILAREN EZARPENA"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "EGIAZTATU BIOS FITXATEGIAK JOKO BAT EXEKUTATU AURRETIK"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTIMEDIA-TEKLAK"
@@ -3578,9 +3822,6 @@ msgstr "MENU NAGUSIA"
 msgid "KODI MEDIA CENTER"
 msgstr "KODI MEDIA CENTER"
 
-msgid "GAME SETTINGS"
-msgstr "JOKOEN EZARPENAK"
-
 msgid "CONFIGURE INPUT"
 msgstr "KONFIGURATU SARRERA"
 
@@ -3599,187 +3840,6 @@ msgstr "ZIUR SARRERA KONFIGURATU NAHI DUZULA?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "SARTU KODEA ORAIN DESBLOKEATZEKO"
 
-msgid "LATENCY REDUCTION"
-msgstr "LATENTZIA MURRIZTEA"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "AURREZ EXEKUTATUTAKO FOTOGRAMAK (RUN-AHEAD)"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Balio altuek dardara ikusgarria eragin dezakete."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "ERABILI BIGARREN INSTANTZIA RUN-AHEAD-ERAKO"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Botoiak sakatzean audioan etenak saihets ditzake."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "FOTOGRAMA-ATZERAPEN AUTOMATIKOA"
-
-msgid "AUTO FRAME DELAY"
-msgstr "FOTOGRAMA-ATZERAPEN AUTOMATIKOA"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Fotograma-atzerapena aldi baterako automatikoki murrizten du, fotogramak gal "
-"ez daitezen. Etenaldiak eragin ditzake."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "FRESKATZE-MAIZTASUN ALDAKORRA (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Ez aldendu nukleoak eskatutako denboraketatik. G-Sync, FreeSync, HDMI 2.1 "
-"VRR."
-
-msgid "DECORATION SET"
-msgstr "DEKORAZIO-MULTZOA"
-
-msgid "Current setting"
-msgstr "Uneko ezarpena"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS EZARPENAK"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "GORDE/KARGATU AUTOMATIKOKI"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Kargatu azken gordetako egoera jokoa abiaraztean, eta gorde egoera jokotik "
-"irtetean."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "GORDETAKO EGOERA GEHIKORRAK"
-
-msgid "INCREMENT PER SAVE"
-msgstr "GEHITU GORDETZE BAKOITZEAN"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Ez gainidatzi inoiz gordetako egoera zaharrak; sortu beti berriak."
-
-msgid "INCREMENT SLOT"
-msgstr "GEHITU ZIRRIKITUA"
-
-msgid "Increment slot on a new game."
-msgstr "Gehitu zirrikitua joko berri batean."
-
-msgid "DO NOT INCREMENT"
-msgstr "EZ GEHITU"
-
-msgid "Use current slot on a new game."
-msgstr "Erabili uneko zirrikitua joko berri batean."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "ERAKUTSI GORDETAKO EGOEREN KUDEATZAILEA"
-
-msgid "ALWAYS"
-msgstr "BETI"
-
-msgid "IF NOT EMPTY"
-msgstr "HUTSIK EZ BADAGO"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Erakutsi gordetako egoeren kudeatzailea joko bat abiarazi aurretik."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "EZARPEN OROKOR LEHENETSIAK"
-
-msgid "GAME ASPECT RATIO"
-msgstr "JOKOAREN ASPEKTU-ERLAZIOA"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Behartu jokoa aspektu-erlazio honetan errendatzera."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-"Pantailaren bereizmena ezartzen du. Ez dio errendatze-bereizmenari eragiten."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "JOKO LEUNAK (IRAGAZKI BILINEALA)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Gorde iraganeko egoerak denbora errealean atzera egin ahal izateko, nukleoak "
-"onartzen badu."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "ESKALATZE OSOA (PIXEL PERFECT)"
-
-msgid "SHADER SET"
-msgstr "SHADER MULTZOA"
-
-msgid "VIDEO FILTER"
-msgstr "BIDEO-IRAGAZKIA"
-
-msgid "DECORATIONS"
-msgstr "DEKORAZIOAK"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "LUZATU MARKOAK (4K ETA ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "ERAKUTSI TATUAIA MARKOAREN GAINEAN"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "SISTEMAREN AGINTE-KONTROLAK"
-
-msgid "CUSTOM IMAGE"
-msgstr "IRUDI PERTSONALIZATUA"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Erakutsi irudi bat markoaren gainean."
-
-msgid "TATTOO CORNER"
-msgstr "TATUAIAREN IZKINA"
-
-msgid "NORTH WEST"
-msgstr "IPAR-MENDEBALDEA"
-
-msgid "NORTH EAST"
-msgstr "IPAR-EKIALDEA"
-
-msgid "SOUTH EAST"
-msgstr "HEGO-EKIALDEA"
-
-msgid "SOUTH WEST"
-msgstr "HEGO-MENDEBALDEA"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr ".PNG IRUDI PERTSONALIZATUAREN BIDEA"
-
-msgid "RESIZE TATTOO"
-msgstr "TATUAIAREN TAMAINA EGOKITU"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Txikitu/handitu tatuaia, markoaren ertzaren barruan sar dadin."
-
-msgid "AI GAME TRANSLATION"
-msgstr "JOKOEN ITZULPENA AA BIDEZ"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "GAITU AA BIDEZKO ITZULPEN-ZERBITZUA"
-
-msgid "TARGET LANGUAGE"
-msgstr "HELBURU-HIZKUNTZA"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "AA BIDEZKO ITZULPEN-ZERBITZUAREN URLA"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PAUSATU ITZULITAKO PANTAILAN"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "KONFIGURATU AGINTE-KONTROLAK AUTOMATIKOKI"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "SISTEMA BAKOITZEKO KONFIGURAZIO AURRERATUA"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "DATU-BILTZAILEA MARTXAN DAGO. GELDITU NAHI DUZU?"
 
@@ -3789,41 +3849,11 @@ msgstr "JOKOEN HASH KALKULUA MARTXAN DAGO. GELDITU NAHI DUZU?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "BENETAN EGUNERATU JOKO-ZERRENDAK?"
 
-msgid "Emulator"
-msgstr "Emuladorea"
-
 msgid "Core"
 msgstr "Nukleoa"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "GAIA APLIKATU BEHAR DUZU BERE KONFIGURAZIOA EDITATU AURRETIK"
-
-msgid "GAMELIST STYLE"
-msgstr "JOKO-ZERRENDAREN ESTILOA"
-
-msgid "basic"
-msgstr "oinarrizkoa"
-
-msgid "detailed"
-msgstr "xehatua"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "SARETAREN TAMAINA LEHENETSIA"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "JOKO-ZERRENDAREN GAI-AUKERAK"
-
-msgid "THEME OPTIONS"
-msgstr "GAIAREN AUKERAK"
-
-msgid "DEFAULT VALUE"
-msgstr "BALIO LEHENETSIA"
-
-msgid "FILE EXTENSIONS"
-msgstr "FITXATEGI-LUZAPENAK"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "BERREZARRI PERTSONALIZAZIOAK"
 
 msgid "QUICK ACCESS"
 msgstr "SARBIDE AZKARRA"
@@ -3884,42 +3914,6 @@ msgstr "IRTEN EMULATIONSTATIONETIK"
 
 msgid "REALLY QUIT?"
 msgstr "BENETAN IRTEN?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "GORDE/KARGATU AUTOMATIKOKI JOKOA ABIARAZTEAN"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "ERAKUTSI AGINTE-KONTROLEN GAINJARTZEAK"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr ".PNG IRUDI PERTSONALIZATUA"
-
-msgid "OVERLAY CORNER"
-msgstr "GAINJARTZEAREN IZKINA"
-
-msgid "COLORIZATION"
-msgstr "KOLOREZTATZEA"
-
-msgid "FULL BOOT"
-msgstr "ABIARAZTE OSOA"
-
-msgid "EMULATED WIIMOTES"
-msgstr "WIIMOTE EMULATUAK"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "ALDATU PANTAILAREN ANTOLAMENDUA"
-
-msgid "LARGE SCREEN"
-msgstr "PANTAILA HANDIA"
-
-msgid "SIDE BY SIDE"
-msgstr "ALBOZ ALBO"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "BARNE-BEREIZMENA"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "ABIARAZI JOKO HAU SISTEMA PIZTEAN"
 
 msgid "EDIT METADATA"
 msgstr "EDITATU METADATUAK"
@@ -4988,6 +4982,12 @@ msgstr "%s : EZ DAGO ERREPRODUZITZEKO EZER ZERRENDA HONETAN"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s EZ DA ERANTZUTEN ARI"
+
+#~ msgid "basic"
+#~ msgstr "oinarrizkoa"
+
+#~ msgid "detailed"
+#~ msgstr "xehatua"
 
 #~ msgid "video"
 #~ msgstr "bideoa"

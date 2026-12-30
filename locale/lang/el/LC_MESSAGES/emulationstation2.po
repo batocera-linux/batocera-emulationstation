@@ -1323,6 +1323,256 @@ msgstr "ΤΟ ΘΕΜΑ ΑΠΕΓΚΑΤΑΣΤΑΘΗΚΕ ΕΠΙΤΥΧΩΣ"
 msgid "CURRENT THEME"
 msgstr "ΤΡΕΧΟΝ ΘΕΜΑ"
 
+msgid "GAME SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΠΑΙΧΝΙΔΙΩΝ"
+
+msgid "TOOLS"
+msgstr "ΕΡΓΑΛΕΙΑ"
+
+msgid "UPDATE GAMELISTS"
+msgstr "ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΩΝ"
+
+msgid "ACCOUNTS"
+msgstr ""
+
+msgid "NETPLAY SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr ""
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "ΕΛΕΓΧΟΣ ΑΡΧΕΙΩΝ BIOS ΠΡΙΝ ΤΗΝ ΕΝΑΡΞΗ ΕΝΟΣ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "ΑΥΤΟΜΑΤΗ ΑΠΟΘΗΚΕΥΣΗ/ΦΟΡΤΩΣΗ"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "ΑΥΞΗΤΙΚΗ ΑΠΟΘΗΚΕΥΣΗ ΚΑΤΑΣΤΑΣΗΣ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "INCREMENT PER SAVE"
+msgstr "ΑΥΞΗΣΗ ΑΝΑ ΠΑΙΧΝΙΔΙ"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr ""
+
+msgid "INCREMENT SLOT"
+msgstr "ΑΥΞΗΤΙΚΗ ΘΕΣΗ"
+
+msgid "Increment slot on a new game."
+msgstr "Αυξηση θεσης σε νεο παιχνιδι."
+
+msgid "DO NOT INCREMENT"
+msgstr "ΝΑ ΜΗΝ ΑΥΞΗΘΕΙ"
+
+msgid "Use current slot on a new game."
+msgstr "Επιλογη τωρινης θεσης σε νεο παιχνιδι."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "ΠΡΟΒΟΛΗ ΔΙΑΧΕΙΡΙΣΤΗ ΚΑΤΑΣΤΑΣΗΣ ΠΑΙΧΝΙΔΙΩΝ"
+
+msgid "ALWAYS"
+msgstr "ΠΑΝΤΑ"
+
+msgid "IF NOT EMPTY"
+msgstr "ΕΑΝ ΔΕΝ ΕΙΝΑΙ ΑΔΕΙΟ"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Προβολη διαχειριστη καταστασης πριν την εναρξη παιχνιδιου."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr ""
+
+msgid "GAME ASPECT RATIO"
+msgstr ""
+
+msgid "Force the game to render in this aspect ratio."
+msgstr ""
+
+msgid "VIDEO MODE"
+msgstr "ΛΕΙΤΟΥΡΓΙΑ ΒΙΝΤΕΟ"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr ""
+
+msgid "ON"
+msgstr "ΕΝΕΡΓΟ"
+
+msgid "OFF"
+msgstr "ΑΝΕΝΕΡΓΟ"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "ΚΛΙΜΑΚΑ INTEGER (ΤΕΛΕΙΟΤΗΤΑ PIXEL)"
+
+msgid "SHADER SET"
+msgstr "ΟΡΙΣΜΟΣ ΣΚΙΑΣΕΩΝ"
+
+msgid "VIDEO FILTER"
+msgstr ""
+
+msgid "DECORATIONS"
+msgstr "ΔΙΑΚΟΣΜΗΣΕΙΣ"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "ΕΠΕΚΤΑΣΗ ΠΕΡΙΘΟΡΙΩΝ (4K & ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr ""
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "ΕΛΕΓΚΤΕΣ ΣΥΣΤΗΜΑΤΟΣ"
+
+msgid "CUSTOM IMAGE"
+msgstr "ΠΡΟΣΑΡΜΟΣΜΕΝH ΕΙΚΟΝΑ"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr ""
+
+msgid "TATTOO CORNER"
+msgstr ""
+
+msgid "NORTH WEST"
+msgstr "ΒΟΡΕΙΟΔΥΤΙΚΑ"
+
+msgid "NORTH EAST"
+msgstr "ΒΟΡΕΙΟΑΝΑΤΟΛΙΚΑ"
+
+msgid "SOUTH EAST"
+msgstr "ΝΟΤΙΟΑΝΑΤΟΛΙΚΑ"
+
+msgid "SOUTH WEST"
+msgstr "ΝΟΤΙΟΔΥΤΙΚΑ"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "ΠΡΟΣΑΡΜΟΣΜΕΝH ΔΙΑΔΡΟΜΗ ΕΙΚΟΝΑΣ .PNG"
+
+msgid "RESIZE TATTOO"
+msgstr "ΑΛΛΑΓΗ ΜΕΓΕΘΟΥΣ ΤΑΤΤΟΟ"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Συρρικνωση/επεκταση tattoo για να χωραει μεσα στα ορια του bezel."
+
+msgid "LATENCY REDUCTION"
+msgstr "ΜΕΙΩΣΗ LATENCY"
+
+msgid "AI GAME TRANSLATION"
+msgstr "ΜΕΤΑΦΡΑΣΗ ΠΑΙΧΝΙΔΙΟΥ ΤN"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΥΠΗΡΕΣΙΑΣ ΜΕΤΑΦΡΑΣΗΣ TN"
+
+msgid "TARGET LANGUAGE"
+msgstr "ΕΝΔΕΙΚΤΙΚΗ ΓΛΩΣΣΑ"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "ΔΙΑΔΡΟΜΗ ΥΠΗΡΕΣΙΑΣ ΜΕΤΑΦΡΑΣΗΣ ΤΝ"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "ΠΑΥΣΗ ΣΤΗΝ ΜΕΤΑΦΡΑΣΜΕΝΗ ΟΘΟΝΗ"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "ΑΥΤΟΜΑΤΗ ΡΥΘΜΙΣΗ ΧΕΙΡΙΣΤΗΡΙΩΝ"
+
+msgid "SYSTEM SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΣΥΣΤΗΜΑΤΟΣ"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "ΣΥΝΘΕΤΕΣ ΕΠΙΛΟΓΕΣ ΑΝΑ ΣΥΣΤΗΜΑ"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "RUN-AHEAD ΚΑΡΕ"
+
+msgid "High numbers can result in visible jitter."
+msgstr ""
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr ""
+
+msgid "Can prevent audio skips on button presses."
+msgstr ""
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr ""
+
+msgid "AUTO FRAME DELAY"
+msgstr ""
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr ""
+
+msgid "VARIABLE REFRESH RATE"
+msgstr ""
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+
+msgid "Current setting"
+msgstr ""
+
+msgid "DECORATION SET"
+msgstr ""
+
+msgid "Emulator"
+msgstr "Εξομοιωτης"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "ΑΥΤΟΜΑΤΗ ΑΠΟΘΗΚΕΥΣΗ/ΦΟΡΤΩΣΗ"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr ""
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr ""
+
+msgid "OVERLAY CORNER"
+msgstr ""
+
+msgid "COLORIZATION"
+msgstr "ΧΡΩΜΑΤΙΣΜΟΣ"
+
+msgid "FULL BOOT"
+msgstr ""
+
+msgid "EMULATED WIIMOTES"
+msgstr ""
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "ΑΛΛΑΓΗ ΣΧΕΔΙΟΥ ΟΘΟΝΗΣ"
+
+msgid "LARGE SCREEN"
+msgstr "ΜΕΓΑΛΗ ΟΘΟΝΗ"
+
+msgid "SIDE BY SIDE"
+msgstr "ΔιΠΛΑ-ΔιΠΛΑ"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "ΕΣΩΤΕΡΙΚΗ ΑΝΑΛΥΣΗ"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr ""
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr ""
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr ""
+
 msgid "Points"
 msgstr "Ποντοι"
 
@@ -1456,12 +1706,6 @@ msgstr "ΠΡΟΣΘΗΚΗ ΣΤΗΝ ΕΞΑΤΟΜΙΚΕΥΜΕΝΗ ΣΥΛΛΟΓΗ…
 
 msgid "SCRAPE"
 msgstr "SCRAPE"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr ""
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr ""
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "ΣΥΝΘΕΤΕΣ ΡΥΘΜΙΣΕΙΣ ΠΑΙΧΝΙΔΙΟΥ"
@@ -1629,9 +1873,6 @@ msgstr "ΠΡΟΒΟΛΗ ΑΔΕΙΩΝ ΣΥΣΤΗΜΑΤΩΝ"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
-msgid "UPDATE GAMELISTS"
-msgstr "ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΩΝ"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1690,12 +1931,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "ΕΝΕΡΓΟ"
-
-msgid "OFF"
-msgstr "ΑΝΕΝΕΡΓΟ"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2154,6 +2389,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "ΤΡΟΠΟΠΟΙΗΣΗ ΘΕΜΑΤΟΣ"
+
+msgid "GAMELIST STYLE"
+msgstr "ΣΤΥΛ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΩΝ"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "ΠΡΟΕΠΙΛΕΓΜΕΝΟ ΜΕΓΕΘΟΣ ΠΛΕΓΜΑΤΟΣ"
+
+msgid "THEME OPTIONS"
+msgstr "ΕΠΙΛΟΓΕΣ ΘΕΜΑΤΟΣ"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "ΕΠΙΛΟΓΕΣ ΘΕΜΑΤΟΣ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "DEFAULT VALUE"
+msgstr "ΠΡΟΕΠΙΛΕΓΜΕΝΗ ΤΙΜΗ"
+
+msgid "GAMELIST OPTIONS"
+msgstr "ΕΠΙΛΟΓΕΣ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΟΥ"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "ΕΜΦΑΝΙΣΗ ΑΓΑΠΗΜΕΝΩΝ ΣΤΗΝ ΚΟΡΥΦΗ"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "ΕΜΦΑΝΙΣΗ ΚΡΥΦΩΝ ΑΡΧΕΙΩΝ"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "ΕΜΦΑΝΙΣΗ ΦΑΚΕΛΩΝ"
+
+msgid "always"
+msgstr "παντα"
+
+msgid "never"
+msgstr "ποτε"
+
+msgid "having multiple games"
+msgstr "διαθεση πολλαπλων παιχνιδιων"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "ΕΜΦΑΝΙΣΗ '..' ΓΟΝΙΚΟΥ ΦΑΚΕΛΟΥ"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr "ΜΕΤΑ ΤΟ ΟΝΟΜΑ"
+
+msgid "BEFORE NAME"
+msgstr "ΠΡΙΝ ΤΟ ΟΝΟΜΑ"
+
+msgid "SHOW REGION FLAG"
+msgstr "ΕΜΦΑΝΙΣΗ ΣΗΜΑΤΟΔΟΤΗ ΓΛΩΣΣΑΣ ΣΤΙΣ ΛΙΣΤΕΣ"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ΕΜΦΑΝΙΣΗ ΣΗΜΟΤΟΔΟΤΗ ΑΠΟΘΗΚΕΥΜΕΝΩΝ ΣΤΑΔΙΩΝ ΣΤΙΣ ΛΙΣΤΕΣ"
+
+msgid "SHOW MANUAL ICON"
+msgstr "ΕΜΦΑΝΙΣΗ ΕΙΚΟΝΙΔΙΟΥ ΕΓΧΕΙΡΙΔΙΟΥ ΣΤΙΣ ΛΙΣΤΕΣ"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr ""
+
+msgid "SHOW GUN ICON"
+msgstr ""
+
+msgid "SHOW WHEEL ICON"
+msgstr "ΠΡΟΒΟΛΗ ΕΙΚΟΝΙΔΙΟΥ ΤΡΟΧΟΥ"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr ""
+
+msgid "SHOW SPINNER ICON"
+msgstr ""
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "ΕΜΦΑΝΙΣΗ ΟΝΟΜΑΤΩΝ ΑΡΧΕΙΩΝ ΣΤΙΣ ΛΙΣΤΕΣ"
+
+msgid "FILE EXTENSIONS"
+msgstr "ΕΠΕΚΤΑΣΕΙΣ ΑΡΧΕΙΩΝ"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "ΕΠΑΝΑΦΟΡΑ ΠΡΟΣΑΡΜΟΓΩΝ"
+
 msgid "FAVORITE SONGS"
 msgstr "ΑΓΑΠΗΜΕΝΑ ΤΡΑΓΟΥΔΙΑ"
 
@@ -2194,9 +2519,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr ""
-
-msgid "TOOLS"
-msgstr "ΕΡΓΑΛΕΙΑ"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "ΜΗ ΕΝΑΡΞΗ ΠΑΙΧΝΙΔΙΟΥ ΣΤΗΝ ΕΚΚΙΝΗΣΗ"
@@ -2395,9 +2717,6 @@ msgid ""
 "time"
 msgstr ""
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2560,9 +2879,6 @@ msgstr ""
 msgid "SEOUL"
 msgstr ""
 
-msgid "NETPLAY SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ NETPLAY"
 
@@ -2614,17 +2930,8 @@ msgstr "ΡΥΘΜΙΣΕΙΣ ΔΙΕΠΑΦΗΣ ΧΡΗΣΤΗ"
 msgid "APPEARANCE"
 msgstr "ΕΜΦΑΝΙΣΗ"
 
-msgid "GAMELIST OPTIONS"
-msgstr "ΕΠΙΛΟΓΕΣ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "ICONS"
-msgstr ""
-
 msgid "THEME SET"
 msgstr "ΟΡΙΣΜΟΣ ΘΕΜΑΤΟΣ"
-
-msgid "THEME CONFIGURATION"
-msgstr "ΤΡΟΠΟΠΟΙΗΣΗ ΘΕΜΑΤΟΣ"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "ΡΥΘΜΙΣΗΣ ΠΡΟΦΥΛΑΞΗΣ ΟΘΟΝΗΣ"
@@ -2674,32 +2981,8 @@ msgstr "ΕΙΚΟΝΙΔΙΟ"
 msgid "ICON AND TEXT"
 msgstr "ΕΙΚΟΝΙΔΙΟ ΚΑΙ ΚΕΙΜΕΝΟ"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "ΕΜΦΑΝΙΣΗ ΑΓΑΠΗΜΕΝΩΝ ΣΤΗΝ ΚΟΡΥΦΗ"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "ΕΜΦΑΝΙΣΗ ΚΡΥΦΩΝ ΑΡΧΕΙΩΝ"
-
-msgid "SHOW FOLDERS"
-msgstr "ΕΜΦΑΝΙΣΗ ΦΑΚΕΛΩΝ"
-
-msgid "always"
-msgstr "παντα"
-
-msgid "never"
-msgstr "ποτε"
-
-msgid "having multiple games"
-msgstr "διαθεση πολλαπλων παιχνιδιων"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "ΠΡΟΒΟΛΗ ΦΑΚΕΛΩΝ ΠΡΩΤΑ"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "ΕΜΦΑΝΙΣΗ '..' ΓΟΝΙΚΟΥ ΦΑΚΕΛΟΥ"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "ΕΜΦΑΝΙΣΗ ΟΝΟΜΑΤΩΝ ΑΡΧΕΙΩΝ ΣΤΙΣ ΛΙΣΤΕΣ"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "ΑΓΝΟΗΣΗ ΚΥΡΙΩΝ ΑΡΘΡΩΝ ΚΑΤΑ ΤΗΝ ΤΑΞΙΝΟΜΗΣΗ"
@@ -2707,40 +2990,7 @@ msgstr "ΑΓΝΟΗΣΗ ΚΥΡΙΩΝ ΑΡΘΡΩΝ ΚΑΤΑ ΤΗΝ ΤΑΞΙΝΟΜ�
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
 
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr "ΠΡΙΝ ΤΟ ΟΝΟΜΑ"
-
-msgid "AFTER NAME"
-msgstr "ΜΕΤΑ ΤΟ ΟΝΟΜΑ"
-
-msgid "SHOW REGION FLAG"
-msgstr "ΕΜΦΑΝΙΣΗ ΣΗΜΑΤΟΔΟΤΗ ΓΛΩΣΣΑΣ ΣΤΙΣ ΛΙΣΤΕΣ"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ΕΜΦΑΝΙΣΗ ΣΗΜΟΤΟΔΟΤΗ ΑΠΟΘΗΚΕΥΜΕΝΩΝ ΣΤΑΔΙΩΝ ΣΤΙΣ ΛΙΣΤΕΣ"
-
-msgid "SHOW MANUAL ICON"
-msgstr "ΕΜΦΑΝΙΣΗ ΕΙΚΟΝΙΔΙΟΥ ΕΓΧΕΙΡΙΔΙΟΥ ΣΤΙΣ ΛΙΣΤΕΣ"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
-
-msgid "SHOW GUN ICON"
-msgstr ""
-
-msgid "SHOW WHEEL ICON"
-msgstr "ΠΡΟΒΟΛΗ ΕΙΚΟΝΙΔΙΟΥ ΤΡΟΧΟΥ"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr ""
-
-msgid "SHOW SPINNER ICON"
 msgstr ""
 
 msgid "UPDATES & DOWNLOADS"
@@ -2805,9 +3055,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr ""
 
 msgid "SCRAPING DATABASE"
 msgstr "Scraping βασης δεδομενων"
@@ -3136,9 +3383,6 @@ msgstr "ΘΕΜΑ"
 msgid "VIDEO OUTPUT"
 msgstr "ΕΞΟΔΟΣ ΒΙΝΤΕΟ"
 
-msgid "VIDEO MODE"
-msgstr "ΛΕΙΤΟΥΡΓΙΑ ΒΙΝΤΕΟ"
-
 msgid "Sets the display's resolution."
 msgstr ""
 
@@ -3162,9 +3406,6 @@ msgstr "ΠΕΡΙΣΤΡΟΦΗ ΟΘΟΝΗΣ"
 
 msgid "DMD SCREEN"
 msgstr ""
-
-msgid "SYSTEM SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΣΥΣΤΗΜΑΤΟΣ"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "ΕΜΦΑΝΙΣΗ ΔΩΔΕΚΑΩΡΗΣ ΜΟΡΦΗΣ ΡΟΛΟΓΙΟΥ"
@@ -3276,9 +3517,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr ""
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3297,9 +3535,6 @@ msgstr ""
 
 msgid "SPLASH SETTING"
 msgstr ""
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "ΕΛΕΓΧΟΣ ΑΡΧΕΙΩΝ BIOS ΠΡΙΝ ΤΗΝ ΕΝΑΡΞΗ ΕΝΟΣ ΠΑΙΧΝΙΔΙΟΥ"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "ΠΛΗΚΤΡΑ ΠΟΛΥΜΕΣΩΝ"
@@ -3503,9 +3738,6 @@ msgstr "ΚΕΝΤΡΙΚΟ ΜΕΝΟΥ"
 msgid "KODI MEDIA CENTER"
 msgstr ""
 
-msgid "GAME SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΠΑΙΧΝΙΔΙΩΝ"
-
 msgid "CONFIGURE INPUT"
 msgstr "ΡΥΘΜΙΣΗ ΕΙΣΟΔΟΥ"
 
@@ -3524,178 +3756,6 @@ msgstr "ΡΥΘΜΙΣΕΙΣ ΕΙΣΑΓΩΓΗΣ, ΣΥΝΕΧΕΙΑ ?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "ΠΛΗΚΤΡΟΛΟΓΗΣΤΕ ΚΩΔΙΚΟ ΓΙΑ ΞΕΚΛΕΙΔΩΜΑ"
 
-msgid "LATENCY REDUCTION"
-msgstr "ΜΕΙΩΣΗ LATENCY"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "RUN-AHEAD ΚΑΡΕ"
-
-msgid "High numbers can result in visible jitter."
-msgstr ""
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr ""
-
-msgid "Can prevent audio skips on button presses."
-msgstr ""
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr ""
-
-msgid "AUTO FRAME DELAY"
-msgstr ""
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr ""
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-
-msgid "DECORATION SET"
-msgstr ""
-
-msgid "Current setting"
-msgstr ""
-
-msgid "BIOS SETTINGS"
-msgstr ""
-
-msgid "AUTO SAVE/LOAD"
-msgstr "ΑΥΤΟΜΑΤΗ ΑΠΟΘΗΚΕΥΣΗ/ΦΟΡΤΩΣΗ"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "ΑΥΞΗΤΙΚΗ ΑΠΟΘΗΚΕΥΣΗ ΚΑΤΑΣΤΑΣΗΣ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "INCREMENT PER SAVE"
-msgstr "ΑΥΞΗΣΗ ΑΝΑ ΠΑΙΧΝΙΔΙ"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr ""
-
-msgid "INCREMENT SLOT"
-msgstr "ΑΥΞΗΤΙΚΗ ΘΕΣΗ"
-
-msgid "Increment slot on a new game."
-msgstr "Αυξηση θεσης σε νεο παιχνιδι."
-
-msgid "DO NOT INCREMENT"
-msgstr "ΝΑ ΜΗΝ ΑΥΞΗΘΕΙ"
-
-msgid "Use current slot on a new game."
-msgstr "Επιλογη τωρινης θεσης σε νεο παιχνιδι."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "ΠΡΟΒΟΛΗ ΔΙΑΧΕΙΡΙΣΤΗ ΚΑΤΑΣΤΑΣΗΣ ΠΑΙΧΝΙΔΙΩΝ"
-
-msgid "ALWAYS"
-msgstr "ΠΑΝΤΑ"
-
-msgid "IF NOT EMPTY"
-msgstr "ΕΑΝ ΔΕΝ ΕΙΝΑΙ ΑΔΕΙΟ"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Προβολη διαχειριστη καταστασης πριν την εναρξη παιχνιδιου."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr ""
-
-msgid "GAME ASPECT RATIO"
-msgstr ""
-
-msgid "Force the game to render in this aspect ratio."
-msgstr ""
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr ""
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "ΚΛΙΜΑΚΑ INTEGER (ΤΕΛΕΙΟΤΗΤΑ PIXEL)"
-
-msgid "SHADER SET"
-msgstr "ΟΡΙΣΜΟΣ ΣΚΙΑΣΕΩΝ"
-
-msgid "VIDEO FILTER"
-msgstr ""
-
-msgid "DECORATIONS"
-msgstr "ΔΙΑΚΟΣΜΗΣΕΙΣ"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "ΕΠΕΚΤΑΣΗ ΠΕΡΙΘΟΡΙΩΝ (4K & ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr ""
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "ΕΛΕΓΚΤΕΣ ΣΥΣΤΗΜΑΤΟΣ"
-
-msgid "CUSTOM IMAGE"
-msgstr "ΠΡΟΣΑΡΜΟΣΜΕΝH ΕΙΚΟΝΑ"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr ""
-
-msgid "TATTOO CORNER"
-msgstr ""
-
-msgid "NORTH WEST"
-msgstr "ΒΟΡΕΙΟΔΥΤΙΚΑ"
-
-msgid "NORTH EAST"
-msgstr "ΒΟΡΕΙΟΑΝΑΤΟΛΙΚΑ"
-
-msgid "SOUTH EAST"
-msgstr "ΝΟΤΙΟΑΝΑΤΟΛΙΚΑ"
-
-msgid "SOUTH WEST"
-msgstr "ΝΟΤΙΟΔΥΤΙΚΑ"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "ΠΡΟΣΑΡΜΟΣΜΕΝH ΔΙΑΔΡΟΜΗ ΕΙΚΟΝΑΣ .PNG"
-
-msgid "RESIZE TATTOO"
-msgstr "ΑΛΛΑΓΗ ΜΕΓΕΘΟΥΣ ΤΑΤΤΟΟ"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Συρρικνωση/επεκταση tattoo για να χωραει μεσα στα ορια του bezel."
-
-msgid "AI GAME TRANSLATION"
-msgstr "ΜΕΤΑΦΡΑΣΗ ΠΑΙΧΝΙΔΙΟΥ ΤN"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΥΠΗΡΕΣΙΑΣ ΜΕΤΑΦΡΑΣΗΣ TN"
-
-msgid "TARGET LANGUAGE"
-msgstr "ΕΝΔΕΙΚΤΙΚΗ ΓΛΩΣΣΑ"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "ΔΙΑΔΡΟΜΗ ΥΠΗΡΕΣΙΑΣ ΜΕΤΑΦΡΑΣΗΣ ΤΝ"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "ΠΑΥΣΗ ΣΤΗΝ ΜΕΤΑΦΡΑΣΜΕΝΗ ΟΘΟΝΗ"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "ΑΥΤΟΜΑΤΗ ΡΥΘΜΙΣΗ ΧΕΙΡΙΣΤΗΡΙΩΝ"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "ΣΥΝΘΕΤΕΣ ΕΠΙΛΟΓΕΣ ΑΝΑ ΣΥΣΤΗΜΑ"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "Ο SCRAPER ΤΡΕΧΕΙ. ΘΕΛΕΤΕ ΝΑ ΣΤΑΜΑΤΗΣΕΙ?"
 
@@ -3705,41 +3765,11 @@ msgstr "ΤΟ HASHING ΤΟΥ ΠΑΙΧΝΙΔΙΟΥ ΕΚΤΕΛΕΙΤΑΙ. ΝΑ ΓΙ
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ΝΑ ΓΙΝΕΙ ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΧΝΙΔΙΩΝ?"
 
-msgid "Emulator"
-msgstr "Εξομοιωτης"
-
 msgid "Core"
 msgstr "Πυρηνας"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "ΠΡΕΠΕΙ ΝΑ ΕΦΑΡΜΟΣΤΕΙ ΤΟ ΘΕΜΑ ΠΡΙΝ ΔΙΟΡΘΩΣΕΤΕ ΤΙΣ ΡΥΘΜΙΣΕΙΣ"
-
-msgid "GAMELIST STYLE"
-msgstr "ΣΤΥΛ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΩΝ"
-
-msgid "basic"
-msgstr "βασικο"
-
-msgid "detailed"
-msgstr "λεπτομερες"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "ΠΡΟΕΠΙΛΕΓΜΕΝΟ ΜΕΓΕΘΟΣ ΠΛΕΓΜΑΤΟΣ"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "ΕΠΙΛΟΓΕΣ ΘΕΜΑΤΟΣ ΛΙΣΤΑΣ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "THEME OPTIONS"
-msgstr "ΕΠΙΛΟΓΕΣ ΘΕΜΑΤΟΣ"
-
-msgid "DEFAULT VALUE"
-msgstr "ΠΡΟΕΠΙΛΕΓΜΕΝΗ ΤΙΜΗ"
-
-msgid "FILE EXTENSIONS"
-msgstr "ΕΠΕΚΤΑΣΕΙΣ ΑΡΧΕΙΩΝ"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "ΕΠΑΝΑΦΟΡΑ ΠΡΟΣΑΡΜΟΓΩΝ"
 
 msgid "QUICK ACCESS"
 msgstr "ΓΡΗΓΟΡΗ ΠΡΟΣΒΑΣΗ"
@@ -3800,42 +3830,6 @@ msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "ΘΕΛΕΤΕ ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ;"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "ΑΥΤΟΜΑΤΗ ΑΠΟΘΗΚΕΥΣΗ/ΦΟΡΤΩΣΗ"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr ""
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr ""
-
-msgid "OVERLAY CORNER"
-msgstr ""
-
-msgid "COLORIZATION"
-msgstr "ΧΡΩΜΑΤΙΣΜΟΣ"
-
-msgid "FULL BOOT"
-msgstr ""
-
-msgid "EMULATED WIIMOTES"
-msgstr ""
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "ΑΛΛΑΓΗ ΣΧΕΔΙΟΥ ΟΘΟΝΗΣ"
-
-msgid "LARGE SCREEN"
-msgstr "ΜΕΓΑΛΗ ΟΘΟΝΗ"
-
-msgid "SIDE BY SIDE"
-msgstr "ΔιΠΛΑ-ΔιΠΛΑ"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "ΕΣΩΤΕΡΙΚΗ ΑΝΑΛΥΣΗ"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr ""
 
 msgid "EDIT METADATA"
 msgstr "ΕΠΕΞΕΡΓΑΣΙΑ ΜΕΤΑΔΕΔΟΜΕΝΩΝ"
@@ -4905,6 +4899,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "βασικο"
+
+#~ msgid "detailed"
+#~ msgstr "λεπτομερες"
 
 #~ msgid "video"
 #~ msgstr "βιντεο"

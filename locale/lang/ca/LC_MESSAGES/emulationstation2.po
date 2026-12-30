@@ -1339,6 +1339,266 @@ msgstr "TEMA DESINSTAL·LAT SATISFACTÒRIAMENT"
 msgid "CURRENT THEME"
 msgstr "TEMA ACTUAL"
 
+msgid "GAME SETTINGS"
+msgstr "AJUSTOS DE JOC"
+
+msgid "TOOLS"
+msgstr "EINES"
+
+msgid "UPDATE GAMELISTS"
+msgstr "ACTUALITZAR LLISTES DE JOCS"
+
+msgid "ACCOUNTS"
+msgstr "COMPTE"
+
+msgid "NETPLAY SETTINGS"
+msgstr "AJUSTOS DE NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "AJUSTOS DE BIOS"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "COMPROVAR ARXIUS DE BIOS ABANS D’INICIAR UN JOC"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "AUTO DESAR/CARREGAR"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Carrega el darrer estat desat del joc a l'iniciar-lo i el desa al sortir."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "ESTATS DESATS INCREMENTALS"
+
+msgid "INCREMENT PER SAVE"
+msgstr "INCREMENT PER DESAT"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "No sobreescriure vells estats desats; sempre crear-n'hi de nous."
+
+msgid "INCREMENT SLOT"
+msgstr "INCREMENTAR RANURA"
+
+msgid "Increment slot on a new game."
+msgstr "Incrementar ranura a un nou joc."
+
+msgid "DO NOT INCREMENT"
+msgstr "NO INCREMENTAR"
+
+msgid "Use current slot on a new game."
+msgstr "Usar la ranura actual a un nou joc."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "MOSTRAR ADMINISTRADOR D'ESTATS DESATS"
+
+msgid "ALWAYS"
+msgstr "SEMPRE"
+
+msgid "IF NOT EMPTY"
+msgstr "SI NO ESTÀ BUIT"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Mostrar administrador d'estat desat abans d’iniciar un joc."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "AJUSTOS GLOBALS PER DEFECTE"
+
+msgid "GAME ASPECT RATIO"
+msgstr "RELACIÓ D'ASPECTE ALS JOCS"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Força el joc per a renderitzar-se en aquesta relació d'aspecte."
+
+msgid "VIDEO MODE"
+msgstr "MODE DE VÍDEO"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Estableix la resolució de pantalla. No afecta a la resolució de "
+"renderització."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "SUAVITZAR JOCS (FILTRE BILINEAR)"
+
+msgid "ON"
+msgstr "ACTIU"
+
+msgid "OFF"
+msgstr "INACTIU"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Emmagatzemar estats passats al rebobinar en temps real, si el nucli ho "
+"soporta."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "ESCALA SENCERA (PIXEL PERFECT)"
+
+msgid "SHADER SET"
+msgstr "SHADERS ESTABLERTS"
+
+msgid "VIDEO FILTER"
+msgstr "FILTRE DE VÍDEO"
+
+msgid "DECORATIONS"
+msgstr "DECORACIONS"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "ESTIRAR MOTLLURES (4K I ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "MOSTRAR CALCOMANIA A DAMUNT DE LA MOTLLURA"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "CONTROLADORS DE SISTEMA"
+
+msgid "CUSTOM IMAGE"
+msgstr "IMATGE PERSONALITZADA"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Mostrar una imatge sobre-posada al damunt d’una motllura."
+
+msgid "TATTOO CORNER"
+msgstr "CANTONADA DE LA CALCOMANIA"
+
+msgid "NORTH WEST"
+msgstr "NORD-OEST"
+
+msgid "NORTH EAST"
+msgstr "NORD-EST"
+
+msgid "SOUTH EAST"
+msgstr "SUD-EST"
+
+msgid "SOUTH WEST"
+msgstr "SUD-OEST"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "RUTA D'IMATGE PERSONALITZADA .PNG"
+
+msgid "RESIZE TATTOO"
+msgstr "REDIMENSIONAR TATUATGE"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr ""
+"Contreure/expandir la calcomania per a ajustar-se al borde de la motllura."
+
+msgid "LATENCY REDUCTION"
+msgstr "REDUCCIÓ DE LATÈNCIA"
+
+msgid "AI GAME TRANSLATION"
+msgstr "TRADUCCIÓ DEL JOC PER IA"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "HABILITAR SERVEI DE TRADUCCIÓ IA"
+
+msgid "TARGET LANGUAGE"
+msgstr "IDIOMA DE DESTINACIÓ"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "URL DE SERVEI DE TRADUCCIÓ IA"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PAUSAR AL TRADUÏR UNA PANTALLA"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "AUTOCONFIGURAR COMANDAMENTS"
+
+msgid "SYSTEM SETTINGS"
+msgstr "PARÀMETRES DEL SISTEMA"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "ADMINISTRACIÓ AVANÇADA PER SISTEMA"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "PRE-AVANÇAR QUADRES"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Nombres alts poden derivar en fluctuació visible."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "USAR UNA SEGONA INSTÀNCER PER A PRE-AVANÇAR QUADRES"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Pot prevenir salts d'àudio al pulsar botons."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "RETARD AUTOMÀTIC DE QUADRES"
+
+msgid "AUTO FRAME DELAY"
+msgstr "RETARD AUTOMÀTIC DE QUADRES"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Decrementa automàticament el retard de quadres de manera temporal per a "
+"evitar ometre'ls. Pot produïr aturades."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "FREQÜÈNCIA DE MOSTRATGE VARIABLE (G-SYNC; FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "FREQÜÈNCIA DE MOSTRATGE VARIABLE (VRR)"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"No desviar-se de la freqüència sol·licitada pel nucli. G-Sync, FreeSync, "
+"HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "Ajust actual"
+
+msgid "DECORATION SET"
+msgstr "CONJUNT DE DECORACIONS"
+
+msgid "Emulator"
+msgstr "Emulador"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "DESA / CARREGA AUTOMÀTICAMENT"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "MOSTRAR SUPERPOSICIONS DE COMANDAMENT"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "IMATGE .PNG PERSONALITZADA"
+
+msgid "OVERLAY CORNER"
+msgstr "CANTONADA DE SUPERPOSICIÓ"
+
+msgid "COLORIZATION"
+msgstr "COLORITZACIÓ"
+
+msgid "FULL BOOT"
+msgstr "ARRENCADA COMPLETA"
+
+msgid "EMULATED WIIMOTES"
+msgstr "WIIMOTES EMULATS"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "CANVIAR LA DISPOSICIÓ DE PANTALLA"
+
+msgid "LARGE SCREEN"
+msgstr "PANTALLA COMPLETA"
+
+msgid "SIDE BY SIDE"
+msgstr "CANTÓ A CANTÓ"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "RESOLUCIÓ INTERNA"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "EDITAR PERFIL COMANDAMENT-A-TECLA"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "CREAR PERFIL COMANDAMENT-A-TECLA"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "INICIAR AQUEST JOC EN INICIAR EL SISTEMA"
+
 msgid "Points"
 msgstr "Punts"
 
@@ -1475,12 +1735,6 @@ msgstr "AFEGIR A COL·LECCIÓ PERSONALITZADA…"
 
 msgid "SCRAPE"
 msgstr "OBTENIR INFORMACIÓ"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "EDITAR PERFIL COMANDAMENT-A-TECLA"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "CREAR PERFIL COMANDAMENT-A-TECLA"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "OPCIONS AVANÇADES DEL JOC"
@@ -1654,9 +1908,6 @@ msgstr "MOSTRAR SISTEMES BUITS"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NO MOSTRAR GRUPS AMB UN SOL SISTEMA"
 
-msgid "UPDATE GAMELISTS"
-msgstr "ACTUALITZAR LLISTES DE JOCS"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1715,12 +1966,6 @@ msgstr "Arxiu no trobat"
 
 msgid "Unsupported document"
 msgstr "Document no suportat"
-
-msgid "ON"
-msgstr "ACTIU"
-
-msgid "OFF"
-msgstr "INACTIU"
 
 msgid "Nothing playing"
 msgstr "Res a reproduïr"
@@ -2184,6 +2429,96 @@ msgstr "ESCANEJA EL CODI AMB EL TEU MÒBIL, O OBRE"
 msgid "WAITING FOR APPROVAL..."
 msgstr "ESPERANT APROVACIÓ…"
 
+msgid "THEME CONFIGURATION"
+msgstr "CONFIGURACIÓ DEL TEMA"
+
+msgid "GAMELIST STYLE"
+msgstr "ESTIL DE LA GAMELIST"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "MIDA DE LA GRAELLA PER DEFECTE"
+
+msgid "THEME OPTIONS"
+msgstr "OPCIONS DEL TEMA"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "OPCIONS DEL TEMA DE LA GAMELIST"
+
+msgid "DEFAULT VALUE"
+msgstr "VALOR PER DEFECTE"
+
+msgid "GAMELIST OPTIONS"
+msgstr "OPCIONS DE LA GAMELIST"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "MOSTRAR FAVORITS PRIMER"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "MOSTRAR ARXIUS OCULTS"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "PROFUNDITAT DE CARPETES A INDEXAR"
+
+msgid "SHOW FOLDERS"
+msgstr "MOSTRAR CARPETES"
+
+msgid "always"
+msgstr "sempre"
+
+msgid "never"
+msgstr "mai"
+
+msgid "having multiple games"
+msgstr "que tingui múltiples jocs"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "MOSTRAR CARPETA SUPERIOR '..'"
+
+msgid "ICONS"
+msgstr "ICONES"
+
+msgid "SHOW TAGS ICONS"
+msgstr "MOSTRAR ETIQUETES D’ICONA"
+
+msgid "AFTER NAME"
+msgstr "NOM DESPRÉS"
+
+msgid "BEFORE NAME"
+msgstr "NOM ABANS"
+
+msgid "SHOW REGION FLAG"
+msgstr "MOSTRAR BANDERA DE REGIÓ"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "MOSTRAR ICONA D'ESTAT DESAT"
+
+msgid "SHOW MANUAL ICON"
+msgstr "MOSTRAR ICONA MANUAL"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "MOSTRAR ICONA DE TROFEUS"
+
+msgid "SHOW GUN ICON"
+msgstr "MOSTRAR ICONA DE PISTOLA"
+
+msgid "SHOW WHEEL ICON"
+msgstr "MOSTRAR ICONA DE VOLANT"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "MOSTRAR ICONA DE TRACKBALL"
+
+msgid "SHOW SPINNER ICON"
+msgstr "MOSTRAR ICONA DE SPINNER"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "MOSTRAR NOM D’ARXIU ENLLOC DEL NOM DEL JOC"
+
+msgid "FILE EXTENSIONS"
+msgstr "EXTENSIONS D'ARXIU"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "REINICIAR PERSONALITZACIONS"
+
 msgid "FAVORITE SONGS"
 msgstr "CANÇONS FAVORITES"
 
@@ -2226,9 +2561,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR REPRODUCTOR OMX (ACCELERAT PER MAQUINARI)"
-
-msgid "TOOLS"
-msgstr "EINES"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "NO INICIAR AQUEST JOC EN INICIAR EL SISTEMA"
@@ -2441,9 +2773,6 @@ msgstr ""
 "Redueix la latència de desplaçament a una gamelist amb tots els continguts; "
 "incrementa el temps d'arrencada"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "PROFUNDITAT DE CARPETES A INDEXAR"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2607,9 +2936,6 @@ msgstr "OSAKA"
 msgid "SEOUL"
 msgstr "SEÜL"
 
-msgid "NETPLAY SETTINGS"
-msgstr "AJUSTOS DE NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "HABILITAR NETPLAY"
 
@@ -2661,17 +2987,8 @@ msgstr "AJUSTOS D'INTERFÍCIE D'USUARI"
 msgid "APPEARANCE"
 msgstr "ASPECTE"
 
-msgid "GAMELIST OPTIONS"
-msgstr "OPCIONS DE LA GAMELIST"
-
-msgid "ICONS"
-msgstr "ICONES"
-
 msgid "THEME SET"
 msgstr "TEMA ESTABLERT"
-
-msgid "THEME CONFIGURATION"
-msgstr "CONFIGURACIÓ DEL TEMA"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "CONFIGURACIÓ DE L’ESTALVI DE PANTALLA"
@@ -2721,32 +3038,8 @@ msgstr "ICONA"
 msgid "ICON AND TEXT"
 msgstr "ICONA I TEXT"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "MOSTRAR FAVORITS PRIMER"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "MOSTRAR ARXIUS OCULTS"
-
-msgid "SHOW FOLDERS"
-msgstr "MOSTRAR CARPETES"
-
-msgid "always"
-msgstr "sempre"
-
-msgid "never"
-msgstr "mai"
-
-msgid "having multiple games"
-msgstr "que tingui múltiples jocs"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "MOSTRAR CARPETES PRIMER"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "MOSTRAR CARPETA SUPERIOR '..'"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "MOSTRAR NOM D’ARXIU ENLLOC DEL NOM DEL JOC"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "IGNORAR ARTICLES DETERMINATS A L'ORDENAR"
@@ -2754,41 +3047,8 @@ msgstr "IGNORAR ARTICLES DETERMINATS A L'ORDENAR"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorar 'El' i 'Un' al principi del nom."
 
-msgid "SHOW TAGS ICONS"
-msgstr "MOSTRAR ETIQUETES D’ICONA"
-
-msgid "BEFORE NAME"
-msgstr "NOM ABANS"
-
-msgid "AFTER NAME"
-msgstr "NOM DESPRÉS"
-
-msgid "SHOW REGION FLAG"
-msgstr "MOSTRAR BANDERA DE REGIÓ"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "MOSTRAR ICONA D'ESTAT DESAT"
-
-msgid "SHOW MANUAL ICON"
-msgstr "MOSTRAR ICONA MANUAL"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "MOSTRAR ICONA DE TROFEUS"
-
-msgid "SHOW GUN ICON"
-msgstr "MOSTRAR ICONA DE PISTOLA"
-
-msgid "SHOW WHEEL ICON"
-msgstr "MOSTRAR ICONA DE VOLANT"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "MOSTRAR ICONA DE TRACKBALL"
-
-msgid "SHOW SPINNER ICON"
-msgstr "MOSTRAR ICONA DE SPINNER"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "ACTUALITZACIONS I DESCÀRREGUES"
@@ -2852,9 +3112,6 @@ msgstr "ESTAT DE LA DESCÀRREGA"
 
 msgid "SCRAPER"
 msgstr "OBTENIR INFORMACIÓ DE JOCS"
-
-msgid "ACCOUNTS"
-msgstr "COMPTE"
 
 msgid "SCRAPING DATABASE"
 msgstr "BASE DE DADES D’INFORMACIÓ DE JOCS"
@@ -3183,9 +3440,6 @@ msgstr "TEMA"
 msgid "VIDEO OUTPUT"
 msgstr "SORTIDA DE VÍDEO"
 
-msgid "VIDEO MODE"
-msgstr "MODE DE VÍDEO"
-
 msgid "Sets the display's resolution."
 msgstr "Estableix la resolució de pantalla."
 
@@ -3209,9 +3463,6 @@ msgstr "ROTACIÓ DE LA PANTALLA"
 
 msgid "DMD SCREEN"
 msgstr "PANTALLA DMD"
-
-msgid "SYSTEM SETTINGS"
-msgstr "PARÀMETRES DEL SISTEMA"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "MOSTRAR RELLOTGE EN FORMAT 12H"
@@ -3333,9 +3584,6 @@ msgstr "HDR"
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr "Permet el streaming HDR amb Moonlight HDR."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "FREQÜÈNCIA DE MOSTRATGE VARIABLE (VRR)"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3356,9 +3604,6 @@ msgstr "IMATGE DE PRESENTACIÓ DE BATOCERA"
 
 msgid "SPLASH SETTING"
 msgstr "AJUSTOS D'IMATGE DE PRESENTACIÓ"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "COMPROVAR ARXIUS DE BIOS ABANS D’INICIAR UN JOC"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "TECLES MULTIMÈDIA"
@@ -3565,9 +3810,6 @@ msgstr "MENÚ PRINCIPAL"
 msgid "KODI MEDIA CENTER"
 msgstr "CENTRE MULTIMÈDIA KODI"
 
-msgid "GAME SETTINGS"
-msgstr "AJUSTOS DE JOC"
-
 msgid "CONFIGURE INPUT"
 msgstr "CONFIGUREU L'ENTRADA"
 
@@ -3586,188 +3828,6 @@ msgstr "ESTEU SEGURS DE VOLER CONFIGURAR EL DISPOSITIU D'ENTRADA?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "INTRODUÏU EL CODI DE DESBLOQUEIG"
 
-msgid "LATENCY REDUCTION"
-msgstr "REDUCCIÓ DE LATÈNCIA"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "PRE-AVANÇAR QUADRES"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Nombres alts poden derivar en fluctuació visible."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "USAR UNA SEGONA INSTÀNCER PER A PRE-AVANÇAR QUADRES"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Pot prevenir salts d'àudio al pulsar botons."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "RETARD AUTOMÀTIC DE QUADRES"
-
-msgid "AUTO FRAME DELAY"
-msgstr "RETARD AUTOMÀTIC DE QUADRES"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Decrementa automàticament el retard de quadres de manera temporal per a "
-"evitar ometre'ls. Pot produïr aturades."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "FREQÜÈNCIA DE MOSTRATGE VARIABLE (G-SYNC; FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"No desviar-se de la freqüència sol·licitada pel nucli. G-Sync, FreeSync, "
-"HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "CONJUNT DE DECORACIONS"
-
-msgid "Current setting"
-msgstr "Ajust actual"
-
-msgid "BIOS SETTINGS"
-msgstr "AJUSTOS DE BIOS"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "AUTO DESAR/CARREGAR"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Carrega el darrer estat desat del joc a l'iniciar-lo i el desa al sortir."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "ESTATS DESATS INCREMENTALS"
-
-msgid "INCREMENT PER SAVE"
-msgstr "INCREMENT PER DESAT"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "No sobreescriure vells estats desats; sempre crear-n'hi de nous."
-
-msgid "INCREMENT SLOT"
-msgstr "INCREMENTAR RANURA"
-
-msgid "Increment slot on a new game."
-msgstr "Incrementar ranura a un nou joc."
-
-msgid "DO NOT INCREMENT"
-msgstr "NO INCREMENTAR"
-
-msgid "Use current slot on a new game."
-msgstr "Usar la ranura actual a un nou joc."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "MOSTRAR ADMINISTRADOR D'ESTATS DESATS"
-
-msgid "ALWAYS"
-msgstr "SEMPRE"
-
-msgid "IF NOT EMPTY"
-msgstr "SI NO ESTÀ BUIT"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Mostrar administrador d'estat desat abans d’iniciar un joc."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "AJUSTOS GLOBALS PER DEFECTE"
-
-msgid "GAME ASPECT RATIO"
-msgstr "RELACIÓ D'ASPECTE ALS JOCS"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Força el joc per a renderitzar-se en aquesta relació d'aspecte."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-"Estableix la resolució de pantalla. No afecta a la resolució de "
-"renderització."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "SUAVITZAR JOCS (FILTRE BILINEAR)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Emmagatzemar estats passats al rebobinar en temps real, si el nucli ho "
-"soporta."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "ESCALA SENCERA (PIXEL PERFECT)"
-
-msgid "SHADER SET"
-msgstr "SHADERS ESTABLERTS"
-
-msgid "VIDEO FILTER"
-msgstr "FILTRE DE VÍDEO"
-
-msgid "DECORATIONS"
-msgstr "DECORACIONS"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "ESTIRAR MOTLLURES (4K I ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "MOSTRAR CALCOMANIA A DAMUNT DE LA MOTLLURA"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "CONTROLADORS DE SISTEMA"
-
-msgid "CUSTOM IMAGE"
-msgstr "IMATGE PERSONALITZADA"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Mostrar una imatge sobre-posada al damunt d’una motllura."
-
-msgid "TATTOO CORNER"
-msgstr "CANTONADA DE LA CALCOMANIA"
-
-msgid "NORTH WEST"
-msgstr "NORD-OEST"
-
-msgid "NORTH EAST"
-msgstr "NORD-EST"
-
-msgid "SOUTH EAST"
-msgstr "SUD-EST"
-
-msgid "SOUTH WEST"
-msgstr "SUD-OEST"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "RUTA D'IMATGE PERSONALITZADA .PNG"
-
-msgid "RESIZE TATTOO"
-msgstr "REDIMENSIONAR TATUATGE"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr ""
-"Contreure/expandir la calcomania per a ajustar-se al borde de la motllura."
-
-msgid "AI GAME TRANSLATION"
-msgstr "TRADUCCIÓ DEL JOC PER IA"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "HABILITAR SERVEI DE TRADUCCIÓ IA"
-
-msgid "TARGET LANGUAGE"
-msgstr "IDIOMA DE DESTINACIÓ"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "URL DE SERVEI DE TRADUCCIÓ IA"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PAUSAR AL TRADUÏR UNA PANTALLA"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "AUTOCONFIGURAR COMANDAMENTS"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "ADMINISTRACIÓ AVANÇADA PER SISTEMA"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "S’ESTÀ OBTENINT INFORMACIÓ DELS JOCS. VOLS PARAR EL PROCÉS?"
 
@@ -3777,41 +3837,11 @@ msgstr "LA VALIDACIÓ DE JOCS S'ESTÀ REALITZANT. VOL ATURAR-LA?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "REALMENT VOLS ACTUALITZAR LES LLISTES DE JOCS?"
 
-msgid "Emulator"
-msgstr "Emulador"
-
 msgid "Core"
 msgstr "Nucli"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "HA D'APLICAR EL TEMA ABANS D'EDITAR LA SEVA CONFIGURACIÓ"
-
-msgid "GAMELIST STYLE"
-msgstr "ESTIL DE LA GAMELIST"
-
-msgid "basic"
-msgstr "bàsic"
-
-msgid "detailed"
-msgstr "detallat"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "MIDA DE LA GRAELLA PER DEFECTE"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "OPCIONS DEL TEMA DE LA GAMELIST"
-
-msgid "THEME OPTIONS"
-msgstr "OPCIONS DEL TEMA"
-
-msgid "DEFAULT VALUE"
-msgstr "VALOR PER DEFECTE"
-
-msgid "FILE EXTENSIONS"
-msgstr "EXTENSIONS D'ARXIU"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "REINICIAR PERSONALITZACIONS"
 
 msgid "QUICK ACCESS"
 msgstr "ACCÈS RÀPID"
@@ -3872,42 +3902,6 @@ msgstr "SORTIR D’EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "ESTÀS SEGUR DE VOLER SORTIR?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "DESA / CARREGA AUTOMÀTICAMENT"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "MOSTRAR SUPERPOSICIONS DE COMANDAMENT"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "IMATGE .PNG PERSONALITZADA"
-
-msgid "OVERLAY CORNER"
-msgstr "CANTONADA DE SUPERPOSICIÓ"
-
-msgid "COLORIZATION"
-msgstr "COLORITZACIÓ"
-
-msgid "FULL BOOT"
-msgstr "ARRENCADA COMPLETA"
-
-msgid "EMULATED WIIMOTES"
-msgstr "WIIMOTES EMULATS"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "CANVIAR LA DISPOSICIÓ DE PANTALLA"
-
-msgid "LARGE SCREEN"
-msgstr "PANTALLA COMPLETA"
-
-msgid "SIDE BY SIDE"
-msgstr "CANTÓ A CANTÓ"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "RESOLUCIÓ INTERNA"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "INICIAR AQUEST JOC EN INICIAR EL SISTEMA"
 
 msgid "EDIT METADATA"
 msgstr "EDICIÓ DE METADADES"
@@ -4977,6 +4971,12 @@ msgstr "%s: RES A REPRODUÏR EN AQUESTA LLISTA"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NO RESPON"
+
+#~ msgid "basic"
+#~ msgstr "bàsic"
+
+#~ msgid "detailed"
+#~ msgstr "detallat"
 
 #~ msgid "video"
 #~ msgstr "vídeo"

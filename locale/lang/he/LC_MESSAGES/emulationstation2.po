@@ -1317,6 +1317,256 @@ msgstr "ערכת נושא הוסרה בהצלחה"
 msgid "CURRENT THEME"
 msgstr "ערכת נושא נוכחית"
 
+msgid "GAME SETTINGS"
+msgstr "הגדרות משחק"
+
+msgid "TOOLS"
+msgstr "כלים"
+
+msgid "UPDATE GAMELISTS"
+msgstr "עדכן רשימת משחקים"
+
+msgid "ACCOUNTS"
+msgstr "חשבונות"
+
+msgid "NETPLAY SETTINGS"
+msgstr "הגדרות NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "הגדרות BIOS"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr ""
+
+msgid "AUTO SAVE/LOAD"
+msgstr "שמירה/טעינה אוטומטית"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr ""
+
+msgid "INCREMENT PER SAVE"
+msgstr ""
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr ""
+
+msgid "INCREMENT SLOT"
+msgstr ""
+
+msgid "Increment slot on a new game."
+msgstr ""
+
+msgid "DO NOT INCREMENT"
+msgstr ""
+
+msgid "Use current slot on a new game."
+msgstr ""
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "תמיד"
+
+msgid "IF NOT EMPTY"
+msgstr ""
+
+msgid "Display savestate manager before launching a game."
+msgstr ""
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr ""
+
+msgid "GAME ASPECT RATIO"
+msgstr ""
+
+msgid "Force the game to render in this aspect ratio."
+msgstr ""
+
+msgid "VIDEO MODE"
+msgstr "מצד וידאו"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr ""
+
+msgid "ON"
+msgstr "פעיל"
+
+msgid "OFF"
+msgstr "לא פעיל"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr ""
+
+msgid "SHADER SET"
+msgstr ""
+
+msgid "VIDEO FILTER"
+msgstr ""
+
+msgid "DECORATIONS"
+msgstr "קישוטים"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "מתיחת BEZEL  (למסכים רחבים או 4K)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr ""
+
+msgid "SYSTEM CONTROLLERS"
+msgstr ""
+
+msgid "CUSTOM IMAGE"
+msgstr ""
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr ""
+
+msgid "TATTOO CORNER"
+msgstr ""
+
+msgid "NORTH WEST"
+msgstr ""
+
+msgid "NORTH EAST"
+msgstr ""
+
+msgid "SOUTH EAST"
+msgstr ""
+
+msgid "SOUTH WEST"
+msgstr ""
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr ""
+
+msgid "RESIZE TATTOO"
+msgstr ""
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr ""
+
+msgid "LATENCY REDUCTION"
+msgstr "הפחתת השהייה"
+
+msgid "AI GAME TRANSLATION"
+msgstr "תרגום משחק באינטיליגנציה מלאכותית"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr ""
+
+msgid "TARGET LANGUAGE"
+msgstr "שפת יעד"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr ""
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "השהה במסך מתורגם"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "תצורת בקרים אוטומטית"
+
+msgid "SYSTEM SETTINGS"
+msgstr "הגדרות מערכת"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "הגדרות מתקדמות לפי מערכת"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "RUN-AHEAD FRAMES"
+
+msgid "High numbers can result in visible jitter."
+msgstr ""
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr ""
+
+msgid "Can prevent audio skips on button presses."
+msgstr ""
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr ""
+
+msgid "AUTO FRAME DELAY"
+msgstr ""
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr ""
+
+msgid "VARIABLE REFRESH RATE"
+msgstr ""
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+
+msgid "Current setting"
+msgstr "הגדרות נוכחיות"
+
+msgid "DECORATION SET"
+msgstr ""
+
+msgid "Emulator"
+msgstr "אמולטור (חַקַּאי)"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr ""
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr ""
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr ""
+
+msgid "OVERLAY CORNER"
+msgstr ""
+
+msgid "COLORIZATION"
+msgstr "הוספת צבע"
+
+msgid "FULL BOOT"
+msgstr "איתחול מלא"
+
+msgid "EMULATED WIIMOTES"
+msgstr "דימוי בקרי WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "שינוי פריסת תצוגה"
+
+msgid "LARGE SCREEN"
+msgstr "מסך גדול"
+
+msgid "SIDE BY SIDE"
+msgstr "צד לצד"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "רזולוציה פנימית"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr ""
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr ""
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr ""
+
 msgid "Points"
 msgstr "נקודות"
 
@@ -1448,12 +1698,6 @@ msgstr "הוסף לאוסף מותאם אישית…"
 
 msgid "SCRAPE"
 msgstr "SCRAPE"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr ""
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr ""
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "אפשרויות משחק מתקדמות"
@@ -1621,9 +1865,6 @@ msgstr "הצג מערכות ללא משחקים"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 
-msgid "UPDATE GAMELISTS"
-msgstr "עדכן רשימת משחקים"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1682,12 +1923,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "פעיל"
-
-msgid "OFF"
-msgstr "לא פעיל"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2146,6 +2381,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "תצורת ערכת נושא"
+
+msgid "GAMELIST STYLE"
+msgstr "סגנון רשימת משחקים"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "הגדרת גודל רשת (GRID SIZE)"
+
+msgid "THEME OPTIONS"
+msgstr "אפשרויות ערכת נושא"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "אפשרויות רשימת משחקים לערכת נושא"
+
+msgid "DEFAULT VALUE"
+msgstr "ערך ברירת מחדל"
+
+msgid "GAMELIST OPTIONS"
+msgstr "אפשרויות רשימת משחקים"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "הצגת מועדפים בראש"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "הצגת קבצים נסתרים"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "הצגת תיקיות"
+
+msgid "always"
+msgstr "תמיד"
+
+msgid "never"
+msgstr "אף פעם"
+
+msgid "having multiple games"
+msgstr ""
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "הצגת '..' תיקיית אם"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr "שם נוסף"
+
+msgid "BEFORE NAME"
+msgstr "שם קודם"
+
+msgid "SHOW REGION FLAG"
+msgstr "הצג דגל איזור"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr ""
+
+msgid "SHOW MANUAL ICON"
+msgstr ""
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr ""
+
+msgid "SHOW GUN ICON"
+msgstr ""
+
+msgid "SHOW WHEEL ICON"
+msgstr ""
+
+msgid "SHOW TRACKBALL ICON"
+msgstr ""
+
+msgid "SHOW SPINNER ICON"
+msgstr ""
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr ""
+
+msgid "FILE EXTENSIONS"
+msgstr "קבצי הרחבה"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr ""
+
 msgid "FAVORITE SONGS"
 msgstr "שירים מועדפים"
 
@@ -2186,9 +2511,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr ""
-
-msgid "TOOLS"
-msgstr "כלים"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr ""
@@ -2381,9 +2703,6 @@ msgid ""
 "time"
 msgstr ""
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2545,9 +2864,6 @@ msgstr ""
 msgid "SEOUL"
 msgstr ""
 
-msgid "NETPLAY SETTINGS"
-msgstr "הגדרות NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "הפוך NETPLAY לזמין"
 
@@ -2599,17 +2915,8 @@ msgstr "הגדרות ממשק משתמש"
 msgid "APPEARANCE"
 msgstr ""
 
-msgid "GAMELIST OPTIONS"
-msgstr "אפשרויות רשימת משחקים"
-
-msgid "ICONS"
-msgstr ""
-
 msgid "THEME SET"
 msgstr ""
-
-msgid "THEME CONFIGURATION"
-msgstr "תצורת ערכת נושא"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "הגדרות שומר מסך"
@@ -2659,32 +2966,8 @@ msgstr "סמל"
 msgid "ICON AND TEXT"
 msgstr "סמל וטקסט"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "הצגת מועדפים בראש"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "הצגת קבצים נסתרים"
-
-msgid "SHOW FOLDERS"
-msgstr "הצגת תיקיות"
-
-msgid "always"
-msgstr "תמיד"
-
-msgid "never"
-msgstr "אף פעם"
-
-msgid "having multiple games"
-msgstr ""
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "הצג תיקיות קודם"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "הצגת '..' תיקיית אם"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr ""
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr ""
@@ -2692,40 +2975,7 @@ msgstr ""
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
 
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr "שם קודם"
-
-msgid "AFTER NAME"
-msgstr "שם נוסף"
-
-msgid "SHOW REGION FLAG"
-msgstr "הצג דגל איזור"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr ""
-
-msgid "SHOW MANUAL ICON"
-msgstr ""
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
-msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr ""
-
-msgid "SHOW GUN ICON"
-msgstr ""
-
-msgid "SHOW WHEEL ICON"
-msgstr ""
-
-msgid "SHOW TRACKBALL ICON"
-msgstr ""
-
-msgid "SHOW SPINNER ICON"
 msgstr ""
 
 msgid "UPDATES & DOWNLOADS"
@@ -2790,9 +3040,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr "חשבונות"
 
 msgid "SCRAPING DATABASE"
 msgstr ""
@@ -3118,9 +3365,6 @@ msgstr ""
 msgid "VIDEO OUTPUT"
 msgstr "פלט וידאו"
 
-msgid "VIDEO MODE"
-msgstr "מצד וידאו"
-
 msgid "Sets the display's resolution."
 msgstr ""
 
@@ -3144,9 +3388,6 @@ msgstr "סיבוב מסך"
 
 msgid "DMD SCREEN"
 msgstr ""
-
-msgid "SYSTEM SETTINGS"
-msgstr "הגדרות מערכת"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "הצג שעות בתצורת 12 שעות"
@@ -3256,9 +3497,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr ""
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3276,9 +3514,6 @@ msgid "BATOCERA SPLASH IMAGE"
 msgstr ""
 
 msgid "SPLASH SETTING"
-msgstr ""
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
 msgstr ""
 
 msgid "MULTIMEDIA KEYS"
@@ -3483,9 +3718,6 @@ msgstr "תפריט ראשי"
 msgid "KODI MEDIA CENTER"
 msgstr "מרכז מדיה של KODI"
 
-msgid "GAME SETTINGS"
-msgstr "הגדרות משחק"
-
 msgid "CONFIGURE INPUT"
 msgstr "הגדר קלט"
 
@@ -3504,178 +3736,6 @@ msgstr ""
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "הזן את הקוד בכדי לשחרר את הנעילה"
 
-msgid "LATENCY REDUCTION"
-msgstr "הפחתת השהייה"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "RUN-AHEAD FRAMES"
-
-msgid "High numbers can result in visible jitter."
-msgstr ""
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr ""
-
-msgid "Can prevent audio skips on button presses."
-msgstr ""
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr ""
-
-msgid "AUTO FRAME DELAY"
-msgstr ""
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr ""
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-
-msgid "DECORATION SET"
-msgstr ""
-
-msgid "Current setting"
-msgstr "הגדרות נוכחיות"
-
-msgid "BIOS SETTINGS"
-msgstr "הגדרות BIOS"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "שמירה/טעינה אוטומטית"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr ""
-
-msgid "INCREMENT PER SAVE"
-msgstr ""
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr ""
-
-msgid "INCREMENT SLOT"
-msgstr ""
-
-msgid "Increment slot on a new game."
-msgstr ""
-
-msgid "DO NOT INCREMENT"
-msgstr ""
-
-msgid "Use current slot on a new game."
-msgstr ""
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr ""
-
-msgid "ALWAYS"
-msgstr "תמיד"
-
-msgid "IF NOT EMPTY"
-msgstr ""
-
-msgid "Display savestate manager before launching a game."
-msgstr ""
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr ""
-
-msgid "GAME ASPECT RATIO"
-msgstr ""
-
-msgid "Force the game to render in this aspect ratio."
-msgstr ""
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr ""
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr ""
-
-msgid "SHADER SET"
-msgstr ""
-
-msgid "VIDEO FILTER"
-msgstr ""
-
-msgid "DECORATIONS"
-msgstr "קישוטים"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "מתיחת BEZEL  (למסכים רחבים או 4K)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr ""
-
-msgid "SYSTEM CONTROLLERS"
-msgstr ""
-
-msgid "CUSTOM IMAGE"
-msgstr ""
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr ""
-
-msgid "TATTOO CORNER"
-msgstr ""
-
-msgid "NORTH WEST"
-msgstr ""
-
-msgid "NORTH EAST"
-msgstr ""
-
-msgid "SOUTH EAST"
-msgstr ""
-
-msgid "SOUTH WEST"
-msgstr ""
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr ""
-
-msgid "RESIZE TATTOO"
-msgstr ""
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr ""
-
-msgid "AI GAME TRANSLATION"
-msgstr "תרגום משחק באינטיליגנציה מלאכותית"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr ""
-
-msgid "TARGET LANGUAGE"
-msgstr "שפת יעד"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr ""
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "השהה במסך מתורגם"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "תצורת בקרים אוטומטית"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "הגדרות מתקדמות לפי מערכת"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 
@@ -3685,40 +3745,10 @@ msgstr ""
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr ""
 
-msgid "Emulator"
-msgstr "אמולטור (חַקַּאי)"
-
 msgid "Core"
 msgstr "ליבה"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
-msgstr ""
-
-msgid "GAMELIST STYLE"
-msgstr "סגנון רשימת משחקים"
-
-msgid "basic"
-msgstr "בסיסי"
-
-msgid "detailed"
-msgstr "מפורט"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "הגדרת גודל רשת (GRID SIZE)"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "אפשרויות רשימת משחקים לערכת נושא"
-
-msgid "THEME OPTIONS"
-msgstr "אפשרויות ערכת נושא"
-
-msgid "DEFAULT VALUE"
-msgstr "ערך ברירת מחדל"
-
-msgid "FILE EXTENSIONS"
-msgstr "קבצי הרחבה"
-
-msgid "RESET CUSTOMIZATIONS"
 msgstr ""
 
 msgid "QUICK ACCESS"
@@ -3780,42 +3810,6 @@ msgstr "יציאה מהאימולטור"
 
 msgid "REALLY QUIT?"
 msgstr "לצאת, בטוח?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr ""
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr ""
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr ""
-
-msgid "OVERLAY CORNER"
-msgstr ""
-
-msgid "COLORIZATION"
-msgstr "הוספת צבע"
-
-msgid "FULL BOOT"
-msgstr "איתחול מלא"
-
-msgid "EMULATED WIIMOTES"
-msgstr "דימוי בקרי WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "שינוי פריסת תצוגה"
-
-msgid "LARGE SCREEN"
-msgstr "מסך גדול"
-
-msgid "SIDE BY SIDE"
-msgstr "צד לצד"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "רזולוציה פנימית"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr ""
 
 msgid "EDIT METADATA"
 msgstr ""
@@ -4893,6 +4887,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "בסיסי"
+
+#~ msgid "detailed"
+#~ msgstr "מפורט"
 
 #~ msgid "video"
 #~ msgstr "וידאו"

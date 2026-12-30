@@ -1338,6 +1338,258 @@ msgstr "テーマは正常にアンインストールされました"
 msgid "CURRENT THEME"
 msgstr "現在のテーマ"
 
+msgid "GAME SETTINGS"
+msgstr "ゲーム(エミュレータ)設定"
+
+msgid "TOOLS"
+msgstr "ツール"
+
+msgid "UPDATE GAMELISTS"
+msgstr "ゲームリストを更新"
+
+msgid "ACCOUNTS"
+msgstr "アカウント"
+
+msgid "NETPLAY SETTINGS"
+msgstr "ネットプレイ設定"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS 設定"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "ゲーム実行前にBIOSを確認"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "自動ステートセーブ/読込み"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr "ゲーム開始時にステートを読込み、終了時にステートセーブします"
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "ステートセーブの方法"
+
+msgid "INCREMENT PER SAVE"
+msgstr "常に別スロットにセーブ"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "古いセーブに上書きせず、常に新しくセーブをします"
+
+msgid "INCREMENT SLOT"
+msgstr "ゲームごとにセーブ"
+
+msgid "Increment slot on a new game."
+msgstr "別のゲームは、新しくセーブをします"
+
+msgid "DO NOT INCREMENT"
+msgstr "同一スロットにセーブ"
+
+msgid "Use current slot on a new game."
+msgstr "選択スロットに上書きセーブをします"
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "ステートマネージャの表示"
+
+msgid "ALWAYS"
+msgstr "常に"
+
+msgid "IF NOT EMPTY"
+msgstr "セーブがある場合"
+
+msgid "Display savestate manager before launching a game."
+msgstr "ゲーム起動前にステートマネージャを表示します"
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "グローバル基本設定"
+
+msgid "GAME ASPECT RATIO"
+msgstr "ゲーム画面比率"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "ゲームを指定アスペクト比でレンダリングします"
+
+msgid "VIDEO MODE"
+msgstr "映像解像度"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "ディスプレイの解像度を設定します。レンダリング解像度には影響しません"
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "スムーズゲーム（バイリニアフィルタリング）"
+
+msgid "ON"
+msgstr "オン"
+
+msgid "OFF"
+msgstr "オフ"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr "コアが対応している場合は、過去の状態を保存してすぐ巻き戻します"
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "整数スケール (ピクセルを正方形表示)"
+
+msgid "SHADER SET"
+msgstr "シェーダー設定"
+
+msgid "VIDEO FILTER"
+msgstr "ビデオ フィルタ"
+
+msgid "DECORATIONS"
+msgstr "ベゼル(ゲーム画面外装飾表示)"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "画面に合わせる(4K＆ウルトラワイド)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "ベゼル上にイメージを表示"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "機種コントローラー"
+
+msgid "CUSTOM IMAGE"
+msgstr "カスタム画像"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "ベゼル上にイメージ画像を表示します"
+
+msgid "TATTOO CORNER"
+msgstr "イメージ表示位置"
+
+msgid "NORTH WEST"
+msgstr "左上"
+
+msgid "NORTH EAST"
+msgstr "右上"
+
+msgid "SOUTH EAST"
+msgstr "右下"
+
+msgid "SOUTH WEST"
+msgstr "左下"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "カスタムイメージ(png)のパス"
+
+msgid "RESIZE TATTOO"
+msgstr "イメージサイズを変更"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "ベゼル内に収まるようにイメージを縮小/拡大します"
+
+msgid "LATENCY REDUCTION"
+msgstr "ちらつき軽減"
+
+msgid "AI GAME TRANSLATION"
+msgstr "AIゲーム翻訳"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "AI 翻訳サービスを有効"
+
+msgid "TARGET LANGUAGE"
+msgstr "翻訳表示言語"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "AI 翻訳サービス URL"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "翻訳画面で一時停止"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "自動コントローラー設定"
+
+msgid "SYSTEM SETTINGS"
+msgstr "システム 設定"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "システム別詳細設定"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "フレーム先読み"
+
+msgid "High numbers can result in visible jitter."
+msgstr "数値が大きいと、目に見えるジッターが発生する可能性があります"
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "先読みで2番目のインスタンスを使用"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "先読み使用でボタンを押したときの音声の途切れを防ぎます"
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "自動フレーム遅延"
+
+msgid "AUTO FRAME DELAY"
+msgstr "自動フレーム遅延"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"フレームドロップ防止で、フレーム遅延を自動で減らします。不具合がでる場合があ"
+"ります"
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "可変リフレッシュレート（G-SYNC、FREESYNC）"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "可変リフレッシュレート"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr "コア要求のタイミングを調整(G-Sync、FreeSync、HDMI2.1VRR)"
+
+msgid "Current setting"
+msgstr "現在の設定"
+
+msgid "DECORATION SET"
+msgstr "ベゼルを選択"
+
+msgid "Emulator"
+msgstr "エミュレータ"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "自動ステート読込みでゲームを開始"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "コントローラーイメージを表示"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "カスタム.PNG 画像"
+
+msgid "OVERLAY CORNER"
+msgstr "イメージの表示位置"
+
+msgid "COLORIZATION"
+msgstr "表示色"
+
+msgid "FULL BOOT"
+msgstr "フルブート"
+
+msgid "EMULATED WIIMOTES"
+msgstr "WIIリモートをエミュレート"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "スクリーンレイアウトの変更"
+
+msgid "LARGE SCREEN"
+msgstr "大画面"
+
+msgid "SIDE BY SIDE"
+msgstr "横に並べる"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "解像度"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "パッドキー設定の編集"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "パッドキー設定の作成"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "起動時にこのゲームを開始する"
+
 msgid "Points"
 msgstr "ポイント"
 
@@ -1474,12 +1726,6 @@ msgstr "コレクションに追加…"
 
 msgid "SCRAPE"
 msgstr "スクレイプ"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "パッドキー設定の編集"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "パッドキー設定の作成"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "このゲームの詳細設定"
@@ -1654,9 +1900,6 @@ msgstr "全てのシステムを表示"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "システムが1つしかないグループは表示しない"
 
-msgid "UPDATE GAMELISTS"
-msgstr "ゲームリストを更新"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1715,12 +1958,6 @@ msgstr "ファイルが見つかりません"
 
 msgid "Unsupported document"
 msgstr "サポートされていないドキュメント"
-
-msgid "ON"
-msgstr "オン"
-
-msgid "OFF"
-msgstr "オフ"
 
 msgid "Nothing playing"
 msgstr "再生中のコンテンツはありません"
@@ -2184,6 +2421,96 @@ msgstr "スマホでコードを読み取るか、直接開いてください"
 msgid "WAITING FOR APPROVAL..."
 msgstr "承認待ち…"
 
+msgid "THEME CONFIGURATION"
+msgstr "テーマ設定"
+
+msgid "GAMELIST STYLE"
+msgstr "ゲームリストスタイル"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "グリッドサイズ(既定)"
+
+msgid "THEME OPTIONS"
+msgstr "テーマ詳細設定"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "ゲームリストテーマ設定"
+
+msgid "DEFAULT VALUE"
+msgstr "初期設定"
+
+msgid "GAMELIST OPTIONS"
+msgstr "ゲームリスト設定"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "お気に入りを上に表示"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "非表示設定ファイルを表示"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "インデックスを生成するフォルダ階層"
+
+msgid "SHOW FOLDERS"
+msgstr "romサブフォルダの表示"
+
+msgid "always"
+msgstr "全て"
+
+msgid "never"
+msgstr "しない"
+
+msgid "having multiple games"
+msgstr "2個以上romがあるフォルダ"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "親フォルダ'..'を表示"
+
+msgid "ICONS"
+msgstr "アイコン"
+
+msgid "SHOW TAGS ICONS"
+msgstr "タグアイコンを表示"
+
+msgid "AFTER NAME"
+msgstr "ゲーム名の後"
+
+msgid "BEFORE NAME"
+msgstr "ゲーム名の前"
+
+msgid "SHOW REGION FLAG"
+msgstr "ゲームリージョンの国旗を表示"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ステートセーブアイコンを表示"
+
+msgid "SHOW MANUAL ICON"
+msgstr "マニュアルアイコンを表示"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "RetroAchievements アイコンを表示"
+
+msgid "SHOW GUN ICON"
+msgstr "銃 アイコンを表示"
+
+msgid "SHOW WHEEL ICON"
+msgstr "ホイール(車)アイコンを表示"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "トラックボールアイコンを表示"
+
+msgid "SHOW SPINNER ICON"
+msgstr "スピナーアイコンを表示"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "リストにファイル名を表示"
+
+msgid "FILE EXTENSIONS"
+msgstr "ファイル表示拡張子設定"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "カスタマイズをリセット"
+
 msgid "FAVORITE SONGS"
 msgstr "お気に入りの曲"
 
@@ -2226,9 +2553,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYERを使用(ハードウェア)"
-
-msgid "TOOLS"
-msgstr "ツール"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "起動時のゲーム開始を解除"
@@ -2434,9 +2758,6 @@ msgstr ""
 "スクレイプ済みゲームリストのスクロール時のラグを減少\n"
 "(起動時間が長くなります)"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "インデックスを生成するフォルダ階層"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2600,9 +2921,6 @@ msgstr "大阪"
 msgid "SEOUL"
 msgstr "ソウル"
 
-msgid "NETPLAY SETTINGS"
-msgstr "ネットプレイ設定"
-
 msgid "ENABLE NETPLAY"
 msgstr "ネットプレイを有効"
 
@@ -2654,17 +2972,8 @@ msgstr "ユーザーインターフェイス 設定"
 msgid "APPEARANCE"
 msgstr "外観"
 
-msgid "GAMELIST OPTIONS"
-msgstr "ゲームリスト設定"
-
-msgid "ICONS"
-msgstr "アイコン"
-
 msgid "THEME SET"
 msgstr "テーマ選択"
-
-msgid "THEME CONFIGURATION"
-msgstr "テーマ設定"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "スクリーンセーバー設定"
@@ -2714,32 +3023,8 @@ msgstr "アイコン"
 msgid "ICON AND TEXT"
 msgstr "アイコンと文字"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "お気に入りを上に表示"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "非表示設定ファイルを表示"
-
-msgid "SHOW FOLDERS"
-msgstr "romサブフォルダの表示"
-
-msgid "always"
-msgstr "全て"
-
-msgid "never"
-msgstr "しない"
-
-msgid "having multiple games"
-msgstr "2個以上romがあるフォルダ"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "サブフォルダを最初に表示"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "親フォルダ'..'を表示"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "リストにファイル名を表示"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "ソート時に「The,a,an」を無視"
@@ -2747,41 +3032,8 @@ msgstr "ソート時に「The,a,an」を無視"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "「The」と「A」を無視してソートします"
 
-msgid "SHOW TAGS ICONS"
-msgstr "タグアイコンを表示"
-
-msgid "BEFORE NAME"
-msgstr "ゲーム名の前"
-
-msgid "AFTER NAME"
-msgstr "ゲーム名の後"
-
-msgid "SHOW REGION FLAG"
-msgstr "ゲームリージョンの国旗を表示"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ステートセーブアイコンを表示"
-
-msgid "SHOW MANUAL ICON"
-msgstr "マニュアルアイコンを表示"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "RetroAchievements アイコンを表示"
-
-msgid "SHOW GUN ICON"
-msgstr "銃 アイコンを表示"
-
-msgid "SHOW WHEEL ICON"
-msgstr "ホイール(車)アイコンを表示"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "トラックボールアイコンを表示"
-
-msgid "SHOW SPINNER ICON"
-msgstr "スピナーアイコンを表示"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "更新とダウンロード"
@@ -2845,9 +3097,6 @@ msgstr "ダウンロード状況"
 
 msgid "SCRAPER"
 msgstr "スクレイプ"
-
-msgid "ACCOUNTS"
-msgstr "アカウント"
 
 msgid "SCRAPING DATABASE"
 msgstr "スクレイプ データベース選択"
@@ -3176,9 +3425,6 @@ msgstr "テーマ"
 msgid "VIDEO OUTPUT"
 msgstr "映像出力"
 
-msgid "VIDEO MODE"
-msgstr "映像解像度"
-
 msgid "Sets the display's resolution."
 msgstr "ディスプレイの解像度を設定します"
 
@@ -3202,9 +3448,6 @@ msgstr "画面の回転"
 
 msgid "DMD SCREEN"
 msgstr "DMD スクリーン"
-
-msgid "SYSTEM SETTINGS"
-msgstr "システム 設定"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "時計を12時間形式で表示"
@@ -3323,9 +3566,6 @@ msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 "Moonlight HDR などのHDRコンテンツをディスプレイにストリーミング配信できます"
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "可変リフレッシュレート"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3346,9 +3586,6 @@ msgstr "スプラッシュ画像"
 
 msgid "SPLASH SETTING"
 msgstr "スプラッシュ設定"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "ゲーム実行前にBIOSを確認"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "マルチメディアキー"
@@ -3554,9 +3791,6 @@ msgstr "メインメニュー"
 msgid "KODI MEDIA CENTER"
 msgstr "KODI メディアセンター"
 
-msgid "GAME SETTINGS"
-msgstr "ゲーム(エミュレータ)設定"
-
 msgid "CONFIGURE INPUT"
 msgstr "ボタン設定"
 
@@ -3575,180 +3809,6 @@ msgstr "ボタン設定してもよろしいですか？"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "ロック解除(ボタンを順に押す)"
 
-msgid "LATENCY REDUCTION"
-msgstr "ちらつき軽減"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "フレーム先読み"
-
-msgid "High numbers can result in visible jitter."
-msgstr "数値が大きいと、目に見えるジッターが発生する可能性があります"
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "先読みで2番目のインスタンスを使用"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "先読み使用でボタンを押したときの音声の途切れを防ぎます"
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "自動フレーム遅延"
-
-msgid "AUTO FRAME DELAY"
-msgstr "自動フレーム遅延"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"フレームドロップ防止で、フレーム遅延を自動で減らします。不具合がでる場合があ"
-"ります"
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "可変リフレッシュレート（G-SYNC、FREESYNC）"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr "コア要求のタイミングを調整(G-Sync、FreeSync、HDMI2.1VRR)"
-
-msgid "DECORATION SET"
-msgstr "ベゼルを選択"
-
-msgid "Current setting"
-msgstr "現在の設定"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS 設定"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "自動ステートセーブ/読込み"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr "ゲーム開始時にステートを読込み、終了時にステートセーブします"
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "ステートセーブの方法"
-
-msgid "INCREMENT PER SAVE"
-msgstr "常に別スロットにセーブ"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "古いセーブに上書きせず、常に新しくセーブをします"
-
-msgid "INCREMENT SLOT"
-msgstr "ゲームごとにセーブ"
-
-msgid "Increment slot on a new game."
-msgstr "別のゲームは、新しくセーブをします"
-
-msgid "DO NOT INCREMENT"
-msgstr "同一スロットにセーブ"
-
-msgid "Use current slot on a new game."
-msgstr "選択スロットに上書きセーブをします"
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "ステートマネージャの表示"
-
-msgid "ALWAYS"
-msgstr "常に"
-
-msgid "IF NOT EMPTY"
-msgstr "セーブがある場合"
-
-msgid "Display savestate manager before launching a game."
-msgstr "ゲーム起動前にステートマネージャを表示します"
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "グローバル基本設定"
-
-msgid "GAME ASPECT RATIO"
-msgstr "ゲーム画面比率"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "ゲームを指定アスペクト比でレンダリングします"
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "ディスプレイの解像度を設定します。レンダリング解像度には影響しません"
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "スムーズゲーム（バイリニアフィルタリング）"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr "コアが対応している場合は、過去の状態を保存してすぐ巻き戻します"
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "整数スケール (ピクセルを正方形表示)"
-
-msgid "SHADER SET"
-msgstr "シェーダー設定"
-
-msgid "VIDEO FILTER"
-msgstr "ビデオ フィルタ"
-
-msgid "DECORATIONS"
-msgstr "ベゼル(ゲーム画面外装飾表示)"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "画面に合わせる(4K＆ウルトラワイド)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "ベゼル上にイメージを表示"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "機種コントローラー"
-
-msgid "CUSTOM IMAGE"
-msgstr "カスタム画像"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "ベゼル上にイメージ画像を表示します"
-
-msgid "TATTOO CORNER"
-msgstr "イメージ表示位置"
-
-msgid "NORTH WEST"
-msgstr "左上"
-
-msgid "NORTH EAST"
-msgstr "右上"
-
-msgid "SOUTH EAST"
-msgstr "右下"
-
-msgid "SOUTH WEST"
-msgstr "左下"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "カスタムイメージ(png)のパス"
-
-msgid "RESIZE TATTOO"
-msgstr "イメージサイズを変更"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "ベゼル内に収まるようにイメージを縮小/拡大します"
-
-msgid "AI GAME TRANSLATION"
-msgstr "AIゲーム翻訳"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "AI 翻訳サービスを有効"
-
-msgid "TARGET LANGUAGE"
-msgstr "翻訳表示言語"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "AI 翻訳サービス URL"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "翻訳画面で一時停止"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "自動コントローラー設定"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "システム別詳細設定"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "スクレイプが実行されています。中止しますか?"
 
@@ -3758,41 +3818,11 @@ msgstr "ゲームのハッシュ化が実行されています。 中止しま�
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ゲームリストを更新しますか？"
 
-msgid "Emulator"
-msgstr "エミュレータ"
-
 msgid "Core"
 msgstr "コア"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "設定を編集する前にテーマを適用する必要があります"
-
-msgid "GAMELIST STYLE"
-msgstr "ゲームリストスタイル"
-
-msgid "basic"
-msgstr "基本"
-
-msgid "detailed"
-msgstr "詳細"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "グリッドサイズ(既定)"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "ゲームリストテーマ設定"
-
-msgid "THEME OPTIONS"
-msgstr "テーマ詳細設定"
-
-msgid "DEFAULT VALUE"
-msgstr "初期設定"
-
-msgid "FILE EXTENSIONS"
-msgstr "ファイル表示拡張子設定"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "カスタマイズをリセット"
 
 msgid "QUICK ACCESS"
 msgstr "クイック アクセス"
@@ -3853,42 +3883,6 @@ msgstr "EMULATIONSTATION を終了"
 
 msgid "REALLY QUIT?"
 msgstr "本当に終了しますか？"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "自動ステート読込みでゲームを開始"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "コントローラーイメージを表示"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "カスタム.PNG 画像"
-
-msgid "OVERLAY CORNER"
-msgstr "イメージの表示位置"
-
-msgid "COLORIZATION"
-msgstr "表示色"
-
-msgid "FULL BOOT"
-msgstr "フルブート"
-
-msgid "EMULATED WIIMOTES"
-msgstr "WIIリモートをエミュレート"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "スクリーンレイアウトの変更"
-
-msgid "LARGE SCREEN"
-msgstr "大画面"
-
-msgid "SIDE BY SIDE"
-msgstr "横に並べる"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "解像度"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "起動時にこのゲームを開始する"
 
 msgid "EDIT METADATA"
 msgstr "メタ情報を編集"
@@ -4950,6 +4944,12 @@ msgstr "%s：このプレイリストには再生できる項目がありませ�
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s からの応答がありません"
+
+#~ msgid "basic"
+#~ msgstr "基本"
+
+#~ msgid "detailed"
+#~ msgstr "詳細"
 
 #~ msgid "video"
 #~ msgstr "イメージ動画"

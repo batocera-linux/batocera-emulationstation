@@ -1325,6 +1325,265 @@ msgstr "GỠ CÀI ĐẶT GIAO DIỆN THÀNH CÔNG"
 msgid "CURRENT THEME"
 msgstr "GIAO DIỆN HIỆN TẠI"
 
+msgid "GAME SETTINGS"
+msgstr "CÀI ĐẶT TRÒ CHƠI"
+
+msgid "TOOLS"
+msgstr "CÔNG CỤ"
+
+msgid "UPDATE GAMELISTS"
+msgstr "CẬP NHẬT DANH SÁCH TRÒ CHƠI"
+
+msgid "ACCOUNTS"
+msgstr "TÀI KHOẢN"
+
+msgid "NETPLAY SETTINGS"
+msgstr "CÀI ĐẶT NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "CÀI ĐẶT BIOS"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "KIỂM TRA TỆP TIN BIOS TRƯỚC KHI CHẠY TRÒ CHƠI"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "TỰ ĐỘNG LƯU/NẠP"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Tải điểm lưu mới nhất khi khởi chạy trò chơi và lưu trạng thái khi thoát "
+"khỏi trò chơi."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "TĂNG ĐIỂM LƯU"
+
+msgid "INCREMENT PER SAVE"
+msgstr "TĂNG SỐ LẦN LƯU"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Không bao giờ ghi đè lên các điểm lưu cũ, luôn tạo các điểm lưu mới."
+
+msgid "INCREMENT SLOT"
+msgstr "TĂNG SỐ VỊ TRÍ LƯU GAME"
+
+msgid "Increment slot on a new game."
+msgstr "Tăng số vị trí lưu trên một trò chơi mới."
+
+msgid "DO NOT INCREMENT"
+msgstr "KHÔNG TĂNG"
+
+msgid "Use current slot on a new game."
+msgstr "Sử dụng số vị trí lưu game hiện tại trên một trò chơi mới."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "HIỂN THỊ QUẢN LÝ ĐIỂM LƯU"
+
+msgid "ALWAYS"
+msgstr "LUÔN LUÔN"
+
+msgid "IF NOT EMPTY"
+msgstr "NẾU KHÔNG TRỐNG"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Hiển thị trình quản lý điểm lưu trước khi khởi chạy trò chơi."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "CÀI ĐẶT MẶC ĐỊNH TOÀN HỆ THỐNG"
+
+msgid "GAME ASPECT RATIO"
+msgstr "TỶ LỆ KHUNG HÌNH TRÒ CHƠI"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Buộc trò chơi hiển thị ở tỷ lệ khung hình này."
+
+msgid "VIDEO MODE"
+msgstr "CHẾ ĐỘ VIDEO"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Đặt độ phân giải của màn hình. Không ảnh hưởng đến độ phân giải kết xuất."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "TRÒ CHƠI MƯỢT (LỌC BILINEAR)"
+
+msgid "ON"
+msgstr "BẬT"
+
+msgid "OFF"
+msgstr "TẮT"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Lưu trữ các trạng thái trước đây để tua lại trong thời gian thực, nếu lõi hỗ "
+"trợ."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "TỶ LỆ INTEGER (PIXEL HOÀN HẢO)"
+
+msgid "SHADER SET"
+msgstr "BỘ TẠO BÓNG"
+
+msgid "VIDEO FILTER"
+msgstr "BỘ LỌC VIDEO"
+
+msgid "DECORATIONS"
+msgstr "TRANG TRÍ"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "TRÀN VIỀN (4K & SIÊU RỘNG)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "HIỂN THỊ HÌNH NỔI TRÊN VIỀN"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "BỘ ĐIỀU KHIỂN HỆ THỐNG"
+
+msgid "CUSTOM IMAGE"
+msgstr "TÙY CHỈNH HÌNH ẢNH CÁ NHÂN"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Hiển thị hình ảnh được phủ lên trên khung viền."
+
+msgid "TATTOO CORNER"
+msgstr "GÓC NỔI"
+
+msgid "NORTH WEST"
+msgstr "TÂY BẮC"
+
+msgid "NORTH EAST"
+msgstr "ĐÔNG BẮC"
+
+msgid "SOUTH EAST"
+msgstr "ĐÔNG NAM"
+
+msgid "SOUTH WEST"
+msgstr "TÂY NAM"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "ĐƯỜNG DẪN ẢNH .PNG TÙY CHỈNH"
+
+msgid "RESIZE TATTOO"
+msgstr "THAY ĐỔI KÍCH THƯỚC HÌNH NỔI"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Thu nhỏ/mở rộng hình nổi để vừa với đường viền của khung bezel."
+
+msgid "LATENCY REDUCTION"
+msgstr "GIẢM ĐỘ TRỄ"
+
+msgid "AI GAME TRANSLATION"
+msgstr "DỊCH TRÒ CHƠI BẰNG AI"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "KÍCH HOẠT DỊCH VỤ DỊCH NGÔN NGỮ BẰNG AI"
+
+msgid "TARGET LANGUAGE"
+msgstr "NGÔN NGỮ ĐÍCH"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "URL DỊCH VỤ DỊCH BẰNG AI"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "TẠM DỪNG TRÊN MÀN HÌNH ĐÃ DỊCH"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "TỰ ĐỘNG CẤU HÌNH TAY CẦM"
+
+msgid "SYSTEM SETTINGS"
+msgstr "CÀI ĐẶT HỆ THỐNG"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "MỖI CẤU HÌNH NÂNG CAO CỦA HỆ THỐNG"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "CHẠY TRƯỚC KHUNG HÌNH"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Số càng cao có thể dẫn đến hiện tượng giật hình."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "SỬ DỤNG PHIÊN BẢN THỨ HAI ĐỂ CHẠY TRƯỚC"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Có thể chặn bỏ qua âm thanh khi nhấn nút."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "ĐỘ TRỄ KHUNG HÌNH TỰ ĐỘNG"
+
+msgid "AUTO FRAME DELAY"
+msgstr "ĐỘ TRỄ KHUNG HÌNH TỰ ĐỘNG"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Tự động giảm độ trễ khung hình tạm thời để tránh tình trạng khựng khung "
+"hình. Có thể gây ra hiện tượng giật."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "TỶ LỆ LÀM MỚI CÓ THỂ THAY ĐỔI (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "TỶ LỆ LÀM MỚI CÓ THỂ THAY ĐỔI"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Không được đi chệch khỏi thời gian yêu cầu của lõi. G-Sync, FreeSync, HDMI "
+"2.1 VRR."
+
+msgid "Current setting"
+msgstr "Cài đặt hiện tại"
+
+msgid "DECORATION SET"
+msgstr "BỘ TRANG TRÍ"
+
+msgid "Emulator"
+msgstr "Giả lập"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "TỰ ĐỘNG LƯU/NẠP KHI KHỞI ĐỘNG TRÒ CHƠI"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "HIỂN LỚP PHỦ BỘ ĐIỀU KHIỂN"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "ẢNH .PNG TÙY CHỈNH"
+
+msgid "OVERLAY CORNER"
+msgstr "GÓC PHỦ"
+
+msgid "COLORIZATION"
+msgstr "MÀU SẮC"
+
+msgid "FULL BOOT"
+msgstr "FULL BOOT"
+
+msgid "EMULATED WIIMOTES"
+msgstr "MÔ PHỎNG WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "THAY ĐỔI BỐ CỤC MÀN HÌNH"
+
+msgid "LARGE SCREEN"
+msgstr "MÀN HÌNH LỚN"
+
+msgid "SIDE BY SIDE"
+msgstr "BÊN CẠNH"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "INTERNAL RESOLUTION"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "CHỈNH SỬA HỒ SƠ PADTOKEY"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "TẠO HỒ SƠ PADTOKEY"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "KHỞI CHẠY TRÒ CHƠI NÀY KHI KHỞI ĐỘNG"
+
 msgid "Points"
 msgstr "Điểm"
 
@@ -1458,12 +1717,6 @@ msgstr "THÊM VÀO BỘ SƯU TẬP TÙY CHỈNH…"
 
 msgid "SCRAPE"
 msgstr "LẤY DỮ LIỆU TRÒ CHƠI"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "CHỈNH SỬA HỒ SƠ PADTOKEY"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "TẠO HỒ SƠ PADTOKEY"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "LỰA CHỌN TRÒ CHƠI NÂNG CAO"
@@ -1631,9 +1884,6 @@ msgstr "HIỂN THỊ HỆ THỐNG TRỐNG"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 
-msgid "UPDATE GAMELISTS"
-msgstr "CẬP NHẬT DANH SÁCH TRÒ CHƠI"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1692,12 +1942,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "BẬT"
-
-msgid "OFF"
-msgstr "TẮT"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2160,6 +2404,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "CẤU HÌNH GIAO DIỆN"
+
+msgid "GAMELIST STYLE"
+msgstr "PHONG CÁCH DANH SÁCH TRÒ CHƠI"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "KÍCH THƯỚC LƯỚI MẶC ĐỊNH"
+
+msgid "THEME OPTIONS"
+msgstr "TÙY CHỌN GIAO DIỆN"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "LỰA CHỌN GIAO DIỆN DANH SÁCH TRÒ CHƠI"
+
+msgid "DEFAULT VALUE"
+msgstr "GIÁ TRỊ MẶC ĐỊNH"
+
+msgid "GAMELIST OPTIONS"
+msgstr "TÙY CHỌN DANH SÁCH TRÒ CHƠI"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "HIỂN THỊ YÊU THÍCH LÊN ĐẦU"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "HIỆN THỊ CÁC TỆP ẨN"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "HIỂN THỊ THƯ MỤC"
+
+msgid "always"
+msgstr "luôn luôn"
+
+msgid "never"
+msgstr "không bao giờ"
+
+msgid "having multiple games"
+msgstr "có nhiều trò chơi"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "HIỆN '..' THƯ MỤC CHÍNH"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr "SAU TÊN"
+
+msgid "BEFORE NAME"
+msgstr "TRƯỚC TÊN"
+
+msgid "SHOW REGION FLAG"
+msgstr "HIỂN THỊ CỜ KHU VỰC"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "HIỂN THỊ BIỂU TƯỢNG ĐIỂM LƯU"
+
+msgid "SHOW MANUAL ICON"
+msgstr "HIỂN THỊ BIỂU TƯỢNG THỦ CÔNG"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "HIỂN THỊ BIỂU TƯỢNG RETROACHIEVEMENTS"
+
+msgid "SHOW GUN ICON"
+msgstr "HIỂN THỊ BIỂU TƯỢNG SÚNG"
+
+msgid "SHOW WHEEL ICON"
+msgstr "HIỂN THỊ BIỂU TƯỢNG BÁNH XE"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "HIỂN THỊ BIỂU TƯỢNG BI LĂN"
+
+msgid "SHOW SPINNER ICON"
+msgstr "HIỂN THỊ BIỂU TƯỢNG XOAY"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "HIỂN THỊ TÊN TỆP THAY THẾ"
+
+msgid "FILE EXTENSIONS"
+msgstr "PHẦN MỞ RỘNG TỆP"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "THIẾT LẬP LẠI TÙY CHỈNH"
+
 msgid "FAVORITE SONGS"
 msgstr "CÁC BÀI HÁT YÊU THÍCH"
 
@@ -2200,9 +2534,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "SỬ DỤNG OMX PLAYER (TĂNG TỐC ĐỘ PHẦN CỨNG)"
-
-msgid "TOOLS"
-msgstr "CÔNG CỤ"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "DỪNG CHẠY TRÒ CHƠI NÀY KHI KHỞI ĐỘNG"
@@ -2407,9 +2738,6 @@ msgstr ""
 "Giảm lag khi cuộn danh sách game, có thể làm tăng thời gian khởi động hệ "
 "thống"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2571,9 +2899,6 @@ msgstr ""
 msgid "SEOUL"
 msgstr ""
 
-msgid "NETPLAY SETTINGS"
-msgstr "CÀI ĐẶT NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "KÍCH HOẠT NETPLAY"
 
@@ -2625,17 +2950,8 @@ msgstr "CÀI ĐẶT GIAO DIỆN NGƯỜI DÙNG"
 msgid "APPEARANCE"
 msgstr "GIAO DIỆN"
 
-msgid "GAMELIST OPTIONS"
-msgstr "TÙY CHỌN DANH SÁCH TRÒ CHƠI"
-
-msgid "ICONS"
-msgstr ""
-
 msgid "THEME SET"
 msgstr "THIẾT ĐẶT GIAO DIỆN"
-
-msgid "THEME CONFIGURATION"
-msgstr "CẤU HÌNH GIAO DIỆN"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "CÀI ĐẶT BẢO VỆ MÀN HÌNH"
@@ -2685,32 +3001,8 @@ msgstr "BIỂU TƯỢNG"
 msgid "ICON AND TEXT"
 msgstr "BIỂU TƯỢNG VÀ CHỮ"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "HIỂN THỊ YÊU THÍCH LÊN ĐẦU"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "HIỆN THỊ CÁC TỆP ẨN"
-
-msgid "SHOW FOLDERS"
-msgstr "HIỂN THỊ THƯ MỤC"
-
-msgid "always"
-msgstr "luôn luôn"
-
-msgid "never"
-msgstr "không bao giờ"
-
-msgid "having multiple games"
-msgstr "có nhiều trò chơi"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "HIỂN THỊ THƯ MỤC TRƯỚC"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "HIỆN '..' THƯ MỤC CHÍNH"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "HIỂN THỊ TÊN TỆP THAY THẾ"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "BỎ QUA BÀI VIẾT HÀNG ĐẦU KHI SẮP XẾP"
@@ -2718,41 +3010,8 @@ msgstr "BỎ QUA BÀI VIẾT HÀNG ĐẦU KHI SẮP XẾP"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Bỏ qua 'The' và 'A' nếu ở đầu."
 
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr "TRƯỚC TÊN"
-
-msgid "AFTER NAME"
-msgstr "SAU TÊN"
-
-msgid "SHOW REGION FLAG"
-msgstr "HIỂN THỊ CỜ KHU VỰC"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "HIỂN THỊ BIỂU TƯỢNG ĐIỂM LƯU"
-
-msgid "SHOW MANUAL ICON"
-msgstr "HIỂN THỊ BIỂU TƯỢNG THỦ CÔNG"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "HIỂN THỊ BIỂU TƯỢNG RETROACHIEVEMENTS"
-
-msgid "SHOW GUN ICON"
-msgstr "HIỂN THỊ BIỂU TƯỢNG SÚNG"
-
-msgid "SHOW WHEEL ICON"
-msgstr "HIỂN THỊ BIỂU TƯỢNG BÁNH XE"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "HIỂN THỊ BIỂU TƯỢNG BI LĂN"
-
-msgid "SHOW SPINNER ICON"
-msgstr "HIỂN THỊ BIỂU TƯỢNG XOAY"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "CẬP NHẬT & TẢI XUỐNG"
@@ -2816,9 +3075,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "TRÌNH LẤY DỮ LIỆU TRÒ CHƠI"
-
-msgid "ACCOUNTS"
-msgstr "TÀI KHOẢN"
 
 msgid "SCRAPING DATABASE"
 msgstr "ĐANG LẤY DỮ LIỆU"
@@ -3146,9 +3402,6 @@ msgstr "GIAO DIỆN"
 msgid "VIDEO OUTPUT"
 msgstr "ĐẦU RA VIDEO"
 
-msgid "VIDEO MODE"
-msgstr "CHẾ ĐỘ VIDEO"
-
 msgid "Sets the display's resolution."
 msgstr "Đặt độ phân giải màn hình."
 
@@ -3172,9 +3425,6 @@ msgstr "XOAY MÀN HÌNH"
 
 msgid "DMD SCREEN"
 msgstr "MÀN HÌNH DMD"
-
-msgid "SYSTEM SETTINGS"
-msgstr "CÀI ĐẶT HỆ THỐNG"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "HIỂN THỊ ĐỒNG HỒ 12 GIỜ"
@@ -3290,9 +3540,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "TỶ LỆ LÀM MỚI CÓ THỂ THAY ĐỔI"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3311,9 +3558,6 @@ msgstr "HÌNH ẢNH BATOCERA NHANH"
 
 msgid "SPLASH SETTING"
 msgstr "CÀI ĐẶT NHANH"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "KIỂM TRA TỆP TIN BIOS TRƯỚC KHI CHẠY TRÒ CHƠI"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "CÁC PHÍM ĐA PHƯƠNG TIỆN"
@@ -3517,9 +3761,6 @@ msgstr "MENU CHÍNH"
 msgid "KODI MEDIA CENTER"
 msgstr "TRUNG TÂM ĐA PHƯƠNG TIỆN KODI"
 
-msgid "GAME SETTINGS"
-msgstr "CÀI ĐẶT TRÒ CHƠI"
-
 msgid "CONFIGURE INPUT"
 msgstr "CẤU HÌNH ĐẦU VÀO"
 
@@ -3538,187 +3779,6 @@ msgstr "BẠN CÓ CHẮC CHẮN MUỐN CẤU HÌNH ĐẦU VÀO KHÔNG?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "NHẬP MÃ ĐỂ MỞ KHÓA"
 
-msgid "LATENCY REDUCTION"
-msgstr "GIẢM ĐỘ TRỄ"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "CHẠY TRƯỚC KHUNG HÌNH"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Số càng cao có thể dẫn đến hiện tượng giật hình."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "SỬ DỤNG PHIÊN BẢN THỨ HAI ĐỂ CHẠY TRƯỚC"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Có thể chặn bỏ qua âm thanh khi nhấn nút."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "ĐỘ TRỄ KHUNG HÌNH TỰ ĐỘNG"
-
-msgid "AUTO FRAME DELAY"
-msgstr "ĐỘ TRỄ KHUNG HÌNH TỰ ĐỘNG"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Tự động giảm độ trễ khung hình tạm thời để tránh tình trạng khựng khung "
-"hình. Có thể gây ra hiện tượng giật."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "TỶ LỆ LÀM MỚI CÓ THỂ THAY ĐỔI (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Không được đi chệch khỏi thời gian yêu cầu của lõi. G-Sync, FreeSync, HDMI "
-"2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "BỘ TRANG TRÍ"
-
-msgid "Current setting"
-msgstr "Cài đặt hiện tại"
-
-msgid "BIOS SETTINGS"
-msgstr "CÀI ĐẶT BIOS"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "TỰ ĐỘNG LƯU/NẠP"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Tải điểm lưu mới nhất khi khởi chạy trò chơi và lưu trạng thái khi thoát "
-"khỏi trò chơi."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "TĂNG ĐIỂM LƯU"
-
-msgid "INCREMENT PER SAVE"
-msgstr "TĂNG SỐ LẦN LƯU"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Không bao giờ ghi đè lên các điểm lưu cũ, luôn tạo các điểm lưu mới."
-
-msgid "INCREMENT SLOT"
-msgstr "TĂNG SỐ VỊ TRÍ LƯU GAME"
-
-msgid "Increment slot on a new game."
-msgstr "Tăng số vị trí lưu trên một trò chơi mới."
-
-msgid "DO NOT INCREMENT"
-msgstr "KHÔNG TĂNG"
-
-msgid "Use current slot on a new game."
-msgstr "Sử dụng số vị trí lưu game hiện tại trên một trò chơi mới."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "HIỂN THỊ QUẢN LÝ ĐIỂM LƯU"
-
-msgid "ALWAYS"
-msgstr "LUÔN LUÔN"
-
-msgid "IF NOT EMPTY"
-msgstr "NẾU KHÔNG TRỐNG"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Hiển thị trình quản lý điểm lưu trước khi khởi chạy trò chơi."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "CÀI ĐẶT MẶC ĐỊNH TOÀN HỆ THỐNG"
-
-msgid "GAME ASPECT RATIO"
-msgstr "TỶ LỆ KHUNG HÌNH TRÒ CHƠI"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Buộc trò chơi hiển thị ở tỷ lệ khung hình này."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-"Đặt độ phân giải của màn hình. Không ảnh hưởng đến độ phân giải kết xuất."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "TRÒ CHƠI MƯỢT (LỌC BILINEAR)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Lưu trữ các trạng thái trước đây để tua lại trong thời gian thực, nếu lõi hỗ "
-"trợ."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "TỶ LỆ INTEGER (PIXEL HOÀN HẢO)"
-
-msgid "SHADER SET"
-msgstr "BỘ TẠO BÓNG"
-
-msgid "VIDEO FILTER"
-msgstr "BỘ LỌC VIDEO"
-
-msgid "DECORATIONS"
-msgstr "TRANG TRÍ"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "TRÀN VIỀN (4K & SIÊU RỘNG)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "HIỂN THỊ HÌNH NỔI TRÊN VIỀN"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "BỘ ĐIỀU KHIỂN HỆ THỐNG"
-
-msgid "CUSTOM IMAGE"
-msgstr "TÙY CHỈNH HÌNH ẢNH CÁ NHÂN"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Hiển thị hình ảnh được phủ lên trên khung viền."
-
-msgid "TATTOO CORNER"
-msgstr "GÓC NỔI"
-
-msgid "NORTH WEST"
-msgstr "TÂY BẮC"
-
-msgid "NORTH EAST"
-msgstr "ĐÔNG BẮC"
-
-msgid "SOUTH EAST"
-msgstr "ĐÔNG NAM"
-
-msgid "SOUTH WEST"
-msgstr "TÂY NAM"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "ĐƯỜNG DẪN ẢNH .PNG TÙY CHỈNH"
-
-msgid "RESIZE TATTOO"
-msgstr "THAY ĐỔI KÍCH THƯỚC HÌNH NỔI"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Thu nhỏ/mở rộng hình nổi để vừa với đường viền của khung bezel."
-
-msgid "AI GAME TRANSLATION"
-msgstr "DỊCH TRÒ CHƠI BẰNG AI"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "KÍCH HOẠT DỊCH VỤ DỊCH NGÔN NGỮ BẰNG AI"
-
-msgid "TARGET LANGUAGE"
-msgstr "NGÔN NGỮ ĐÍCH"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "URL DỊCH VỤ DỊCH BẰNG AI"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "TẠM DỪNG TRÊN MÀN HÌNH ĐÃ DỊCH"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "TỰ ĐỘNG CẤU HÌNH TAY CẦM"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "MỖI CẤU HÌNH NÂNG CAO CỦA HỆ THỐNG"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "TRÌNH LẤY DỮ LIỆU ĐANG CHẠY. BẠN CÓ MUỐN DỪNG LẠI KHÔNG?"
 
@@ -3728,41 +3788,11 @@ msgstr "HASHING TRÒ CHƠI ĐANG CHẠY. BẠN CÓ MUỐN DỪNG LẠI KHÔNG?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "CẬP NHẬT DANH SÁCH TRÒ CHƠI?"
 
-msgid "Emulator"
-msgstr "Giả lập"
-
 msgid "Core"
 msgstr "Nhân"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "BẠN PHẢI ÁP DỤNG GIAO DIỆN TRƯỚC KHI CHỈNH SỬA CẤU HÌNH CỦA NÓ"
-
-msgid "GAMELIST STYLE"
-msgstr "PHONG CÁCH DANH SÁCH TRÒ CHƠI"
-
-msgid "basic"
-msgstr "cơ bản"
-
-msgid "detailed"
-msgstr "chi tiết"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "KÍCH THƯỚC LƯỚI MẶC ĐỊNH"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "LỰA CHỌN GIAO DIỆN DANH SÁCH TRÒ CHƠI"
-
-msgid "THEME OPTIONS"
-msgstr "TÙY CHỌN GIAO DIỆN"
-
-msgid "DEFAULT VALUE"
-msgstr "GIÁ TRỊ MẶC ĐỊNH"
-
-msgid "FILE EXTENSIONS"
-msgstr "PHẦN MỞ RỘNG TỆP"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "THIẾT LẬP LẠI TÙY CHỈNH"
 
 msgid "QUICK ACCESS"
 msgstr "TRUY CẬP NHANH"
@@ -3823,42 +3853,6 @@ msgstr "THOÁT TRÌNH GIẢ LẬP"
 
 msgid "REALLY QUIT?"
 msgstr "XÁC NHẬN THOÁT?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "TỰ ĐỘNG LƯU/NẠP KHI KHỞI ĐỘNG TRÒ CHƠI"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "HIỂN LỚP PHỦ BỘ ĐIỀU KHIỂN"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "ẢNH .PNG TÙY CHỈNH"
-
-msgid "OVERLAY CORNER"
-msgstr "GÓC PHỦ"
-
-msgid "COLORIZATION"
-msgstr "MÀU SẮC"
-
-msgid "FULL BOOT"
-msgstr "FULL BOOT"
-
-msgid "EMULATED WIIMOTES"
-msgstr "MÔ PHỎNG WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "THAY ĐỔI BỐ CỤC MÀN HÌNH"
-
-msgid "LARGE SCREEN"
-msgstr "MÀN HÌNH LỚN"
-
-msgid "SIDE BY SIDE"
-msgstr "BÊN CẠNH"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "INTERNAL RESOLUTION"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "KHỞI CHẠY TRÒ CHƠI NÀY KHI KHỞI ĐỘNG"
 
 msgid "EDIT METADATA"
 msgstr "CHỈNH SỬA SIÊU DỮ LIỆU"
@@ -4918,6 +4912,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "cơ bản"
+
+#~ msgid "detailed"
+#~ msgstr "chi tiết"
 
 #~ msgid "video"
 #~ msgstr "video"

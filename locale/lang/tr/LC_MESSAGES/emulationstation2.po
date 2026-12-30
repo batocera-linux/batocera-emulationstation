@@ -1341,6 +1341,263 @@ msgstr "TEMA BAŞARIYLA KALDIRILDI"
 msgid "CURRENT THEME"
 msgstr "MEVCUT TEMA"
 
+msgid "GAME SETTINGS"
+msgstr "OYUN AYARLARI"
+
+msgid "TOOLS"
+msgstr "ARAÇLAR"
+
+msgid "UPDATE GAMELISTS"
+msgstr "OYUN LİSTELERİNİ GÜNCELLE"
+
+msgid "ACCOUNTS"
+msgstr "HESAPLAR"
+
+msgid "NETPLAY SETTINGS"
+msgstr "NETPLAY AYARLARI"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS AYARLARI"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "OYUNU ÇALIŞTIRMADAN ÖNCE BIOS'U DENETLE"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "OTOMATİK KAYDET/YÜKLE"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Oyun başlatıldığında en son durum kaydını yükle ve oyundan çıkarken durumu "
+"kaydet."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "DURUM KAYITLARI KULLANIMI"
+
+msgid "INCREMENT PER SAVE"
+msgstr "YENİ KAYIT KULLAN"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Eski durum kayıtları üzerine asla yazma, her zaman yeni oluştur."
+
+msgid "INCREMENT SLOT"
+msgstr "ARTAN YUVA"
+
+msgid "Increment slot on a new game."
+msgstr "Yeni bir oyunda yuvayı artırın."
+
+msgid "DO NOT INCREMENT"
+msgstr "ESKİ KAYIT KULLAN"
+
+msgid "Use current slot on a new game."
+msgstr "Yeni oyunda mevcut yuvayı kullan."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "DURUM KAYIT YÖNETİCİSİNİ GÖSTER"
+
+msgid "ALWAYS"
+msgstr "HER ZAMAN"
+
+msgid "IF NOT EMPTY"
+msgstr "BOŞ DEĞİLSE"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Oyunu yüklemeden önce durum kayıt yöneticisini göster."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "VARSAYILAN GENEL AYARLAR"
+
+msgid "GAME ASPECT RATIO"
+msgstr "OYUN EN BOY ORANI"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Oyunu bu en boy oranında oluşturmaya zorlayın."
+
+msgid "VIDEO MODE"
+msgstr "VİDEO MODU"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "Ekranın çözünürlüğünü ayarlar. İşleme çözünürlüğünü etkilemez."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "PÜRÜZSÜZ OYUNLAR (ÇİFT DOĞRUSAL FİLTRE)"
+
+msgid "ON"
+msgstr "AÇIK"
+
+msgid "OFF"
+msgstr "KAPALI"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Çekirdek destekliyorsa, gerçek zamanlı olarak geri sarmak için geçmiş "
+"durumları sakla."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "TAM SAYI ÖLÇEĞİ (MÜKEMMEL PİKSEL)"
+
+msgid "SHADER SET"
+msgstr "GÖLGE AYARLA"
+
+msgid "VIDEO FILTER"
+msgstr "VİDEO FİLTRESİ"
+
+msgid "DECORATIONS"
+msgstr "DEKORASYONLAR"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "ÇERÇEVELERİ UZAT (4K & GENİŞ EKRAN)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "ÇERÇEVE ÜZERİNDE DÖVME GÖSTER"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "SİSTEM KONTROLCÜLERİ"
+
+msgid "CUSTOM IMAGE"
+msgstr "ÖZEL GÖRÜNTÜ"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Çerçevenin üzerine bindirilmiş bir resim gösterin."
+
+msgid "TATTOO CORNER"
+msgstr "KÖŞE DÖVMESİ"
+
+msgid "NORTH WEST"
+msgstr "KUZEY BATI"
+
+msgid "NORTH EAST"
+msgstr "KUZEY DOĞU"
+
+msgid "SOUTH EAST"
+msgstr "GÜNEY DOĞU"
+
+msgid "SOUTH WEST"
+msgstr "GÜNEY BATI"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "ÖZEL .PNG GÖRÜNTÜ YOLU"
+
+msgid "RESIZE TATTOO"
+msgstr "DÖVME BOYUTU"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Dövmeyi çerçevenin kenarına sığacak şekilde küçültün/genişletin."
+
+msgid "LATENCY REDUCTION"
+msgstr "GECİKMEYİ AZALT"
+
+msgid "AI GAME TRANSLATION"
+msgstr "YAPAY ZEKA OYUN ÇEVİRİSİ"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "YAPAY ZEKA ÇEVİRİ SERVİSİNİ ETKİNLEŞTİR"
+
+msgid "TARGET LANGUAGE"
+msgstr "HEDEF DİL"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "YAPAY ZEKA ÇEVİRİ SERVİSİ ADRESİ"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "ÇEVİRİLEN EKRANDA BEKLET"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "KONTROLCÜLERİ OTOMATİK YAPILANDIR"
+
+msgid "SYSTEM SETTINGS"
+msgstr "SİSTEM AYARLARI"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "SİSTEME ÖZEL GELİŞMİŞ YAPILANDIRMA"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "ÖNDEN GİDEN KARELER"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Yüksek sayılar görünür titreşime neden olabilir."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "ÖNDEN GİTMEK İÇİN İKİNCİ OLUŞUMU KULLAN"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Tuşa basıldığında ses atlamalarını önleyebilir."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "OTOMATİK KARE GECİKMESİ"
+
+msgid "AUTO FRAME DELAY"
+msgstr "OTOMATİK KARE GECİKMESİ"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Kare düşüşlerini önlemek için kare gecikmesini geçici olarak otomatik olarak "
+"azaltın. Tekleme yapabilir."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "DEĞİŞKEN YENİLEME HIZI (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "DEĞİŞKEN YENİLEME HIZI"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Temel talep edilen zamanlamadan sapmayın. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "Mevcut ayarlar"
+
+msgid "DECORATION SET"
+msgstr "DEKORASYON SETİ"
+
+msgid "Emulator"
+msgstr "Emülatör"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "OYUN BAŞLATILDIĞINDA OTOMATİK KAYDET/YÜKLE"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "KONTROLCÜ KAPLAMALARINI GÖSTER"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "ÖZEL .PNG GÖRÜNTÜSÜ"
+
+msgid "OVERLAY CORNER"
+msgstr "KÖŞE KAPLAMALARI"
+
+msgid "COLORIZATION"
+msgstr "RENKLENDİR"
+
+msgid "FULL BOOT"
+msgstr "TAM ÖNYÜKLEME"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMÜLASYONLU WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "EKRAN DÜZENİNİ DEĞİŞTİR"
+
+msgid "LARGE SCREEN"
+msgstr "BÜYÜK EKRAN"
+
+msgid "SIDE BY SIDE"
+msgstr "YAN YANA"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "DAHİLİ ÇÖZÜNÜRLÜK"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "KOL İLE TUŞ PROFİLİNİ DÜZENLE"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "KOL İLE TUŞ PROFİLİ OLUŞTUR"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "BU OYUNU AÇILIŞTA ÇALIŞTIR"
+
 msgid "Points"
 msgstr "Puanlar"
 
@@ -1477,12 +1734,6 @@ msgstr "ÖZEL KOLEKSİYONA EKLE..."
 
 msgid "SCRAPE"
 msgstr "BİLGİ GETİRİCİ"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "KOL İLE TUŞ PROFİLİNİ DÜZENLE"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "KOL İLE TUŞ PROFİLİ OLUŞTUR"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "GELİŞMİŞ OYUN SEÇENEKLERİ"
@@ -1656,9 +1907,6 @@ msgstr "BOŞ SİSTEMLERİ GÖSTER"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "SADECE BİR SİSTEME SAHİP GRUPLAR GÖSTERİLMESİN"
 
-msgid "UPDATE GAMELISTS"
-msgstr "OYUN LİSTELERİNİ GÜNCELLE"
-
 msgid "VERSIONS"
 msgstr "SÜRÜMLER"
 
@@ -1719,12 +1967,6 @@ msgstr "Dosya bulunamadı"
 
 msgid "Unsupported document"
 msgstr "Desteklenmeyen belge"
-
-msgid "ON"
-msgstr "AÇIK"
-
-msgid "OFF"
-msgstr "KAPALI"
 
 msgid "Nothing playing"
 msgstr "Hiçbir şey oynanmıyor"
@@ -2192,6 +2434,98 @@ msgstr "KODU TELEFONUNUZLA TARAYIN VEYA AÇIN"
 msgid "WAITING FOR APPROVAL..."
 msgstr "ONAY BEKLENİYOR..."
 
+msgid "THEME CONFIGURATION"
+msgstr "TEMA YAPILANDIRMASI"
+
+msgid "GAMELIST STYLE"
+msgstr "OYUN LİSTESİ TARZI"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "VARSAYILAN IZGARA BOYUTU"
+
+msgid "THEME OPTIONS"
+msgstr "TEMA SEÇENEKLERİ"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "OYUN LİSTESİ TEMA AYARLARI"
+
+msgid "DEFAULT VALUE"
+msgstr "VARSAYILAN DEĞER"
+
+msgid "GAMELIST OPTIONS"
+msgstr "OYUN LİSTESİ SEÇENEKLERİ"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "FAVORİLERİ EN ÜSTTE GÖSTER"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "GİZLİ DOSYALARI GÖSTER"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "İNDEKSLENECEK DİZİN DERİNLİĞİ"
+
+msgid "SHOW FOLDERS"
+msgstr "KLASÖRLERİ GÖSTER"
+
+msgid "always"
+msgstr "her zaman"
+
+msgid "never"
+msgstr "asla"
+
+msgid "having multiple games"
+msgstr "çoklu oyun mevcutsa"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "'..' ÜST KLASÖRÜNÜ GÖSTER"
+
+msgid "ICONS"
+msgstr "SİMGELER"
+
+msgid "SHOW TAGS ICONS"
+msgstr "ETİKET SİMGELERİNİ GÖSTER"
+
+msgid "AFTER NAME"
+msgstr "SONRAKİ İSİM"
+
+msgid "BEFORE NAME"
+msgstr "ÖNCEKİ İSİM"
+
+msgid "SHOW REGION FLAG"
+msgstr "DİL BAYRAKLARINI GÖTER"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "DURUM KAYIT SİMGESİNİ GÖSTER"
+
+msgid "SHOW MANUAL ICON"
+msgstr "KILAVUZ SİMGESİNİ GÖSTER"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "RETROBAŞARIMLAR SİMGESİNİ GÖSTER"
+
+msgid "SHOW GUN ICON"
+msgstr "SİLAH SİMGESİNİ GÖSTER"
+
+msgid "SHOW WHEEL ICON"
+msgstr "DİREKSİYON SİMGESİNİ GÖSTER"
+
+# TRACKBALL bir cihaz adı, çevirmeyin lütfen.
+msgid "SHOW TRACKBALL ICON"
+msgstr "TRACKBALL SİMGESİNİ GÖSTER"
+
+# SPINNER bir cihaz adı, çevirmeyin lütfen.
+msgid "SHOW SPINNER ICON"
+msgstr "SPINNER SİMGESİNİ GÖSTER"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "DOSYA İSİMLERİNİ GÖSTER"
+
+msgid "FILE EXTENSIONS"
+msgstr "DOSYA UZANTILARI"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "ÖZELLEŞTİRMELERİ SIFIRLA"
+
 msgid "FAVORITE SONGS"
 msgstr "FAVORİ ŞARKILAR"
 
@@ -2234,9 +2568,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYER KULLAN (DONANIM HIZLANDIRMALI)"
-
-msgid "TOOLS"
-msgstr "ARAÇLAR"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "AÇILIŞTA BU OYUNUN YÜKLENMESİNİ DURDUR"
@@ -2447,9 +2778,6 @@ msgstr ""
 "Oyun listelerini gezerken bilgileri tam olan oyunlarda gecikmeyi azalt, "
 "açılış süresini artırır"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "İNDEKSLENECEK DİZİN DERİNLİĞİ"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2613,9 +2941,6 @@ msgstr "OSAKA"
 msgid "SEOUL"
 msgstr "SEUL"
 
-msgid "NETPLAY SETTINGS"
-msgstr "NETPLAY AYARLARI"
-
 msgid "ENABLE NETPLAY"
 msgstr "NETPLAY ETKİNLEŞTİR"
 
@@ -2667,17 +2992,8 @@ msgstr "KULLANICI ARAYÜZÜ AYARLARI"
 msgid "APPEARANCE"
 msgstr "GÖRÜNÜM"
 
-msgid "GAMELIST OPTIONS"
-msgstr "OYUN LİSTESİ SEÇENEKLERİ"
-
-msgid "ICONS"
-msgstr "SİMGELER"
-
 msgid "THEME SET"
 msgstr "TEMA AYARLA"
-
-msgid "THEME CONFIGURATION"
-msgstr "TEMA YAPILANDIRMASI"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "EKRAN KORUYUCU AYARLARI"
@@ -2728,32 +3044,8 @@ msgstr "SİMGE"
 msgid "ICON AND TEXT"
 msgstr "SİMGE VE METİN"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "FAVORİLERİ EN ÜSTTE GÖSTER"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "GİZLİ DOSYALARI GÖSTER"
-
-msgid "SHOW FOLDERS"
-msgstr "KLASÖRLERİ GÖSTER"
-
-msgid "always"
-msgstr "her zaman"
-
-msgid "never"
-msgstr "asla"
-
-msgid "having multiple games"
-msgstr "çoklu oyun mevcutsa"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "KLASÖRLERİ ÖNCE GÖSTER"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "'..' ÜST KLASÖRÜNÜ GÖSTER"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "DOSYA İSİMLERİNİ GÖSTER"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "SIRALAMADA ÖNCÜ MAKALELERİ YOKSAY"
@@ -2761,43 +3053,8 @@ msgstr "SIRALAMADA ÖNCÜ MAKALELERİ YOKSAY"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Açılışta 'The' ve 'A' yı görmezden gel."
 
-msgid "SHOW TAGS ICONS"
-msgstr "ETİKET SİMGELERİNİ GÖSTER"
-
-msgid "BEFORE NAME"
-msgstr "ÖNCEKİ İSİM"
-
-msgid "AFTER NAME"
-msgstr "SONRAKİ İSİM"
-
-msgid "SHOW REGION FLAG"
-msgstr "DİL BAYRAKLARINI GÖTER"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "DURUM KAYIT SİMGESİNİ GÖSTER"
-
-msgid "SHOW MANUAL ICON"
-msgstr "KILAVUZ SİMGESİNİ GÖSTER"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr "ÇOKLU SÜRÜM SİMGESİNİ GÖSTER"
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "RETROBAŞARIMLAR SİMGESİNİ GÖSTER"
-
-msgid "SHOW GUN ICON"
-msgstr "SİLAH SİMGESİNİ GÖSTER"
-
-msgid "SHOW WHEEL ICON"
-msgstr "DİREKSİYON SİMGESİNİ GÖSTER"
-
-# TRACKBALL bir cihaz adı, çevirmeyin lütfen.
-msgid "SHOW TRACKBALL ICON"
-msgstr "TRACKBALL SİMGESİNİ GÖSTER"
-
-# SPINNER bir cihaz adı, çevirmeyin lütfen.
-msgid "SHOW SPINNER ICON"
-msgstr "SPINNER SİMGESİNİ GÖSTER"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "GÜNCELLEMELER & İNDİRMELER"
@@ -2861,9 +3118,6 @@ msgstr "İNDİRME DURUMU"
 
 msgid "SCRAPER"
 msgstr "OYUN BİLGİLERİ"
-
-msgid "ACCOUNTS"
-msgstr "HESAPLAR"
 
 msgid "SCRAPING DATABASE"
 msgstr "OYUN BİLGİLERİ VERİTABANI"
@@ -3195,9 +3449,6 @@ msgstr "TEMA"
 msgid "VIDEO OUTPUT"
 msgstr "VİDEO ÇIKIŞI"
 
-msgid "VIDEO MODE"
-msgstr "VİDEO MODU"
-
 msgid "Sets the display's resolution."
 msgstr "Ekranın çözünürlüğünü ayarlar."
 
@@ -3221,9 +3472,6 @@ msgstr "EKRANI DÖNDÜR"
 
 msgid "DMD SCREEN"
 msgstr "DMD EKRANI"
-
-msgid "SYSTEM SETTINGS"
-msgstr "SİSTEM AYARLARI"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "ZAMANI 12-SAATLİK BİÇİMDE GÖSTER"
@@ -3344,9 +3592,6 @@ msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 "Moonlight HDR yayınları gibi HDR içeriklerin ekrana aktarılmasını sağlar."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "DEĞİŞKEN YENİLEME HIZI"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr "Ekranın kare hızıyla uyumlu olmasını sağlar. Ekran titriyorsa kapatın."
@@ -3365,9 +3610,6 @@ msgstr "BATOCERA AÇILIŞ GÖRSELİ"
 
 msgid "SPLASH SETTING"
 msgstr "GÖRSEL AYARLARI"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "OYUNU ÇALIŞTIRMADAN ÖNCE BIOS'U DENETLE"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTİMEDYA TUŞLARI"
@@ -3574,9 +3816,6 @@ msgstr "ANA MENÜ"
 msgid "KODI MEDIA CENTER"
 msgstr "KODİ MEDİA CENTER"
 
-msgid "GAME SETTINGS"
-msgstr "OYUN AYARLARI"
-
 msgid "CONFIGURE INPUT"
 msgstr "GİRDİ YAPILANDIRMASI"
 
@@ -3595,185 +3834,6 @@ msgstr "GİRİŞİ YAPILANDIRMAK İSTEDİĞİNİZDEN EMİN MİSİNİZ?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "KİLİDİ AÇMAK İÇİN KODU GİRİN"
 
-msgid "LATENCY REDUCTION"
-msgstr "GECİKMEYİ AZALT"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "ÖNDEN GİDEN KARELER"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Yüksek sayılar görünür titreşime neden olabilir."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "ÖNDEN GİTMEK İÇİN İKİNCİ OLUŞUMU KULLAN"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Tuşa basıldığında ses atlamalarını önleyebilir."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "OTOMATİK KARE GECİKMESİ"
-
-msgid "AUTO FRAME DELAY"
-msgstr "OTOMATİK KARE GECİKMESİ"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Kare düşüşlerini önlemek için kare gecikmesini geçici olarak otomatik olarak "
-"azaltın. Tekleme yapabilir."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "DEĞİŞKEN YENİLEME HIZI (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Temel talep edilen zamanlamadan sapmayın. G-Sync, FreeSync, HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "DEKORASYON SETİ"
-
-msgid "Current setting"
-msgstr "Mevcut ayarlar"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS AYARLARI"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "OTOMATİK KAYDET/YÜKLE"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Oyun başlatıldığında en son durum kaydını yükle ve oyundan çıkarken durumu "
-"kaydet."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "DURUM KAYITLARI KULLANIMI"
-
-msgid "INCREMENT PER SAVE"
-msgstr "YENİ KAYIT KULLAN"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Eski durum kayıtları üzerine asla yazma, her zaman yeni oluştur."
-
-msgid "INCREMENT SLOT"
-msgstr "ARTAN YUVA"
-
-msgid "Increment slot on a new game."
-msgstr "Yeni bir oyunda yuvayı artırın."
-
-msgid "DO NOT INCREMENT"
-msgstr "ESKİ KAYIT KULLAN"
-
-msgid "Use current slot on a new game."
-msgstr "Yeni oyunda mevcut yuvayı kullan."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "DURUM KAYIT YÖNETİCİSİNİ GÖSTER"
-
-msgid "ALWAYS"
-msgstr "HER ZAMAN"
-
-msgid "IF NOT EMPTY"
-msgstr "BOŞ DEĞİLSE"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Oyunu yüklemeden önce durum kayıt yöneticisini göster."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "VARSAYILAN GENEL AYARLAR"
-
-msgid "GAME ASPECT RATIO"
-msgstr "OYUN EN BOY ORANI"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Oyunu bu en boy oranında oluşturmaya zorlayın."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "Ekranın çözünürlüğünü ayarlar. İşleme çözünürlüğünü etkilemez."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "PÜRÜZSÜZ OYUNLAR (ÇİFT DOĞRUSAL FİLTRE)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Çekirdek destekliyorsa, gerçek zamanlı olarak geri sarmak için geçmiş "
-"durumları sakla."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "TAM SAYI ÖLÇEĞİ (MÜKEMMEL PİKSEL)"
-
-msgid "SHADER SET"
-msgstr "GÖLGE AYARLA"
-
-msgid "VIDEO FILTER"
-msgstr "VİDEO FİLTRESİ"
-
-msgid "DECORATIONS"
-msgstr "DEKORASYONLAR"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "ÇERÇEVELERİ UZAT (4K & GENİŞ EKRAN)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "ÇERÇEVE ÜZERİNDE DÖVME GÖSTER"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "SİSTEM KONTROLCÜLERİ"
-
-msgid "CUSTOM IMAGE"
-msgstr "ÖZEL GÖRÜNTÜ"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Çerçevenin üzerine bindirilmiş bir resim gösterin."
-
-msgid "TATTOO CORNER"
-msgstr "KÖŞE DÖVMESİ"
-
-msgid "NORTH WEST"
-msgstr "KUZEY BATI"
-
-msgid "NORTH EAST"
-msgstr "KUZEY DOĞU"
-
-msgid "SOUTH EAST"
-msgstr "GÜNEY DOĞU"
-
-msgid "SOUTH WEST"
-msgstr "GÜNEY BATI"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "ÖZEL .PNG GÖRÜNTÜ YOLU"
-
-msgid "RESIZE TATTOO"
-msgstr "DÖVME BOYUTU"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Dövmeyi çerçevenin kenarına sığacak şekilde küçültün/genişletin."
-
-msgid "AI GAME TRANSLATION"
-msgstr "YAPAY ZEKA OYUN ÇEVİRİSİ"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "YAPAY ZEKA ÇEVİRİ SERVİSİNİ ETKİNLEŞTİR"
-
-msgid "TARGET LANGUAGE"
-msgstr "HEDEF DİL"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "YAPAY ZEKA ÇEVİRİ SERVİSİ ADRESİ"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "ÇEVİRİLEN EKRANDA BEKLET"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "KONTROLCÜLERİ OTOMATİK YAPILANDIR"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "SİSTEME ÖZEL GELİŞMİŞ YAPILANDIRMA"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "BİLGİ GETİRİCİ ÇALIŞIYOR. DURDURMAK İSTER MİSİN?"
 
@@ -3783,42 +3843,11 @@ msgstr "OYUN SAĞLAMASI DEVAM EDİYOR. DURDURMAK İSTERMİSİNİZ?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "OYUN LİSTESİ GÜNCELLENSİN Mİ?"
 
-msgid "Emulator"
-msgstr "Emülatör"
-
 msgid "Core"
 msgstr "Çekirdek"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "YAPILANDIRMASINI DÜZENLEMEDEN ÖNCE TEMAYI UYGULAMALISINIZ"
-
-msgid "GAMELIST STYLE"
-msgstr "OYUN LİSTESİ TARZI"
-
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "basic"
-msgstr "BASİT"
-
-msgid "detailed"
-msgstr "AYRINTILI"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "VARSAYILAN IZGARA BOYUTU"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "OYUN LİSTESİ TEMA AYARLARI"
-
-msgid "THEME OPTIONS"
-msgstr "TEMA SEÇENEKLERİ"
-
-msgid "DEFAULT VALUE"
-msgstr "VARSAYILAN DEĞER"
-
-msgid "FILE EXTENSIONS"
-msgstr "DOSYA UZANTILARI"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "ÖZELLEŞTİRMELERİ SIFIRLA"
 
 msgid "QUICK ACCESS"
 msgstr "HIZLI ERİŞİM"
@@ -3879,42 +3908,6 @@ msgstr "EMULATIONSTATION'DAN ÇIK"
 
 msgid "REALLY QUIT?"
 msgstr "ÇIKILSIN MI?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "OYUN BAŞLATILDIĞINDA OTOMATİK KAYDET/YÜKLE"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "KONTROLCÜ KAPLAMALARINI GÖSTER"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "ÖZEL .PNG GÖRÜNTÜSÜ"
-
-msgid "OVERLAY CORNER"
-msgstr "KÖŞE KAPLAMALARI"
-
-msgid "COLORIZATION"
-msgstr "RENKLENDİR"
-
-msgid "FULL BOOT"
-msgstr "TAM ÖNYÜKLEME"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMÜLASYONLU WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "EKRAN DÜZENİNİ DEĞİŞTİR"
-
-msgid "LARGE SCREEN"
-msgstr "BÜYÜK EKRAN"
-
-msgid "SIDE BY SIDE"
-msgstr "YAN YANA"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "DAHİLİ ÇÖZÜNÜRLÜK"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "BU OYUNU AÇILIŞTA ÇALIŞTIR"
 
 msgid "EDIT METADATA"
 msgstr "ÜST VERİYİ DÜZENLE"
@@ -4993,6 +4986,13 @@ msgstr "%s : BU ÇALMA LİSTESİNDE ÇALINACAK BİR ŞEY YOK"
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s YANIT VERMİYOR"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+#~ msgid "basic"
+#~ msgstr "BASİT"
+
+#~ msgid "detailed"
+#~ msgstr "AYRINTILI"
 
 # Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 #~ msgid "video"

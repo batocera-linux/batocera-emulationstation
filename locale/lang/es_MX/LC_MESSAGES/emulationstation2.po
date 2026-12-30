@@ -1328,6 +1328,268 @@ msgstr "EL TEMA SE DESINSTALÓ CORRECTAMENTE"
 msgid "CURRENT THEME"
 msgstr "TEMA ACTUAL"
 
+msgid "GAME SETTINGS"
+msgstr "CONFIGURACIÓN DE JUEGOS"
+
+msgid "TOOLS"
+msgstr "HERRAMIENTAS"
+
+msgid "UPDATE GAMELISTS"
+msgstr "ACTUALIZAR LAS LISTAS DE JUEGOS"
+
+msgid "ACCOUNTS"
+msgstr "CUENTAS"
+
+msgid "NETPLAY SETTINGS"
+msgstr "CONFIGURACIÓN DE NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "AJUSTES DE LA BIOS"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "VERIFICAR LOS ARCHIVOS BIOS ANTES DE INICIAR UN JUEGO"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "GUARDADO/CARGA AUTOMÁTICOS"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Cargar la última partida guardada al iniciar el juego y guardar el estado al "
+"salir."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "PARTIDAS GUARDADAS INCREMENTALES"
+
+msgid "INCREMENT PER SAVE"
+msgstr "INCREMENTAR EN CADA GUARDADO"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr ""
+"Crear siempre una nueva ranura de guardado sin sobrescribir las anteriores."
+
+msgid "INCREMENT SLOT"
+msgstr "INCREMENTAR RANURA"
+
+msgid "Increment slot on a new game."
+msgstr "Usar una nueva ranura de guardado al iniciar una partida."
+
+msgid "DO NOT INCREMENT"
+msgstr "NO INCREMENTAR"
+
+msgid "Use current slot on a new game."
+msgstr "Usar la ranura actual al iniciar una partida."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "MOSTRAR EL GESTOR DE PARTIDAS GUARDADAS"
+
+msgid "ALWAYS"
+msgstr "SIEMPRE"
+
+msgid "IF NOT EMPTY"
+msgstr "SI NO ESTÁ VACÍO"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Mostrar el gestor de partidas guardadas antes de iniciar un juego."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "AJUSTES GLOBALES PREDETERMINADOS"
+
+msgid "GAME ASPECT RATIO"
+msgstr "RELACIÓN DE ASPECTO DEL JUEGO"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Obligar al juego a renderizarse con esta relación de aspecto."
+
+msgid "VIDEO MODE"
+msgstr "MODO DE VIDEO"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Establece la resolución de la pantalla. No afecta a la resolución de "
+"renderizado."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "SUAVIZAR JUEGOS (FILTRADO BILINEAL)"
+
+msgid "ON"
+msgstr "ACTIVADO"
+
+msgid "OFF"
+msgstr "DESACTIVADO"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Almacenar estados anteriores para rebobinar en tiempo real, si el núcleo lo "
+"admite."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "ESCALADO ENTERO (PIXEL PERFECT)"
+
+msgid "SHADER SET"
+msgstr "CONJUNTO DE SOMBREADO"
+
+msgid "VIDEO FILTER"
+msgstr "FILTRO DE VÍDEO"
+
+msgid "DECORATIONS"
+msgstr "DECORACIONES DE PANTALLA"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "ADAPTAR LOS BISELES (4K Y ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "MOSTRAR IMAGEN SUPERPUESTA SOBRE EL BISEL"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "MANDOS DEL SISTEMA"
+
+msgid "CUSTOM IMAGE"
+msgstr "IMAGEN PERSONALIZADA"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Mostrar una imagen superpuesta sobre el bisel."
+
+msgid "TATTOO CORNER"
+msgstr "ESQUINA DE LA IMAGEN SUPERPUESTA"
+
+msgid "NORTH WEST"
+msgstr "SUPERIOR IZQUIERDA"
+
+msgid "NORTH EAST"
+msgstr "SUPERIOR DERECHA"
+
+msgid "SOUTH EAST"
+msgstr "INFERIOR DERECHA"
+
+msgid "SOUTH WEST"
+msgstr "INFERIOR IZQUIERDA"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "RUTA DE LA IMAGEN PNG PERSONALIZADA"
+
+msgid "RESIZE TATTOO"
+msgstr "REDIMENSIONAR LA IMAGEN SUPERPUESTA"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr ""
+"Reducir o ampliar la imagen para que encaje dentro del borde del bisel."
+
+msgid "LATENCY REDUCTION"
+msgstr "REDUCCIÓN DE LA LATENCIA"
+
+msgid "AI GAME TRANSLATION"
+msgstr "TRADUCCIÓN DE JUEGOS MEDIANTE IA"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "ACTIVAR EL SERVICIO DE TRADUCCIÓN MEDIANTE IA"
+
+msgid "TARGET LANGUAGE"
+msgstr "IDIOMA DE DESTINO"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "URL DEL SERVICIO DE TRADUCCIÓN MEDIANTE IA"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PAUSAR EN LA PANTALLA TRADUCIDA"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "CONFIGURAR AUTOMÁTICAMENTE LOS CONTROLES"
+
+msgid "SYSTEM SETTINGS"
+msgstr "CONFIGURACIÓN DEL SISTEMA"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "CONFIGURACIÓN AVANZADA POR SISTEMA"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "FRAMES ANTICIPADOS"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Los valores altos pueden provocar tirones visibles."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "USAR UNA SEGUNDA INSTANCIA PARA ANTICIPAR FRAMES"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Puede evitar cortes de audio al pulsar botones."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "RETARDO AUTOMÁTICO DE FRAMES"
+
+msgid "AUTO FRAME DELAY"
+msgstr "RETARDO AUTOMÁTICO DE FRAMES"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Reduce temporalmente el retardo de los frames para evitar pérdidas de "
+"frames. Puede provocar tirones."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "FRECUENCIA DE ACTUALIZACIÓN VARIABLE (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "FRECUENCIA DE ACTUALIZACIÓN VARIABLE"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"No desviarse de la frecuencia solicitada por el núcleo. G-Sync, FreeSync y "
+"VRR de HDMI 2.1."
+
+msgid "Current setting"
+msgstr "Configuración actual"
+
+msgid "DECORATION SET"
+msgstr "CONJUNTO DE DECORACIONES"
+
+msgid "Emulator"
+msgstr "Emulador"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "GUARDAR Y CARGAR PARTIDAS AUTOMÁTICAMENTE AL INICIAR EL JUEGO"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "MOSTRAR LAS SUPERPOSICIONES DEL CONTROL"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "IMAGEN PNG PERSONALIZADA"
+
+msgid "OVERLAY CORNER"
+msgstr "ESQUINA DE LA SUPERPOSICIÓN"
+
+msgid "COLORIZATION"
+msgstr "COLORACIÓN"
+
+msgid "FULL BOOT"
+msgstr "ARRANQUE COMPLETO"
+
+msgid "EMULATED WIIMOTES"
+msgstr "CONTROLES WIIMOTE EMULADOS"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "CAMBIAR LA DISPOSICIÓN DE LA PANTALLA"
+
+msgid "LARGE SCREEN"
+msgstr "PANTALLA GRANDE"
+
+msgid "SIDE BY SIDE"
+msgstr "LADO A LADO"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "RESOLUCIÓN INTERNA"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "EDITAR PERFIL DE MANDO A TECLADO"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "CREAR PERFIL DE MANDO A TECLADO"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "INICIAR ESTE JUEGO AL ARRANCAR EL SISTEMA"
+
 msgid "Points"
 msgstr "Puntos"
 
@@ -1464,12 +1726,6 @@ msgstr "AGREGAR A UNA COLECCIÓN PERSONALIZADA..."
 
 msgid "SCRAPE"
 msgstr "OBTENER METADATOS"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "EDITAR PERFIL DE MANDO A TECLADO"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "CREAR PERFIL DE MANDO A TECLADO"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "OPCIONES AVANZADAS DEL JUEGO"
@@ -1637,9 +1893,6 @@ msgstr "MOSTRAR SISTEMAS VACÍOS (SIN JUEGOS)"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NO MOSTRAR GRUPOS CON UN SOLO SISTEMA"
 
-msgid "UPDATE GAMELISTS"
-msgstr "ACTUALIZAR LAS LISTAS DE JUEGOS"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1698,12 +1951,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "ACTIVADO"
-
-msgid "OFF"
-msgstr "DESACTIVADO"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2167,6 +2414,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "CONFIGURACIÓN DEL TEMA"
+
+msgid "GAMELIST STYLE"
+msgstr "ESTILO DE LA LISTA DE JUEGOS"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "TAMAÑO PREDETERMINADO DE LA CUADRÍCULA"
+
+msgid "THEME OPTIONS"
+msgstr "OPCIONES DEL TEMA"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "OPCIONES DEL TEMA DE LA LISTA DE JUEGOS"
+
+msgid "DEFAULT VALUE"
+msgstr "VALOR PREDETERMINADO"
+
+msgid "GAMELIST OPTIONS"
+msgstr "OPCIONES DE LA LISTA DE JUEGOS"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "MOSTRAR LOS FAVORITOS PRIMERO"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "MOSTRAR ARCHIVOS OCULTOS"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "PROFUNDIDAD DE CARPETAS PARA INDEXAR"
+
+msgid "SHOW FOLDERS"
+msgstr "MOSTRAR CARPETAS"
+
+msgid "always"
+msgstr "siempre"
+
+msgid "never"
+msgstr "nunca"
+
+msgid "having multiple games"
+msgstr "si contiene varios juegos"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "MOSTRAR LA CARPETA SUPERIOR '..'"
+
+msgid "ICONS"
+msgstr "ICONOS"
+
+msgid "SHOW TAGS ICONS"
+msgstr "MOSTRAR ICONOS DE ETIQUETAS"
+
+msgid "AFTER NAME"
+msgstr "DESPUÉS DEL NOMBRE"
+
+msgid "BEFORE NAME"
+msgstr "ANTES DEL NOMBRE"
+
+msgid "SHOW REGION FLAG"
+msgstr "MOSTRAR LA BANDERA DE LA REGIÓN"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "MOSTRAR EL ICONO DE PARTIDA GUARDADA"
+
+msgid "SHOW MANUAL ICON"
+msgstr "MOSTRAR EL ICONO DEL MANUAL"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "MOSTRAR EL ICONO DE RETROACHIEVEMENTS"
+
+msgid "SHOW GUN ICON"
+msgstr "MOSTRAR EL ICONO DE PISTOLA"
+
+msgid "SHOW WHEEL ICON"
+msgstr "MOSTRAR EL ICONO DE VOLANTE"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "MOSTRAR EL ICONO DE TRACKBALL"
+
+msgid "SHOW SPINNER ICON"
+msgstr "MOSTRAR EL ICONO DE CARGANDO"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "MOSTRAR LOS NOMBRES DE ARCHIVO EN SU LUGAR"
+
+msgid "FILE EXTENSIONS"
+msgstr "EXTENSIONES DE ARCHIVO"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "RESTABLECER LAS PERSONALIZACIONES"
+
 msgid "FAVORITE SONGS"
 msgstr "CANCIONES FAVORITAS"
 
@@ -2208,9 +2545,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR REPRODUCTOR OMX (ACELERACIÓN POR HARDWARE)"
-
-msgid "TOOLS"
-msgstr "HERRAMIENTAS"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "DEJAR DE INICIAR ESTE JUEGO AL ARRANCAR EL SISTEMA"
@@ -2426,9 +2760,6 @@ msgstr ""
 "Reduce el retraso al desplazarse por una lista de juegos con toda su "
 "información multimedia, pero aumenta el tiempo de arranque."
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "PROFUNDIDAD DE CARPETAS PARA INDEXAR"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2592,9 +2923,6 @@ msgstr "OSAKA"
 msgid "SEOUL"
 msgstr "SEÚL"
 
-msgid "NETPLAY SETTINGS"
-msgstr "CONFIGURACIÓN DE NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "ACTIVAR NETPLAY"
 
@@ -2648,17 +2976,8 @@ msgstr "CONFIGURACIÓN DE LA INTERFAZ DE USUARIO"
 msgid "APPEARANCE"
 msgstr "APARIENCIA"
 
-msgid "GAMELIST OPTIONS"
-msgstr "OPCIONES DE LA LISTA DE JUEGOS"
-
-msgid "ICONS"
-msgstr "ICONOS"
-
 msgid "THEME SET"
 msgstr "TEMA ACTIVO"
-
-msgid "THEME CONFIGURATION"
-msgstr "CONFIGURACIÓN DEL TEMA"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "CONFIGURACIÓN DEL SALVAPANTALLAS"
@@ -2708,32 +3027,8 @@ msgstr "ICONO"
 msgid "ICON AND TEXT"
 msgstr "ICONO Y TEXTO"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "MOSTRAR LOS FAVORITOS PRIMERO"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "MOSTRAR ARCHIVOS OCULTOS"
-
-msgid "SHOW FOLDERS"
-msgstr "MOSTRAR CARPETAS"
-
-msgid "always"
-msgstr "siempre"
-
-msgid "never"
-msgstr "nunca"
-
-msgid "having multiple games"
-msgstr "si contiene varios juegos"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "MOSTRAR LAS CARPETAS PRIMERO"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "MOSTRAR LA CARPETA SUPERIOR '..'"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "MOSTRAR LOS NOMBRES DE ARCHIVO EN SU LUGAR"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "IGNORAR LOS ARTÍCULOS INICIALES AL ORDENAR"
@@ -2741,41 +3036,8 @@ msgstr "IGNORAR LOS ARTÍCULOS INICIALES AL ORDENAR"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorar «The» y «A» si aparecen al principio del título."
 
-msgid "SHOW TAGS ICONS"
-msgstr "MOSTRAR ICONOS DE ETIQUETAS"
-
-msgid "BEFORE NAME"
-msgstr "ANTES DEL NOMBRE"
-
-msgid "AFTER NAME"
-msgstr "DESPUÉS DEL NOMBRE"
-
-msgid "SHOW REGION FLAG"
-msgstr "MOSTRAR LA BANDERA DE LA REGIÓN"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "MOSTRAR EL ICONO DE PARTIDA GUARDADA"
-
-msgid "SHOW MANUAL ICON"
-msgstr "MOSTRAR EL ICONO DEL MANUAL"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "MOSTRAR EL ICONO DE RETROACHIEVEMENTS"
-
-msgid "SHOW GUN ICON"
-msgstr "MOSTRAR EL ICONO DE PISTOLA"
-
-msgid "SHOW WHEEL ICON"
-msgstr "MOSTRAR EL ICONO DE VOLANTE"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "MOSTRAR EL ICONO DE TRACKBALL"
-
-msgid "SHOW SPINNER ICON"
-msgstr "MOSTRAR EL ICONO DE CARGANDO"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "ACTUALIZACIONES Y DESCARGAS"
@@ -2839,9 +3101,6 @@ msgstr "ESTADO DE LA DESCARGA"
 
 msgid "SCRAPER"
 msgstr "RECOPILACIÓN DE INFORMACIÓN DE JUEGOS"
-
-msgid "ACCOUNTS"
-msgstr "CUENTAS"
 
 msgid "SCRAPING DATABASE"
 msgstr "BASE DE DATOS DE INFORMACIÓN DE JUEGOS"
@@ -3170,9 +3429,6 @@ msgstr "TEMA"
 msgid "VIDEO OUTPUT"
 msgstr "SALIDA DE VIDEO"
 
-msgid "VIDEO MODE"
-msgstr "MODO DE VIDEO"
-
 msgid "Sets the display's resolution."
 msgstr "Establece la resolución de la pantalla."
 
@@ -3196,9 +3452,6 @@ msgstr "ROTACIÓN DE LA PANTALLA"
 
 msgid "DMD SCREEN"
 msgstr "PANTALLA DMD"
-
-msgid "SYSTEM SETTINGS"
-msgstr "CONFIGURACIÓN DEL SISTEMA"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "MOSTRAR EL RELOJ EN FORMATO DE 12 HORAS"
@@ -3319,9 +3572,6 @@ msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 "Permite mostrar contenido HDR, como las transmisiones HDR de Moonlight."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "FRECUENCIA DE ACTUALIZACIÓN VARIABLE"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3342,9 +3592,6 @@ msgstr "IMAGEN DE ARRANQUE DE BATOCERA"
 
 msgid "SPLASH SETTING"
 msgstr "AJUSTES DE LA PANTALLA DE ARRANQUE"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "VERIFICAR LOS ARCHIVOS BIOS ANTES DE INICIAR UN JUEGO"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "TECLAS MULTIMEDIA"
@@ -3551,9 +3798,6 @@ msgstr "MENÚ PRINCIPAL"
 msgid "KODI MEDIA CENTER"
 msgstr "CENTRO MULTIMEDIA KODI"
 
-msgid "GAME SETTINGS"
-msgstr "CONFIGURACIÓN DE JUEGOS"
-
 msgid "CONFIGURE INPUT"
 msgstr "CONFIGURAR CONTROLES"
 
@@ -3572,190 +3816,6 @@ msgstr "¿ESTÁS SEGURO DE QUE DESEAS CONFIGURAR LOS CONTROLES?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "INTRODUCE EL CÓDIGO PARA DESBLOQUEAR"
 
-msgid "LATENCY REDUCTION"
-msgstr "REDUCCIÓN DE LA LATENCIA"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "FRAMES ANTICIPADOS"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Los valores altos pueden provocar tirones visibles."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "USAR UNA SEGUNDA INSTANCIA PARA ANTICIPAR FRAMES"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Puede evitar cortes de audio al pulsar botones."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "RETARDO AUTOMÁTICO DE FRAMES"
-
-msgid "AUTO FRAME DELAY"
-msgstr "RETARDO AUTOMÁTICO DE FRAMES"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Reduce temporalmente el retardo de los frames para evitar pérdidas de "
-"frames. Puede provocar tirones."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "FRECUENCIA DE ACTUALIZACIÓN VARIABLE (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"No desviarse de la frecuencia solicitada por el núcleo. G-Sync, FreeSync y "
-"VRR de HDMI 2.1."
-
-msgid "DECORATION SET"
-msgstr "CONJUNTO DE DECORACIONES"
-
-msgid "Current setting"
-msgstr "Configuración actual"
-
-msgid "BIOS SETTINGS"
-msgstr "AJUSTES DE LA BIOS"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "GUARDADO/CARGA AUTOMÁTICOS"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Cargar la última partida guardada al iniciar el juego y guardar el estado al "
-"salir."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "PARTIDAS GUARDADAS INCREMENTALES"
-
-msgid "INCREMENT PER SAVE"
-msgstr "INCREMENTAR EN CADA GUARDADO"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr ""
-"Crear siempre una nueva ranura de guardado sin sobrescribir las anteriores."
-
-msgid "INCREMENT SLOT"
-msgstr "INCREMENTAR RANURA"
-
-msgid "Increment slot on a new game."
-msgstr "Usar una nueva ranura de guardado al iniciar una partida."
-
-msgid "DO NOT INCREMENT"
-msgstr "NO INCREMENTAR"
-
-msgid "Use current slot on a new game."
-msgstr "Usar la ranura actual al iniciar una partida."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "MOSTRAR EL GESTOR DE PARTIDAS GUARDADAS"
-
-msgid "ALWAYS"
-msgstr "SIEMPRE"
-
-msgid "IF NOT EMPTY"
-msgstr "SI NO ESTÁ VACÍO"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Mostrar el gestor de partidas guardadas antes de iniciar un juego."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "AJUSTES GLOBALES PREDETERMINADOS"
-
-msgid "GAME ASPECT RATIO"
-msgstr "RELACIÓN DE ASPECTO DEL JUEGO"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Obligar al juego a renderizarse con esta relación de aspecto."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-"Establece la resolución de la pantalla. No afecta a la resolución de "
-"renderizado."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "SUAVIZAR JUEGOS (FILTRADO BILINEAL)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Almacenar estados anteriores para rebobinar en tiempo real, si el núcleo lo "
-"admite."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "ESCALADO ENTERO (PIXEL PERFECT)"
-
-msgid "SHADER SET"
-msgstr "CONJUNTO DE SOMBREADO"
-
-msgid "VIDEO FILTER"
-msgstr "FILTRO DE VÍDEO"
-
-msgid "DECORATIONS"
-msgstr "DECORACIONES DE PANTALLA"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "ADAPTAR LOS BISELES (4K Y ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "MOSTRAR IMAGEN SUPERPUESTA SOBRE EL BISEL"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "MANDOS DEL SISTEMA"
-
-msgid "CUSTOM IMAGE"
-msgstr "IMAGEN PERSONALIZADA"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Mostrar una imagen superpuesta sobre el bisel."
-
-msgid "TATTOO CORNER"
-msgstr "ESQUINA DE LA IMAGEN SUPERPUESTA"
-
-msgid "NORTH WEST"
-msgstr "SUPERIOR IZQUIERDA"
-
-msgid "NORTH EAST"
-msgstr "SUPERIOR DERECHA"
-
-msgid "SOUTH EAST"
-msgstr "INFERIOR DERECHA"
-
-msgid "SOUTH WEST"
-msgstr "INFERIOR IZQUIERDA"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "RUTA DE LA IMAGEN PNG PERSONALIZADA"
-
-msgid "RESIZE TATTOO"
-msgstr "REDIMENSIONAR LA IMAGEN SUPERPUESTA"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr ""
-"Reducir o ampliar la imagen para que encaje dentro del borde del bisel."
-
-msgid "AI GAME TRANSLATION"
-msgstr "TRADUCCIÓN DE JUEGOS MEDIANTE IA"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "ACTIVAR EL SERVICIO DE TRADUCCIÓN MEDIANTE IA"
-
-msgid "TARGET LANGUAGE"
-msgstr "IDIOMA DE DESTINO"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "URL DEL SERVICIO DE TRADUCCIÓN MEDIANTE IA"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PAUSAR EN LA PANTALLA TRADUCIDA"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "CONFIGURAR AUTOMÁTICAMENTE LOS CONTROLES"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "CONFIGURACIÓN AVANZADA POR SISTEMA"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 "EL PROCESO DE OBTENCIÓN DE INFORMACIÓN ESTÁ EN CURSO. ¿DESEAS DETENERLO?"
@@ -3766,41 +3826,11 @@ msgstr "LA VERIFICACIÓN DE JUEGOS ESTÁ EN CURSO. ¿DESEAS DETENERLA?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "¿REALMENTE DESEAS ACTUALIZAR LAS LISTAS DE JUEGOS?"
 
-msgid "Emulator"
-msgstr "Emulador"
-
 msgid "Core"
 msgstr "Núcleo"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "DEBES APLICAR EL TEMA ANTES DE EDITAR SU CONFIGURACIÓN"
-
-msgid "GAMELIST STYLE"
-msgstr "ESTILO DE LA LISTA DE JUEGOS"
-
-msgid "basic"
-msgstr "básico"
-
-msgid "detailed"
-msgstr "detallado"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "TAMAÑO PREDETERMINADO DE LA CUADRÍCULA"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "OPCIONES DEL TEMA DE LA LISTA DE JUEGOS"
-
-msgid "THEME OPTIONS"
-msgstr "OPCIONES DEL TEMA"
-
-msgid "DEFAULT VALUE"
-msgstr "VALOR PREDETERMINADO"
-
-msgid "FILE EXTENSIONS"
-msgstr "EXTENSIONES DE ARCHIVO"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "RESTABLECER LAS PERSONALIZACIONES"
 
 msgid "QUICK ACCESS"
 msgstr "ACCESO RÁPIDO"
@@ -3861,42 +3891,6 @@ msgstr "SALIR DE EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "¿SEGURO QUE QUIERES SALIR?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "GUARDAR Y CARGAR PARTIDAS AUTOMÁTICAMENTE AL INICIAR EL JUEGO"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "MOSTRAR LAS SUPERPOSICIONES DEL CONTROL"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "IMAGEN PNG PERSONALIZADA"
-
-msgid "OVERLAY CORNER"
-msgstr "ESQUINA DE LA SUPERPOSICIÓN"
-
-msgid "COLORIZATION"
-msgstr "COLORACIÓN"
-
-msgid "FULL BOOT"
-msgstr "ARRANQUE COMPLETO"
-
-msgid "EMULATED WIIMOTES"
-msgstr "CONTROLES WIIMOTE EMULADOS"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "CAMBIAR LA DISPOSICIÓN DE LA PANTALLA"
-
-msgid "LARGE SCREEN"
-msgstr "PANTALLA GRANDE"
-
-msgid "SIDE BY SIDE"
-msgstr "LADO A LADO"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "RESOLUCIÓN INTERNA"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "INICIAR ESTE JUEGO AL ARRANCAR EL SISTEMA"
 
 msgid "EDIT METADATA"
 msgstr "EDITAR METADATOS"
@@ -4966,6 +4960,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "básico"
+
+#~ msgid "detailed"
+#~ msgstr "detallado"
 
 #~ msgid "video"
 #~ msgstr "vídeo"

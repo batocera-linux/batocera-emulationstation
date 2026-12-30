@@ -1324,6 +1324,265 @@ msgstr "TÉMA SIKERESEN ELTÁVOLÍTVA"
 msgid "CURRENT THEME"
 msgstr "JELENLEGI TÉMA"
 
+msgid "GAME SETTINGS"
+msgstr "JÁTÉK BEÁLLÍTÁSOK"
+
+msgid "TOOLS"
+msgstr "ESZKÖZÖK"
+
+msgid "UPDATE GAMELISTS"
+msgstr "JÁTÉKLISTÁK FRISSÍTÉSE"
+
+msgid "ACCOUNTS"
+msgstr "FIÓKOK"
+
+msgid "NETPLAY SETTINGS"
+msgstr "NETPLAY BEÁLLÍTÁSOK"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS BEÁLLÍTÁSOK"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "JÁTÉK FUTTATÁSA ELŐTT A BIOSOK ELLENŐRZÉSE"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "AUTOMATIKUS MENTÉS/BETÖLTÉS"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Töltse be a legújabb mentési állapotot a játék indításakor, és mentse az "
+"állapotot a játékból való kilépéskor."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "NÖVEKVŐ JÁTÉKÁLLÁS REKESZ"
+
+msgid "INCREMENT PER SAVE"
+msgstr "NÖVEKVŐ MENTÉS"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Soha ne írja felül a régi játékállást, mindig készítsen újakat."
+
+msgid "INCREMENT SLOT"
+msgstr "NÖVEKVŐ HELY"
+
+msgid "Increment slot on a new game."
+msgstr "Növekvő hely egy új játékban."
+
+msgid "DO NOT INCREMENT"
+msgstr "NE NÖVELJE"
+
+msgid "Use current slot on a new game."
+msgstr "Használja az aktuális helyet egy új játékban."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "MUTASD A JÁTÉKÁLLÁS MENEDZSER"
+
+msgid "ALWAYS"
+msgstr "MINDIG"
+
+msgid "IF NOT EMPTY"
+msgstr "HA NEM ÜRES"
+
+msgid "Display savestate manager before launching a game."
+msgstr "A játék elindítása előtt jelenítse meg a játékállás managert."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "ALAPÉRTELMEZETT GLOBÁLIS BEÁLLÍTÁSOK"
+
+msgid "GAME ASPECT RATIO"
+msgstr "JÁTÉK KÉPARÁNYA"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Kényszerítse a játékot, hogy ebben a képarányban jelenjen meg."
+
+msgid "VIDEO MODE"
+msgstr "VIDEO MÓD"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Beállítja a kijelző felbontását. Nincs hatással a renderelési felbontásra."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "SIMA JÁTÉKOK (BILINEÁRIS SZŰRÉS)"
+
+msgid "ON"
+msgstr "BE"
+
+msgid "OFF"
+msgstr "KI"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Tárolja a múltbeli állapotokat a valós idejű visszatekeréshez, ha a mag "
+"támogatja."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "INTEGER SCALE (PIXEL PONTOS)"
+
+msgid "SHADER SET"
+msgstr "SHADER VÁLASZTÁS"
+
+msgid "VIDEO FILTER"
+msgstr "VIDEO SZŰRŐ"
+
+msgid "DECORATIONS"
+msgstr "DEKORÁCIÓ"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "KERET NYÚJTÁS (4K és ULTRASZÉLES)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "TETOVÁLÁS MEGJELENÍTÉSE A KERETEN"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "RENDSZERVEZÉRLŐK"
+
+msgid "CUSTOM IMAGE"
+msgstr "EGYÉNI KÉP"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Jelenítsen meg egy képet a keret tetején."
+
+msgid "TATTOO CORNER"
+msgstr "TETOVÁLÁS SAROK"
+
+msgid "NORTH WEST"
+msgstr "ÉSZAKNYUGAT"
+
+msgid "NORTH EAST"
+msgstr "ÉSZAKKELET"
+
+msgid "SOUTH EAST"
+msgstr "DÉLKELET"
+
+msgid "SOUTH WEST"
+msgstr "DÉLNYUGAT"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "EGYÉNI .PNG KÉPÚTVONAL"
+
+msgid "RESIZE TATTOO"
+msgstr "TETOVÁLÁS ÁTMÉRETEZÉSE"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr ""
+"Zsugorítás / bővítés a tetoválásnál, hogy illeszkedjen a keret szegélyéhez."
+
+msgid "LATENCY REDUCTION"
+msgstr "KÉSLELTETÉS CSÖKKENTÉSE"
+
+msgid "AI GAME TRANSLATION"
+msgstr "MI JÁTÉK FORDÍTÁS"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "MI FORDÍTÁSI SZOLGÁLTATÁS ENGEDÉLYEZÉSE"
+
+msgid "TARGET LANGUAGE"
+msgstr "CÉL NYELV"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "MI FORDÍTÁSI SZOLGÁLTATÁS URL-CÍME"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PILLANAT ÁLJ A LEFORDÍTOTT KÉPERNYŐN"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "KONTROLLEREK AUTOMATIKUS BEÁLLÍTÁSA"
+
+msgid "SYSTEM SETTINGS"
+msgstr "RENDSZERBEÁLLÍTÁSOK"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "RENDSZERENKÉNTI HALADÓ KONFIGURÁCIÓ"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "RUN-AHEAD FRAME-EK"
+
+msgid "High numbers can result in visible jitter."
+msgstr "A nagy számok látható jittert eredményezhetnek."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "MÁSODIK PÉLDÁNY HASZNÁLATA A FUTTATÁSHOZ"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Megakadályozhatja, hogy a hang kimaradjon a gombnyomáskor."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "AUTOMATIKUS KÉPKOCKAKÉSLELTETÉS"
+
+msgid "AUTO FRAME DELAY"
+msgstr "AUTOMATIKUS KÉPKOCKAKÉSLELTETÉS"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Automatikusan csökkenti a képkockakésleltetést ideiglenesen a képkocka "
+"leesésének megelőzése érdekében. Bevezetheti a dadogást (stuttering)."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "VÁLTOZÓ FRISSÍTÉSI GYAKORISÁG (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "VÁLTOZÓ FRISSÍTÉSI GYAKORISÁG"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Ne térjen el az alapvető kért időzítéstől. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "Aktuális beállítás"
+
+msgid "DECORATION SET"
+msgstr "DEKORÁCIÓS SZETT"
+
+msgid "Emulator"
+msgstr "Emulátor"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "AUTO MENTÉS/TÖLTÉS"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "VEZÉRLŐÁTFEDÉSEK MEGJELENÍTÉSE"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "EGYÉNI .PNG KÉP"
+
+msgid "OVERLAY CORNER"
+msgstr "FEDŐ SAROK"
+
+msgid "COLORIZATION"
+msgstr "SZÍNEZET"
+
+msgid "FULL BOOT"
+msgstr "TELJES BOOT"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMULÁLT WIIMOTE"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "KÉPERNYŐ ELRENDEZÉS ÁTÁLLÍTÁSA"
+
+msgid "LARGE SCREEN"
+msgstr "NAGY KÉPERNYŐ"
+
+msgid "SIDE BY SIDE"
+msgstr "EGYMÁS MELLETT"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "BELSŐ FELBONTÁS"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "PADTOKEY PROFIL SZERKESZTÉSE"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "PADTOKEY PROFIL LÉTREHOZÁSA"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "A JÁTÉK INDÍTÁSA RENDSZERINDULÁSKOR"
+
 msgid "Points"
 msgstr "Pontok"
 
@@ -1461,12 +1720,6 @@ msgstr "HOZZÁADÁS EGYEDI GYŰJTEMÉNYHEZ…"
 
 msgid "SCRAPE"
 msgstr "LEKÉRÉS"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "PADTOKEY PROFIL SZERKESZTÉSE"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "PADTOKEY PROFIL LÉTREHOZÁSA"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "HALADÓ JÁTÉK BEÁLLÍTÁSOK"
@@ -1635,9 +1888,6 @@ msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr ""
 "NE JELENÍTSE MEG AZOKAT A CSOPORTOKAT, AMELYEKBEN CSAK EGY RENDSZER VAN"
 
-msgid "UPDATE GAMELISTS"
-msgstr "JÁTÉKLISTÁK FRISSÍTÉSE"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1696,12 +1946,6 @@ msgstr "Fájl nem található"
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "BE"
-
-msgid "OFF"
-msgstr "KI"
 
 msgid "Nothing playing"
 msgstr "Nincs lejátszás"
@@ -2166,6 +2410,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "TÉMA TESTRESZABÁSA"
+
+msgid "GAMELIST STYLE"
+msgstr "JÁTÉKLISTA STÍLUSA"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "ALAP RÁCS MÉRET"
+
+msgid "THEME OPTIONS"
+msgstr "TÉMA BEÁLLÍTÁSOK"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "JÁTÉK TÉMA LEHETŐSÉGEK"
+
+msgid "DEFAULT VALUE"
+msgstr "ALAP ÉRTÉK"
+
+msgid "GAMELIST OPTIONS"
+msgstr "JÁTÉKLISTA BEÁLLÍTÁSOK"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "KEDVENCEK MUTATÁSA A TETEJÉN"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "REJTETT FÁJLOK MEGJELENÍTÉSE"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "KÖNYVTÁRAK MEGJELENÍTÉSE"
+
+msgid "always"
+msgstr "mindig"
+
+msgid "never"
+msgstr "soha"
+
+msgid "having multiple games"
+msgstr "több játék található"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "'..' SZÜLŐ KÖNYVTÁR MEGJELENÍTÉSE"
+
+msgid "ICONS"
+msgstr "IKONOK"
+
+msgid "SHOW TAGS ICONS"
+msgstr "MUTASSA CÍMKÉK IKONJAIT"
+
+msgid "AFTER NAME"
+msgstr "NÉV UTÁN"
+
+msgid "BEFORE NAME"
+msgstr "NÉV ELŐTT"
+
+msgid "SHOW REGION FLAG"
+msgstr "NYELVI ZÁSZLÓK MEGJELENÍTÉSE A LISTÁKBAN"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "MENTÉS ÁLLAPOTOK MEGJELENÍTÉSE A LISTÁKBAN"
+
+msgid "SHOW MANUAL ICON"
+msgstr "KÉZIKÖNYV IKON MEGJELENÍTÉSE A LISTÁKBAN"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "RETROACHIEVEMENTS IKON MUTATÁSA"
+
+msgid "SHOW GUN ICON"
+msgstr "FEGYVER IKON MEGJELENÍTÉSE"
+
+msgid "SHOW WHEEL ICON"
+msgstr "KORMÁNY IKON MEGJELENÍTÉSE"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "A HANYATTEGÉR IKONJÁNAK MEGJELENÍTÉSE"
+
+msgid "SHOW SPINNER ICON"
+msgstr "PÖRGETTYŰ IKON MEGJELENÍTÉSE"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "FÁJLNEVEK MEGJELENÍTÉSE A LISTÁKBAN"
+
+msgid "FILE EXTENSIONS"
+msgstr "FÁJL KITEREJESZTÉSEK"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "TESTRESZABÁSOK VISSZAÁLLÍTÁSA"
+
 msgid "FAVORITE SONGS"
 msgstr "KEDVENC DALOK"
 
@@ -2206,9 +2540,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYER HASZNÁLATA (HARDVERESEN GYORSÍTOTT)"
-
-msgid "TOOLS"
-msgstr "ESZKÖZÖK"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "A JÁTÉK INDÍTÁSÁNAK LEÁLLÍTÁSA INDÍTÁSKOR"
@@ -2420,9 +2751,6 @@ msgstr ""
 "Csökkenti a késleltetést egy teljesen lekért játéklista görgetésekor, növeli "
 "a rendszerindítási időt"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2584,9 +2912,6 @@ msgstr "OSZAKA"
 msgid "SEOUL"
 msgstr "Szöul"
 
-msgid "NETPLAY SETTINGS"
-msgstr "NETPLAY BEÁLLÍTÁSOK"
-
 msgid "ENABLE NETPLAY"
 msgstr "NETPLAY ENGEDÉLYEZÉSE"
 
@@ -2638,17 +2963,8 @@ msgstr "FELHASZNÁLÓI FELÜLET BEÁLLÍTÁSAI"
 msgid "APPEARANCE"
 msgstr "MEGJELENÉS"
 
-msgid "GAMELIST OPTIONS"
-msgstr "JÁTÉKLISTA BEÁLLÍTÁSOK"
-
-msgid "ICONS"
-msgstr "IKONOK"
-
 msgid "THEME SET"
 msgstr "TÉMAVÁLASZTÁS"
-
-msgid "THEME CONFIGURATION"
-msgstr "TÉMA TESTRESZABÁSA"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "KÉPERNYŐKÍMÉLŐ BEÁLLÍTÁSOK"
@@ -2698,32 +3014,8 @@ msgstr "IKON"
 msgid "ICON AND TEXT"
 msgstr "IKON ÉS SZÖVEG"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "KEDVENCEK MUTATÁSA A TETEJÉN"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "REJTETT FÁJLOK MEGJELENÍTÉSE"
-
-msgid "SHOW FOLDERS"
-msgstr "KÖNYVTÁRAK MEGJELENÍTÉSE"
-
-msgid "always"
-msgstr "mindig"
-
-msgid "never"
-msgstr "soha"
-
-msgid "having multiple games"
-msgstr "több játék található"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "ELŐSZÖR MUTASD MEG A MAPPÁKAT"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "'..' SZÜLŐ KÖNYVTÁR MEGJELENÍTÉSE"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "FÁJLNEVEK MEGJELENÍTÉSE A LISTÁKBAN"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "VEZETŐ NÉVELŐK FIGYELMEN KÍVÜL HAGYÁSA RENDEZÉSKOR"
@@ -2732,41 +3024,8 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
 "Hagyja figyelmen kívül a \"The\" és az \"A\" névelőt, ha az elején van."
 
-msgid "SHOW TAGS ICONS"
-msgstr "MUTASSA CÍMKÉK IKONJAIT"
-
-msgid "BEFORE NAME"
-msgstr "NÉV ELŐTT"
-
-msgid "AFTER NAME"
-msgstr "NÉV UTÁN"
-
-msgid "SHOW REGION FLAG"
-msgstr "NYELVI ZÁSZLÓK MEGJELENÍTÉSE A LISTÁKBAN"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "MENTÉS ÁLLAPOTOK MEGJELENÍTÉSE A LISTÁKBAN"
-
-msgid "SHOW MANUAL ICON"
-msgstr "KÉZIKÖNYV IKON MEGJELENÍTÉSE A LISTÁKBAN"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "RETROACHIEVEMENTS IKON MUTATÁSA"
-
-msgid "SHOW GUN ICON"
-msgstr "FEGYVER IKON MEGJELENÍTÉSE"
-
-msgid "SHOW WHEEL ICON"
-msgstr "KORMÁNY IKON MEGJELENÍTÉSE"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "A HANYATTEGÉR IKONJÁNAK MEGJELENÍTÉSE"
-
-msgid "SHOW SPINNER ICON"
-msgstr "PÖRGETTYŰ IKON MEGJELENÍTÉSE"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "FRISSÍTÉSEK ÉS LETÖLTÉSEK"
@@ -2830,9 +3089,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr "FIÓKOK"
 
 msgid "SCRAPING DATABASE"
 msgstr "LEKÉRŐ ADATBÁZIS"
@@ -3161,9 +3417,6 @@ msgstr "TÉMA"
 msgid "VIDEO OUTPUT"
 msgstr "VIDEÓ KIMENET"
 
-msgid "VIDEO MODE"
-msgstr "VIDEO MÓD"
-
 msgid "Sets the display's resolution."
 msgstr "Beállítja a kijelző felbontását."
 
@@ -3187,9 +3440,6 @@ msgstr "KÉPERNYŐ ELFORGATÁSA"
 
 msgid "DMD SCREEN"
 msgstr "DMD KÉPERNYŐ"
-
-msgid "SYSTEM SETTINGS"
-msgstr "RENDSZERBEÁLLÍTÁSOK"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "12 ÓRÁS ÓRA FORMÁTUM BEÁLLÍTÁSA"
@@ -3311,9 +3561,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "VÁLTOZÓ FRISSÍTÉSI GYAKORISÁG"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3332,9 +3579,6 @@ msgstr "BATOCERA KEZDŐKÉPE"
 
 msgid "SPLASH SETTING"
 msgstr "KEZDŐKÉP BEÁLLÍTÁS"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "JÁTÉK FUTTATÁSA ELŐTT A BIOSOK ELLENŐRZÉSE"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTIMÉDIA KULCSOK"
@@ -3538,9 +3782,6 @@ msgstr "FŐMENÜ"
 msgid "KODI MEDIA CENTER"
 msgstr "KODI MEDIA CENTER"
 
-msgid "GAME SETTINGS"
-msgstr "JÁTÉK BEÁLLÍTÁSOK"
-
 msgid "CONFIGURE INPUT"
 msgstr "BEMENET KONFIGURÁLÁS"
 
@@ -3559,187 +3800,6 @@ msgstr "BIZTOSAN KONFIGURÁLNI SZERETNÉ A BEMENETET?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "ÍRJA BE MOST A KÓDOT A FELOLDÁSHOZ"
 
-msgid "LATENCY REDUCTION"
-msgstr "KÉSLELTETÉS CSÖKKENTÉSE"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "RUN-AHEAD FRAME-EK"
-
-msgid "High numbers can result in visible jitter."
-msgstr "A nagy számok látható jittert eredményezhetnek."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "MÁSODIK PÉLDÁNY HASZNÁLATA A FUTTATÁSHOZ"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Megakadályozhatja, hogy a hang kimaradjon a gombnyomáskor."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "AUTOMATIKUS KÉPKOCKAKÉSLELTETÉS"
-
-msgid "AUTO FRAME DELAY"
-msgstr "AUTOMATIKUS KÉPKOCKAKÉSLELTETÉS"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Automatikusan csökkenti a képkockakésleltetést ideiglenesen a képkocka "
-"leesésének megelőzése érdekében. Bevezetheti a dadogást (stuttering)."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "VÁLTOZÓ FRISSÍTÉSI GYAKORISÁG (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Ne térjen el az alapvető kért időzítéstől. G-Sync, FreeSync, HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "DEKORÁCIÓS SZETT"
-
-msgid "Current setting"
-msgstr "Aktuális beállítás"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS BEÁLLÍTÁSOK"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "AUTOMATIKUS MENTÉS/BETÖLTÉS"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Töltse be a legújabb mentési állapotot a játék indításakor, és mentse az "
-"állapotot a játékból való kilépéskor."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "NÖVEKVŐ JÁTÉKÁLLÁS REKESZ"
-
-msgid "INCREMENT PER SAVE"
-msgstr "NÖVEKVŐ MENTÉS"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Soha ne írja felül a régi játékállást, mindig készítsen újakat."
-
-msgid "INCREMENT SLOT"
-msgstr "NÖVEKVŐ HELY"
-
-msgid "Increment slot on a new game."
-msgstr "Növekvő hely egy új játékban."
-
-msgid "DO NOT INCREMENT"
-msgstr "NE NÖVELJE"
-
-msgid "Use current slot on a new game."
-msgstr "Használja az aktuális helyet egy új játékban."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "MUTASD A JÁTÉKÁLLÁS MENEDZSER"
-
-msgid "ALWAYS"
-msgstr "MINDIG"
-
-msgid "IF NOT EMPTY"
-msgstr "HA NEM ÜRES"
-
-msgid "Display savestate manager before launching a game."
-msgstr "A játék elindítása előtt jelenítse meg a játékállás managert."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "ALAPÉRTELMEZETT GLOBÁLIS BEÁLLÍTÁSOK"
-
-msgid "GAME ASPECT RATIO"
-msgstr "JÁTÉK KÉPARÁNYA"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Kényszerítse a játékot, hogy ebben a képarányban jelenjen meg."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-"Beállítja a kijelző felbontását. Nincs hatással a renderelési felbontásra."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "SIMA JÁTÉKOK (BILINEÁRIS SZŰRÉS)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Tárolja a múltbeli állapotokat a valós idejű visszatekeréshez, ha a mag "
-"támogatja."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "INTEGER SCALE (PIXEL PONTOS)"
-
-msgid "SHADER SET"
-msgstr "SHADER VÁLASZTÁS"
-
-msgid "VIDEO FILTER"
-msgstr "VIDEO SZŰRŐ"
-
-msgid "DECORATIONS"
-msgstr "DEKORÁCIÓ"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "KERET NYÚJTÁS (4K és ULTRASZÉLES)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "TETOVÁLÁS MEGJELENÍTÉSE A KERETEN"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "RENDSZERVEZÉRLŐK"
-
-msgid "CUSTOM IMAGE"
-msgstr "EGYÉNI KÉP"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Jelenítsen meg egy képet a keret tetején."
-
-msgid "TATTOO CORNER"
-msgstr "TETOVÁLÁS SAROK"
-
-msgid "NORTH WEST"
-msgstr "ÉSZAKNYUGAT"
-
-msgid "NORTH EAST"
-msgstr "ÉSZAKKELET"
-
-msgid "SOUTH EAST"
-msgstr "DÉLKELET"
-
-msgid "SOUTH WEST"
-msgstr "DÉLNYUGAT"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "EGYÉNI .PNG KÉPÚTVONAL"
-
-msgid "RESIZE TATTOO"
-msgstr "TETOVÁLÁS ÁTMÉRETEZÉSE"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr ""
-"Zsugorítás / bővítés a tetoválásnál, hogy illeszkedjen a keret szegélyéhez."
-
-msgid "AI GAME TRANSLATION"
-msgstr "MI JÁTÉK FORDÍTÁS"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "MI FORDÍTÁSI SZOLGÁLTATÁS ENGEDÉLYEZÉSE"
-
-msgid "TARGET LANGUAGE"
-msgstr "CÉL NYELV"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "MI FORDÍTÁSI SZOLGÁLTATÁS URL-CÍME"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PILLANAT ÁLJ A LEFORDÍTOTT KÉPERNYŐN"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "KONTROLLEREK AUTOMATIKUS BEÁLLÍTÁSA"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "RENDSZERENKÉNTI HALADÓ KONFIGURÁCIÓ"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "LEKÉRÉS FUT. MEG AKAROD ÁLLÍTANI?"
 
@@ -3749,41 +3809,11 @@ msgstr "JÁTÉK HASH-ELÉS FUT: MEG SZERETNÉD ÁLLÍTANI?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "TÉNYLEG FRISSÍTSE A JÁTÉKLISTÁKAT?"
 
-msgid "Emulator"
-msgstr "Emulátor"
-
 msgid "Core"
 msgstr "Mag"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "A KONFIGURÁCIÓ SZERKESZTÉSE ELŐTT ALKALMAZNIA KELL A TÉMÁT"
-
-msgid "GAMELIST STYLE"
-msgstr "JÁTÉKLISTA STÍLUSA"
-
-msgid "basic"
-msgstr "alap"
-
-msgid "detailed"
-msgstr "kitejesztett"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "ALAP RÁCS MÉRET"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "JÁTÉK TÉMA LEHETŐSÉGEK"
-
-msgid "THEME OPTIONS"
-msgstr "TÉMA BEÁLLÍTÁSOK"
-
-msgid "DEFAULT VALUE"
-msgstr "ALAP ÉRTÉK"
-
-msgid "FILE EXTENSIONS"
-msgstr "FÁJL KITEREJESZTÉSEK"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "TESTRESZABÁSOK VISSZAÁLLÍTÁSA"
 
 msgid "QUICK ACCESS"
 msgstr "GYORS ELÉRÉS"
@@ -3844,42 +3874,6 @@ msgstr "KILÉPÉS AZ EMULATIONSTATION-BÓL"
 
 msgid "REALLY QUIT?"
 msgstr "BIZTOS KILÉPSZ?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "AUTO MENTÉS/TÖLTÉS"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "VEZÉRLŐÁTFEDÉSEK MEGJELENÍTÉSE"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "EGYÉNI .PNG KÉP"
-
-msgid "OVERLAY CORNER"
-msgstr "FEDŐ SAROK"
-
-msgid "COLORIZATION"
-msgstr "SZÍNEZET"
-
-msgid "FULL BOOT"
-msgstr "TELJES BOOT"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMULÁLT WIIMOTE"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "KÉPERNYŐ ELRENDEZÉS ÁTÁLLÍTÁSA"
-
-msgid "LARGE SCREEN"
-msgstr "NAGY KÉPERNYŐ"
-
-msgid "SIDE BY SIDE"
-msgstr "EGYMÁS MELLETT"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "BELSŐ FELBONTÁS"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "A JÁTÉK INDÍTÁSA RENDSZERINDULÁSKOR"
 
 msgid "EDIT METADATA"
 msgstr "META SZERKESZTÉSE"
@@ -4948,6 +4942,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr "%s NEM VÁLASZOL"
+
+#~ msgid "basic"
+#~ msgstr "alap"
+
+#~ msgid "detailed"
+#~ msgstr "kitejesztett"
 
 #~ msgid "video"
 #~ msgstr "videó"

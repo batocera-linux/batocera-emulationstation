@@ -1323,6 +1323,264 @@ msgstr "TÉMA ÚSPĚŠNĚ ODINSTALOVÁNO"
 msgid "CURRENT THEME"
 msgstr "AKTUÁLNÍ MOTIV"
 
+msgid "GAME SETTINGS"
+msgstr "NASTAVENÍ HRY"
+
+msgid "TOOLS"
+msgstr "NÁSTROJE"
+
+msgid "UPDATE GAMELISTS"
+msgstr "AKTUALIZOVAT SEZNAMY HER"
+
+msgid "ACCOUNTS"
+msgstr "ÚČTY"
+
+msgid "NETPLAY SETTINGS"
+msgstr "NASTAVENÍ NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "NASTAVENÍ BIOSU"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "PŘED SPUŠTĚNÍM HRY ZKONTROLOVAT BIOSY"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "AUTOMATICKY ULOŽIT/NAČÍST"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Načtení poslední pozice uložení při spuštění hry a uložení pozice při "
+"ukončení hry."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "PŘÍRUSTKY ULOŽENÝCH POZIC"
+
+msgid "INCREMENT PER SAVE"
+msgstr "PŘÍRŮSTEK NA ULOŽENÍ"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Nikdy nepřepisovat staré uložené pozice, vždy vytvářet nové."
+
+msgid "INCREMENT SLOT"
+msgstr "ZVYŠENÍ SLOTU"
+
+msgid "Increment slot on a new game."
+msgstr "Zvýšení počtu slotů v nové hře."
+
+msgid "DO NOT INCREMENT"
+msgstr "NEZVYŠOVAT"
+
+msgid "Use current slot on a new game."
+msgstr "Používat aktuální slot na novou hru."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "ZOBRAZIT SPRÁVCE ULOŽENÍ"
+
+msgid "ALWAYS"
+msgstr "VŽDY"
+
+msgid "IF NOT EMPTY"
+msgstr "POKUD NENÍ PRÁZDNÝ"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Před spuštěním hry zobrazte správce stavu uložení."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "VÝCHOZÍ CELKOVÉ NASTAVENÍ"
+
+msgid "GAME ASPECT RATIO"
+msgstr "POMĚR STRAN VE HŘE"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Vynutí vykreslování hry v tomto poměru stran."
+
+msgid "VIDEO MODE"
+msgstr "REŽIM VIDEA"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "Nastaví rozlišení displeje. Neovlivňuje rozlišení vykreslování."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "PLYNULOST HRY (BILINEAR FILTERING)"
+
+msgid "ON"
+msgstr "ZAPNOUT"
+
+msgid "OFF"
+msgstr "VYPNOUT"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Uložení minulých pozic pro přetáčení v reálném čase, pokud to jádro "
+"podporuje."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "CELOČÍSELNÉ ŠKÁLOVÁNÍ (PERFEKTNÍ PIXEL)"
+
+msgid "SHADER SET"
+msgstr "SADA SHADERU"
+
+msgid "VIDEO FILTER"
+msgstr "FILTR VIDEA"
+
+msgid "DECORATIONS"
+msgstr "DEKORACE"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "ROZTAŽENÍ RÁMEČKU (4K - ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "OBRAZEC V OBRAZE"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "HERNÍ OVLADAČE"
+
+msgid "CUSTOM IMAGE"
+msgstr "VLASTNÍ OBRÁZEK"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Zobrazení obrázku/obrazce překrytého rámečkem."
+
+msgid "TATTOO CORNER"
+msgstr "OBRAZEC V OBRAZE"
+
+msgid "NORTH WEST"
+msgstr "SEVEROZÁPAD"
+
+msgid "NORTH EAST"
+msgstr "SEVEROVÝCHOD"
+
+msgid "SOUTH EAST"
+msgstr "JIHOVÝCHOD"
+
+msgid "SOUTH WEST"
+msgstr "JIHOZÁPAD"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "VLASTNÍ CESTA K OBRÁZKU .PNG"
+
+msgid "RESIZE TATTOO"
+msgstr "ZMĚNIT VELIKOST OBRAZCE"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Zmenšení/rozšíření obrazce/obrázku, aby se vešel do rámu."
+
+msgid "LATENCY REDUCTION"
+msgstr "REDUKCE SPOŽDĚNÍ"
+
+msgid "AI GAME TRANSLATION"
+msgstr "AI PŘEKLAD HRY"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "POVOLIT PŘEKLAD AI"
+
+msgid "TARGET LANGUAGE"
+msgstr "CÍLOVÝ JAZYK"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "AI PŘEKLADATELSKÁ SLUŽBA URL"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PAUZA NA PŘELOŽENÉ OBRAZOVCE"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "AUTO.NASTAVENÍ HER.OVLADAČE"
+
+msgid "SYSTEM SETTINGS"
+msgstr "NASTAVENÍ SYSTÉMU"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "POKROČILÁ KONFIGURACE SYSTÉMU"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "SNÍMKY S PŘEDSTIHEM"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Vysoká čísla mohou způsobit viditelné chvění."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "S PŘEDSTIHEM POUŽÍT DRUHÝ STUPEŇ"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Může zabránit přeskočení zvuku při stisknutí tlačítka."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "AUTOMATICKÉ ZPOŽDĚNÍ SNÍMKU"
+
+msgid "AUTO FRAME DELAY"
+msgstr "AUTOMATICKÉ ZPOŽDĚNÍ SNÍMKU"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Automaticky dočasně sníží zpoždění snímků, aby se zabránilo jejich výpadkům. "
+"Může způsobit zadrhávání."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "PROMĚNLIVÁ OBNOVOVACÍ FREKVENCE (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "PROMĚNLIVÁ OBNOVOVACÍ FREKVENCE"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Neodchylujte se od základního požadovaného načasování. G-Sync, FreeSync, "
+"HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "Aktuální nastavení"
+
+msgid "DECORATION SET"
+msgstr "SADA DEKORACÍ"
+
+msgid "Emulator"
+msgstr "Emulátor"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "AUTO. UKLÁDÁNÍ/NAČÍTÁNÍ PŘI STARTU HRY"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "ZOBRAZIT PŘEKRYTÍ HER.OVLADAČE"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "VLASTNÍ .PNG OBRÁZEK"
+
+msgid "OVERLAY CORNER"
+msgstr "PŘEKRYTÍ ROHU"
+
+msgid "COLORIZATION"
+msgstr "KOLORIZACE"
+
+msgid "FULL BOOT"
+msgstr "ÚPLNÉ SPUŠTĚNÍ"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMULOVANÉ WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "ZMĚNA ROZVRŽENÍ OBRAZOVKY"
+
+msgid "LARGE SCREEN"
+msgstr "VELKÁ OBRAZOVKA"
+
+msgid "SIDE BY SIDE"
+msgstr "VEDLE SEBE"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "VNITŘNÍ ROZLIŠENÍ"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "EDITOVAT PROFIL KLÁVES. NA HER.OVLADAČI"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "VYTVOŘIT PROFIL KLAVES. NA HER.OVLADAČI"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "SPUSTIT TUTO HRU PŘI STARTU"
+
 msgid "Points"
 msgstr "Body"
 
@@ -1456,12 +1714,6 @@ msgstr "PŘIDAT DO VLASTNÍ SBÍRKY…"
 
 msgid "SCRAPE"
 msgstr "VYHLEDÁVAČ"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "EDITOVAT PROFIL KLÁVES. NA HER.OVLADAČI"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "VYTVOŘIT PROFIL KLAVES. NA HER.OVLADAČI"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "POKROČILÉ HERNÍ NASTAVENÍ"
@@ -1629,9 +1881,6 @@ msgstr "ZOBRAZIT PRÁZDNÉ SYSTÉMY"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "NEZOBRAZOVAT SUPINY S POUZE JEDNÍM SYSTÉMEM"
 
-msgid "UPDATE GAMELISTS"
-msgstr "AKTUALIZOVAT SEZNAMY HER"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1690,12 +1939,6 @@ msgstr ""
 
 msgid "Unsupported document"
 msgstr ""
-
-msgid "ON"
-msgstr "ZAPNOUT"
-
-msgid "OFF"
-msgstr "VYPNOUT"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2159,6 +2402,96 @@ msgstr ""
 msgid "WAITING FOR APPROVAL..."
 msgstr ""
 
+msgid "THEME CONFIGURATION"
+msgstr "NASTAVENÍ MOTIVU"
+
+msgid "GAMELIST STYLE"
+msgstr "STYL HERNÍHO SEZNAMU"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "VÝCHOZÍ VELIKOST MŘÍŽKY"
+
+msgid "THEME OPTIONS"
+msgstr "MOŽNOSTI MOTIVU"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "MOŽNOSTI MOTIVU SEZNAMU HER"
+
+msgid "DEFAULT VALUE"
+msgstr "VÝCHOZÍ HODNOTA"
+
+msgid "GAMELIST OPTIONS"
+msgstr "MOŽNOSTI SEZNAMU HER"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "ZOBRAZIT OBLÍBENÉ POLOŽKY NAHOŘE"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "ZOBRAZIT SKRYTÉ SOUBORY"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr ""
+
+msgid "SHOW FOLDERS"
+msgstr "ZOBRAZIT SLOŽKY"
+
+msgid "always"
+msgstr "vždy"
+
+msgid "never"
+msgstr "nikdy"
+
+msgid "having multiple games"
+msgstr "s více hrami"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "ZOBRAZIT '..' NADŘAZENOU SLOŽKU"
+
+msgid "ICONS"
+msgstr ""
+
+msgid "SHOW TAGS ICONS"
+msgstr ""
+
+msgid "AFTER NAME"
+msgstr "ZA JMÉNEM"
+
+msgid "BEFORE NAME"
+msgstr "PŘED JMÉNEM"
+
+msgid "SHOW REGION FLAG"
+msgstr "ZOBRAZIT VLAJKU JAZYKA V SEZNAMECH"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ZOBRAZIT ZNAK ULOŽENÉ POZICE V SEZNAMECH"
+
+msgid "SHOW MANUAL ICON"
+msgstr "ZOBRAZIT IKONU MANUÁLU V SEZNAMECH"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "ZOBRAZIT IKONU RETROÚSPĚCHŮ"
+
+msgid "SHOW GUN ICON"
+msgstr "ZOBRAZIT IKONU ZBRANĚ"
+
+msgid "SHOW WHEEL ICON"
+msgstr "ZOBRAZIT IKONU KOLEČKA"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "ZOBRAZIT TRACKBALL IKONU"
+
+msgid "SHOW SPINNER ICON"
+msgstr "ZOBRAZIT SPINNER IKONU"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "ZOBRAZIT NÁZVY SOUBORŮ V SEZNAMECH"
+
+msgid "FILE EXTENSIONS"
+msgstr "PŘÍPONY SOUBORŮ"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "RESETOVÁNÍ PŘIZPŮSOBENÍ"
+
 msgid "FAVORITE SONGS"
 msgstr "OBLÍBENÉ SKLADBY"
 
@@ -2199,9 +2532,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "POUŽITÍ PŘEHRÁVAČE OMX (HARDWAROVÁ AKCELERACE)"
-
-msgid "TOOLS"
-msgstr "NÁSTROJE"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "PŘESTAT SPOUŠTĚT TUTO HRU PŘI STARTU"
@@ -2404,9 +2734,6 @@ msgstr ""
 "Snížení zpoždění při procházení plně medializovaného seznamu her, prodlužuje "
 "dobu spouštění systému"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2568,9 +2895,6 @@ msgstr ""
 msgid "SEOUL"
 msgstr ""
 
-msgid "NETPLAY SETTINGS"
-msgstr "NASTAVENÍ NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "POVOLIT NETPLAY"
 
@@ -2622,17 +2946,8 @@ msgstr "NASTAVENÍ UŽIVATELSKÉHO ROZHRANÍ"
 msgid "APPEARANCE"
 msgstr "VZHLED"
 
-msgid "GAMELIST OPTIONS"
-msgstr "MOŽNOSTI SEZNAMU HER"
-
-msgid "ICONS"
-msgstr ""
-
 msgid "THEME SET"
 msgstr "VYBRANÝ MOTIV"
-
-msgid "THEME CONFIGURATION"
-msgstr "NASTAVENÍ MOTIVU"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "NASTAVENÍ SPOŘIČE OBRAZOVKY"
@@ -2682,32 +2997,8 @@ msgstr "IKONA"
 msgid "ICON AND TEXT"
 msgstr "IKONA A TEXT"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "ZOBRAZIT OBLÍBENÉ POLOŽKY NAHOŘE"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "ZOBRAZIT SKRYTÉ SOUBORY"
-
-msgid "SHOW FOLDERS"
-msgstr "ZOBRAZIT SLOŽKY"
-
-msgid "always"
-msgstr "vždy"
-
-msgid "never"
-msgstr "nikdy"
-
-msgid "having multiple games"
-msgstr "s více hrami"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "ZOBRAZIT SLOŽKY JAKO PRVNÍ"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "ZOBRAZIT '..' NADŘAZENOU SLOŽKU"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "ZOBRAZIT NÁZVY SOUBORŮ V SEZNAMECH"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "PŘI ŘAZENÍ IGNOROVAT ÚVODNÍ ČLÁNKY"
@@ -2715,41 +3006,8 @@ msgstr "PŘI ŘAZENÍ IGNOROVAT ÚVODNÍ ČLÁNKY"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorovat slova \"The\" a \"A\", pokud jsou na začátku."
 
-msgid "SHOW TAGS ICONS"
-msgstr ""
-
-msgid "BEFORE NAME"
-msgstr "PŘED JMÉNEM"
-
-msgid "AFTER NAME"
-msgstr "ZA JMÉNEM"
-
-msgid "SHOW REGION FLAG"
-msgstr "ZOBRAZIT VLAJKU JAZYKA V SEZNAMECH"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ZOBRAZIT ZNAK ULOŽENÉ POZICE V SEZNAMECH"
-
-msgid "SHOW MANUAL ICON"
-msgstr "ZOBRAZIT IKONU MANUÁLU V SEZNAMECH"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "ZOBRAZIT IKONU RETROÚSPĚCHŮ"
-
-msgid "SHOW GUN ICON"
-msgstr "ZOBRAZIT IKONU ZBRANĚ"
-
-msgid "SHOW WHEEL ICON"
-msgstr "ZOBRAZIT IKONU KOLEČKA"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "ZOBRAZIT TRACKBALL IKONU"
-
-msgid "SHOW SPINNER ICON"
-msgstr "ZOBRAZIT SPINNER IKONU"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "AKTUALIZACE A STAHOVÁNÍ"
@@ -2813,9 +3071,6 @@ msgstr ""
 
 msgid "SCRAPER"
 msgstr "VYHLEDÁVAČ"
-
-msgid "ACCOUNTS"
-msgstr "ÚČTY"
 
 msgid "SCRAPING DATABASE"
 msgstr "VYHLEDAT DATABÁZI"
@@ -3144,9 +3399,6 @@ msgstr "TÉMA"
 msgid "VIDEO OUTPUT"
 msgstr "VIDEO VÝSTUP"
 
-msgid "VIDEO MODE"
-msgstr "REŽIM VIDEA"
-
 msgid "Sets the display's resolution."
 msgstr "Nastaví rozlišení obrazovky."
 
@@ -3170,9 +3422,6 @@ msgstr "OTOČENÍ OBRAZOVKY"
 
 msgid "DMD SCREEN"
 msgstr "OBRAZOVKA DMD"
-
-msgid "SYSTEM SETTINGS"
-msgstr "NASTAVENÍ SYSTÉMU"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "ZOBRAZIT HODINY VE 12 HODINOVÉM FORMÁTU"
@@ -3290,9 +3539,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "PROMĚNLIVÁ OBNOVOVACÍ FREKVENCE"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3311,9 +3557,6 @@ msgstr "UVÍTACÍ OBRÁZEK BATOCERY"
 
 msgid "SPLASH SETTING"
 msgstr "UVÍTACÍ NASTAVENÍ"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "PŘED SPUŠTĚNÍM HRY ZKONTROLOVAT BIOSY"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTIMEDIALNÍ KLÍČE"
@@ -3517,9 +3760,6 @@ msgstr "HLAVNÍ MENU"
 msgid "KODI MEDIA CENTER"
 msgstr "MEDIALNÍ CENTRUM KODI"
 
-msgid "GAME SETTINGS"
-msgstr "NASTAVENÍ HRY"
-
 msgid "CONFIGURE INPUT"
 msgstr "KONFIGURACE VSTUPU"
 
@@ -3538,186 +3778,6 @@ msgstr "JSTE SI JISTI, ŽE CHCETE KONFIGUROVAT VSTUP?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "ZADEJTE KÓD A ODEMKNĚTE"
 
-msgid "LATENCY REDUCTION"
-msgstr "REDUKCE SPOŽDĚNÍ"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "SNÍMKY S PŘEDSTIHEM"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Vysoká čísla mohou způsobit viditelné chvění."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "S PŘEDSTIHEM POUŽÍT DRUHÝ STUPEŇ"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Může zabránit přeskočení zvuku při stisknutí tlačítka."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "AUTOMATICKÉ ZPOŽDĚNÍ SNÍMKU"
-
-msgid "AUTO FRAME DELAY"
-msgstr "AUTOMATICKÉ ZPOŽDĚNÍ SNÍMKU"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Automaticky dočasně sníží zpoždění snímků, aby se zabránilo jejich výpadkům. "
-"Může způsobit zadrhávání."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "PROMĚNLIVÁ OBNOVOVACÍ FREKVENCE (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Neodchylujte se od základního požadovaného načasování. G-Sync, FreeSync, "
-"HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "SADA DEKORACÍ"
-
-msgid "Current setting"
-msgstr "Aktuální nastavení"
-
-msgid "BIOS SETTINGS"
-msgstr "NASTAVENÍ BIOSU"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "AUTOMATICKY ULOŽIT/NAČÍST"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Načtení poslední pozice uložení při spuštění hry a uložení pozice při "
-"ukončení hry."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "PŘÍRUSTKY ULOŽENÝCH POZIC"
-
-msgid "INCREMENT PER SAVE"
-msgstr "PŘÍRŮSTEK NA ULOŽENÍ"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Nikdy nepřepisovat staré uložené pozice, vždy vytvářet nové."
-
-msgid "INCREMENT SLOT"
-msgstr "ZVYŠENÍ SLOTU"
-
-msgid "Increment slot on a new game."
-msgstr "Zvýšení počtu slotů v nové hře."
-
-msgid "DO NOT INCREMENT"
-msgstr "NEZVYŠOVAT"
-
-msgid "Use current slot on a new game."
-msgstr "Používat aktuální slot na novou hru."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "ZOBRAZIT SPRÁVCE ULOŽENÍ"
-
-msgid "ALWAYS"
-msgstr "VŽDY"
-
-msgid "IF NOT EMPTY"
-msgstr "POKUD NENÍ PRÁZDNÝ"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Před spuštěním hry zobrazte správce stavu uložení."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "VÝCHOZÍ CELKOVÉ NASTAVENÍ"
-
-msgid "GAME ASPECT RATIO"
-msgstr "POMĚR STRAN VE HŘE"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Vynutí vykreslování hry v tomto poměru stran."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "Nastaví rozlišení displeje. Neovlivňuje rozlišení vykreslování."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "PLYNULOST HRY (BILINEAR FILTERING)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Uložení minulých pozic pro přetáčení v reálném čase, pokud to jádro "
-"podporuje."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "CELOČÍSELNÉ ŠKÁLOVÁNÍ (PERFEKTNÍ PIXEL)"
-
-msgid "SHADER SET"
-msgstr "SADA SHADERU"
-
-msgid "VIDEO FILTER"
-msgstr "FILTR VIDEA"
-
-msgid "DECORATIONS"
-msgstr "DEKORACE"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "ROZTAŽENÍ RÁMEČKU (4K - ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "OBRAZEC V OBRAZE"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "HERNÍ OVLADAČE"
-
-msgid "CUSTOM IMAGE"
-msgstr "VLASTNÍ OBRÁZEK"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Zobrazení obrázku/obrazce překrytého rámečkem."
-
-msgid "TATTOO CORNER"
-msgstr "OBRAZEC V OBRAZE"
-
-msgid "NORTH WEST"
-msgstr "SEVEROZÁPAD"
-
-msgid "NORTH EAST"
-msgstr "SEVEROVÝCHOD"
-
-msgid "SOUTH EAST"
-msgstr "JIHOVÝCHOD"
-
-msgid "SOUTH WEST"
-msgstr "JIHOZÁPAD"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "VLASTNÍ CESTA K OBRÁZKU .PNG"
-
-msgid "RESIZE TATTOO"
-msgstr "ZMĚNIT VELIKOST OBRAZCE"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Zmenšení/rozšíření obrazce/obrázku, aby se vešel do rámu."
-
-msgid "AI GAME TRANSLATION"
-msgstr "AI PŘEKLAD HRY"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "POVOLIT PŘEKLAD AI"
-
-msgid "TARGET LANGUAGE"
-msgstr "CÍLOVÝ JAZYK"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "AI PŘEKLADATELSKÁ SLUŽBA URL"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PAUZA NA PŘELOŽENÉ OBRAZOVCE"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "AUTO.NASTAVENÍ HER.OVLADAČE"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "POKROČILÁ KONFIGURACE SYSTÉMU"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "VYHLEDAVAČ JE SPUŠTĚN. CHCETE HO ZASTAVIT?"
 
@@ -3727,41 +3787,11 @@ msgstr "HERNÍ HASHING JE SPUŠTĚN.  CHCETE HO ZASTAVIT?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "OPRAVDU AKTUALIZOVAT SEZNAMY HER?"
 
-msgid "Emulator"
-msgstr "Emulátor"
-
 msgid "Core"
 msgstr "Jádro"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "PŘED ÚPRAVOU KONFIGURACE JE NUTNÉ POUŽÍT MOTIV"
-
-msgid "GAMELIST STYLE"
-msgstr "STYL HERNÍHO SEZNAMU"
-
-msgid "basic"
-msgstr "základní"
-
-msgid "detailed"
-msgstr "podrobný"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "VÝCHOZÍ VELIKOST MŘÍŽKY"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "MOŽNOSTI MOTIVU SEZNAMU HER"
-
-msgid "THEME OPTIONS"
-msgstr "MOŽNOSTI MOTIVU"
-
-msgid "DEFAULT VALUE"
-msgstr "VÝCHOZÍ HODNOTA"
-
-msgid "FILE EXTENSIONS"
-msgstr "PŘÍPONY SOUBORŮ"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "RESETOVÁNÍ PŘIZPŮSOBENÍ"
 
 msgid "QUICK ACCESS"
 msgstr "RYCHLÝ PŘÍSTUP"
@@ -3822,42 +3852,6 @@ msgstr "UKONČIT EMULÁTOR"
 
 msgid "REALLY QUIT?"
 msgstr "OPRAVDU UKONČIT?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "AUTO. UKLÁDÁNÍ/NAČÍTÁNÍ PŘI STARTU HRY"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "ZOBRAZIT PŘEKRYTÍ HER.OVLADAČE"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "VLASTNÍ .PNG OBRÁZEK"
-
-msgid "OVERLAY CORNER"
-msgstr "PŘEKRYTÍ ROHU"
-
-msgid "COLORIZATION"
-msgstr "KOLORIZACE"
-
-msgid "FULL BOOT"
-msgstr "ÚPLNÉ SPUŠTĚNÍ"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMULOVANÉ WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "ZMĚNA ROZVRŽENÍ OBRAZOVKY"
-
-msgid "LARGE SCREEN"
-msgstr "VELKÁ OBRAZOVKA"
-
-msgid "SIDE BY SIDE"
-msgstr "VEDLE SEBE"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "VNITŘNÍ ROZLIŠENÍ"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "SPUSTIT TUTO HRU PŘI STARTU"
 
 msgid "EDIT METADATA"
 msgstr "EDITACE METADAT"
@@ -4935,6 +4929,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "základní"
+
+#~ msgid "detailed"
+#~ msgstr "podrobný"
 
 #~ msgid "video"
 #~ msgstr "video"

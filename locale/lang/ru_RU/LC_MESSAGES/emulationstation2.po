@@ -1338,6 +1338,262 @@ msgstr "ТЕМА УДАЛЕНА"
 msgid "CURRENT THEME"
 msgstr "ТЕКУЩАЯ ТЕМА"
 
+msgid "GAME SETTINGS"
+msgstr "ИГРОВЫЕ НАСТРОЙКИ"
+
+msgid "TOOLS"
+msgstr "ИНСТРУМЕНТЫ"
+
+msgid "UPDATE GAMELISTS"
+msgstr "ОБНОВИТЬ СПИСОК ИГР"
+
+msgid "ACCOUNTS"
+msgstr "АККАУНТЫ"
+
+msgid "NETPLAY SETTINGS"
+msgstr "НАСТРОЙКИ NETPLAY"
+
+msgid "BIOS SETTINGS"
+msgstr "НАСТРОЙКИ BIOS"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "ПРОВЕРИТЬ БИОСЫ ПЕРЕД ЗАПУСКОМ ИГРЫ"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "АВТО СОХРАНЕНИЕ/ЗАГРУЗКА"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Загружает последнее сохранение при запуске игры и сохраняет при выходе из "
+"игры."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "ДОПОЛНИТЕЛЬНЫЕ БЫСТРЫЕ СОХРАНЕНИЯ"
+
+msgid "INCREMENT PER SAVE"
+msgstr "УВЕЛИЧЕНИЕ СОХРАНЕНИЙ"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Никогда не перезаписывает старые сохранения, всегда создаёт новые."
+
+msgid "INCREMENT SLOT"
+msgstr "УВЕЛИЧЕНИЕ СЛОТА"
+
+msgid "Increment slot on a new game."
+msgstr "Увеличение слота в новой игре."
+
+msgid "DO NOT INCREMENT"
+msgstr "НЕ УВЕЛИЧИВАТЬ"
+
+msgid "Use current slot on a new game."
+msgstr "Использовать текущий слот в новой игре."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "ПОКАЗАТЬ МЕНЕДЖЕР БЫСТРЫХ СОХРАНЕНИЙ"
+
+msgid "ALWAYS"
+msgstr "ВСЕГДА"
+
+msgid "IF NOT EMPTY"
+msgstr "ЕСЛИ ИМЕЕТСЯ"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Показывать менеджер быстрых сохранений перед запуском игры."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "СТАНДАРТНЫЕ ГЛОБАЛЬНЫЕ НАСТРОЙКИ"
+
+msgid "GAME ASPECT RATIO"
+msgstr "СООТНОШЕНИЕ СТОРОН"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Принудительно рендерить игру в данном соотношении сторон."
+
+msgid "VIDEO MODE"
+msgstr "РАЗРЕШЕНИЕ"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "Устанавливает разрешение дисплея. Не влияет на разрешение рендеринга."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "СГЛАЖИВАНИЕ ИГР (БИЛИНЕЙНАЯ ФИЛЬТРАЦИЯ)"
+
+msgid "ON"
+msgstr "ВКЛ"
+
+msgid "OFF"
+msgstr "ВЫКЛ"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Сохраняет прошлые состояния для перемотки в реальном времени, если ядро "
+"поддерживает это."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "ЦЕЛОЧИСЛЕННОЕ МАСШТАБИРОВАНИЕ (PP)"
+
+msgid "SHADER SET"
+msgstr "ШЕЙДЕРЫ"
+
+msgid "VIDEO FILTER"
+msgstr "ВИДЕО ФИЛЬТР"
+
+msgid "DECORATIONS"
+msgstr "РАМКИ (ОВЕРЛЕИ)"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "РАСТЯНУТЬ РАМКИ (4K и ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "ПОКАЗАТЬ ТАТУ ПОВЕРХ РАМКИ"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "СИСТЕМНЫЕ КОНТРОЛЛЕРЫ"
+
+msgid "CUSTOM IMAGE"
+msgstr "ПОЛЬЗ. ИЗОБРАЖЕНИЕ"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Накладывает изображение поверх рамки."
+
+msgid "TATTOO CORNER"
+msgstr "РАСПОЛОЖЕНИЕ ТАТУ"
+
+msgid "NORTH WEST"
+msgstr "СВЕРХУ СЛЕВА"
+
+msgid "NORTH EAST"
+msgstr "СВЕРХУ СПРАВА"
+
+msgid "SOUTH EAST"
+msgstr "СНИЗУ СПРАВА"
+
+msgid "SOUTH WEST"
+msgstr "СНИЗУ СЛЕВА"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "ПУТЬ К ПОЛЬЗ. ИЗОБРАЖЕНИЮ .PNG"
+
+msgid "RESIZE TATTOO"
+msgstr "РАЗМЕР ТАТУ"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Изменить размер тату, чтобы уместить в границах рамки."
+
+msgid "LATENCY REDUCTION"
+msgstr "УМЕНЬШЕНИЕ ЗАДЕРЖКИ"
+
+msgid "AI GAME TRANSLATION"
+msgstr "AI ПЕРЕВОД ИГРЫ"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "ВКЛЮЧИТЬ СЕРВИС ПЕРЕВОДА AI"
+
+msgid "TARGET LANGUAGE"
+msgstr "ЯЗЫК ПЕРЕВОДА"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "URL СЕРВИСА ПЕРЕВОДА AI"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "ПАУЗА В ОКНЕ ПЕРЕВОДА"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "АВТОКОНФИГУРАЦИЯ КОНТРОЛЛЕРОВ"
+
+msgid "SYSTEM SETTINGS"
+msgstr "НАСТРОЙКИ СИСТЕМЫ"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ СИСТЕМЫ"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "КАДРОВ ОБГОНА (RUN-AHEAD)"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Высокие значения могут привести к дрожанию."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "ИСП. ВТОРУЮ ИНСТАНЦИЮ ДЛЯ ОБГОНА"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Может предотвратить пропуск звука при нажатии кнопок."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "АВТОМАТИЧЕСКАЯ ЗАДЕРЖКА КАДРА"
+
+msgid "AUTO FRAME DELAY"
+msgstr "АВТО ЗАДЕРЖКА КАДРА"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Автоматически уменьшает задержку кадров, чтобы предотвратить пропуск кадров. "
+"Может вызывать заикание."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "ПЕРЕМЕННАЯ ЧАСТОТА ОБНОВЛЕНИЯ (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "ПЕРЕМЕННАЯ ЧАСТОТА ОБНОВЛЕНИЯ"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr "Не превышает синхронизацию ядра. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "Current setting"
+msgstr "Текущая настройка"
+
+msgid "DECORATION SET"
+msgstr "НАБОР РАМОК (ОВЕРЛЕЕВ)"
+
+msgid "Emulator"
+msgstr "Эмулятор"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "АВТО СОХРАНЕНИЕ/ЗАГРУЗКА ПРИ ЗАПУСКЕ"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "ПОКАЗАТЬ ОВЕРЛЕЙ КОНТРОЛЛЕРА"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "ПОЛЬЗ. ИЗОБРАЖЕНИЕ .PNG"
+
+msgid "OVERLAY CORNER"
+msgstr "РАСПОЛОЖЕНИЕ ОВЕРЛЕЯ"
+
+msgid "COLORIZATION"
+msgstr "КОЛОРИЗАЦИЯ"
+
+msgid "FULL BOOT"
+msgstr "ПОЛНАЯ ЗАГРУЗКА"
+
+msgid "EMULATED WIIMOTES"
+msgstr "ЭМУЛИРОВАТЬ WIIMOTE"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "ИЗМЕНИТЬ РАСПОЛОЖЕНИЕ ЭКРАНА"
+
+msgid "LARGE SCREEN"
+msgstr "БОЛЬШОЙ ЭКРАН"
+
+msgid "SIDE BY SIDE"
+msgstr "БОК О БОК"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "ВНУТРЕННЕЕ РАЗРЕШЕНИЕ"
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "ИЗМЕНИТЬ ПРОФИЛЬ PADTOKEY"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "СОЗДАТЬ ПРОФИЛЬ PADTOKEY"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "ЗАГРУЖАТЬ ЭТУ ИГРУ ПРИ ЗАПУСКЕ"
+
 msgid "Points"
 msgstr "Очки"
 
@@ -1474,12 +1730,6 @@ msgstr "ДОБАВИТЬ В КОЛЛЕКЦИЮ…"
 
 msgid "SCRAPE"
 msgstr "ЗАГРУЗИТЬ ДАННЫЕ"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "ИЗМЕНИТЬ ПРОФИЛЬ PADTOKEY"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "СОЗДАТЬ ПРОФИЛЬ PADTOKEY"
 
 msgid "ADVANCED GAME OPTIONS"
 msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ ИГРЫ"
@@ -1653,9 +1903,6 @@ msgstr "ОТОБРАЖАТЬ ПУСТЫЕ СИСТЕМЫ"
 msgid "DON'T SHOW GROUPS WITH ONLY ONE SYSTEM"
 msgstr "НЕ ПОКАЗЫВАТЬ ГРУППЫ С ОДНОЙ СИСТЕМОЙ"
 
-msgid "UPDATE GAMELISTS"
-msgstr "ОБНОВИТЬ СПИСОК ИГР"
-
 msgid "VERSIONS"
 msgstr ""
 
@@ -1714,12 +1961,6 @@ msgstr "Файл не найден"
 
 msgid "Unsupported document"
 msgstr "Неподдерживаемый документ"
-
-msgid "ON"
-msgstr "ВКЛ"
-
-msgid "OFF"
-msgstr "ВЫКЛ"
 
 msgid "Nothing playing"
 msgstr ""
@@ -2182,6 +2423,96 @@ msgstr "ОТСКАНИРУЙТЕ КОД ТЕЛЕФОНОМ ИЛИ ОТКРОЙТ
 msgid "WAITING FOR APPROVAL..."
 msgstr "ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ..."
 
+msgid "THEME CONFIGURATION"
+msgstr "НАСТРОЙКА ТЕМЫ"
+
+msgid "GAMELIST STYLE"
+msgstr "СТИЛЬ СПИСКА ИГР"
+
+msgid "DEFAULT GRID SIZE"
+msgstr "РАЗМЕР СЕТКИ ПО УМОЛЧАНИЮ"
+
+msgid "THEME OPTIONS"
+msgstr "НАСТРОЙКИ ТЕМЫ"
+
+msgid "GAMELIST THEME OPTIONS"
+msgstr "НАСТРОЙКИ ТЕМЫ СПИСКА ИГР"
+
+msgid "DEFAULT VALUE"
+msgstr "ЗНАЧЕНИЕ ПО УМОЛЧАНИЮ"
+
+msgid "GAMELIST OPTIONS"
+msgstr "НАСТРОЙКА СПИСКА ИГР"
+
+msgid "SHOW FAVORITES ON TOP"
+msgstr "ИЗБРАННЫЕ ВВЕРХУ СПИСКА"
+
+msgid "SHOW HIDDEN FILES"
+msgstr "ПОКАЗАТЬ СКРЫТЫЕ ФАЙЛЫ"
+
+msgid "DIRECTORY DEPTH TO INDEX"
+msgstr "ГЛУБИНА ПОИСКА В ПАПКАХ"
+
+msgid "SHOW FOLDERS"
+msgstr "ПОКАЗАТЬ ПАПКИ"
+
+msgid "always"
+msgstr "всегда"
+
+msgid "never"
+msgstr "никогда"
+
+msgid "having multiple games"
+msgstr "несколько игр"
+
+msgid "SHOW '..' PARENT FOLDER"
+msgstr "ПОКАЗАТЬ '..' РОДИТЕЛЬСКОЙ ПАПКИ"
+
+msgid "ICONS"
+msgstr "ИКОНКИ"
+
+msgid "SHOW TAGS ICONS"
+msgstr "ПОКАЗЫВАТЬ ИКОНКИ ТЕГОВ"
+
+msgid "AFTER NAME"
+msgstr "ПОСЛЕ НАЗВАНИЯ"
+
+msgid "BEFORE NAME"
+msgstr "ПЕРЕД НАЗВАНИЕМ"
+
+msgid "SHOW REGION FLAG"
+msgstr "ПОКАЗАТЬ ЯЗЫКОВОЙ ФЛАГ В СПИСКАХ"
+
+msgid "SHOW SAVESTATE ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ СОХРАНЕНИЙ В СПИСКАХ"
+
+msgid "SHOW MANUAL ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ РУКОВОДСТВА В СПИСКАХ"
+
+msgid "SHOW RETROACHIEVEMENTS ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ РЕТРОДОСТИЖЕНИЙ"
+
+msgid "SHOW GUN ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ ПИСТОЛЕТА"
+
+msgid "SHOW WHEEL ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ РУЛЯ"
+
+msgid "SHOW TRACKBALL ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ ТРЕКБОЛА"
+
+msgid "SHOW SPINNER ICON"
+msgstr "ПОКАЗАТЬ ЗНАЧОК СПИННЕРА"
+
+msgid "SHOW FILENAMES INSTEAD"
+msgstr "ПОКАЗАТЬ НАСТОЯЩЕЕ НАЗВАНИЕ ФАЙЛА"
+
+msgid "FILE EXTENSIONS"
+msgstr "РАСШИРЕНИЕ ФАЙЛА"
+
+msgid "RESET CUSTOMIZATIONS"
+msgstr "СБРОСИТЬ НАСТРОЙКИ"
+
 msgid "FAVORITE SONGS"
 msgstr "ИЗБРАННЫЕ ПЕСНИ"
 
@@ -2222,9 +2553,6 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ИСП. OMX ПЛЕЕР (АППАРАТНОЕ УСКОРЕНИЕ)"
-
-msgid "TOOLS"
-msgstr "ИНСТРУМЕНТЫ"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "ПРЕКРАТИТЬ ЗАГРУЗКУ ЭТОЙ ИГРЫ ПРИ ЗАПУСКЕ"
@@ -2429,9 +2757,6 @@ msgid ""
 msgstr ""
 "Уменьшает лаги во время просмотра списка игр, увеличивает время загрузки"
 
-msgid "DIRECTORY DEPTH TO INDEX"
-msgstr "ГЛУБИНА ПОИСКА В ПАПКАХ"
-
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2595,9 +2920,6 @@ msgstr "OSAKA"
 msgid "SEOUL"
 msgstr "SEOUL"
 
-msgid "NETPLAY SETTINGS"
-msgstr "НАСТРОЙКИ NETPLAY"
-
 msgid "ENABLE NETPLAY"
 msgstr "ВКЛЮЧИТЬ NETPLAY"
 
@@ -2649,17 +2971,8 @@ msgstr "НАСТРОЙКИ ИНТЕРФЕЙСА"
 msgid "APPEARANCE"
 msgstr "ВНЕШНИЙ ВИД"
 
-msgid "GAMELIST OPTIONS"
-msgstr "НАСТРОЙКА СПИСКА ИГР"
-
-msgid "ICONS"
-msgstr "ИКОНКИ"
-
 msgid "THEME SET"
 msgstr "ТЕМА"
-
-msgid "THEME CONFIGURATION"
-msgstr "НАСТРОЙКА ТЕМЫ"
 
 msgid "SCREENSAVER SETTINGS"
 msgstr "НАСТРОЙКА ЗАСТАВКИ"
@@ -2709,32 +3022,8 @@ msgstr "ИКОНКА"
 msgid "ICON AND TEXT"
 msgstr "ИКОНКА И ТЕКСТ"
 
-msgid "SHOW FAVORITES ON TOP"
-msgstr "ИЗБРАННЫЕ ВВЕРХУ СПИСКА"
-
-msgid "SHOW HIDDEN FILES"
-msgstr "ПОКАЗАТЬ СКРЫТЫЕ ФАЙЛЫ"
-
-msgid "SHOW FOLDERS"
-msgstr "ПОКАЗАТЬ ПАПКИ"
-
-msgid "always"
-msgstr "всегда"
-
-msgid "never"
-msgstr "никогда"
-
-msgid "having multiple games"
-msgstr "несколько игр"
-
 msgid "SHOW FOLDERS FIRST"
 msgstr "ПОКАЗЫВАТЬ ПАПКИ ПЕРВЫМИ"
-
-msgid "SHOW '..' PARENT FOLDER"
-msgstr "ПОКАЗАТЬ '..' РОДИТЕЛЬСКОЙ ПАПКИ"
-
-msgid "SHOW FILENAMES INSTEAD"
-msgstr "ПОКАЗАТЬ НАСТОЯЩЕЕ НАЗВАНИЕ ФАЙЛА"
 
 msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "ИГНОРИРОВАТЬ АРТИКЛЬ ПРИ СОРТИРОВКЕ"
@@ -2742,41 +3031,8 @@ msgstr "ИГНОРИРОВАТЬ АРТИКЛЬ ПРИ СОРТИРОВКЕ"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Игнорует 'The' и 'A', если они находятся в начале."
 
-msgid "SHOW TAGS ICONS"
-msgstr "ПОКАЗЫВАТЬ ИКОНКИ ТЕГОВ"
-
-msgid "BEFORE NAME"
-msgstr "ПЕРЕД НАЗВАНИЕМ"
-
-msgid "AFTER NAME"
-msgstr "ПОСЛЕ НАЗВАНИЯ"
-
-msgid "SHOW REGION FLAG"
-msgstr "ПОКАЗАТЬ ЯЗЫКОВОЙ ФЛАГ В СПИСКАХ"
-
-msgid "SHOW SAVESTATE ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ СОХРАНЕНИЙ В СПИСКАХ"
-
-msgid "SHOW MANUAL ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ РУКОВОДСТВА В СПИСКАХ"
-
 msgid "SHOW MULTIPLE VERSIONS ICON"
 msgstr ""
-
-msgid "SHOW RETROACHIEVEMENTS ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ РЕТРОДОСТИЖЕНИЙ"
-
-msgid "SHOW GUN ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ ПИСТОЛЕТА"
-
-msgid "SHOW WHEEL ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ РУЛЯ"
-
-msgid "SHOW TRACKBALL ICON"
-msgstr "ПОКАЗАТЬ ИКОНКУ ТРЕКБОЛА"
-
-msgid "SHOW SPINNER ICON"
-msgstr "ПОКАЗАТЬ ЗНАЧОК СПИННЕРА"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "ОБНОВЛЕНИЯ И ЗАГРУЗКИ"
@@ -2840,9 +3096,6 @@ msgstr "СОСТОЯНИЕ ЗАГРУЗКИ"
 
 msgid "SCRAPER"
 msgstr "СКРАПЕР"
-
-msgid "ACCOUNTS"
-msgstr "АККАУНТЫ"
 
 msgid "SCRAPING DATABASE"
 msgstr "ИСТОЧНИК ЗАГРУЗКИ"
@@ -3171,9 +3424,6 @@ msgstr "ТЕМА"
 msgid "VIDEO OUTPUT"
 msgstr "ВИДЕО ВЫХОД"
 
-msgid "VIDEO MODE"
-msgstr "РАЗРЕШЕНИЕ"
-
 msgid "Sets the display's resolution."
 msgstr "Устанавливает разрешение экрана."
 
@@ -3197,9 +3447,6 @@ msgstr "ПОВОРОТ ЭКРАНА"
 
 msgid "DMD SCREEN"
 msgstr "DMD ЭКРАН"
-
-msgid "SYSTEM SETTINGS"
-msgstr "НАСТРОЙКИ СИСТЕМЫ"
 
 msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "ПОКАЗАТЬ ЧАСЫ В 12-ЧАСОВОМ ФОРМАТЕ"
@@ -3315,9 +3562,6 @@ msgstr "HDR"
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr "Позволяет выводить HDR-контент, например стриминг Moonlight HDR."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "ПЕРЕМЕННАЯ ЧАСТОТА ОБНОВЛЕНИЯ"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3338,9 +3582,6 @@ msgstr "BATOCERA ИНТРО ИЗОБРАЖЕНИЕ"
 
 msgid "SPLASH SETTING"
 msgstr "НАСТРОЙКИ ИНТРО"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "ПРОВЕРИТЬ БИОСЫ ПЕРЕД ЗАПУСКОМ ИГРЫ"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "МУЛЬТИМЕДИЙНЫЕ КНОПКИ"
@@ -3546,9 +3787,6 @@ msgstr "ГЛАВНОЕ МЕНЮ"
 msgid "KODI MEDIA CENTER"
 msgstr "МЕДИАЦЕНТР KODI"
 
-msgid "GAME SETTINGS"
-msgstr "ИГРОВЫЕ НАСТРОЙКИ"
-
 msgid "CONFIGURE INPUT"
 msgstr "НАСТРОЙКИ УПРАВЛЕНИЯ"
 
@@ -3567,184 +3805,6 @@ msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ НАСТРОИТЬ УПРАВЛ
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "ВВЕДИТЕ КОД ДЛЯ РАЗБЛОКИРОВКИ"
 
-msgid "LATENCY REDUCTION"
-msgstr "УМЕНЬШЕНИЕ ЗАДЕРЖКИ"
-
-msgid "RUN-AHEAD FRAMES"
-msgstr "КАДРОВ ОБГОНА (RUN-AHEAD)"
-
-msgid "High numbers can result in visible jitter."
-msgstr "Высокие значения могут привести к дрожанию."
-
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "ИСП. ВТОРУЮ ИНСТАНЦИЮ ДЛЯ ОБГОНА"
-
-msgid "Can prevent audio skips on button presses."
-msgstr "Может предотвратить пропуск звука при нажатии кнопок."
-
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "АВТОМАТИЧЕСКАЯ ЗАДЕРЖКА КАДРА"
-
-msgid "AUTO FRAME DELAY"
-msgstr "АВТО ЗАДЕРЖКА КАДРА"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Автоматически уменьшает задержку кадров, чтобы предотвратить пропуск кадров. "
-"Может вызывать заикание."
-
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "ПЕРЕМЕННАЯ ЧАСТОТА ОБНОВЛЕНИЯ (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr "Не превышает синхронизацию ядра. G-Sync, FreeSync, HDMI 2.1 VRR."
-
-msgid "DECORATION SET"
-msgstr "НАБОР РАМОК (ОВЕРЛЕЕВ)"
-
-msgid "Current setting"
-msgstr "Текущая настройка"
-
-msgid "BIOS SETTINGS"
-msgstr "НАСТРОЙКИ BIOS"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "АВТО СОХРАНЕНИЕ/ЗАГРУЗКА"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Загружает последнее сохранение при запуске игры и сохраняет при выходе из "
-"игры."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "ДОПОЛНИТЕЛЬНЫЕ БЫСТРЫЕ СОХРАНЕНИЯ"
-
-msgid "INCREMENT PER SAVE"
-msgstr "УВЕЛИЧЕНИЕ СОХРАНЕНИЙ"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Никогда не перезаписывает старые сохранения, всегда создаёт новые."
-
-msgid "INCREMENT SLOT"
-msgstr "УВЕЛИЧЕНИЕ СЛОТА"
-
-msgid "Increment slot on a new game."
-msgstr "Увеличение слота в новой игре."
-
-msgid "DO NOT INCREMENT"
-msgstr "НЕ УВЕЛИЧИВАТЬ"
-
-msgid "Use current slot on a new game."
-msgstr "Использовать текущий слот в новой игре."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "ПОКАЗАТЬ МЕНЕДЖЕР БЫСТРЫХ СОХРАНЕНИЙ"
-
-msgid "ALWAYS"
-msgstr "ВСЕГДА"
-
-msgid "IF NOT EMPTY"
-msgstr "ЕСЛИ ИМЕЕТСЯ"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Показывать менеджер быстрых сохранений перед запуском игры."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "СТАНДАРТНЫЕ ГЛОБАЛЬНЫЕ НАСТРОЙКИ"
-
-msgid "GAME ASPECT RATIO"
-msgstr "СООТНОШЕНИЕ СТОРОН"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Принудительно рендерить игру в данном соотношении сторон."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "Устанавливает разрешение дисплея. Не влияет на разрешение рендеринга."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "СГЛАЖИВАНИЕ ИГР (БИЛИНЕЙНАЯ ФИЛЬТРАЦИЯ)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Сохраняет прошлые состояния для перемотки в реальном времени, если ядро "
-"поддерживает это."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "ЦЕЛОЧИСЛЕННОЕ МАСШТАБИРОВАНИЕ (PP)"
-
-msgid "SHADER SET"
-msgstr "ШЕЙДЕРЫ"
-
-msgid "VIDEO FILTER"
-msgstr "ВИДЕО ФИЛЬТР"
-
-msgid "DECORATIONS"
-msgstr "РАМКИ (ОВЕРЛЕИ)"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "РАСТЯНУТЬ РАМКИ (4K и ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "ПОКАЗАТЬ ТАТУ ПОВЕРХ РАМКИ"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "СИСТЕМНЫЕ КОНТРОЛЛЕРЫ"
-
-msgid "CUSTOM IMAGE"
-msgstr "ПОЛЬЗ. ИЗОБРАЖЕНИЕ"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Накладывает изображение поверх рамки."
-
-msgid "TATTOO CORNER"
-msgstr "РАСПОЛОЖЕНИЕ ТАТУ"
-
-msgid "NORTH WEST"
-msgstr "СВЕРХУ СЛЕВА"
-
-msgid "NORTH EAST"
-msgstr "СВЕРХУ СПРАВА"
-
-msgid "SOUTH EAST"
-msgstr "СНИЗУ СПРАВА"
-
-msgid "SOUTH WEST"
-msgstr "СНИЗУ СЛЕВА"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "ПУТЬ К ПОЛЬЗ. ИЗОБРАЖЕНИЮ .PNG"
-
-msgid "RESIZE TATTOO"
-msgstr "РАЗМЕР ТАТУ"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Изменить размер тату, чтобы уместить в границах рамки."
-
-msgid "AI GAME TRANSLATION"
-msgstr "AI ПЕРЕВОД ИГРЫ"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "ВКЛЮЧИТЬ СЕРВИС ПЕРЕВОДА AI"
-
-msgid "TARGET LANGUAGE"
-msgstr "ЯЗЫК ПЕРЕВОДА"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "URL СЕРВИСА ПЕРЕВОДА AI"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "ПАУЗА В ОКНЕ ПЕРЕВОДА"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "АВТОКОНФИГУРАЦИЯ КОНТРОЛЛЕРОВ"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ СИСТЕМЫ"
-
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
 
@@ -3754,41 +3814,11 @@ msgstr "ЗАПУЩЕНО ХЕШИРОВАНИЕ ИГР. ОСТАНОВИТЬ?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ТОЧНО ОБНОВИТЬ СПИСОК ИГР?"
 
-msgid "Emulator"
-msgstr "Эмулятор"
-
 msgid "Core"
 msgstr "Ядро"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "ВЫ ДОЛЖНЫ ПРИМЕНИТЬ ТЕМУ ПЕРЕД ИЗМЕНЕНИЕМ НАСТРОЕК"
-
-msgid "GAMELIST STYLE"
-msgstr "СТИЛЬ СПИСКА ИГР"
-
-msgid "basic"
-msgstr "базовый"
-
-msgid "detailed"
-msgstr "подробно"
-
-msgid "DEFAULT GRID SIZE"
-msgstr "РАЗМЕР СЕТКИ ПО УМОЛЧАНИЮ"
-
-msgid "GAMELIST THEME OPTIONS"
-msgstr "НАСТРОЙКИ ТЕМЫ СПИСКА ИГР"
-
-msgid "THEME OPTIONS"
-msgstr "НАСТРОЙКИ ТЕМЫ"
-
-msgid "DEFAULT VALUE"
-msgstr "ЗНАЧЕНИЕ ПО УМОЛЧАНИЮ"
-
-msgid "FILE EXTENSIONS"
-msgstr "РАСШИРЕНИЕ ФАЙЛА"
-
-msgid "RESET CUSTOMIZATIONS"
-msgstr "СБРОСИТЬ НАСТРОЙКИ"
 
 msgid "QUICK ACCESS"
 msgstr "БЫСТРЫЙ ДОСТУП"
@@ -3849,42 +3879,6 @@ msgstr "ВЫЙТИ ИЗ EMULATIONSTATION"
 
 msgid "REALLY QUIT?"
 msgstr "ВЫЙТИ?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "АВТО СОХРАНЕНИЕ/ЗАГРУЗКА ПРИ ЗАПУСКЕ"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "ПОКАЗАТЬ ОВЕРЛЕЙ КОНТРОЛЛЕРА"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "ПОЛЬЗ. ИЗОБРАЖЕНИЕ .PNG"
-
-msgid "OVERLAY CORNER"
-msgstr "РАСПОЛОЖЕНИЕ ОВЕРЛЕЯ"
-
-msgid "COLORIZATION"
-msgstr "КОЛОРИЗАЦИЯ"
-
-msgid "FULL BOOT"
-msgstr "ПОЛНАЯ ЗАГРУЗКА"
-
-msgid "EMULATED WIIMOTES"
-msgstr "ЭМУЛИРОВАТЬ WIIMOTE"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "ИЗМЕНИТЬ РАСПОЛОЖЕНИЕ ЭКРАНА"
-
-msgid "LARGE SCREEN"
-msgstr "БОЛЬШОЙ ЭКРАН"
-
-msgid "SIDE BY SIDE"
-msgstr "БОК О БОК"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "ВНУТРЕННЕЕ РАЗРЕШЕНИЕ"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "ЗАГРУЖАТЬ ЭТУ ИГРУ ПРИ ЗАПУСКЕ"
 
 msgid "EDIT METADATA"
 msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ"
@@ -4961,6 +4955,12 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#~ msgid "basic"
+#~ msgstr "базовый"
+
+#~ msgid "detailed"
+#~ msgstr "подробно"
 
 #~ msgid "video"
 #~ msgstr "видео"
