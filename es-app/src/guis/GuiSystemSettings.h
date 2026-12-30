@@ -12,8 +12,6 @@ public:
 private:
 	void openServicesSettings();
 	void openDeveloperSettings();
-	void openRetroachievementsSettings();
-	void openNetplaySettings();
 	void openMissingBiosSettings();
 	void openSystemInformations();
 	void openUnmountDriveSettings();

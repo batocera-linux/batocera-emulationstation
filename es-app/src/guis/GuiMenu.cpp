@@ -18,8 +18,6 @@
 #include "guis/GuiRetroAchievements.h"
 #include "guis/GuiGamelistOptions.h"
 #include "guis/GuiImageViewer.h"
-#include "guis/GuiNetPlaySettings.h"
-#include "guis/GuiRetroAchievementsSettings.h"
 #include "guis/GuiSystemInformation.h"
 #include "guis/GuiControllersSettings.h"
 #include "guis/GuiUISettings.h"
@@ -454,16 +452,6 @@ bool GuiMenu::checkNetwork()
 void GuiMenu::openSystemSettings()
 {	
 	mWindow->pushGui(new GuiSystemSettings(mWindow, this));
-}
-
-void GuiMenu::openRetroachievementsSettings()
-{
-	mWindow->pushGui(new GuiRetroAchievementsSettings(mWindow));
-}
-
-void GuiMenu::openNetplaySettings()
-{
-	mWindow->pushGui(new GuiNetPlaySettings(mWindow));
 }
 
 void GuiMenu::openGamesSettings()
