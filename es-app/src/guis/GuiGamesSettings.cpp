@@ -15,6 +15,7 @@
 #include "GuiRetroAchievements.h"
 #include "GuiHashStart.h"
 #include "GuiNetPlay.h"
+#include "GuiLatencyReduction.h"
 #include "RetroAchievements.h"
 #include "GuiBios.h"
 #include "GuiKeyMappingEditor.h"
@@ -710,52 +711,9 @@ void GuiGamesSettings::openMissingBiosSettings()
 	GuiBios::show(mWindow);
 }
 
-// The screens below edit the global options (SystemConf) or the options of a system / a game (GameSettings)
-static std::string getOption(const std::string& name)
-{
-	if (Utils::String::startsWith(name, "global."))
-		return SystemConf::getInstance()->get(name);
-
-	return GameSettings::getInstance()->get(name);
-}
-
-static void setOption(const std::string& name, const std::string& value)
-{
-	if (Utils::String::startsWith(name, "global."))
-		SystemConf::getInstance()->set(name, value);
-	else
-		GameSettings::getInstance()->set(name, value);
-}
-
 void GuiGamesSettings::openLatencyReductionConfiguration(Window* mWindow, std::string configName)
 {
-	GuiSettings* guiLatency = new GuiSettings(mWindow, _("LATENCY REDUCTION").c_str());
-
-	// run-ahead
-	auto runahead_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("RUN-AHEAD FRAMES"));
-	runahead_enabled->addRange({ { _("AUTO"), "" }, { _("NONE"), "0" }, { "1", "1" }, { "2", "2" }, { "3", "3" }, { "4", "4" }, { "5", "5" }, { "6", "6" } }, getOption(configName + ".runahead"));
-	guiLatency->addWithDescription(_("RUN-AHEAD FRAMES"), _("High numbers can result in visible jitter."), runahead_enabled);
-	guiLatency->addSaveFunc([configName, runahead_enabled] { setOption(configName + ".runahead", runahead_enabled->getSelected()); });
-
-	// second instance
-	auto secondinstance = std::make_shared<OptionListComponent<std::string>>(mWindow, _("USE SECOND INSTANCE FOR RUN-AHEAD"));
-	secondinstance->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, getOption(configName + ".secondinstance"));
-	guiLatency->addWithDescription(_("USE SECOND INSTANCE FOR RUN-AHEAD"), _("Can prevent audio skips on button presses."), secondinstance);
-	guiLatency->addSaveFunc([configName, secondinstance] { setOption(configName + ".secondinstance", secondinstance->getSelected()); });
-
-	// auto frame delay
-	auto video_frame_delay_auto = std::make_shared<OptionListComponent<std::string>>(mWindow, _("AUTOMATIC FRAME DELAY"));
-	video_frame_delay_auto->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, getOption(configName + ".video_frame_delay_auto"));
-	guiLatency->addWithDescription(_("AUTO FRAME DELAY"), _("Automatically decrease frame delay temporarily to prevent frame drops. Can introduce stuttering."), video_frame_delay_auto);
-	guiLatency->addSaveFunc([configName, video_frame_delay_auto] { setOption(configName + ".video_frame_delay_auto", video_frame_delay_auto->getSelected()); });
-
-	// variable refresh rate (freesync, gsync, etc.)
-	auto vrr_runloop_enable = std::make_shared<OptionListComponent<std::string>>(mWindow, _("VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"));
-	vrr_runloop_enable->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, getOption(configName + ".vrr_runloop_enable"));
-	guiLatency->addWithDescription(_("VARIABLE REFRESH RATE"), _("Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."), vrr_runloop_enable);
-	guiLatency->addSaveFunc([configName, vrr_runloop_enable] { setOption(configName + ".vrr_runloop_enable", vrr_runloop_enable->getSelected()); });
-
-	mWindow->pushGui(guiLatency);
+	mWindow->pushGui(new GuiLatencyReduction(mWindow, configName));
 }
 
 void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, const CustomFeature& feat, const std::string& configName, const std::string& system, const std::string& emulator, const std::string& core)
@@ -768,8 +726,8 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 	if (configName == "global" && Utils::String::startsWith(feat.value, configName + "."))
 		storageName = feat.value;
 
-	std::string storedValue = getOption(storageName);
-	auto saveValue = [storageName](const std::string& value) { setOption(storageName, value); };
+	std::string storedValue = GameSettings::getInstance()->get(storageName);
+	auto saveValue = [storageName](const std::string& value) { GameSettings::getInstance()->set(storageName, value); };
 
 	if (feat.preset == "input")
 	{
@@ -837,7 +795,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		if (dotPos != std::string::npos)
 		{
 			std::string globalSetting = "global." + systemSetting.substr(dotPos + 1);
-			std::string globalStoredValue = getOption(globalSetting);
+			std::string globalStoredValue = GameSettings::getInstance()->get(globalSetting);
 			if (!globalStoredValue.empty() && globalStoredValue != "auto" && globalStoredValue != storedValue)
 				inheritedValue = globalStoredValue;
 		}
@@ -845,7 +803,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		// Then take the system option
 		if (querySystemSetting)
 		{
-			std::string systemStoredValue = getOption(systemSetting);
+			std::string systemStoredValue = GameSettings::getInstance()->get(systemSetting);
 			if (!systemStoredValue.empty() && systemStoredValue != "auto" && systemStoredValue != storedValue)
 				inheritedValue = systemStoredValue;
 		}
@@ -861,7 +819,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), switchComponent);
 
-		settings->addSaveFunc([storageName, switchComponent] { setOption(storageName, switchComponent->getState() ? "1" : ""); });
+		settings->addSaveFunc([storageName, switchComponent] { GameSettings::getInstance()->set(storageName, switchComponent->getState() ? "1" : ""); });
 		return;
 	}
 
@@ -877,7 +835,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), switchComponent);
 
-		settings->addSaveFunc([storageName, switchComponent] { setOption(storageName, switchComponent->getAutoState() ? "" : (switchComponent->getState() ? "1" : "0")); });
+		settings->addSaveFunc([storageName, switchComponent] { GameSettings::getInstance()->set(storageName, switchComponent->getAutoState() ? "" : (switchComponent->getState() ? "1" : "0")); });
 		return;
 	}
 
@@ -891,7 +849,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), switchComponent);
 
-		settings->addSaveFunc([storageName, switchComponent] { setOption(storageName, switchComponent->getState() ? "" : "0"); });
+		settings->addSaveFunc([storageName, switchComponent] { GameSettings::getInstance()->set(storageName, switchComponent->getState() ? "" : "0"); });
 		return;
 	}
 
@@ -905,7 +863,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), switchComponent);
 
-		settings->addSaveFunc([storageName, switchComponent] { setOption(storageName, switchComponent->getState() ? "" : "1"); });
+		settings->addSaveFunc([storageName, switchComponent] { GameSettings::getInstance()->set(storageName, switchComponent->getState() ? "" : "1"); });
 		return;
 	}
 
@@ -938,7 +896,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), sliderComponent);
 
-		settings->addSaveFunc([storageName, sliderComponent] { setOption(storageName, std::to_string(sliderComponent->getValue())); });
+		settings->addSaveFunc([storageName, sliderComponent] { GameSettings::getInstance()->set(storageName, std::to_string(sliderComponent->getValue())); });
 		return;
 	}
 
@@ -982,12 +940,12 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 			// If the value is AUTO, save an empty string
 			if (sliderComponent->getAuto())
 			{
-				setOption(storageName, "");
+				GameSettings::getInstance()->set(storageName, "");
 			}
 			else
 			{
 				// Save the actual slider value
-				setOption(storageName, std::to_string(value));
+				GameSettings::getInstance()->set(storageName, std::to_string(value));
 			}
 			});
 
@@ -1110,7 +1068,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 	else
 		settings->addWithLabel(pgettext("game_options", feat.name.c_str()), item);
 
-	settings->addSaveFunc([item, storageName] { setOption(storageName, item->getSelected()); });
+	settings->addSaveFunc([item, storageName] { GameSettings::getInstance()->set(storageName, item->getSelected()); });
 }
 
 void GuiGamesSettings::addFeatures(const VectorEx<CustomFeature>& allFeatures, Window* window, GuiSettings* settings, const std::string& configName, const std::string& system, const std::string& emulator, const std::string& core, const std::string& defaultGroupName, bool addDefaultGroupOnlyIfNotFirst)
@@ -1211,7 +1169,7 @@ std::string GuiGamesSettings::getFeatureMenuDescription(const std::string& confi
 	for (auto item : items)
 	{
 		std::string storageName = configName + "." + item.value;
-		std::string storedValue = getOption(storageName);
+		std::string storedValue = GameSettings::getInstance()->get(storageName);
 		if (!storedValue.empty())
 		{
 			std::string text = pgettext("game_options", item.name.c_str());
@@ -1305,7 +1263,7 @@ void GuiGamesSettings::addDecorationSetOptionListComponent(Window* window, GuiSe
 	for (auto set : sets)
 		items.push_back(set.name);
 
-	std::string bezel = getOption(configName + ".bezel");
+	std::string bezel = GameSettings::getInstance()->get(configName + ".bezel");
 
 	for (auto item : items)
 		decorations->add(item, item, (bezel == item) || (bezel == "none" && item == _("NONE")) || (bezel == "" && item == _("AUTO")));
@@ -1316,7 +1274,7 @@ void GuiGamesSettings::addDecorationSetOptionListComponent(Window* window, GuiSe
 	parentWindow->addWithLabel(_("DECORATION SET"), decorations);
 	parentWindow->addSaveFunc([decorations, configName]
 		{
-			setOption(configName + ".bezel", decorations->getSelected() == _("NONE") ? "none" : decorations->getSelected() == _("AUTO") ? "" : decorations->getSelected());
+			GameSettings::getInstance()->set(configName + ".bezel", decorations->getSelected() == _("NONE") ? "none" : decorations->getSelected() == _("AUTO") ? "" : decorations->getSelected());
 		});
 }
 

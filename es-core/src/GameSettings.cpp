@@ -168,7 +168,7 @@ GameSettings* GameSettings::getInstance()
 
 std::string GameSettings::get(const std::string& name)
 {
-	if (mPath.empty())
+	if (mPath.empty() || Utils::String::startsWith(name, "global."))
 		return SystemConf::getInstance()->get(name);
 
 	auto it = mValues.find(name);
@@ -177,7 +177,7 @@ std::string GameSettings::get(const std::string& name)
 
 bool GameSettings::set(const std::string& name, const std::string& value)
 {
-	if (mPath.empty())
+	if (mPath.empty() || Utils::String::startsWith(name, "global."))
 		return SystemConf::getInstance()->set(name, value);
 
 	const std::string newValue = value == "auto" ? "" : value;
