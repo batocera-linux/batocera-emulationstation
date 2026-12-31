@@ -1,5 +1,6 @@
 #include "GuiGamesSettings.h"
 #include "SystemConf.h"
+#include "GameSettings.h"
 #include "components/SwitchComponent.h"
 #include "ThemeData.h"
 #include "ApiSystem.h"
@@ -137,7 +138,7 @@ void GuiGamesSettings::addSettingsOptions()
 	// Screen ratio choice
 	if (!hasGlobalFeature("ratio"))
 	{
-		auto ratio_choice = createRatioOptionList(mWindow, "global");
+		auto ratio_choice = createRatioOptionList(mWindow, SystemConf::getInstance()->get("global.ratio"));
 		addWithDescription(_("GAME ASPECT RATIO"), _("Force the game to render in this aspect ratio."), ratio_choice);
 		addSaveFunc([ratio_choice] { SystemConf::getInstance()->set("global.ratio", ratio_choice->getSelected()); });
 	}
@@ -145,7 +146,7 @@ void GuiGamesSettings::addSettingsOptions()
 	// video resolution mode
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RESOLUTION) && !hasGlobalFeature("videomode"))
 	{
-		auto videoModeOptionList = createVideoResolutionModeOptionList(mWindow, "global");
+		auto videoModeOptionList = createVideoResolutionModeOptionList(mWindow, SystemConf::getInstance()->get("global.videomode"));
 		addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution. Does not affect the rendering resolution."), videoModeOptionList);
 		addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("global.videomode", videoModeOptionList->getSelected()); });
 	}
@@ -709,33 +710,50 @@ void GuiGamesSettings::openMissingBiosSettings()
 	GuiBios::show(mWindow);
 }
 
+// The screens below edit the global options (SystemConf) or the options of a system / a game (GameSettings)
+static std::string getOption(const std::string& name)
+{
+	if (Utils::String::startsWith(name, "global."))
+		return SystemConf::getInstance()->get(name);
+
+	return GameSettings::getInstance()->get(name);
+}
+
+static void setOption(const std::string& name, const std::string& value)
+{
+	if (Utils::String::startsWith(name, "global."))
+		SystemConf::getInstance()->set(name, value);
+	else
+		GameSettings::getInstance()->set(name, value);
+}
+
 void GuiGamesSettings::openLatencyReductionConfiguration(Window* mWindow, std::string configName)
 {
 	GuiSettings* guiLatency = new GuiSettings(mWindow, _("LATENCY REDUCTION").c_str());
 
 	// run-ahead
 	auto runahead_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("RUN-AHEAD FRAMES"));
-	runahead_enabled->addRange({ { _("AUTO"), "" }, { _("NONE"), "0" }, { "1", "1" }, { "2", "2" }, { "3", "3" }, { "4", "4" }, { "5", "5" }, { "6", "6" } }, SystemConf::getInstance()->get(configName + ".runahead"));
+	runahead_enabled->addRange({ { _("AUTO"), "" }, { _("NONE"), "0" }, { "1", "1" }, { "2", "2" }, { "3", "3" }, { "4", "4" }, { "5", "5" }, { "6", "6" } }, getOption(configName + ".runahead"));
 	guiLatency->addWithDescription(_("RUN-AHEAD FRAMES"), _("High numbers can result in visible jitter."), runahead_enabled);
-	guiLatency->addSaveFunc([configName, runahead_enabled] { SystemConf::getInstance()->set(configName + ".runahead", runahead_enabled->getSelected()); });
+	guiLatency->addSaveFunc([configName, runahead_enabled] { setOption(configName + ".runahead", runahead_enabled->getSelected()); });
 
 	// second instance
 	auto secondinstance = std::make_shared<OptionListComponent<std::string>>(mWindow, _("USE SECOND INSTANCE FOR RUN-AHEAD"));
-	secondinstance->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".secondinstance"));
+	secondinstance->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, getOption(configName + ".secondinstance"));
 	guiLatency->addWithDescription(_("USE SECOND INSTANCE FOR RUN-AHEAD"), _("Can prevent audio skips on button presses."), secondinstance);
-	guiLatency->addSaveFunc([configName, secondinstance] { SystemConf::getInstance()->set(configName + ".secondinstance", secondinstance->getSelected()); });
+	guiLatency->addSaveFunc([configName, secondinstance] { setOption(configName + ".secondinstance", secondinstance->getSelected()); });
 
 	// auto frame delay
 	auto video_frame_delay_auto = std::make_shared<OptionListComponent<std::string>>(mWindow, _("AUTOMATIC FRAME DELAY"));
-	video_frame_delay_auto->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".video_frame_delay_auto"));
+	video_frame_delay_auto->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, getOption(configName + ".video_frame_delay_auto"));
 	guiLatency->addWithDescription(_("AUTO FRAME DELAY"), _("Automatically decrease frame delay temporarily to prevent frame drops. Can introduce stuttering."), video_frame_delay_auto);
-	guiLatency->addSaveFunc([configName, video_frame_delay_auto] { SystemConf::getInstance()->set(configName + ".video_frame_delay_auto", video_frame_delay_auto->getSelected()); });
+	guiLatency->addSaveFunc([configName, video_frame_delay_auto] { setOption(configName + ".video_frame_delay_auto", video_frame_delay_auto->getSelected()); });
 
 	// variable refresh rate (freesync, gsync, etc.)
 	auto vrr_runloop_enable = std::make_shared<OptionListComponent<std::string>>(mWindow, _("VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"));
-	vrr_runloop_enable->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".vrr_runloop_enable"));
+	vrr_runloop_enable->addRange({ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } }, getOption(configName + ".vrr_runloop_enable"));
 	guiLatency->addWithDescription(_("VARIABLE REFRESH RATE"), _("Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."), vrr_runloop_enable);
-	guiLatency->addSaveFunc([configName, vrr_runloop_enable] { SystemConf::getInstance()->set(configName + ".vrr_runloop_enable", vrr_runloop_enable->getSelected()); });
+	guiLatency->addSaveFunc([configName, vrr_runloop_enable] { setOption(configName + ".vrr_runloop_enable", vrr_runloop_enable->getSelected()); });
 
 	mWindow->pushGui(guiLatency);
 }
@@ -750,49 +768,50 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 	if (configName == "global" && Utils::String::startsWith(feat.value, configName + "."))
 		storageName = feat.value;
 
+	std::string storedValue = getOption(storageName);
+	auto saveValue = [storageName](const std::string& value) { setOption(storageName, value); };
+
 	if (feat.preset == "input")
 	{
-		settings->addInputTextConfigRow(pgettext("game_options", feat.name.c_str()), storageName, false);
+		settings->addInputTextRow(pgettext("game_options", feat.name.c_str()), storedValue, false, nullptr, saveValue);
 		return;
 	}
 
 	if (feat.preset == "password")
 	{
-		settings->addInputTextConfigRow(pgettext("game_options", feat.name.c_str()), storageName, true);
+		settings->addInputTextRow(pgettext("game_options", feat.name.c_str()), storedValue, true, nullptr, saveValue);
 		return;
 	}
 
 	if (feat.preset == "image")
 	{
-		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storageName, GuiFileBrowser::IMAGES);
+		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storedValue, GuiFileBrowser::IMAGES, saveValue);
 		return;
 	}
 
 	if (feat.preset == "video")
 	{
-		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storageName, GuiFileBrowser::VIDEO);
+		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storedValue, GuiFileBrowser::VIDEO, saveValue);
 		return;
 	}
 
 	if (feat.preset == "folder")
 	{
-		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storageName, GuiFileBrowser::DIRECTORY);
+		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storedValue, GuiFileBrowser::DIRECTORY, saveValue);
 		return;
 	}
 
 	if (feat.preset == "document")
 	{
-		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storageName, GuiFileBrowser::MANUALS);
+		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storedValue, GuiFileBrowser::MANUALS, saveValue);
 		return;
 	}
 
 	if (feat.preset == "files")
 	{
-		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storageName, GuiFileBrowser::FILES);
+		settings->addFileBrowser(pgettext("game_options", feat.name.c_str()), storedValue, GuiFileBrowser::FILES, saveValue);
 		return;
 	}
-
-	std::string storedValue = SystemConf::getInstance()->get(storageName);
 
 	std::string inheritedValue;
 	if (!Utils::String::startsWith(storageName, "global."))
@@ -818,7 +837,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		if (dotPos != std::string::npos)
 		{
 			std::string globalSetting = "global." + systemSetting.substr(dotPos + 1);
-			std::string globalStoredValue = SystemConf::getInstance()->get(globalSetting);
+			std::string globalStoredValue = getOption(globalSetting);
 			if (!globalStoredValue.empty() && globalStoredValue != "auto" && globalStoredValue != storedValue)
 				inheritedValue = globalStoredValue;
 		}
@@ -826,7 +845,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		// Then take the system option
 		if (querySystemSetting)
 		{
-			std::string systemStoredValue = SystemConf::getInstance()->get(systemSetting);
+			std::string systemStoredValue = getOption(systemSetting);
 			if (!systemStoredValue.empty() && systemStoredValue != "auto" && systemStoredValue != storedValue)
 				inheritedValue = systemStoredValue;
 		}
@@ -842,7 +861,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), switchComponent);
 
-		settings->addSaveFunc([storageName, switchComponent] { SystemConf::getInstance()->set(storageName, switchComponent->getState() ? "1" : ""); });
+		settings->addSaveFunc([storageName, switchComponent] { setOption(storageName, switchComponent->getState() ? "1" : ""); });
 		return;
 	}
 
@@ -858,7 +877,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), switchComponent);
 
-		settings->addSaveFunc([storageName, switchComponent] { SystemConf::getInstance()->set(storageName, switchComponent->getAutoState() ? "" : (switchComponent->getState() ? "1" : "0")); });
+		settings->addSaveFunc([storageName, switchComponent] { setOption(storageName, switchComponent->getAutoState() ? "" : (switchComponent->getState() ? "1" : "0")); });
 		return;
 	}
 
@@ -872,7 +891,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), switchComponent);
 
-		settings->addSaveFunc([storageName, switchComponent] { SystemConf::getInstance()->set(storageName, switchComponent->getState() ? "" : "0"); });
+		settings->addSaveFunc([storageName, switchComponent] { setOption(storageName, switchComponent->getState() ? "" : "0"); });
 		return;
 	}
 
@@ -886,7 +905,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), switchComponent);
 
-		settings->addSaveFunc([storageName, switchComponent] { SystemConf::getInstance()->set(storageName, switchComponent->getState() ? "" : "1"); });
+		settings->addSaveFunc([storageName, switchComponent] { setOption(storageName, switchComponent->getState() ? "" : "1"); });
 		return;
 	}
 
@@ -919,7 +938,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		else
 			settings->addWithLabel(pgettext("game_options", feat.name.c_str()), sliderComponent);
 
-		settings->addSaveFunc([storageName, sliderComponent] { SystemConf::getInstance()->set(storageName, std::to_string(sliderComponent->getValue())); });
+		settings->addSaveFunc([storageName, sliderComponent] { setOption(storageName, std::to_string(sliderComponent->getValue())); });
 		return;
 	}
 
@@ -963,12 +982,12 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 			// If the value is AUTO, save an empty string
 			if (sliderComponent->getAuto())
 			{
-				SystemConf::getInstance()->set(storageName, "");
+				setOption(storageName, "");
 			}
 			else
 			{
 				// Save the actual slider value
-				SystemConf::getInstance()->set(storageName, std::to_string(value));
+				setOption(storageName, std::to_string(value));
 			}
 			});
 
@@ -1091,7 +1110,7 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 	else
 		settings->addWithLabel(pgettext("game_options", feat.name.c_str()), item);
 
-	settings->addSaveFunc([item, storageName] { SystemConf::getInstance()->set(storageName, item->getSelected()); });
+	settings->addSaveFunc([item, storageName] { setOption(storageName, item->getSelected()); });
 }
 
 void GuiGamesSettings::addFeatures(const VectorEx<CustomFeature>& allFeatures, Window* window, GuiSettings* settings, const std::string& configName, const std::string& system, const std::string& emulator, const std::string& core, const std::string& defaultGroupName, bool addDefaultGroupOnlyIfNotFirst)
@@ -1192,7 +1211,7 @@ std::string GuiGamesSettings::getFeatureMenuDescription(const std::string& confi
 	for (auto item : items)
 	{
 		std::string storageName = configName + "." + item.value;
-		std::string storedValue = SystemConf::getInstance()->get(storageName);
+		std::string storedValue = getOption(storageName);
 		if (!storedValue.empty())
 		{
 			std::string text = pgettext("game_options", item.name.c_str());
@@ -1286,7 +1305,7 @@ void GuiGamesSettings::addDecorationSetOptionListComponent(Window* window, GuiSe
 	for (auto set : sets)
 		items.push_back(set.name);
 
-	std::string bezel = SystemConf::getInstance()->get(configName + ".bezel");
+	std::string bezel = getOption(configName + ".bezel");
 
 	for (auto item : items)
 		decorations->add(item, item, (bezel == item) || (bezel == "none" && item == _("NONE")) || (bezel == "" && item == _("AUTO")));
@@ -1297,7 +1316,7 @@ void GuiGamesSettings::addDecorationSetOptionListComponent(Window* window, GuiSe
 	parentWindow->addWithLabel(_("DECORATION SET"), decorations);
 	parentWindow->addSaveFunc([decorations, configName]
 		{
-			SystemConf::getInstance()->set(configName + ".bezel", decorations->getSelected() == _("NONE") ? "none" : decorations->getSelected() == _("AUTO") ? "" : decorations->getSelected());
+			setOption(configName + ".bezel", decorations->getSelected() == _("NONE") ? "none" : decorations->getSelected() == _("AUTO") ? "" : decorations->getSelected());
 		});
 }
 
@@ -1375,8 +1394,8 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 				}
 				else
 				{
-					SystemConf::getInstance()->set(configName + ".emulator", newEmul);
-					SystemConf::getInstance()->set(configName + ".core", newCore);
+					GameSettings::getInstance()->set(configName + ".emulator", newEmul);
+					GameSettings::getInstance()->set(configName + ".core", newCore);
 				}
 
 				popSpecificConfigurationGui(mWindow, title, configName, systemData, fileData);
@@ -1392,44 +1411,44 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 	// Screen ratio choice
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::ratio))
 	{
-		auto ratio_choice = createRatioOptionList(mWindow, configName);
+		auto ratio_choice = createRatioOptionList(mWindow, GameSettings::getInstance()->get(configName + ".ratio"));
 		systemConfiguration->addWithDescription(_("GAME ASPECT RATIO"), _("Force the game to render in this aspect ratio."), ratio_choice);
-		systemConfiguration->addSaveFunc([configName, ratio_choice] { SystemConf::getInstance()->set(configName + ".ratio", ratio_choice->getSelected()); });
+		systemConfiguration->addSaveFunc([configName, ratio_choice] { GameSettings::getInstance()->set(configName + ".ratio", ratio_choice->getSelected()); });
 	}
 
 	// video resolution mode
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::videomode))
 	{
-		auto videoResolutionMode_choice = createVideoResolutionModeOptionList(mWindow, configName);
+		auto videoResolutionMode_choice = createVideoResolutionModeOptionList(mWindow, GameSettings::getInstance()->get(configName + ".videomode"));
 		systemConfiguration->addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution. Does not affect the rendering resolution."), videoResolutionMode_choice);
-		systemConfiguration->addSaveFunc([configName, videoResolutionMode_choice] { SystemConf::getInstance()->set(configName + ".videomode", videoResolutionMode_choice->getSelected()); });
+		systemConfiguration->addSaveFunc([configName, videoResolutionMode_choice] { GameSettings::getInstance()->set(configName + ".videomode", videoResolutionMode_choice->getSelected()); });
 	}
 
 	// smoothing
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::smooth))
 	{
 		auto smoothing_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SMOOTH GAMES (BILINEAR FILTERING)"));
-		smoothing_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".smooth"));
+		smoothing_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF"), "0" } }, GameSettings::getInstance()->get(configName + ".smooth"));
 		systemConfiguration->addWithLabel(_("SMOOTH GAMES (BILINEAR FILTERING)"), smoothing_enabled);
-		systemConfiguration->addSaveFunc([configName, smoothing_enabled] { SystemConf::getInstance()->set(configName + ".smooth", smoothing_enabled->getSelected()); });
+		systemConfiguration->addSaveFunc([configName, smoothing_enabled] { GameSettings::getInstance()->set(configName + ".smooth", smoothing_enabled->getSelected()); });
 	}
 
 	// Rewind
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::rewind))
 	{
 		auto rewind_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("REWIND"));
-		rewind_enabled->addRange({ { _("AUTO"), "auto" }, { _("ON") , "1" }, { _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".rewind"));
+		rewind_enabled->addRange({ { _("AUTO"), "auto" }, { _("ON") , "1" }, { _("OFF"), "0" } }, GameSettings::getInstance()->get(configName + ".rewind"));
 		systemConfiguration->addWithLabel(_("REWIND"), rewind_enabled);
-		systemConfiguration->addSaveFunc([configName, rewind_enabled] { SystemConf::getInstance()->set(configName + ".rewind", rewind_enabled->getSelected()); });
+		systemConfiguration->addSaveFunc([configName, rewind_enabled] { GameSettings::getInstance()->set(configName + ".rewind", rewind_enabled->getSelected()); });
 	}
 
 	// AUTO SAVE/LOAD
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::autosave) && !customFeatures.hasFeature("autosave"))
 	{
 		auto autosave_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("AUTO SAVE/LOAD ON GAME LAUNCH"));
-		autosave_enabled->addRange({ { _("AUTO"), "auto" }, { _("ON") , "1" }, { _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".autosave"));
+		autosave_enabled->addRange({ { _("AUTO"), "auto" }, { _("ON") , "1" }, { _("OFF"), "0" } }, GameSettings::getInstance()->get(configName + ".autosave"));
 		systemConfiguration->addWithDescription(_("AUTO SAVE/LOAD ON GAME LAUNCH"), _("Load latest savestate on game launch and save state when exiting game."), autosave_enabled);
-		systemConfiguration->addSaveFunc([configName, autosave_enabled] { SystemConf::getInstance()->set(configName + ".autosave", autosave_enabled->getSelected()); });
+		systemConfiguration->addSaveFunc([configName, autosave_enabled] { GameSettings::getInstance()->set(configName + ".autosave", autosave_enabled->getSelected()); });
 	}
 
 	// Shaders preset
@@ -1439,7 +1458,7 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 		auto installedShaders = ApiSystem::getInstance()->getShaderList(systemData->getName(), currentEmulator, currentCore);
 		if (installedShaders.size() > 0)
 		{
-			std::string currentShader = SystemConf::getInstance()->get(configName + ".shaderset");
+			std::string currentShader = GameSettings::getInstance()->get(configName + ".shaderset");
 
 			auto shaders_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("SHADER SET"), false);
 			shaders_choices->add(_("AUTO"), "auto", currentShader.empty() || currentShader == "auto");
@@ -1452,7 +1471,7 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 				shaders_choices->selectFirstItem();
 
 			systemConfiguration->addWithLabel(_("SHADER SET"), shaders_choices);
-			systemConfiguration->addSaveFunc([configName, shaders_choices] { SystemConf::getInstance()->set(configName + ".shaderset", shaders_choices->getSelected()); });
+			systemConfiguration->addSaveFunc([configName, shaders_choices] { GameSettings::getInstance()->set(configName + ".shaderset", shaders_choices->getSelected()); });
 		}
 	}
 
@@ -1463,7 +1482,7 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 		auto installedVideofilters = ApiSystem::getInstance()->getVideoFilterList(systemData->getName(), currentEmulator, currentCore);
 		if (installedVideofilters.size() > 0)
 		{
-			std::string currentVideofilter = SystemConf::getInstance()->get(configName + ".videofilter");
+			std::string currentVideofilter = GameSettings::getInstance()->get(configName + ".videofilter");
 
 			auto videofilters_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("VIDEO FILTER"), false);
 			videofilters_choices->add(_("AUTO"), "auto", currentVideofilter.empty() || currentVideofilter == "auto");
@@ -1476,7 +1495,7 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 				videofilters_choices->selectFirstItem();
 
 			systemConfiguration->addWithLabel(_("VIDEO FILTER"), videofilters_choices);
-			systemConfiguration->addSaveFunc([configName, videofilters_choices] { SystemConf::getInstance()->set(configName + ".videofilter", videofilters_choices->getSelected()); });
+			systemConfiguration->addSaveFunc([configName, videofilters_choices] { GameSettings::getInstance()->set(configName + ".videofilter", videofilters_choices->getSelected()); });
 		}
 	}
 
@@ -1484,9 +1503,9 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::pixel_perfect))
 	{
 		auto integerscale_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("INTEGER SCALING (PIXEL PERFECT)"));
-		integerscale_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".integerscale"));
+		integerscale_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF"), "0" } }, GameSettings::getInstance()->get(configName + ".integerscale"));
 		systemConfiguration->addWithLabel(_("INTEGER SCALING (PIXEL PERFECT)"), integerscale_enabled);
-		systemConfiguration->addSaveFunc([integerscale_enabled, configName] { SystemConf::getInstance()->set(configName + ".integerscale", integerscale_enabled->getSelected()); });
+		systemConfiguration->addSaveFunc([integerscale_enabled, configName] { GameSettings::getInstance()->set(configName + ".integerscale", integerscale_enabled->getSelected()); });
 	}
 
 	// decorations
@@ -1504,53 +1523,52 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 
 					// stretch bezels
 					auto bezel_stretch_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("STRETCH BEZELS (4K & ULTRAWIDE)"));
-					bezel_stretch_enabled->add(_("AUTO"), "auto", SystemConf::getInstance()->get(configName + ".bezel_stretch") != "0" && SystemConf::getInstance()->get(configName + ".bezel_stretch") != "1");
-					bezel_stretch_enabled->add(_("ON"), "1", SystemConf::getInstance()->get(configName + ".bezel_stretch") == "1");
-					bezel_stretch_enabled->add(_("OFF"), "0", SystemConf::getInstance()->get(configName + ".bezel_stretch") == "0");
+					bezel_stretch_enabled->add(_("AUTO"), "auto", GameSettings::getInstance()->get(configName + ".bezel_stretch") != "0" && GameSettings::getInstance()->get(configName + ".bezel_stretch") != "1");
+					bezel_stretch_enabled->add(_("ON"), "1", GameSettings::getInstance()->get(configName + ".bezel_stretch") == "1");
+					bezel_stretch_enabled->add(_("OFF"), "0", GameSettings::getInstance()->get(configName + ".bezel_stretch") == "0");
 					decorations_window->addWithLabel(_("STRETCH BEZELS (4K & ULTRAWIDE)"), bezel_stretch_enabled);
 					decorations_window->addSaveFunc([bezel_stretch_enabled, configName] {
 						if (bezel_stretch_enabled->changed()) {
-							SystemConf::getInstance()->set(configName + ".bezel_stretch", bezel_stretch_enabled->getSelected());
-							SystemConf::getInstance()->saveSystemConf();
+							GameSettings::getInstance()->set(configName + ".bezel_stretch", bezel_stretch_enabled->getSelected());
+							GameSettings::getInstance()->save();
 						}
 						});
 
 					// tattoo and controller overlays
 					auto bezel_tattoo = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SHOW CONTROLLER OVERLAYS"));
-					bezel_tattoo->add(_("AUTO"), "auto", SystemConf::getInstance()->get(configName + ".bezel.tattoo") != "0"
-						&& SystemConf::getInstance()->get(configName + ".bezel.tattoo") != "system"
-						&& SystemConf::getInstance()->get(configName + ".bezel.tattoo") != "custom");
-					bezel_tattoo->add(_("NO"), "0", SystemConf::getInstance()->get(configName + ".bezel.tattoo") == "0");
-					bezel_tattoo->add(_("SYSTEM CONTROLLERS"), "system", SystemConf::getInstance()->get(configName + ".bezel.tattoo") == "system");
-					bezel_tattoo->add(_("CUSTOM .PNG IMAGE"), "custom", SystemConf::getInstance()->get(configName + ".bezel.tattoo") == "custom");
+					bezel_tattoo->add(_("AUTO"), "auto", GameSettings::getInstance()->get(configName + ".bezel.tattoo") != "0"
+						&& GameSettings::getInstance()->get(configName + ".bezel.tattoo") != "system"
+						&& GameSettings::getInstance()->get(configName + ".bezel.tattoo") != "custom");
+					bezel_tattoo->add(_("NO"), "0", GameSettings::getInstance()->get(configName + ".bezel.tattoo") == "0");
+					bezel_tattoo->add(_("SYSTEM CONTROLLERS"), "system", GameSettings::getInstance()->get(configName + ".bezel.tattoo") == "system");
+					bezel_tattoo->add(_("CUSTOM .PNG IMAGE"), "custom", GameSettings::getInstance()->get(configName + ".bezel.tattoo") == "custom");
 					decorations_window->addWithLabel(_("SHOW CONTROLLER OVERLAYS"), bezel_tattoo);
 					decorations_window->addSaveFunc([bezel_tattoo, configName] {
 						if (bezel_tattoo->changed()) {
-							SystemConf::getInstance()->set(configName + ".bezel.tattoo", bezel_tattoo->getSelected());
-							SystemConf::getInstance()->saveSystemConf();
+							GameSettings::getInstance()->set(configName + ".bezel.tattoo", bezel_tattoo->getSelected());
+							GameSettings::getInstance()->save();
 						}
 						});
 
 					auto bezel_tattoo_corner = std::make_shared<OptionListComponent<std::string>>(mWindow, _("OVERLAY CORNER"));
-					bezel_tattoo_corner->add(_("AUTO"), "auto", SystemConf::getInstance()->get(configName + ".bezel.tattoo_corner") != "NW"
-						&& SystemConf::getInstance()->get(configName + ".bezel.tattoo_corner") != "NE"
-						&& SystemConf::getInstance()->get(configName + ".bezel.tattoo_corner") != "SE"
-						&& SystemConf::getInstance()->get(configName + ".bezel.tattoo_corner") != "SW");
-					bezel_tattoo_corner->add(_("NORTH WEST"), "NW", SystemConf::getInstance()->get(configName + ".bezel.tattoo_corner") == "NW");
-					bezel_tattoo_corner->add(_("NORTH EAST"), "NE", SystemConf::getInstance()->get(configName + ".bezel.tattoo_corner") == "NE");
-					bezel_tattoo_corner->add(_("SOUTH EAST"), "SE", SystemConf::getInstance()->get(configName + ".bezel.tattoo_corner") == "SE");
-					bezel_tattoo_corner->add(_("SOUTH WEST"), "SW", SystemConf::getInstance()->get(configName + ".bezel.tattoo_corner") == "SW");
+					bezel_tattoo_corner->add(_("AUTO"), "auto", GameSettings::getInstance()->get(configName + ".bezel.tattoo_corner") != "NW"
+						&& GameSettings::getInstance()->get(configName + ".bezel.tattoo_corner") != "NE"
+						&& GameSettings::getInstance()->get(configName + ".bezel.tattoo_corner") != "SE"
+						&& GameSettings::getInstance()->get(configName + ".bezel.tattoo_corner") != "SW");
+					bezel_tattoo_corner->add(_("NORTH WEST"), "NW", GameSettings::getInstance()->get(configName + ".bezel.tattoo_corner") == "NW");
+					bezel_tattoo_corner->add(_("NORTH EAST"), "NE", GameSettings::getInstance()->get(configName + ".bezel.tattoo_corner") == "NE");
+					bezel_tattoo_corner->add(_("SOUTH EAST"), "SE", GameSettings::getInstance()->get(configName + ".bezel.tattoo_corner") == "SE");
+					bezel_tattoo_corner->add(_("SOUTH WEST"), "SW", GameSettings::getInstance()->get(configName + ".bezel.tattoo_corner") == "SW");
 					decorations_window->addWithLabel(_("OVERLAY CORNER"), bezel_tattoo_corner);
 					decorations_window->addSaveFunc([bezel_tattoo_corner, configName] {
 						if (bezel_tattoo_corner->changed()) {
-							SystemConf::getInstance()->set(configName + ".bezel.tattoo_corner", bezel_tattoo_corner->getSelected());
-							SystemConf::getInstance()->saveSystemConf();
+							GameSettings::getInstance()->set(configName + ".bezel.tattoo_corner", bezel_tattoo_corner->getSelected());
+							GameSettings::getInstance()->save();
 						}
 						});
 
-					std::string tatpath = configName + ".bezel.tattoo_file";
-					const char* bezelpath = const_cast<char*>(tatpath.data());
-					decorations_window->addInputTextConfigRow(_("CUSTOM .PNG IMAGE PATH"), bezelpath, false);
+					decorations_window->addInputTextRow(_("CUSTOM .PNG IMAGE PATH"), GameSettings::getInstance()->get(configName + ".bezel.tattoo_file"), false, nullptr,
+						[configName](const std::string& value) { GameSettings::getInstance()->set(configName + ".bezel.tattoo_file", value); });
 
 					mWindow->pushGui(decorations_window);
 				});
@@ -1718,9 +1736,9 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 		if (CustomFeatures::FeaturesLoaded || (!CustomFeatures::FeaturesLoaded && systemData->getName() == "ps2")) // only for ps2
 		{
 			auto fullboot_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("FULL BOOT"));
-			fullboot_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".fullboot"));
+			fullboot_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF"), "0" } }, GameSettings::getInstance()->get(configName + ".fullboot"));
 			systemConfiguration->addWithLabel(_("FULL BOOT"), fullboot_enabled);
-			systemConfiguration->addSaveFunc([fullboot_enabled, configName] { SystemConf::getInstance()->set(configName + ".fullboot", fullboot_enabled->getSelected()); });
+			systemConfiguration->addSaveFunc([fullboot_enabled, configName] { GameSettings::getInstance()->set(configName + ".fullboot", fullboot_enabled->getSelected()); });
 		}
 	}
 
@@ -1730,9 +1748,9 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 		if (CustomFeatures::FeaturesLoaded || (!CustomFeatures::FeaturesLoaded && systemData->getName() == "wii"))  // only for wii
 		{
 			auto emulatedwiimotes_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("EMULATED WIIMOTES"));
-			emulatedwiimotes_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".emulatedwiimotes"));
+			emulatedwiimotes_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF"), "0" } }, GameSettings::getInstance()->get(configName + ".emulatedwiimotes"));
 			systemConfiguration->addWithLabel(_("EMULATED WIIMOTES"), emulatedwiimotes_enabled);
-			systemConfiguration->addSaveFunc([emulatedwiimotes_enabled, configName] { SystemConf::getInstance()->set(configName + ".emulatedwiimotes", emulatedwiimotes_enabled->getSelected()); });
+			systemConfiguration->addSaveFunc([emulatedwiimotes_enabled, configName] { GameSettings::getInstance()->set(configName + ".emulatedwiimotes", emulatedwiimotes_enabled->getSelected()); });
 		}
 	}
 
@@ -1742,16 +1760,16 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 		if (CustomFeatures::FeaturesLoaded || (!CustomFeatures::FeaturesLoaded && systemData->getName() == "3ds"))  // only for 3ds
 		{
 			auto changescreen_layout = std::make_shared<OptionListComponent<std::string>>(mWindow, _("CHANGE SCREEN LAYOUT"));
-			changescreen_layout->addRange({ { _("AUTO"), "auto" },{ _("LARGE SCREEN") , "2" },{ _("SIDE BY SIDE"), "3" } }, SystemConf::getInstance()->get(configName + ".layout_option"));
+			changescreen_layout->addRange({ { _("AUTO"), "auto" },{ _("LARGE SCREEN") , "2" },{ _("SIDE BY SIDE"), "3" } }, GameSettings::getInstance()->get(configName + ".layout_option"));
 			systemConfiguration->addWithLabel(_("CHANGE SCREEN LAYOUT"), changescreen_layout);
-			systemConfiguration->addSaveFunc([changescreen_layout, configName] { SystemConf::getInstance()->set(configName + ".layout_option", changescreen_layout->getSelected()); });
+			systemConfiguration->addSaveFunc([changescreen_layout, configName] { GameSettings::getInstance()->set(configName + ".layout_option", changescreen_layout->getSelected()); });
 		}
 	}
 
 	// psp internal resolution
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::internal_resolution))
 	{
-		std::string curResol = SystemConf::getInstance()->get(configName + ".internalresolution");
+		std::string curResol = GameSettings::getInstance()->get(configName + ".internalresolution");
 
 		auto internalresolution = std::make_shared<OptionListComponent<std::string>>(mWindow, _("INTERNAL RESOLUTION"));
 		internalresolution->add(_("AUTO"), "auto", curResol.empty() || curResol == "auto");
@@ -1770,7 +1788,7 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 		if (CustomFeatures::FeaturesLoaded || (!CustomFeatures::FeaturesLoaded && (systemData->getName() == "psp" || systemData->getName() == "wii" || systemData->getName() == "gamecube"))) // only for psp, wii, gamecube
 		{
 			systemConfiguration->addWithLabel(_("INTERNAL RESOLUTION"), internalresolution);
-			systemConfiguration->addSaveFunc([internalresolution, configName] { SystemConf::getInstance()->set(configName + ".internalresolution", internalresolution->getSelected()); });
+			systemConfiguration->addSaveFunc([internalresolution, configName] { GameSettings::getInstance()->set(configName + ".internalresolution", internalresolution->getSelected()); });
 		}
 	}
 
@@ -1781,9 +1799,9 @@ void GuiGamesSettings::popSpecificConfigurationGui(Window* mWindow, std::string 
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::autocontrollers))
 	{
 		auto autoControllers = std::make_shared<OptionListComponent<std::string>>(mWindow, _("AUTOCONFIGURE CONTROLLERS"));
-		autoControllers->addRange({ { _("AUTO"), "" },{ _("ON"), "0" },{ _("OFF"), "1" } }, SystemConf::getInstance()->get(configName + ".disableautocontrollers"));
+		autoControllers->addRange({ { _("AUTO"), "" },{ _("ON"), "0" },{ _("OFF"), "1" } }, GameSettings::getInstance()->get(configName + ".disableautocontrollers"));
 		systemConfiguration->addWithLabel(_("AUTOCONFIGURE CONTROLLERS"), autoControllers);
-		systemConfiguration->addSaveFunc([configName, autoControllers] { SystemConf::getInstance()->set(configName + ".disableautocontrollers", autoControllers->getSelected()); });
+		systemConfiguration->addSaveFunc([configName, autoControllers] { GameSettings::getInstance()->set(configName + ".disableautocontrollers", autoControllers->getSelected()); });
 	}
 
 	if (fileData == nullptr && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && systemData->isCurrentFeatureSupported(EmulatorFeatures::Features::padTokeyboard))

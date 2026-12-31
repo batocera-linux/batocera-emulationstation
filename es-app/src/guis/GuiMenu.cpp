@@ -1,4 +1,5 @@
 #include "guis/GuiMenu.h"
+#include "GameSettings.h"
 #include "guis/GuiRommSettings.h"
 #include "romm/RommConfig.h"
 
@@ -570,8 +571,8 @@ void GuiMenu::openSystemEmulatorSettings(SystemData* system)
 
 	s->addSaveFunc([system, emul_choice, core_choice]
 	{
-		Settings::getInstance()->setString(system->getName() + ".emulator", emul_choice->getSelected());
-		Settings::getInstance()->setString(system->getName() + ".core", core_choice->getSelected());
+		GameSettings::getInstance()->set(system->getName() + ".emulator", emul_choice->getSelected());
+		GameSettings::getInstance()->set(system->getName() + ".core", core_choice->getSelected());
 	});
 
 	mWindow->pushGui(s);

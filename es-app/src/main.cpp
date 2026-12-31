@@ -30,6 +30,7 @@
 #include <time.h>
 #include "LocaleES.h"
 #include <SystemConf.h>
+#include "GameSettings.h"
 #include "ApiSystem.h"
 #include "AudioManager.h"
 #include "NetworkThread.h"
@@ -624,6 +625,8 @@ int main(int argc, char* argv[])
 		TextureData::PdfHandler = ApiSystem::getInstance();
 	
 	threadPool->wait(); // Wait for what's necessary for loadSystemConfigFile
+
+	GameSettings::getInstance(); // Load it now, SystemData::loadConfig uses threads
 
 	const char* errorMsg = NULL;
 	if (!loadSystemConfigFile(splashScreen && splashScreenProgress ? &window : nullptr, &errorMsg))

@@ -6,6 +6,7 @@
 #include "Window.h"
 #include "LocaleES.h"
 #include "SystemConf.h"
+#include "GameSettings.h"
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiMsgBox.h"
@@ -93,6 +94,7 @@ void GuiSettings::save()
 
 	Settings::getInstance()->saveFile();
 	SystemConf::getInstance()->saveSystemConf();
+	GameSettings::getInstance()->save();
 }
 
 bool GuiSettings::input(InputConfig* config, Input input)
@@ -292,8 +294,12 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& v
 
 	row.addElement(bracket, false);
 
-	auto updateVal = [this, font, ed, password, onsave](const std::string &newVal)
+	auto currentValue = std::make_shared<std::string>(value);
+
+	auto updateVal = [this, font, ed, password, onsave, currentValue](const std::string& newVal)
 	{
+		*currentValue = newVal;
+
 		if (!password)
 		{
 			ed->setValue(newVal);
@@ -312,9 +318,9 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& v
 
 	}; // ok callback (apply new value to ed)
 
-	row.makeAcceptInputHandler([this, title, updateVal, customEditor, value, password]
+	row.makeAcceptInputHandler([this, title, updateVal, customEditor, currentValue, password]
 	{
-	  std::string data = value;
+		std::string data = *currentValue;
 #ifdef BATOCERA
 		if (password && (SystemConf::getInstance()->get("system.security.enabled") == "1"))
 			data.clear();
@@ -330,11 +336,9 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& v
 	addRow(row);
 }
 
-void GuiSettings::addFileBrowser(const std::string& title, const std::string& settingsID, GuiFileBrowser::FileTypes type, bool storeInSettings)
+void GuiSettings::addFileBrowser(const std::string& title, const std::string& value, GuiFileBrowser::FileTypes type, const std::function<void(const std::string&)>& onsave)
 {
 	Window* window = mWindow;
-
-	std::string value = storeInSettings ? Settings::getInstance()->getString(settingsID) : SystemConf::getInstance()->get(settingsID);
 
 	auto theme = ThemeData::getMenuTheme();
 
@@ -356,18 +360,12 @@ void GuiSettings::addFileBrowser(const std::string& title, const std::string& se
 	bracket->setResize(Vector2f(0, lbl->getFont()->getLetterHeight()));
 	row.addElement(bracket, false);
 
-	std::string localSettingsID = settingsID;
-	bool localStoreInSettings = storeInSettings;
-
-	auto updateVal = [this, ed, localSettingsID, localStoreInSettings](const std::string &newVal)
+	auto updateVal = [this, ed, onsave](const std::string& newVal)
 	{
-		ed->setValue(newVal);			
+		ed->setValue(newVal);
 		mMenu.updateSize();
 
-		if (localStoreInSettings)
-			Settings::getInstance()->setString(localSettingsID, newVal);
-		else
-			SystemConf::getInstance()->set(localSettingsID, newVal);
+		onsave(newVal);
 	};
 
 	row.makeAcceptInputHandler([window, title, type, ed, updateVal]
@@ -458,11 +456,10 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 	return (button == 1);
 }
 
-std::shared_ptr<OptionListComponent<std::string>> GuiSettings::createVideoResolutionModeOptionList(Window* window, std::string configname, std::string configoptname, const std::string output)
+std::shared_ptr<OptionListComponent<std::string>> GuiSettings::createVideoResolutionModeOptionList(Window* window, std::string currentVideoMode, const std::string output)
 {
 	auto videoResolutionMode_choice = std::make_shared<OptionListComponent<std::string> >(window, _("VIDEO MODE"), false);
 
-	std::string currentVideoMode = SystemConf::getInstance()->get(configname + "." + configoptname);
 	if (currentVideoMode.empty())
 		currentVideoMode = std::string("auto");
 
@@ -497,10 +494,9 @@ std::shared_ptr<OptionListComponent<std::string>> GuiSettings::createVideoResolu
 	return videoResolutionMode_choice;
 }
 
-std::shared_ptr<OptionListComponent<std::string>> GuiSettings::createRatioOptionList(Window* window, std::string configname)
+std::shared_ptr<OptionListComponent<std::string>> GuiSettings::createRatioOptionList(Window* window, std::string currentRatio)
 {
 	auto ratio_choice = std::make_shared<OptionListComponent<std::string> >(window, _("GAME ASPECT RATIO"), false);
-	std::string currentRatio = SystemConf::getInstance()->get(configname + ".ratio");
 	if (currentRatio.empty())
 		currentRatio = std::string("auto");
 

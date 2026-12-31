@@ -39,6 +39,8 @@ Paths::Paths()
 
 #if defined(WIN32) && defined(_DEBUG)
 	mSystemConfFilePath = mUserEmulationStationPath + "/batocera.conf";
+#elif defined(WIN32)
+	mGameSettingsFilePath = mUserEmulationStationPath + "/es_gamesettings.cfg";
 #endif
 
 	loadCustomConfiguration(false); // Try to detect alternate paths ( Decorations, Shaders... ) without loading overrides

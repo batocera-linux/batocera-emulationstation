@@ -21,8 +21,8 @@ public:
 
 	GuiSettings(Window* window, const std::string& title, bool tabbedUI);
 
-	static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window* window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
-	static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window* window, std::string configname);
+	static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window* window, std::string currentVideoMode, const std::string output = "");
+	static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window* window, std::string currentRatio);
 
 	virtual ~GuiSettings(); // just calls save();
 
@@ -96,7 +96,7 @@ public:
 	
 	void addInputTextConfigRow(const std::string& title, const std::string& settingsID, bool password, bool storeInSettings = false, const std::function<void(Window*, std::string/*title*/, std::string /*value*/, const std::function<void(std::string)>& onsave)>& customEditor = nullptr);
   	void addInputTextRow(const std::string& title, const std::string& value, bool password, const std::function<void(Window*, std::string/*title*/, std::string /*value*/, const std::function<void(std::string)>& onsave)>& customEditor = nullptr, const std::function<void(std::string)>& onsave = nullptr);
-	void addFileBrowser(const std::string& title, const std::string& settingsID, GuiFileBrowser::FileTypes type, bool storeInSettings = false);
+	void addFileBrowser(const std::string& title, const std::string& value, GuiFileBrowser::FileTypes type, const std::function<void(const std::string&)>& onsave);
 	
 	std::shared_ptr<SwitchComponent> addSwitch(const std::string& title, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged = nullptr, bool setCursorHere = false) { return addSwitch(title, "", settingsID, storeInSettings, onChanged, setCursorHere); }
 	std::shared_ptr<SwitchComponent> addSwitch(const std::string& title, const std::string& description, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged, bool setCursorHere = false);
