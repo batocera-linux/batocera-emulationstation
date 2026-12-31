@@ -244,7 +244,10 @@ void GameSettings::importFromSettings()
 	}
 
 	if (mImportedNames.empty())
+	{
+		saveFile(); // Create the file anyway, the import must be done only once
 		return;
+	}
 
 	const std::string settingsPath = Paths::getUserEmulationStationPath() + "/es_settings.cfg";
 	const std::string copyPath = settingsPath + ".before-gamesettings";
