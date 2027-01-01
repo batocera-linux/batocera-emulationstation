@@ -197,6 +197,12 @@ The order EmulationStation displays systems reflects the order you define them i
 
 **NOTE:** A system *must* have at least one game present in its "path" directory, or ES will ignore it! If no valid systems are found, ES will report an error and quit!
 
+**Several folders for one system:** separate them with semicolons in `<path>`:
+```xml
+<path>D:\Roms\PC;E:\More PC</path>
+```
+All games are shown in one list. The first folder is the main one: it may hold `gamelist.xml`, and paths in `gamelist.xml` are relative to it. Games in the other folders are saved there with their full path. A folder that is inside another one of the same system is ignored.
+
 See [SYSTEMS.md](SYSTEMS.md) for some live examples in EmulationStation.
 
 The following "tags" are replaced by ES in launch commands:

@@ -228,19 +228,21 @@ std::string FileData::findLocalArt(const std::string& type, std::vector<std::str
 {
 	if (Settings::getInstance()->getBool("LocalArt"))
 	{
+		const std::string root = getSystemEnvData()->getRootPathOf(getPath());
+
 		for (auto ext : exts)
 		{
-			std::string path = getSystemEnvData()->mStartPath + "/images/" + getDisplayName() + (type.empty() ? "" :  "-" + type) + ext;
+			std::string path = root + "/images/" + getDisplayName() + (type.empty() ? "" :  "-" + type) + ext;
 			if (Utils::FileSystem::exists(path))
 				return path;
 
 			if (type == "video")
 			{
-				path = getSystemEnvData()->mStartPath + "/videos/" + getDisplayName() + "-" + type + ext;
+				path = root + "/videos/" + getDisplayName() + "-" + type + ext;
 				if (Utils::FileSystem::exists(path))
 					return path;
 
-				path = getSystemEnvData()->mStartPath + "/videos/" + getDisplayName() + ext;
+				path = root + "/videos/" + getDisplayName() + ext;
 				if (Utils::FileSystem::exists(path))
 					return path;
 			}
@@ -1210,8 +1212,13 @@ void FileData::deleteGameFiles()
 		return;
 
 	std::string path = getPath();
-	if (path.empty() || getSystemEnvData()->mStartPath == path)
+	if (path.empty())
 		return;
+
+	// Never delete a whole folder of the system
+	for (const auto& root : getSystemEnvData()->getAllPaths())
+		if (root == path)
+			return;
 
 	for (auto mdd : mMetadata.getMDD())
 	{
@@ -1734,11 +1741,14 @@ static FileData* resolveParentGame(FileData* game, const std::unordered_map<std:
 	if (envData == nullptr)
 		return nullptr;
 
-	for (const auto& ext : envData->mSearchExtensions)
+	for (const auto& root : envData->getAllPaths())
 	{
-		auto it = gamesByPath.find(envData->mStartPath + "/" + cloneOf + ext);
-		if (it != gamesByPath.cend())
-			return it->second;
+		for (const auto& ext : envData->mSearchExtensions)
+		{
+			auto it = gamesByPath.find(root + "/" + cloneOf + ext);
+			if (it != gamesByPath.cend())
+				return it->second;
+		}
 	}
 
 	return nullptr;

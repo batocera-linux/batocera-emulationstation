@@ -983,7 +983,8 @@ namespace Utils
 			//std::string common = isDirectory(_common) ? getGenericPath(_common) : getParent(_common);
 
 			// check if path contains common
-			if(path.find(_common) == 0 && path != _common)
+			// "/roms/pc2/game" is not in "/roms/pc"
+			if(!_common.empty() && path.find(_common) == 0 && path != _common && (_common.back() == '/' || path[_common.length()] == '/'))
 			{
 				_contains = true;
 				int trailingSlash = _common.find_last_of('/') == (_common.length() - 1) ? 0 : 1;

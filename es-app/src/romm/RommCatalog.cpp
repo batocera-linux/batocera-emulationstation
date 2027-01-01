@@ -248,16 +248,10 @@ namespace Romm
 				sSystemFullNames[name] = fullName.empty() ? name : fullName;
 
 				// Normalized exactly like SystemData::loadSystem, so collection lines match the games' paths
-				std::string path = Utils::FileSystem::getGenericPath(system.child("path").text().get());
-				if (!path.empty() && path[0] == '~')
-				{
-					path.erase(0, 1);
-					path.insert(0, Paths::getHomePath());
-					path = Utils::FileSystem::getCanonicalPath(path);
-				}
-
-				if (!path.empty())
-					systemPaths[name] = path;
+				// RomM downloads go to the main folder
+				auto paths = SystemData::readPaths(system.child("path").text().get());
+				if (!paths.empty())
+					systemPaths[name] = paths[0];
 
 				// ".cue .CUE .m3u" -> { ".cue", ".m3u" }
 				for (auto& ext : Utils::String::splitAny(system.child("extension").text().get(), " \t\r\n,", true))
