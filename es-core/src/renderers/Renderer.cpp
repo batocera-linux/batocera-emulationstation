@@ -1022,13 +1022,15 @@ namespace Renderer
 
 	unsigned int createTexture(const Texture::Type _type, const bool _linear, const bool _repeat, const unsigned int _width, const unsigned int _height, void* _data)
 	{
-		return Instance()->createTexture(_type, _linear, _repeat, _width, _height, _data);
+		const bool linear = _linear || Settings::getInstance()->getBool("ForceFiltering");
+		return Instance()->createTexture(_type, linear, _repeat, _width, _height, _data);
 	}
 
 #if defined(USE_OPENGLES_30)
 	unsigned int createMipmappedTexture(const Texture::Type _type, const bool _linear, const bool _repeat, const unsigned int _width, const unsigned int _height, void* _data)
 	{
-		return Instance()->createMipmappedTexture(_type, _linear, _repeat, _width, _height, _data);
+		const bool linear = _linear || Settings::getInstance()->getBool("ForceFiltering");
+		return Instance()->createMipmappedTexture(_type, linear, _repeat, _width, _height, _data);
 	}
 #endif
 

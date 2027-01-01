@@ -52,6 +52,7 @@ void GuiDeveloperSettings::addVideoOptions()
 
 	addSwitch(_("SHOW FRAMERATE"), _("Also turns on the emulator's native FPS counter, if available."), "DrawFramerate", true, nullptr);
 	addSwitch(_("VSYNC"), "VSync", true, [] { Renderer::setSwapInterval(); });
+	addSwitch(_("FORCE TEXTURE FILTERING"), _("Smooths all images and videos, whatever the theme says. Applies to images loaded afterwards."), "ForceFiltering", true, nullptr);
 
 	// Antialiasing (solves flickering issues with AMD on Windows in some cases)
 	auto antiAliasing = std::make_shared<OptionListComponent<int>>(mWindow, _("ANTI-ALIASING (MSAA)"), false);

@@ -2,6 +2,7 @@
 #include "GifAnimation.h"
 
 #include "Log.h"
+#include "Settings.h"
 #include <climits>
 #include <string.h>
 #include "utils/FileSystemUtil.h"
@@ -173,12 +174,13 @@ namespace
 
 		if (resized)
 		{
+			const auto filter = Settings::getInstance()->getBool("ForceFiltering") ? STBIR_FILTER_CATMULLROM : STBIR_FILTER_BOX;
 			auto output = allocateImagePixels(rowBytes * target.y());
 			if (!output || !stbir_resize(
 				pixels.get(), sourceWidth, sourceHeight, sourceWidth * 4,
 				output.get(), target.x(), target.y(), static_cast<int>(rowBytes),
 				isWebP ? STBIR_RGBA : STBIR_4CHANNEL, STBIR_TYPE_UINT8,
-				STBIR_EDGE_CLAMP, STBIR_FILTER_BOX))
+				STBIR_EDGE_CLAMP, filter))
 				return nullptr;
 			pixels = std::move(output);
 		}
