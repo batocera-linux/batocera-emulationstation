@@ -1064,7 +1064,7 @@ bool FileData::hasContentFiles()
 
 	std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(mPath));
 	if (ext == ".m3u" || ext == ".cue" || ext == ".ccd" || ext == ".gdi")
-		return getSourceFileData()->getSystemEnvData()->isValidExtension(ext) && getSourceFileData()->getSystemEnvData()->mSearchExtensions.size() > 1;
+		return getSourceFileData()->getSystemEnvData()->isValidExtension(SystemEnvironmentData::getRomExtension(mPath)) && getSourceFileData()->getSystemEnvData()->mSearchExtensions.size() > 1;
 
 	return false;
 }

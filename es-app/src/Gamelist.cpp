@@ -68,7 +68,7 @@ FileData* findOrCreateFile(SystemData* system, const std::string& path, FileType
 			}
 
 			// Skip if the extension in the gamelist is unknown
-			if (!system->getSystemEnvData()->isValidExtension(Utils::String::toLower(Utils::FileSystem::getExtension(path))))
+			if (!system->getSystemEnvData()->isValidExtension(SystemEnvironmentData::getRomExtension(path)))
 			{
 				LOG(LogWarning) << "gameList: file extension is not known by systemlist";
 				return NULL;
@@ -197,7 +197,7 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 					std::string relative = Utils::FileSystem::removeCommonPath(path, relativeTo, contains);
 					beyondIndexDepth = contains && (int)Utils::FileSystem::getPathList(relative).size() - 1 > maxDepth;
 				}
-				if ((!fromFile || beyondIndexDepth) && system->getSystemEnvData()->isValidExtension(Utils::String::toLower(Utils::FileSystem::getExtension(path))) && Utils::FileSystem::exists(path))
+				if ((!fromFile || beyondIndexDepth) && system->getSystemEnvData()->isValidExtension(SystemEnvironmentData::getRomExtension(path)) && Utils::FileSystem::exists(path))
 					file = findOrCreateFile(system, path, type, fileMap);
 				else
 				{

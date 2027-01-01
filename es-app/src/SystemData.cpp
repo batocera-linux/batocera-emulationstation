@@ -323,6 +323,12 @@ int SystemData::getIndexDirectoryDepth()
 	return maxDepth > 0 ? maxDepth : 0;
 }
 
+std::string SystemEnvironmentData::getRomExtension(const std::string& path)
+{
+	std::string extension = Utils::FileSystem::getExtension(path);
+	return Settings::getInstance()->getBool("CaseSensitiveExtensions") ? extension : Utils::String::toLower(extension);
+}
+
 void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth, int maxDepth)
 {
 	const std::string& folderPath = folder->getPath();
@@ -363,7 +369,7 @@ void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::stri
 
 		//this is a little complicated because we allow a list of extensions to be defined (delimited with a space)
 		//we first get the extension of the file itself:
-		extension = Utils::String::toLower(Utils::FileSystem::getExtension(filePath));
+		extension = SystemEnvironmentData::getRomExtension(filePath);
 
 		//fyi, folders *can* also match the extension and be added as games - this is mostly just to support higan
 		//see issue #75: https://github.com/Aloshi/EmulationStation/issues/75
@@ -1161,7 +1167,7 @@ SystemData* SystemData::loadSystem(pugi::xml_node system, bool fullMode)
 	std::set<std::string> extensions;
 	for (auto ext : readList(system.child("extension").text().get()))
 	{
-		std::string extlow = Utils::String::toLower(ext);
+		std::string extlow = Settings::getInstance()->getBool("CaseSensitiveExtensions") ? ext : Utils::String::toLower(ext);
 		if (extensions.find(extlow) == extensions.cend())
 			extensions.insert(extlow);
 	}
