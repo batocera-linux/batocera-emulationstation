@@ -18,10 +18,13 @@ public:
 	static void editKeyboardMappings(Window* window, IKeyboardMapContainer* mapping, bool editable);
 
 private:
-	enum class Page { SETTINGS, RETROACHIEVEMENTS, NETPLAY };
+	enum class Page { SETTINGS, FEATURES, RETROACHIEVEMENTS, NETPLAY };
 
 	void loadActivePage();
 	void addSettingsOptions();
+	void addCommonFeaturesOptions();
+	void addControllerFeaturesOptions();
+	void addFeaturesOptions();	
 	void addRetroachievementsOptions();
 	void addNetplayOptions();
 	void addRelayServerOptions();
