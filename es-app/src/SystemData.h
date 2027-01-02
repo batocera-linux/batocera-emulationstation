@@ -52,12 +52,20 @@ struct SystemEnvironmentData
 {
 	SystemEnvironmentData() { mAutoUngroup = false; }
 
+	// Main folder : paths in gamelist.xml are relative to it
 	std::string mStartPath;
+	// Other folders with games of this system. Their games have absolute paths in gamelist.xml
+	std::vector<std::string> mExtraPaths;
 	std::set<std::string> mSearchExtensions;
 	std::string mLaunchCommand;
 	std::set<PlatformIds::PlatformId> mPlatformIds;
 	std::string mGroup;
 	bool mAutoUngroup;
+
+	// All the folders of the system, main folder first
+	std::vector<std::string> getAllPaths() const;
+	// The system folder that contains this path, mStartPath if none does
+	const std::string& getRootPathOf(const std::string& path) const;
 
 	inline bool isValidExtension(const std::string& extension)
 	{
@@ -95,6 +103,7 @@ public:
 	inline const std::string& getName() const { return mMetadata.name; }
 	inline const std::string& getFullName() const { return mMetadata.fullName; }
 	inline const std::string& getStartPath() const { return mEnvData->mStartPath; }
+	static std::vector<std::string> readPaths(const std::string& text);
 	inline const std::set<std::string>& getExtensions() const { return mEnvData->mSearchExtensions; }
 	inline const std::string& getThemeFolder() const { return mMetadata.themeFolder; }
 	inline SystemEnvironmentData* getSystemEnvData() const { return mEnvData; }
@@ -255,7 +264,7 @@ private:
 	std::shared_ptr<ThemeData> mTheme;
 
 	// maxDepth : maximum subdirectory depth to scan in the roms/<system> folder (0 = unlimited)
-	void populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth = 0, int maxDepth = 0);
+	void populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth = 0, int maxDepth = 0, const std::string& scanPath = "");
 	void indexAllGameFilters(const FolderData* folder);
 	void setIsGameSystemStatus();
 	void removeMultiDiskContent(std::unordered_map<std::string, FileData*>& fileMap);

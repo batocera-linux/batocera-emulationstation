@@ -34,7 +34,9 @@ FileData* findOrCreateFile(SystemData* system, const std::string& path, FileType
 	// first, verify that path is within the system's root folder
 	FolderData* root = system->getRootFolder();
 	bool contains = false;
-	std::string relative = Utils::FileSystem::removeCommonPath(path, root->getPath(), contains);
+	// Folder of the current tree node : games of the other system folders are in the root, too
+	std::string nodePath = system->getSystemEnvData()->getRootPathOf(path);
+	std::string relative = Utils::FileSystem::removeCommonPath(path, nodePath, contains);
 
 	if(!contains)
 	{
@@ -48,12 +50,15 @@ FileData* findOrCreateFile(SystemData* system, const std::string& path, FileType
 
 	while(path_it != pathList.end())
 	{
-		std::string key = Utils::FileSystem::combine(treeNode->getPath(), *path_it);
+		std::string key = Utils::FileSystem::combine(nodePath, *path_it);
 		FileData* item = (fileMap.find(key) != fileMap.end()) ? fileMap[key] : nullptr;
 		if (item != nullptr)
 		{
 			if (item->getType() == FOLDER)
+			{
 				treeNode = (FolderData*) item;
+				nodePath = treeNode->getPath();
+			}
 			else
 				return item;
 		}
@@ -96,10 +101,11 @@ FileData* findOrCreateFile(SystemData* system, const std::string& path, FileType
 			}
 
 			// create missing folder
-			FolderData* folder = new FolderData(treeNode->getPath() + "/" + *path_it, system);
+			FolderData* folder = new FolderData(nodePath + "/" + *path_it, system);
 			fileMap[key] = folder;
 			treeNode->addChild(folder);
 			treeNode = folder;
+			nodePath = folder->getPath();
 		}
 
 		path_it++;
@@ -194,7 +200,7 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 				if (fromFile && maxDepth > 0)
 				{
 					bool contains = false;
-					std::string relative = Utils::FileSystem::removeCommonPath(path, relativeTo, contains);
+					std::string relative = Utils::FileSystem::removeCommonPath(path, system->getSystemEnvData()->getRootPathOf(path), contains);
 					beyondIndexDepth = contains && (int)Utils::FileSystem::getPathList(relative).size() - 1 > maxDepth;
 				}
 				if ((!fromFile || beyondIndexDepth) && system->getSystemEnvData()->isValidExtension(Utils::String::toLower(Utils::FileSystem::getExtension(path))) && Utils::FileSystem::exists(path))
@@ -343,6 +349,30 @@ bool saveToXml(FileData* file, const std::string& fileName, bool fullPaths)
 	return false;
 }
 
+static std::string getRecoveryFilePath(FileData* file, SystemData* system)
+{
+	std::string fp = file->getFullPath();
+	std::string root = system->getRootFolder()->getFullPath();
+	std::string recovery = getGamelistRecoveryPath(system);
+
+	// Games outside the main folder get a folder of their own, as their absolute path would lead out of the recovery folder
+	const auto& extraPaths = system->getSystemEnvData()->mExtraPaths;
+	for (size_t i = 0; i < extraPaths.size(); i++)
+	{
+		if (system->getSystemEnvData()->getRootPathOf(fp) == extraPaths[i])
+		{
+			root = extraPaths[i];
+			recovery += "/path" + std::to_string(i + 2);
+			break;
+		}
+	}
+
+	fp = Utils::FileSystem::createRelativePath(fp, root, true);
+	fp = Utils::FileSystem::getParent(fp) + "/" + Utils::FileSystem::getStem(fp) + ".xml";
+
+	return Utils::FileSystem::getCanonicalPath(Utils::FileSystem::getAbsolutePath(fp, recovery));
+}
+
 bool saveToGamelistRecovery(FileData* file)
 {
 	if (!Settings::getInstance()->getBool("SaveGamelistsOnExit"))
@@ -352,12 +382,7 @@ bool saveToGamelistRecovery(FileData* file)
 	if (!Settings::HiddenSystemsShowGames() && !system->isVisible())
 		return false;
 
-	std::string fp = file->getFullPath();
-	fp = Utils::FileSystem::createRelativePath(file->getFullPath(), system->getRootFolder()->getFullPath(), true);
-	fp = Utils::FileSystem::getParent(fp) + "/" + Utils::FileSystem::getStem(fp) + ".xml";
-
-	std::string path = Utils::FileSystem::getAbsolutePath(fp, getGamelistRecoveryPath(system));
-	path = Utils::FileSystem::getCanonicalPath(path);
+	std::string path = getRecoveryFilePath(file, system);
 
 	return saveToXml(file, path);
 }
@@ -368,12 +393,7 @@ bool removeFromGamelistRecovery(FileData* file)
 	if (system == nullptr)
 		return false;
 
-	std::string fp = file->getFullPath();
-	fp = Utils::FileSystem::createRelativePath(file->getFullPath(), system->getRootFolder()->getFullPath(), true);
-	fp = Utils::FileSystem::getParent(fp) + "/" + Utils::FileSystem::getStem(fp) + ".xml";
-
-	std::string path = Utils::FileSystem::getAbsolutePath(fp, getGamelistRecoveryPath(system));
-	path = Utils::FileSystem::getCanonicalPath(path);
+	std::string path = getRecoveryFilePath(file, system);
 
 	if (Utils::FileSystem::exists(path))
 		return Utils::FileSystem::removeFile(path);
@@ -574,8 +594,9 @@ void packGamelist(SystemData* system)
 
 	std::set<std::string> files;
 
-	for (auto file : Utils::FileSystem::getDirContent(system->getStartPath(), true))
-		files.insert(Utils::FileSystem::getCanonicalPath(file));
+	for (const auto& root : system->getSystemEnvData()->getAllPaths())
+		for (auto file : Utils::FileSystem::getDirContent(root, true))
+			files.insert(Utils::FileSystem::getCanonicalPath(file));
 
 	std::set<std::string> pathMdds;
 	for (auto mdd : MetaDataList::getMDD())
@@ -753,23 +774,24 @@ void cleanupGamelist(SystemData* system)
 
 				if (!suffix.empty())
 				{					
-					std::string mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + "-"+ suffix + ext;
+					const std::string mediaRoot = system->getSystemEnvData()->getRootPathOf(file->second->getPath());
+					std::string mediaPath = mediaRoot + folder + file->second->getDisplayName() + "-"+ suffix + ext;
 
 					if (ext == ".pdf" && !Utils::FileSystem::exists(mediaPath))
 					{
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ".pdf";
+						mediaPath = mediaRoot + folder + file->second->getDisplayName() + ".pdf";
 						if (!Utils::FileSystem::exists(mediaPath))
-							mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ".cbz";
+							mediaPath = mediaRoot + folder + file->second->getDisplayName() + ".cbz";
 					}
 					else if (ext != ".jpg" && !Utils::FileSystem::exists(mediaPath))
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ext;
+						mediaPath = mediaRoot + folder + file->second->getDisplayName() + ext;
 					else if (ext == ".jpg" && !Utils::FileSystem::exists(mediaPath))
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + "-" + suffix + ".png";
+						mediaPath = mediaRoot + folder + file->second->getDisplayName() + "-" + suffix + ".png";
 
 					if (mdd.id == MetaDataId::Image && !Utils::FileSystem::exists(mediaPath))
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ".jpg";
+						mediaPath = mediaRoot + folder + file->second->getDisplayName() + ".jpg";
 					if (mdd.id == MetaDataId::Image && !Utils::FileSystem::exists(mediaPath))
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ".png";
+						mediaPath = mediaRoot + folder + file->second->getDisplayName() + ".png";
 
 					if (Utils::FileSystem::exists(mediaPath))
 					{

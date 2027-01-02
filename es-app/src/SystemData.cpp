@@ -107,6 +107,10 @@ SystemData::SystemData(const SystemMetadata& meta, SystemEnvironmentData* envDat
 		{
 			populateFolder(mRootFolder, fileMap, 0, indexDepth);
 
+			// Games of the other folders go to the same list
+			for (const auto& extraPath : mEnvData->mExtraPaths)
+				populateFolder(mRootFolder, fileMap, 0, indexDepth, extraPath);
+
 			// RomM games not present on disk (no-op unless RomM is enabled and synchronized)
 			if (Romm::RommCatalog::isActive())
 				Romm::RommCatalog::inject(this, fileMap, false);
@@ -323,9 +327,30 @@ int SystemData::getIndexDirectoryDepth()
 	return maxDepth > 0 ? maxDepth : 0;
 }
 
-void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth, int maxDepth)
+std::vector<std::string> SystemEnvironmentData::getAllPaths() const
 {
-	const std::string& folderPath = folder->getPath();
+	std::vector<std::string> paths = { mStartPath };
+	paths.insert(paths.end(), mExtraPaths.cbegin(), mExtraPaths.cend());
+	return paths;
+}
+
+const std::string& SystemEnvironmentData::getRootPathOf(const std::string& path) const
+{
+	for (const auto& extraPath : mExtraPaths)
+	{
+		bool contains = false;
+		Utils::FileSystem::removeCommonPath(path, extraPath, contains);
+		if (contains || path == extraPath)
+			return extraPath;
+	}
+
+	return mStartPath;
+}
+
+// scanPath : reads this folder instead of the one of "folder"
+void SystemData::populateFolder(FolderData* folder, std::unordered_map<std::string, FileData*>& fileMap, int depth, int maxDepth, const std::string& scanPath)
+{
+	const std::string folderPath = scanPath.empty() ? folder->getPath() : scanPath;
 
 	if(!Utils::FileSystem::isDirectory(folderPath))
 		return;
@@ -1143,11 +1168,61 @@ std::map<std::string, std::string> SystemData::getKnownSystemNames()
 
 #define readList(x) Utils::String::splitAny(x, " \t\r\n,", true)
 
+// Reads <path>, which may hold several folders separated by semicolons : the first one is the main folder
+std::vector<std::string> SystemData::readPaths(const std::string& text)
+{
+	std::vector<std::string> paths;
+
+	// A semicolon may also be part of a folder name
+	bool isSingle = Utils::FileSystem::isDirectory(Utils::FileSystem::getGenericPath(text));
+
+	for (auto path : isSingle ? std::vector<std::string>{ text } : Utils::String::split(text, ';', true))
+	{
+		path = Utils::String::trim(path);
+		if (path.empty())
+			continue;
+
+		//convert path to generic directory seperators
+		path = Utils::FileSystem::getGenericPath(path);
+
+		//expand home symbol if the startpath contains ~
+		if (path[0] == '~')
+		{
+			path.erase(0, 1);
+			path.insert(0, Paths::getHomePath());
+			path = Utils::FileSystem::getCanonicalPath(path);
+		}
+
+		// The paths of the files are compared with it
+		while (path.size() > 1 && path.back() == '/')
+			path.pop_back();
+
+		// A folder inside another one would show its games twice
+		bool known = false;
+		for (const auto& other : paths)
+		{
+			bool inside = false, around = false;
+			Utils::FileSystem::removeCommonPath(path, other, inside);
+			Utils::FileSystem::removeCommonPath(other, path, around);
+			known = known || inside || around || path == other;
+		}
+
+		if (known)
+			LOG(LogWarning) << "Path \"" << path << "\" overlaps another path of the same system, ignoring it";
+		else
+			paths.push_back(path);
+	}
+
+	return paths;
+}
+
 SystemData* SystemData::loadSystem(pugi::xml_node system, bool fullMode)
 {
 	std::string path, cmd; // , name, fullname, themeFolder;
 
-	path = system.child("path").text().get();
+	std::vector<std::string> paths = readPaths(system.child("path").text().get());
+	if (!paths.empty())
+		path = paths[0];
 
 	SystemMetadata md;
 	md.name = system.child("name").text().get();
@@ -1197,17 +1272,6 @@ SystemData* SystemData::loadSystem(pugi::xml_node system, bool fullMode)
 			LOG(LogWarning) << "  Unknown platform for system \"" << md.name << "\" (platform \"" << str << "\" from list \"" << platformList << "\")";
 	}
 
-	//convert path to generic directory seperators
-	path = Utils::FileSystem::getGenericPath(path);
-
-	//expand home symbol if the startpath contains ~
-	if (path[0] == '~')
-	{
-		path.erase(0, 1);
-		path.insert(0, Paths::getHomePath());
-		path = Utils::FileSystem::getCanonicalPath(path);
-	}
-
 	//validate
 	if (fullMode && (md.name.empty() || path.empty() || extensions.empty() || cmd.empty()))
 	{
@@ -1216,7 +1280,16 @@ SystemData* SystemData::loadSystem(pugi::xml_node system, bool fullMode)
 	}
 
 	// A missing folder is fine when RomM has games for this system: it is created by the first download
-	if (fullMode && !UIModeController::LoadEmptySystems() && !Utils::FileSystem::exists(path) && !Romm::RommCatalog::hasGamesFor(md.name))
+	bool pathExists = false;
+	for (const auto& p : paths)
+	{
+		if (Utils::FileSystem::exists(p))
+			pathExists = true;
+		else if (fullMode && paths.size() > 1)
+			LOG(LogWarning) << "System \"" << md.name << "\" : path \"" << p << "\" does not exist";
+	}
+
+	if (fullMode && !UIModeController::LoadEmptySystems() && !pathExists && !Romm::RommCatalog::hasGamesFor(md.name))
 	{
 		LOG(LogError) << "System \"" << md.name << "\" path does not exist !";
 		return nullptr;
@@ -1225,6 +1298,8 @@ SystemData* SystemData::loadSystem(pugi::xml_node system, bool fullMode)
 	//create the system runtime environment data
 	SystemEnvironmentData* envData = new SystemEnvironmentData;
 	envData->mStartPath = path;
+	if (paths.size() > 1)
+		envData->mExtraPaths.assign(paths.cbegin() + 1, paths.cend());
 	envData->mSearchExtensions = extensions;
 	envData->mLaunchCommand = cmd;
 	envData->mPlatformIds = platformIds;

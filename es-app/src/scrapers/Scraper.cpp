@@ -763,7 +763,8 @@ std::string Scraper::getSaveAsPath(FileData* game, const MetaDataId metadataId, 
 	const std::string subdirectory = system->getName();
 	const std::string name = Utils::FileSystem::getStem(game->getPath()) + "-" + suffix;
 
-	std::string path = system->getRootFolder()->getPath() + "/" + folder + "/";
+	// Next to the game, as another folder of the system may have a game with the same name
+	std::string path = system->getSystemEnvData()->getRootPathOf(game->getPath()) + "/" + folder + "/";
 
 	if(!Utils::FileSystem::exists(path))
 		Utils::FileSystem::createDirectory(path);
