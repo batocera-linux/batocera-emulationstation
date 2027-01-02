@@ -295,13 +295,21 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 	cancelAnimation(1);
 	cancelAnimation(2);
 	
+	bool forceProcessAnimations = false;
+
 	if (mLastCursor == mCursor)
 	{
 		if (state == CURSOR_STOPPED && mLastCursorState != state && mCursorChangedCallback)
+		{			
+			forceProcessAnimations = true;
 			mCursorChangedCallback(state);
-
-		mLastCursorState = state;
-		return;
+			mLastCursorState = state;
+		}
+		else
+		{
+			mLastCursorState = state;
+			return;
+		}
 	}
 	else 
 		mLastCursorState = state;
@@ -315,7 +323,7 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 			transition_style = "slide";
 	}
 	
-	if (mLastCursor == mCursor)
+	if (mLastCursor == mCursor && !forceProcessAnimations)
 		return;
 
 	if (!mScrollSound.empty())
