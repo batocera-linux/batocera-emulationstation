@@ -94,6 +94,15 @@ set(SIGIL_SOURCES
 add_library(sigil STATIC
 	${SIGIL_SOURCES}
 	${TINY_AES_DIR}/aes.c
+	${SIGIL_DIR}/src/inflate_seek.c
+	${SIGIL_DIR}/src/io_gz.c
+	${SIGIL_DIR}/src/saturn.c
+	${SIGIL_DIR}/src/save_folder.c
+	${SIGIL_DIR}/src/segacd.c
+	${SIGIL_DIR}/src/switch_control.c
+	${SIGIL_DIR}/src/sync_cdi.c
+	${SIGIL_DIR}/src/sync_stage.c
+	${SIGIL_DIR}/src/zip_stream.c
 )
 
 set_target_properties(sigil PROPERTIES C_STANDARD 99 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF
@@ -104,7 +113,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
 endif()
 
 target_compile_definitions(sigil PRIVATE
-	SIGIL_VERSION_STRING="1.0.0"
+	SIGIL_VERSION_STRING="2.0.0"
 	AES128=1 CBC=0 CTR=1 ECB=1
 	# libcheevos links its own tiny-AES
 	AES_init_ctx=sigil_AES_init_ctx AES_init_ctx_iv=sigil_AES_init_ctx_iv AES_ctx_set_iv=sigil_AES_ctx_set_iv

@@ -182,3 +182,62 @@ int sigil_sheet_data_track(const char *sheet_path, bool prefer_high_density,
     if (chosen[0] == '\0') return SIGIL_ERR_NOT_FOUND;
     return join_beside(sheet_path, chosen, out, cap);
 }
+
+/* An .m3u lists one disc per line, in the order the emulator offers them,
+ * and boots the first. Every reader skips a line starting with '#' and a
+ * blank line, drops the line's CR and LF, and joins a relative entry to the
+ * playlist's folder ('\' separates folders only on Windows): ReadM3U in
+ * disc.c (libretro/beetle-saturn-libretro at 0094b49, with MDFN_EvalFIP in
+ * mednafen/general.c), ReadM3U_r in libretro.c (libretro/beetle-psx-libretro
+ * at 21860ce), retro_load_game in libretro/libretro.c
+ * (libretro/Genesis-Plus-GX at 51348f6), read_m3u in
+ * yabause/src/libretro/libretro.c (libretro/yabause at 80f30eb), read_m3u in
+ * shell/libretro/libretro.cpp (flyinghead/flycast at fbe185a),
+ * CDImageM3u::Open in src/util/cd_image_m3u.cpp (stenzek/duckstation at
+ * 30b867e), disk_list_load_m3u in libretro/disk_list.c (libretro/ps2 at
+ * 8ab09ad) and read_m3u in frontend/libretro.c (libretro/pcsx_rearmed at
+ * e18c574). Beetle and DuckStation also drop trailing spaces and tabs, which
+ * no disc's file name ends in, so sigil drops them too. yabause and Flycast
+ * also drop a leading double quote and a trailing one, each on its own
+ * (read_m3u at the commits above), so a quoted entry names the same disc. */
+int sigil_playlist_disc(const char *playlist_path, size_t index, char *out, size_t cap, size_t *count) {
+    if (!playlist_path || !count) return SIGIL_ERR_INVALID_ARG;
+    char *text = read_sheet(playlist_path);
+    if (!text) return SIGIL_ERR_IO;
+
+    int rc = SIGIL_OK;
+    size_t found = 0;
+    char *line = text;
+    if ((unsigned char)line[0] == 0xEF && (unsigned char)line[1] == 0xBB
+        && (unsigned char)line[2] == 0xBF) {
+        line += 3;
+    }
+    while (line && *line) {
+        char *end = strpbrk(line, "\r\n");
+        char *next = NULL;
+        if (end) {
+            next = end + 1;
+            *end = '\0';
+        }
+        size_t len = strlen(line);
+        while (len > 0 && (line[len - 1] == ' ' || line[len - 1] == '\t')) line[--len] = '\0';
+        if (line[0] == '#') {
+            line = next;
+            continue;
+        }
+        if (len > 0 && line[len - 1] == '"') line[--len] = '\0';
+        if (line[0] == '"') {
+            line++;
+            len--;
+        }
+        if (len > 0) {
+            if (found == index && out) rc = join_beside(playlist_path, line, out, cap);
+            found++;
+        }
+        line = next;
+    }
+    free(text);
+    *count = found;
+    if (rc != SIGIL_OK) return rc;
+    return index < found ? SIGIL_OK : SIGIL_ERR_NOT_FOUND;
+}

@@ -63,14 +63,6 @@ static int hfs0_find_partition(const sigil_io *io, uint64_t part_off,
     return rc;
 }
 
-static bool hfs0_name_is_nca(const uint8_t *name, size_t name_len) {
-    if (name_len < 4) return false;
-    return name[name_len - 4] == '.'
-        && (name[name_len - 3] | 0x20) == 'n'
-        && (name[name_len - 2] | 0x20) == 'c'
-        && (name[name_len - 1] | 0x20) == 'a';
-}
-
 /* CNMT-preferred pass over HFS0 NCA entries, an application's CNMT winning
  * over an update's or a DLC's; NOT_FOUND when no key material or no Meta NCA
  * yields a parseable content-meta. */
@@ -90,7 +82,7 @@ static int hfs0_try_cnmt(const sigil_io *io, uint64_t data_start,
         size_t name_len = 0;
         while (name_off + name_len < string_table_size
                && string_table[name_off + name_len] != 0) name_len++;
-        if (!hfs0_name_is_nca(string_table + name_off, name_len)) continue;
+        if (!sigil_switch_name_is_nca((const char *)string_table + name_off, name_len)) continue;
         if (fs < SIGIL_NCA_HEADER_SIZE) continue;
 
         uint8_t raw[SIGIL_NCA_HEADER_SIZE];
@@ -154,6 +146,10 @@ static int hfs0_extract_title_from_partition(const sigil_io *io,
     if (sup_or_null) {
         rc = hfs0_try_cnmt(io, data_start, entries, file_count, string_table, string_table_size,
                            header_key_or_null, sup_or_null, out);
+        if (rc == SIGIL_OK) {
+            sigil_switch_files files = { data_start, entries, file_count, HFS0_ENTRY_SIZE, string_table, string_table_size };
+            out->features = sigil_switch_declared_saves(io, &files, header_key_or_null, sup_or_null, out->application_id);
+        }
         if (rc == SIGIL_OK || rc == SIGIL_ERR_KEYS_INCOMPATIBLE) {
             free(entries);
             free(string_table);
@@ -173,7 +169,7 @@ static int hfs0_extract_title_from_partition(const sigil_io *io,
         size_t name_len = 0;
         while (name_off + name_len < string_table_size
                && string_table[name_off + name_len] != 0) name_len++;
-        if (!hfs0_name_is_nca(string_table + name_off, name_len)) continue;
+        if (!sigil_switch_name_is_nca((const char *)string_table + name_off, name_len)) continue;
         if (fs < SIGIL_NCA_HEADER_SIZE) continue;
 
         uint8_t header[SIGIL_NCA_HEADER_SIZE];

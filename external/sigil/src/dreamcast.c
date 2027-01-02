@@ -45,26 +45,26 @@ static size_t dc_read_upto(const sigil_io *io, uint64_t off, uint8_t *buf, size_
  * because some discs leave garbage after the terminator (core/emulator.cpp).
  * That order decides the name the emulator writes, so it is reproduced rather
  * than normalised. */
-static int dc_product_number(const uint8_t *sector, char out[32]) {
-    size_t len = DC_PRODUCT_LEN;
-    while (len > 0 && dc_is_space(sector[DC_PRODUCT_OFF + len - 1])) len--;
+int sigil_sega_product_field(const uint8_t *field, size_t field_len, char *out, size_t cap) {
+    size_t len = field_len;
+    while (len > 0 && dc_is_space(field[len - 1])) len--;
     for (size_t i = 0; i < len; i++) {
-        if (sector[DC_PRODUCT_OFF + i] == '\0') {
+        if (field[i] == '\0') {
             len = i;
             break;
         }
     }
-    if (len == 0) return SIGIL_ERR_NOT_FOUND;
+    if (len == 0 || len >= cap) return SIGIL_ERR_NOT_FOUND;
 
     bool has_alnum = false;
     for (size_t i = 0; i < len; i++) {
-        uint8_t c = sector[DC_PRODUCT_OFF + i];
+        uint8_t c = field[i];
         if (!dc_is_printable(c)) return SIGIL_ERR_NOT_FOUND;
         if (sigil_is_upper((char)c) || sigil_is_dig((char)c)) has_alnum = true;
     }
     if (!has_alnum) return SIGIL_ERR_NOT_FOUND;
 
-    memcpy(out, sector + DC_PRODUCT_OFF, len);
+    memcpy(out, field, len);
     out[len] = '\0';
     return SIGIL_OK;
 }
@@ -107,7 +107,7 @@ int sigil_extract_dreamcast(const sigil_io *io, const char *filename_hint,
     int rc = dc_find_ip_bin(io, sector);
     if (rc != SIGIL_OK) return rc;
 
-    rc = dc_product_number(sector, out->title_id);
+    rc = sigil_sega_product_field(sector + DC_PRODUCT_OFF, DC_PRODUCT_LEN, out->title_id, sizeof(out->title_id));
     if (rc != SIGIL_OK) return rc;
 
     memcpy(out->raw_serial, out->title_id, strlen(out->title_id) + 1);

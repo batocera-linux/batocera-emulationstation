@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 /* The save file a cartridge converter reads and writes: the file the layout
- * row names for the game, its bytes, the name the unit travels under, and
- * the members of a unit that travels as a zip. */
+ * row names for the game, its bytes, whether they hold a save, the name the
+ * unit travels under, and the members of a unit that travels as a zip. */
 #include "sync_internal.h"
 
 int sigil_sync_cart_file_of(const sigil_sync_request *req, sigil_sync_cart_file *f) {
@@ -34,10 +34,17 @@ int sigil_sync_cart_read(const sigil_sync_request *req, const sigil_sync_cart_fi
     return rc == SIGIL_ERR_NOT_FOUND ? SIGIL_ERR_IO : rc;
 }
 
-void sigil_sync_cart_artifact(const sigil_sync_request *req, const char *ext, sigil_sync_result *r) {
+bool sigil_sync_cart_erased(const uint8_t *chip, size_t len) {
+    for (size_t i = 0; i < len; i++) {
+        if (chip[i] != 0xFF) return false;
+    }
+    return len > 0;
+}
+
+void sigil_sync_cart_name(const sigil_sync_request *req, const char *ext, char *out, size_t cap) {
     char stem[SIGIL_SAVE_ENTRY_MAX];
     sigil_content_stem(req->save.content_path, stem, sizeof(stem));
-    snprintf(r->artifact, sizeof(r->artifact), "%s%s", stem, ext);
+    snprintf(out, cap, "%s%s", stem, ext);
 }
 
 int sigil_sync_cart_read_zip(const uint8_t *unit, size_t len, size_t max_member, sigil_sync_cart_take_fn take,
@@ -45,17 +52,10 @@ int sigil_sync_cart_read_zip(const uint8_t *unit, size_t len, size_t max_member,
     sigil_zip_member *members = NULL;
     size_t count = 0;
     int rc = sigil_zip_read_mem(unit, len, max_member, &members, &count);
-    sigil_named_md5 *parts = rc == SIGIL_OK ? (sigil_named_md5 *)calloc(count ? count : 1, sizeof(*parts)) : NULL;
-    if (rc == SIGIL_OK && !parts) rc = SIGIL_ERR_OOM;
     for (size_t i = 0; i < count && rc == SIGIL_OK; i++) {
-        const sigil_zip_member *m = &members[i];
-        snprintf(parts[i].name, sizeof(parts[i].name), "%s", m->name);
-        sigil_md5_of(m->data, m->len, parts[i].md5);
-        rc = take(ctx, m);
-        if (rc != SIGIL_OK) snprintf(r->problem, sizeof(r->problem), "%s", m->name);
+        rc = take(ctx, &members[i]);
+        if (rc != SIGIL_OK) snprintf(r->problem, sizeof(r->problem), "%s", members[i].name);
     }
-    if (rc == SIGIL_OK && count) sigil_named_hash(parts, count, r->content_hash);
-    free(parts);
     if (members) sigil_zip_members_free(members, count);
     return rc;
 }

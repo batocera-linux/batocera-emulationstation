@@ -3,7 +3,10 @@
  * same in every emulator: melonDS keeps them raw, and DeSmuME keeps them in a
  * .dsv followed by a 122-byte footer (mc.cpp). The unit is the raw bytes;
  * restore writes what the layout's emulator writes: DeSmuME's .dsv, or the
- * raw bytes. */
+ * raw bytes. A chip with every byte 0xFF holds no save: it is how DeSmuME
+ * (mc.cpp BackupDevice::uninitializedValue, at TASEmulators/desmume b549f71b)
+ * and the legacy melonDS core (libretro/melonDS at 4081e835: src/NDSCart.cpp
+ * CartRetail::LoadSave) fill a chip no game has written. */
 #include "sync_internal.h"
 
 #define NDS_MAX_SAVE   (64u * 1024u * 1024u)
@@ -112,41 +115,45 @@ static int read_raw(const sigil_sync_request *req, const sigil_sync_cart_file *f
     return rc;
 }
 
+/* The save's identity; empty for an erased chip, which holds no save. */
+static void identity_of(const uint8_t *raw, size_t len, char out[33]) {
+    out[0] = '\0';
+    if (!sigil_sync_cart_erased(raw, len)) sigil_md5_of(raw, len, out);
+}
+
 int sigil_sync_collect_nds(sigil_sync_ctx *x, sigil_sync_result *r) {
     sigil_sync_cart_file f;
     uint8_t *raw = NULL;
     size_t len = 0;
     int rc = sigil_sync_cart_file_of(x->req, &f);
     if (rc == SIGIL_OK) rc = read_raw(x->req, &f, &raw, &len);
-    if (rc == SIGIL_OK && raw) {
-        sigil_md5_of(raw, len, r->identity_hash);
+    if (rc == SIGIL_OK && raw && !sigil_sync_cart_erased(raw, len)) {
+        identity_of(raw, len, r->identity_hash);
         memcpy(r->content_hash, r->identity_hash, sizeof(r->content_hash));
         r->data = raw;
         r->len = len;
         r->shape = SIGIL_SAVE_SHAPE_SINGLE;
-        sigil_sync_cart_artifact(x->req, ".srm", r);
+        sigil_sync_cart_name(x->req, ".srm", r->artifact, sizeof(r->artifact));
         raw = NULL;
     }
     free(raw);
     return rc;
 }
 
-int sigil_sync_restore_nds(sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t received_len,
-                           sigil_sync_result *r, char local_identity[33]) {
+int sigil_sync_restore_nds(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
+                           char local_identity[33]) {
     size_t save_len = raw_len(unit, len);
     if (!save_len) return SIGIL_ERR_NOT_FOUND;
     if (save_len > NDS_MAX_SAVE) return SIGIL_ERR_UNSUPPORTED_FORMAT;
-    sigil_md5_of(unit, save_len, r->identity_hash);
-    sigil_md5_of(unit, received_len, r->content_hash);
+    identity_of(unit, save_len, r->identity_hash);
     r->shape = SIGIL_SAVE_SHAPE_SINGLE;
-    sigil_sync_cart_artifact(x->req, ".srm", r);
 
     sigil_sync_cart_file f;
     uint8_t *local = NULL;
     size_t local_len = 0;
     int rc = sigil_sync_cart_file_of(x->req, &f);
     if (rc == SIGIL_OK) rc = read_raw(x->req, &f, &local, &local_len);
-    if (rc == SIGIL_OK && local) sigil_md5_of(local, local_len, local_identity);
+    if (rc == SIGIL_OK && local) identity_of(local, local_len, local_identity);
     free(local);
     bool already = false;
     if (rc == SIGIL_OK && sigil_sync_blocks_restore(x, local_identity, r->identity_hash,
@@ -155,7 +162,7 @@ int sigil_sync_restore_nds(sigil_sync_ctx *x, const uint8_t *unit, size_t len, s
         rc = SIGIL_ERR_CONFLICT;
     }
     if (rc == SIGIL_OK && !f.path[0]) {
-        snprintf(r->problem, sizeof(r->problem), "%s", r->artifact);
+        sigil_sync_cart_name(x->req, ".srm", r->problem, sizeof(r->problem));
         rc = SIGIL_ERR_NO_TARGET;
     }
     /* The same save in another form (a .dsv without its footer) is written

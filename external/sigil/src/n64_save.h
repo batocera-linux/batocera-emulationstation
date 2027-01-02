@@ -48,6 +48,12 @@ void n64_swap32(uint8_t *data, size_t len);
 void n64_pak_formatted(uint8_t out[N64_PAK_SIZE]);
 
 /**
+ * Whether `pak` holds a controller pak the console reads as one: any of its
+ * four id block copies passes libultra's checksums. What tells a pak from SRAM.
+ */
+bool n64_pak_valid(const uint8_t pak[N64_PAK_SIZE]);
+
+/**
  * Takes one region from an emulator's file (`data`, `len` bytes, the order
  * the emulators store it). A short file reads as 0xFF past its end, as
  * Project64 leaves its files. Marks the region present when the game wrote
@@ -73,10 +79,12 @@ size_t n64_give(const n64_save *s, int region, uint8_t *out);
 
 /**
  * A libretro .srm holding `s`. Regions `s` lacks keep their bytes from
- * `existing` when it is a .srm whose region the game didn't use either, and
- * are blank otherwise (0xFF, a formatted pak). `out` holds N64_BLOB_SIZE.
- * `n64_save` is large: keep it off the stack.
+ * `existing` when it is a .srm and either `keep_absent` is set or the game
+ * didn't use that region there either, and are blank otherwise (0xFF, a
+ * formatted pak). `out` holds N64_BLOB_SIZE. `n64_save` is large: keep it
+ * off the stack.
  */
-int n64_give_blob(const n64_save *s, const uint8_t *existing, size_t existing_len, uint8_t out[N64_BLOB_SIZE]);
+int n64_give_blob(const n64_save *s, const uint8_t *existing, size_t existing_len, bool keep_absent,
+                  uint8_t out[N64_BLOB_SIZE]);
 
 #endif

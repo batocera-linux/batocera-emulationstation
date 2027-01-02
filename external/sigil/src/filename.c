@@ -258,16 +258,7 @@ static int try_gameid_bracket(const char *stem, size_t len,
     return SIGIL_ERR_NOT_FOUND;
 }
 
-int sigil_filename_fallback(const char *filename_hint,
-                            sigil_platform platform,
-                            sigil_result *out) {
-    if (!filename_hint || !out) return SIGIL_ERR_INVALID_ARG;
-
-    char stem[256];
-    stem_of(filename_hint, stem);
-    size_t len = strlen(stem);
-    if (len == 0) return SIGIL_ERR_NOT_FOUND;
-
+static int parse_stem(const char *stem, size_t len, sigil_platform platform, sigil_result *out) {
     sigil_result_init(out);
     out->platform = platform;
     out->source = SIGIL_SOURCE_FILENAME;
@@ -344,7 +335,8 @@ int sigil_filename_fallback(const char *filename_hint,
         break;
     default:
         /* A named platform with no naming pattern of its own: Dreamcast,
-         * whose filenames carry no bracketed product number, Xbox, Xbox 360
+         * Saturn and Sega CD, whose filenames carry no bracketed product
+         * number, Xbox, Xbox 360
          * and the cartridge consoles. The patterns above would hand back
          * another console's serial under it (a PS2 or PSP serial for a
          * Dreamcast disc). No pattern is better than a wrong one, and the
@@ -354,4 +346,87 @@ int sigil_filename_fallback(const char *filename_hint,
     }
 
     return rc;
+}
+
+int sigil_filename_fallback(const char *filename_hint,
+                            sigil_platform platform,
+                            sigil_result *out) {
+    if (!filename_hint || !out) return SIGIL_ERR_INVALID_ARG;
+
+    char stem[256];
+    stem_of(filename_hint, stem);
+    size_t len = strlen(stem);
+    if (len == 0) return SIGIL_ERR_NOT_FOUND;
+    return parse_stem(stem, len, platform, out);
+}
+
+/* A Saturn or Sega CD product number as src/saturn.c and src/segacd.c read
+ * it from the disc header, through sigil_sega_product_field: printable
+ * ASCII with no trailing space, holding an uppercase letter or a digit, at
+ * most the header field's width. Sega CD's reader drops every space
+ * (detect_scd_game in tasks/task_database_cue.c, libretro/RetroArch at
+ * 090d171). Saturn's reader cuts its field at the last 'V', where the
+ * version ("V1.000") starts (CalcGameID in disc.c,
+ * libretro/beetle-saturn-libretro at 0094b49), so a Saturn id never holds a
+ * 'V' followed by a digit. The id is taken as written: the save-name table
+ * compares it byte for byte. No file name carries these ids, so the
+ * filename fallback has no pattern for them. */
+static bool is_sega_product(sigil_platform platform, const char *id, size_t len) {
+    bool saturn = platform == SIGIL_PLATFORM_SATURN;
+    if (len > (saturn ? SIGIL_SATURN_PRODUCT_LEN : SIGIL_SEGACD_PRODUCT_LEN) || id[len - 1] == ' ') return false;
+    bool alnum = false;
+    for (size_t i = 0; i < len; i++) {
+        if (id[i] < (saturn ? 0x20 : 0x21) || id[i] > 0x7E) return false;
+        if (saturn && id[i] == 'V' && sigil_is_dig(id[i + 1])) return false;
+        if (sigil_is_upper(id[i]) || sigil_is_dig(id[i])) alnum = true;
+    }
+    return alnum;
+}
+
+static int sega_product_result(sigil_platform platform, const char *id, size_t len, sigil_result *out) {
+    if (!is_sega_product(platform, id, len)) return SIGIL_ERR_NOT_FOUND;
+    sigil_result_init(out);
+    out->platform = platform;
+    out->usage = SIGIL_USAGE_FILE_PREFIX;
+    memcpy(out->title_id, id, len + 1);
+    memcpy(out->raw_serial, id, len + 1);
+    return SIGIL_OK;
+}
+
+/* The id goes through the same patterns as a bracketed id in a file name, and
+ * counts only when the pattern read all of it: raw_serial is the id as the
+ * pattern found it, so a longer id that merely contains one is refused.
+ * Saturn and Sega CD ids, which no file name carries, are read by their
+ * header's shape instead. */
+int sigil_result_from_id(sigil_platform platform, const char *id, sigil_result *out) {
+    if (!id || !out) return SIGIL_ERR_INVALID_ARG;
+    if (platform == SIGIL_PLATFORM_AUTO) return SIGIL_ERR_UNKNOWN_PLATFORM;
+
+    size_t len = strlen(id);
+    if (len == 0 || len >= sizeof(out->raw_serial)) return SIGIL_ERR_NOT_FOUND;
+
+    sigil_result r;
+    if (platform == SIGIL_PLATFORM_SATURN || platform == SIGIL_PLATFORM_SEGACD) {
+        int rc = sega_product_result(platform, id, len, &r);
+        if (rc != SIGIL_OK) return rc;
+    } else {
+        char upper[sizeof(out->raw_serial)];
+        for (size_t i = 0; i < len; i++) {
+            if (!sigil_is_upper(sigil_to_upper(id[i])) && !sigil_is_dig(id[i]) && id[i] != '-') {
+                return SIGIL_ERR_NOT_FOUND;
+            }
+            upper[i] = sigil_to_upper(id[i]);
+        }
+        upper[len] = '\0';
+        char stem[sizeof(upper) + 2];
+        snprintf(stem, sizeof(stem), "[%s]", upper);
+        int rc = parse_stem(stem, len + 2, platform, &r);
+        if (rc != SIGIL_OK) return rc;
+        if (strcmp(r.raw_serial, upper) != 0) return SIGIL_ERR_NOT_FOUND;
+    }
+
+    r.source = SIGIL_SOURCE_ID;
+    sigil_default_save_id(&r);
+    *out = r;
+    return SIGIL_OK;
 }

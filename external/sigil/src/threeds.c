@@ -39,6 +39,22 @@
  * Metadata sits at header_size for metadata_size bytes and the seekable-zstd
  * payload at header_size + metadata_size (file_derived.cpp:745,778). */
 
+/* Azahar's bundles (.bcci, .bcxi, .bcia) are ustar archives holding the game
+ * beside its update and DLC CIAs. Azahar boots the first entry named .3ds,
+ * .app, .cci, .cxi, .zcci or .zcxi (azahar src/core/file_sys/ncch_container.cpp,
+ * OpenNCCHFile). A CIA bundle names its titles by their CIAs; the base game is
+ * the one of category 0000, title id 00040000xxxxxxxx. */
+#define TAR_BLOCK          512u
+#define TAR_MAGIC_OFFSET   257
+#define TAR_SIZE_OFFSET    124
+#define TAR_SIZE_LEN       12
+#define TAR_TYPE_OFFSET    156
+#define TAR_PREFIX_OFFSET  345
+#define TAR_PREFIX_LEN     155
+#define TAR_NAME_LEN       100
+#define TAR_MAX_ENTRIES    256
+#define BASE_GAME_PREFIX   "00040000"
+
 #define Z3DS_HEADER_SIZE   0x20
 #define Z3DS_VERSION       1
 #define Z3DS_MAX_PREFIX    (4u * 1024u * 1024u)
@@ -264,9 +280,92 @@ static int read_program_id(threeds_image *img, threeds_inner inner, uint8_t out[
     return image_read(img, ncch_off + NCCH_PROGRAM_ID_OFFSET, out, PROGRAM_ID_LEN);
 }
 
+static bool is_tar(const sigil_io *io) {
+    uint8_t magic[5];
+    return sigil_io_read_exact(io, TAR_MAGIC_OFFSET, magic, sizeof(magic)) == SIGIL_OK
+           && memcmp(magic, "ustar", sizeof(magic)) == 0;
+}
+
+/* An entry's size: octal digits, or base-256 when the top bit of the first
+ * byte is set (GNU, for sizes past 8 GiB). */
+static bool tar_size(const uint8_t h[TAR_BLOCK], uint64_t *out) {
+    const uint8_t *f = h + TAR_SIZE_OFFSET;
+    uint64_t v = 0;
+    if (f[0] & 0x80) {
+        for (int i = 1; i < TAR_SIZE_LEN; i++) {
+            if (v >> 56) return false;
+            v = (v << 8) | f[i];
+        }
+        *out = v;
+        return true;
+    }
+    for (int i = 0; i < TAR_SIZE_LEN && f[i] != '\0' && f[i] != ' '; i++) {
+        if (f[i] < '0' || f[i] > '7' || (v >> 61)) return false;
+        v = (v << 3) | (uint64_t)(f[i] - '0');
+    }
+    *out = v;
+    return true;
+}
+
+static void tar_name(const uint8_t h[TAR_BLOCK], char out[TAR_PREFIX_LEN + TAR_NAME_LEN + 2]) {
+    char prefix[TAR_PREFIX_LEN + 1], name[TAR_NAME_LEN + 1];
+    memcpy(prefix, h + TAR_PREFIX_OFFSET, TAR_PREFIX_LEN);
+    prefix[TAR_PREFIX_LEN] = '\0';
+    memcpy(name, h, TAR_NAME_LEN);
+    name[TAR_NAME_LEN] = '\0';
+    snprintf(out, TAR_PREFIX_LEN + TAR_NAME_LEN + 2, "%s%s%s", prefix, prefix[0] ? "/" : "", name);
+}
+
+static bool name_ends(const char *name, const char *suffix) {
+    size_t n = strlen(name), s = strlen(suffix);
+    return n >= s && strcmp(name + n - s, suffix) == 0;
+}
+
+static bool game_entry(const char *name) {
+    return name_ends(name, ".3ds") || name_ends(name, ".app") || name_ends(name, ".cci")
+           || name_ends(name, ".cxi") || name_ends(name, ".zcci") || name_ends(name, ".zcxi");
+}
+
+static bool cia_entry(const char *name) {
+    return name_ends(name, ".cia") || name_ends(name, ".zcia");
+}
+
+static int extract_bundle(const sigil_io *io, const sigil_options *opts, sigil_result *out) {
+    uint64_t off = 0;
+    for (int i = 0; i < TAR_MAX_ENTRIES; i++) {
+        uint8_t h[TAR_BLOCK];
+        if (sigil_io_read_exact(io, off, h, sizeof(h)) != SIGIL_OK) break;
+        if (memcmp(h + TAR_MAGIC_OFFSET, "ustar", 5) != 0) break;
+        uint64_t size = 0;
+        if (!tar_size(h, &size)) return SIGIL_ERR_UNSUPPORTED_FORMAT;
+        uint64_t data = off + TAR_BLOCK;
+        char type = (char)h[TAR_TYPE_OFFSET];
+        if (type == '0' || type == '\0') {
+            char name[TAR_PREFIX_LEN + TAR_NAME_LEN + 2];
+            tar_name(h, name);
+            sigil_range_view view;
+            sigil_io entry;
+            sigil_io_over_range(&entry, &view, io, data, size);
+            if (game_entry(name)) return sigil_extract_3ds(&entry, name, opts, out);
+            if (cia_entry(name) && sigil_extract_3ds(&entry, name, opts, out) == SIGIL_OK
+                && strncmp(out->title_id, BASE_GAME_PREFIX, strlen(BASE_GAME_PREFIX)) == 0) {
+                return SIGIL_OK;
+            }
+        }
+        uint64_t blocks = (size + TAR_BLOCK - 1) / TAR_BLOCK;
+        if (blocks > (UINT64_MAX - data) / TAR_BLOCK) return SIGIL_ERR_UNSUPPORTED_FORMAT;
+        off = data + blocks * TAR_BLOCK;
+    }
+    sigil_result_init(out);
+    out->platform = SIGIL_PLATFORM_3DS;
+    return SIGIL_ERR_NOT_FOUND;
+}
+
 int sigil_extract_3ds(const sigil_io *io, const char *filename_hint,
                       const sigil_options *opts, sigil_result *out) {
     if (!io) return SIGIL_ERR_INVALID_ARG;
+
+    if (is_tar(io)) return extract_bundle(io, opts, out);
 
     sigil_result_init(out);
     out->platform = SIGIL_PLATFORM_3DS;

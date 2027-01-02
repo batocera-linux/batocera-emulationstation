@@ -10,13 +10,10 @@
  * image is one the caller cannot use. This presents the archive's largest
  * member as a normal sigil_io.
  *
- * The awkward part is that sigil_io is random access while deflate is a
- * forward-only stream. Seeking is emulated: a read at or ahead of the current
- * position inflates and discards up to it, and a read behind it restarts the
- * decoder from the entry's first byte. Extractors that walk a disc image touch
- * a handful of ascending offsets, so a restart is rare and never more than one
- * per extraction. A stored (uncompressed) member skips all of it and reads
- * through directly. */
+ * A deflated member reads through sigil_inflate, which emulates seeking over
+ * the forward-only stream. Extractors that walk a disc image touch a handful
+ * of ascending offsets, so a restart is rare and never more than one per
+ * extraction. A stored (uncompressed) member reads through directly. */
 
 #define ZIP_EOCD_SIG            0x06054b50u
 #define ZIP_EOCD64_SIG          0x06064b50u
@@ -39,7 +36,6 @@
 #define ZIP_ZIP64_EXTRA_ID      0x0001
 #define ZIP_U32_MAX             0xFFFFFFFFu
 
-#define ZIP_IO_BUF              (64u * 1024u)
 /* A central directory large enough to exceed this is not a game archive. */
 #define ZIP_MAX_CENTRAL_DIR     (16u * 1024u * 1024u)
 #define ZIP_MAX_NAME            512
@@ -47,16 +43,9 @@
 typedef struct {
     FILE    *fp;
     uint64_t data_off;          /* first byte of the member's stream */
-    uint64_t comp_size;
     uint64_t uncomp_size;
     uint16_t method;
-
-    z_stream  z;
-    bool      z_active;
-    uint64_t  pos;              /* uncompressed bytes already produced */
-    uint64_t  comp_consumed;
-    uint8_t  *in_buf;
-    uint8_t  *skip_buf;
+    sigil_inflate *inflate;
 } zip_ctx;
 
 static int zip_read_raw(FILE *fp, uint64_t off, void *buf, size_t len) {
@@ -263,69 +252,6 @@ static int zip_resolve_data_offset(FILE *fp, uint64_t local_off, uint64_t *out_d
 
 /* ---- streaming ------------------------------------------------------------*/
 
-static void zip_stream_end(zip_ctx *c) {
-    if (c->z_active) {
-        inflateEnd(&c->z);
-        c->z_active = false;
-    }
-}
-
-static int zip_stream_start(zip_ctx *c) {
-    zip_stream_end(c);
-    memset(&c->z, 0, sizeof(c->z));
-    /* Raw deflate: a zip member has no zlib wrapper of its own. */
-    if (inflateInit2(&c->z, -MAX_WBITS) != Z_OK) return -1;
-    c->z_active      = true;
-    c->pos           = 0;
-    c->comp_consumed = 0;
-    return 0;
-}
-
-/* Produces up to `len` bytes at the current position. `buf` may be NULL to
- * discard, which is how a forward seek is served. */
-static int64_t zip_pull(zip_ctx *c, uint8_t *buf, size_t len) {
-    if (len == 0) return 0;
-
-    c->z.next_out  = buf ? buf : c->skip_buf;
-    c->z.avail_out = (uInt)(buf ? len : (len < ZIP_IO_BUF ? len : ZIP_IO_BUF));
-    size_t want = c->z.avail_out;
-
-    while (c->z.avail_out > 0) {
-        if (c->z.avail_in == 0) {
-            if (c->comp_consumed >= c->comp_size) break;
-            uint64_t left = c->comp_size - c->comp_consumed;
-            size_t n = left < ZIP_IO_BUF ? (size_t)left : ZIP_IO_BUF;
-            if (zip_read_raw(c->fp, c->data_off + c->comp_consumed, c->in_buf, n) != 0) {
-                return -1;
-            }
-            c->comp_consumed += n;
-            c->z.next_in  = c->in_buf;
-            c->z.avail_in = (uInt)n;
-        }
-        int zr = inflate(&c->z, Z_NO_FLUSH);
-        if (zr == Z_STREAM_END) break;
-        if (zr != Z_OK && zr != Z_BUF_ERROR) return -1;
-        if (zr == Z_BUF_ERROR && c->z.avail_in == 0 && c->comp_consumed >= c->comp_size) break;
-    }
-
-    size_t produced = want - c->z.avail_out;
-    c->pos += produced;
-    return (int64_t)produced;
-}
-
-static int zip_seek_to(zip_ctx *c, uint64_t off) {
-    if (off < c->pos) {
-        if (zip_stream_start(c) != 0) return -1;
-    }
-    while (c->pos < off) {
-        uint64_t gap = off - c->pos;
-        size_t chunk = gap < ZIP_IO_BUF ? (size_t)gap : ZIP_IO_BUF;
-        int64_t got = zip_pull(c, NULL, chunk);
-        if (got <= 0) return -1;
-    }
-    return 0;
-}
-
 static int zip_io_read(void *ctx, uint64_t off, void *buf, size_t len) {
     zip_ctx *c = (zip_ctx *)ctx;
     if (off >= c->uncomp_size) return 0;
@@ -338,16 +264,7 @@ static int zip_io_read(void *ctx, uint64_t off, void *buf, size_t len) {
         return (int)len;
     }
 
-    if (zip_seek_to(c, off) != 0) return -1;
-
-    size_t total = 0;
-    while (total < len) {
-        int64_t got = zip_pull(c, (uint8_t *)buf + total, len - total);
-        if (got < 0) return -1;
-        if (got == 0) break;
-        total += (size_t)got;
-    }
-    return (int)total;
+    return (int)sigil_inflate_read(c->inflate, off, buf, len);
 }
 
 static int64_t zip_io_size(void *ctx) {
@@ -357,10 +274,8 @@ static int64_t zip_io_size(void *ctx) {
 static void zip_io_close(void *ctx) {
     zip_ctx *c = (zip_ctx *)ctx;
     if (!c) return;
-    zip_stream_end(c);
+    sigil_inflate_close(c->inflate);
     if (c->fp) fclose(c->fp);
-    free(c->in_buf);
-    free(c->skip_buf);
     free(c);
 }
 
@@ -400,16 +315,13 @@ static sigil_io *zip_open_impl(const char *path, const char *suffix,
     if (!c) { fclose(fp); return NULL; }
     c->fp          = fp;
     c->data_off    = data_off;
-    c->comp_size   = entry.comp_size;
     c->uncomp_size = entry.uncomp_size;
     c->method      = entry.method;
-    c->in_buf      = (uint8_t *)malloc(ZIP_IO_BUF);
-    c->skip_buf    = (uint8_t *)malloc(ZIP_IO_BUF);
-    if (!c->in_buf || !c->skip_buf) { zip_io_close(c); return NULL; }
 
-    if (entry.method == ZIP_METHOD_DEFLATE && zip_stream_start(c) != 0) {
-        zip_io_close(c);
-        return NULL;
+    if (entry.method == ZIP_METHOD_DEFLATE) {
+        /* Raw deflate: a zip member has no zlib wrapper of its own. */
+        c->inflate = sigil_inflate_open(fp, data_off, entry.comp_size, -MAX_WBITS);
+        if (!c->inflate) { zip_io_close(c); return NULL; }
     }
 
     sigil_io *io = (sigil_io *)calloc(1, sizeof(*io));

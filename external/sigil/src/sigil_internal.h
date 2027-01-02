@@ -94,11 +94,43 @@ int sigil_io_read_exact(const sigil_io *io, uint64_t off, void *buf, size_t len)
 int sigil_sheet_data_track(const char *sheet_path, bool prefer_high_density,
                            char *out, size_t cap);
 
+/** The widest product number each Sega disc header holds: Saturn's 16 bytes
+ *  at 0x20 of IP.BIN, Sega CD's 12 at 0x182 (src/saturn.c, src/segacd.c). */
+#define SIGIL_SATURN_PRODUCT_LEN 16
+#define SIGIL_SEGACD_PRODUCT_LEN 12
+
+/** The path of the disc at `index` in an .m3u playlist, joined to the
+ *  playlist's folder, and in `count` how many discs it lists. `out` may be
+ *  NULL to count only. SIGIL_ERR_NOT_FOUND when `index` is past the last. */
+int sigil_playlist_disc(const char *playlist_path, size_t index, char *out, size_t cap, size_t *count);
+
 /**
  * Reads up to `len` bytes at `off`, stopping early at the end of the stream,
  * and sets `*got` to the count read. SIGIL_ERR_IO only when a read fails.
  */
 int sigil_io_read_upto(const sigil_io *io, uint64_t off, void *buf, size_t len, size_t *got);
+
+/**
+ * A forward-only inflate presented as random access, over the `comp_size`
+ * bytes of `fp` from `start`. `window_bits` is zlib's inflateInit2 argument
+ * and picks the wrapper: negative for raw deflate, MAX_WBITS + 32 for a zlib
+ * or gzip header. A read at or past the current position inflates and
+ * discards up to it; a read behind it restarts from `start`. Memory stays at
+ * two 64 KiB buffers plus zlib's window whatever the stream's length.
+ * The caller keeps ownership of `fp`.
+ */
+typedef struct sigil_inflate sigil_inflate;
+sigil_inflate *sigil_inflate_open(FILE *fp, uint64_t start, uint64_t comp_size, int window_bits);
+/** Bytes read, fewer than `len` only at the stream's end; -1 when the stream
+ *  is damaged or its input runs out before the stream's end. */
+int64_t sigil_inflate_read(sigil_inflate *s, uint64_t off, void *buf, size_t len);
+void sigil_inflate_close(sigil_inflate *s);
+
+/**
+ * A gzip-compressed image, as PCSX2 opens a `.gz` disc. The uncompressed size
+ * is only known after inflating the whole stream, so size() reports -1.
+ */
+sigil_io *sigil_io_open_gz(const char *path);
 
 #define SIGIL_ISO_SECTOR_SIZE 2048
 
@@ -169,8 +201,53 @@ typedef struct {
     char     application_id[17];   /* the game it belongs to, whose id the save folder carries */
     int      content_type;   /* enum sigil_switch_content_type */
     uint32_t version;
+    uint32_t features;       /* SIGIL_FEATURE_SAVES_DECLARED and the saves declared; 0 when unread */
     bool     from_cnmt;
 } sigil_switch_title;
+
+/* A PFS0 or HFS0 file table, `data_start` the container offset its entries'
+ * data offsets count from. `entry_size` is 24 for PFS0 and 64 for HFS0; both
+ * start an entry with the data offset, the size and the name offset. */
+typedef struct {
+    uint64_t       data_start;
+    const uint8_t *entries;
+    uint32_t       count;
+    size_t         entry_size;
+    const uint8_t *names;
+    uint32_t       names_size;
+} sigil_switch_files;
+
+/* File `i`: its container offset, size and name, which isn't terminated.
+ * False when the name lies outside the table. */
+bool sigil_switch_file(const sigil_switch_files *t, uint32_t i, uint64_t *off, uint64_t *size, const char **name,
+                       size_t *name_len);
+bool sigil_switch_name_is_nca(const char *name, size_t len);
+
+/* The AES-CTR key of an NCA's sections: from its key area, or from the title
+ * key its ticket carries. Both come wrapped by a key of prod.keys:
+ * SIGIL_ERR_NEEDS_KEY without one, SIGIL_ERR_KEYS_INCOMPATIBLE when it lacks
+ * the NCA's generation. */
+int sigil_nca_section_key(const uint8_t header[SIGIL_NCA_HEADER_SIZE], const sigil_support *sup,
+                          const uint8_t *title_key_or_null, uint8_t out[16]);
+/* Section 0's size; 0 when the NCA has none. */
+uint64_t sigil_nca_section_size(const uint8_t header[SIGIL_NCA_HEADER_SIZE]);
+/* `len` bytes at `off` of section 0, decrypted. SIGIL_ERR_NOT_FOUND for a
+ * range outside it. */
+int sigil_nca_read_section(const sigil_io *io, uint64_t nca_offset, const uint8_t header[SIGIL_NCA_HEADER_SIZE],
+                           const uint8_t key[16], uint64_t off, uint8_t *buf, size_t len);
+
+/* The wrapped title key of the ticket naming `rights_id`. False for an
+ * all-zero rights id, with no such ticket, and for a ticket made for one
+ * console, whose key only that console unwraps. */
+bool sigil_switch_ticket_key(const sigil_io *io, const sigil_switch_files *files, const uint8_t rights_id[16],
+                             uint8_t out[16]);
+
+/* The saves game `application_id` declares in the Control NCAs among `files`,
+ * its own and a bundled update's together: SIGIL_FEATURE_SAVES_DECLARED with
+ * SIGIL_FEATURE_ACCOUNT_SAVE and SIGIL_FEATURE_DEVICE_SAVE. 0 when none of
+ * them reads. */
+uint32_t sigil_switch_declared_saves(const sigil_io *io, const sigil_switch_files *files, const uint8_t header_key[32],
+                                     const sigil_support *sup, const char application_id[17]);
 
 /* The game a Switch content id belongs to, read from the id alone (a file
  * name's, a NUP record's or a ticket's): an id ending in 800 is an update of
@@ -310,6 +387,16 @@ int sigil_extract_n64(const sigil_io *io, const char *filename_hint,
                       const sigil_options *opts, sigil_result *out);
 int sigil_extract_gba(const sigil_io *io, const char *filename_hint,
                       const sigil_options *opts, sigil_result *out);
+int sigil_extract_saturn(const sigil_io *io, const char *filename_hint,
+                         const sigil_options *opts, sigil_result *out);
+int sigil_extract_segacd(const sigil_io *io, const char *filename_hint,
+                         const sigil_options *opts, sigil_result *out);
+
+/* A fixed-width ASCII product field from a Sega disc header, trimmed of
+ * trailing whitespace and then cut at its first NUL. SIGIL_ERR_NOT_FOUND
+ * when what is left is empty, holds a byte that isn't printable ASCII, has
+ * no letter or digit, or doesn't fit `cap`. */
+int sigil_sega_product_field(const uint8_t *field, size_t field_len, char *out, size_t cap);
 
 typedef struct {
     uint32_t state[4];
@@ -407,7 +494,7 @@ size_t sigil_gpgx_cart_values(const char **out, size_t cap);
 /** A layout region option's values, the default first, at most `cap`; returns how many. */
 size_t sigil_region_option_values(const char **out, size_t cap);
 
-/** `path` is in the request's listing. */
+/** File `path` is in the request's listing; false for a folder path, one ending in '/'. */
 bool sigil_save_listed(const sigil_save_request *req, const char *path);
 
 /**
@@ -462,8 +549,10 @@ typedef struct {
 } sigil_zip_member;
 
 /**
- * A zip of `members` in the given order, stored uncompressed with fixed
- * times, so the same members always give the same bytes. `*out` is malloc'd.
+ * A zip of `members` in the given order, deflated with fixed times, so the
+ * same members always give the same bytes. `*out` is malloc'd.
+ * SIGIL_ERR_UNSUPPORTED_FORMAT, before anything is allocated, for a zip that
+ * would pass SIGIL_ZIP32_MAX bytes or SIGIL_ZIP32_FILES files.
  */
 int sigil_zip_store(const sigil_zip_member *members, size_t count, uint8_t **out, size_t *len);
 
@@ -493,6 +582,140 @@ int sigil_zip_set_stamps(uint8_t *zip, size_t len, const sigil_zip_stamp *stamps
 /** The time and date of each file entry of `zip`, in the order sigil_zip_read_mem gives the files; `*out` is malloc'd. */
 int sigil_zip_get_stamps(const uint8_t *zip, size_t len, sigil_zip_stamp **out, size_t *count);
 
+/* ---- units as streams (zip_stream.c) ---------------------------------------- */
+
+/** The bytes a stream is read and written in. */
+#define SIGIL_STREAM_CHUNK (1024u * 1024u)
+
+/** The longest zip without zip64: up to this length every offset and size in it stays below 0xFFFFFFFF,
+ *  the value that marks a zip64 field. */
+#define SIGIL_ZIP32_MAX 0xFFFFFFFFull
+
+/** The most files a zip without zip64 lists. */
+#define SIGIL_ZIP32_FILES 0xFFFFu
+
+/** What a sigil_io over memory reads; it stays alive as long as the stream. */
+typedef struct {
+    const uint8_t *data;
+    size_t         len;
+} sigil_mem_view;
+
+/** Makes `io` a stream over `len` bytes at `data`, through `view`; it has no close. */
+void sigil_io_over_mem(sigil_io *io, sigil_mem_view *view, const uint8_t *data, size_t len);
+
+/** What a sigil_io over part of another reads; it stays alive as long as the stream. */
+typedef struct {
+    const sigil_io *base;
+    uint64_t        off;
+    uint64_t        len;
+} sigil_range_view;
+
+/** Makes `io` a stream over the `len` bytes of `base` from `off`, through `view`; it has no close. */
+void sigil_io_over_range(sigil_io *io, sigil_range_view *view, const sigil_io *base, uint64_t off, uint64_t len);
+
+/**
+ * The MD5 of all of `io`'s bytes, read in chunks, and how many there were in
+ * `*len` when given. SIGIL_ERR_UNSUPPORTED_FORMAT when the stream says or
+ * turns out to be longer than `cap` bytes, SIGIL_ERR_IO when a read fails.
+ */
+int sigil_io_md5(const sigil_io *io, uint64_t cap, char out[33], uint64_t *len);
+
+/** A unit_sink over memory: a fixed buffer, or one grown to fit when `fixed` is NULL. */
+typedef struct {
+    uint8_t *data;
+    size_t   len;    /* bytes up to the furthest written */
+    size_t   cap;
+    bool     grows;
+    bool     oom;    /* a write failed for want of memory */
+} sigil_mem_sink;
+
+/** Makes `sink` write into `mem`: over `fixed_len` bytes at `fixed`, or a buffer it grows when `fixed` is NULL. */
+void sigil_mem_sink_init(sigil_mem_sink *mem, sigil_unit_sink *sink, uint8_t *fixed, size_t fixed_len);
+
+/** One file a sigil_zip_writer has written. */
+typedef struct {
+    char     name[SIGIL_SAVE_ENTRY_MAX];
+    uint16_t method;
+    uint32_t crc;
+    uint32_t comp;
+    uint32_t size;
+    uint32_t offset;
+} sigil_zip_written;
+
+/**
+ * A zip written file by file into a sink, in sigil_zip_store's form byte for
+ * byte: local header, deflated bytes, then the central directory and its end.
+ * With no sink it only counts the bytes the zip would take with every file
+ * stored, without compressing anything.
+ */
+typedef struct {
+    const sigil_unit_sink *sink;
+    uint64_t               at;           /* bytes of the zip so far */
+    uint64_t               member_cap;   /* the most bytes one file may hold */
+    uint8_t               *chunk;
+    uint8_t               *packed;       /* deflate's output, when there is a sink */
+    sigil_zip_written     *files;
+    size_t                 count;
+    size_t                 room;
+} sigil_zip_writer;
+
+int sigil_zip_writer_open(sigil_zip_writer *w, const sigil_unit_sink *sink, uint64_t member_cap);
+/**
+ * Writes file `name` from `src`, read in chunks: the local header, the bytes
+ * deflated, then the CRC and sizes written again into the header. `md5` gets
+ * the MD5 of the file's own bytes when given.
+ * SIGIL_ERR_INVALID_ARG for an empty or overlong name; SIGIL_ERR_UNSUPPORTED_FORMAT
+ * when the file is longer than member_cap, the zip would pass SIGIL_ZIP32_MAX
+ * or list more than SIGIL_ZIP32_FILES files; SIGIL_ERR_IO when `src` gives
+ * more or fewer bytes than its size states, a read fails, or the sink refuses.
+ */
+int sigil_zip_writer_add(sigil_zip_writer *w, const char *name, const sigil_io *src, char md5[33]);
+/** Writes a folder entry: `name` ends in '/', and the entry holds no bytes. Errors as sigil_zip_writer_add. */
+int sigil_zip_writer_add_folder(sigil_zip_writer *w, const char *name);
+/** Writes the central directory and its end; w->at is then the zip's length. */
+int sigil_zip_writer_finish(sigil_zip_writer *w);
+void sigil_zip_writer_close(sigil_zip_writer *w);
+
+/** The DOS date, 1980-01-01, on every entry sigil writes, since 1.0.0. */
+#define SIGIL_ZIP_DATE 0x0021u
+
+/** One file, or folder entry, of a zip read through a sigil_io. */
+typedef struct {
+    char     name[SIGIL_SAVE_ENTRY_MAX];
+    uint16_t date;       /* as the zip's directory has it, in DOS form */
+    bool     folder;     /* a folder entry: the name ends in '/' and the fields below are 0 */
+    uint16_t method;     /* 0 stored, 8 deflated */
+    uint32_t crc;
+    uint64_t comp;       /* bytes in the zip */
+    uint64_t size;       /* bytes once inflated */
+    uint64_t data_off;   /* where the bytes start in the zip */
+} sigil_zip_entry;
+
+/**
+ * The files of the zip `io` holds, in central-directory order, folder entries
+ * left out; `*out` is malloc'd. It checks what sigil_zip_read_mem checks
+ * before it reads a file's bytes, and refuses the same way:
+ * SIGIL_ERR_UNSUPPORTED_FORMAT when it isn't a zip, a file is encrypted, uses
+ * another method or is larger than `max_member`. SIGIL_ERR_IO when `io`
+ * won't read.
+ */
+int sigil_zip_index(const sigil_io *io, uint64_t max_member, sigil_zip_entry **out, size_t *count);
+/** As sigil_zip_index, the folder entries with the files left out. */
+int sigil_zip_index_folders(const sigil_io *io, uint64_t max_member, sigil_zip_entry **out, size_t *count);
+/**
+ * Reads entry `e` of `zip` through in chunks into `md5`.
+ * SIGIL_ERR_UNSUPPORTED_FORMAT when it doesn't inflate to exactly its size or
+ * fails its CRC, as sigil_zip_read_mem refuses it; SIGIL_ERR_IO when `zip`
+ * won't read.
+ */
+int sigil_zip_entry_md5(const sigil_io *zip, const sigil_zip_entry *e, char md5[33]);
+/**
+ * A stream of entry `e`'s bytes: a range of `zip` when stored, inflated as it
+ * is read when deflated (a read behind the last one starts inflating again
+ * from the entry's first byte). `zip` outlives it. Close with sigil_io_close.
+ */
+int sigil_zip_entry_open(const sigil_io *zip, const sigil_zip_entry *e, sigil_io **out);
+
 /** The one file holding a backup RAM device for the request's game. */
 typedef struct {
     char path[SIGIL_SAVE_PATH_MAX];
@@ -516,14 +739,14 @@ typedef struct {
 int sigil_save_volume_targets(const sigil_save_request *req, sigil_volume_target out[SIGIL_VOLUME_TARGETS_MAX],
                               size_t *count);
 
-/* Feeds every file entry of a zip presented as a stream to `on_entry`, in
- * central-directory order. The callback receives the entry name and the md5
- * hex of its uncompressed bytes. SIGIL_ERR_UNSUPPORTED_FORMAT when the stream
- * is not a zip. */
-int sigil_zip_hash_entries(const sigil_io *io,
-                           int (*on_entry)(void *ctx, const char *name, const char *md5_hex),
-                           void *ctx);
-bool sigil_io_is_zip(const sigil_io *io);
+/* RomM's content_hash of a stored file's bytes (rommapp/romm d9ebfed,
+ * backend/handler/filesystem/assets_handler.py compute_content_hash and
+ * open_zip_archive): a zip whose entries start at its first byte hashes as
+ * the md5 of its file entries' "<name>:<md5>" lines, sorted by name and
+ * joined with "\n"; any other file, a zip behind other bytes included, as its
+ * bytes. SIGIL_ERR_UNSUPPORTED_FORMAT for a zip entry sigil can't read. */
+int sigil_content_hash_io(const sigil_io *io, char out[33]);
+int sigil_content_hash_mem(const uint8_t *data, size_t len, char out[33]);
 
 /* Locates `name` in the root directory of an XDVDFS image, probing the known
  * partition bases so trimmed and full disc images both resolve. Shared by both
@@ -559,6 +782,10 @@ size_t sigil_zar_read_name(const uint8_t *names, size_t names_len,
 int sigil_filename_fallback(const char *filename_hint,
                             sigil_platform platform,
                             sigil_result *out);
+
+/* Sets save_id to title_id when the reader set none, except on a
+ * folder-split platform, where a flat id is no save location. */
+void sigil_default_save_id(sigil_result *out);
 
 static inline void sigil_result_init(sigil_result *r) {
     memset(r, 0, sizeof(*r));

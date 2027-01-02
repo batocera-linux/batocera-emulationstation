@@ -3,10 +3,35 @@
  * profile. The unit is a zip of the game's save folders named as the layout's
  * area rows say, never with a profile's id, so it restores under any profile.
  * The state keeps one hash per area: the account area's per profile, the
- * device area's for the whole device. */
+ * device area's for the whole device.
+ *
+ * Files move as streams, read and written in chunks, so a save of any size
+ * up to the unit's 4 GiB passes through. Xbox 360 content headers are the
+ * exception: restore rewrites each in the form its emulator keeps, so each
+ * is read whole, up to PROFILE_MAX_MEMBER bytes. */
 #include "sync_internal.h"
 
 #define PROFILE_MAX_MEMBER (512u * 1024u * 1024u)
+
+/* The most bytes one file may hold: sigil_collect and sigil_restore, which
+ * hold units in memory, cap each file at PROFILE_MAX_MEMBER; the streaming
+ * calls hold no file whole and take any that fits the unit. */
+static uint64_t member_cap(const sigil_sync_ctx *x) {
+    return x->streaming ? UINT64_MAX : PROFILE_MAX_MEMBER;
+}
+
+/* A file of the save root, through save.open: SIGIL_ERR_IO when it won't
+ * open, since the listing holds it. */
+static int open_file(const sigil_sync_ctx *x, const char *path, sigil_io **out) {
+    *out = sigil_save_open(x->req->save.open, x->req->save.open_ctx, path);
+    return *out ? SIGIL_OK : SIGIL_ERR_IO;
+}
+
+/* A file of a folder whose headers convert, read whole. */
+static int read_header(const sigil_sync_ctx *x, const char *path, uint8_t **data, size_t *len) {
+    int rc = sigil_sync_read_file(x->req, path, PROFILE_MAX_MEMBER, data, len);
+    return rc == SIGIL_ERR_NOT_FOUND ? SIGIL_ERR_IO : rc;
+}
 
 static const int AREAS[] = { SIGIL_SAVE_AREA_ACCOUNT, SIGIL_SAVE_AREA_DEVICE };
 #define AREA_COUNT (sizeof(AREAS) / sizeof(AREAS[0]))
@@ -107,6 +132,70 @@ static void note_maker(const sigil_layout_area *folder, int area, const uint8_t 
 
 /* ---- collect ------------------------------------------------------------------ */
 
+/* Writes file `f` into the unit. `raw` gets the MD5 of its bytes, `identity`
+ * the MD5 identity counts for it; a content header's maker folds into `maker`. */
+static int add_file(const sigil_sync_ctx *x, sigil_zip_writer *w, const sigil_profile_file *f, char raw[33],
+                    char identity[33], char maker[SIGIL_PROFILE_ID_MAX], bool *mixed) {
+    if (f->folder && f->folder->header) {
+        uint8_t *data = NULL;
+        size_t len = 0;
+        int rc = read_header(x, f->path, &data, &len);
+        if (rc != SIGIL_OK) return rc;
+        sigil_mem_view view;
+        sigil_io io;
+        sigil_io_over_mem(&io, &view, data, len);
+        rc = sigil_zip_writer_add(w, f->entry, &io, raw);
+        if (rc == SIGIL_OK) {
+            identity_md5(f->folder, f->entry, data, len, raw, identity);
+            note_maker(f->folder, f->area, data, len, maker, mixed);
+        }
+        free(data);
+        return rc;
+    }
+    sigil_io *io = NULL;
+    int rc = open_file(x, f->path, &io);
+    if (rc == SIGIL_OK) rc = sigil_zip_writer_add(w, f->entry, io, raw);
+    sigil_io_close(io);
+    if (rc == SIGIL_OK) memcpy(identity, raw, 33);
+    return rc;
+}
+
+/* The game's files, then its empty folders, into a zip where x->unit_to
+ * says, with each file's MD5 and identity MD5; r->data and r->len take the
+ * zip when it goes in the result, and r->unit_size its length in every case. */
+static int write_unit(const sigil_sync_ctx *x, const sigil_profile_file *files, size_t n,
+                      const sigil_profile_file *empty, size_t empty_count, sigil_named_md5 *raw,
+                      sigil_named_md5 *parts, sigil_sync_result *r) {
+    sigil_mem_sink mem;
+    sigil_unit_sink own;
+    sigil_mem_sink_init(&mem, &own, NULL, 0);
+    const sigil_unit_sink *sink = x->unit_to == SYNC_UNIT_SINK ? x->sink : x->unit_to == SYNC_UNIT_RESULT ? &own : NULL;
+    sigil_zip_writer w;
+    int rc = sigil_zip_writer_open(&w, sink, member_cap(x));
+    char maker[SIGIL_PROFILE_ID_MAX] = "";
+    bool mixed = false;
+    for (size_t i = 0; i < n && rc == SIGIL_OK; i++) {
+        snprintf(raw[i].name, sizeof(raw[i].name), "%s", files[i].entry);
+        snprintf(parts[i].name, sizeof(parts[i].name), "%s", files[i].entry);
+        rc = add_file(x, &w, &files[i], raw[i].md5, parts[i].md5, maker, &mixed);
+    }
+    for (size_t i = 0; i < empty_count && rc == SIGIL_OK; i++) rc = sigil_zip_writer_add_folder(&w, empty[i].entry);
+    if (rc == SIGIL_OK) rc = sigil_zip_writer_finish(&w);
+    if (rc != SIGIL_OK && mem.oom) rc = SIGIL_ERR_OOM;
+    if (rc == SIGIL_OK) {
+        snprintf(r->maker_profile, sizeof(r->maker_profile), "%s", mixed ? "" : maker);
+        r->unit_size = w.at;
+        if (sink == &own) {
+            r->data = mem.data;
+            r->len = mem.len;
+            mem.data = NULL;
+        }
+    }
+    free(mem.data);
+    sigil_zip_writer_close(&w);
+    return rc;
+}
+
 int sigil_sync_collect_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *row, sigil_sync_result *r) {
     profile_sync s;
     int rc = open_sync(x, row, &s, r);
@@ -118,28 +207,16 @@ int sigil_sync_collect_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *
     size_t n = 0;
     if (rc == SIGIL_OK) rc = sigil_profile_files(&s.root, s.root.profile, &files, &n);
     if (rc != SIGIL_OK) return rc;
-    sigil_zip_member *members = (sigil_zip_member *)calloc(n ? n : 1, sizeof(*members));
+    sigil_profile_file *empty = NULL;
+    size_t empty_count = 0;
+    rc = sigil_profile_empty_folders(&s.root, s.root.profile, &empty, &empty_count);
     sigil_named_md5 *parts = (sigil_named_md5 *)calloc(n ? n : 1, sizeof(*parts));
     sigil_named_md5 *raw = (sigil_named_md5 *)calloc(n ? n : 1, sizeof(*raw));
     int *areas = (int *)calloc(n ? n : 1, sizeof(*areas));
-    if (!members || !parts || !raw || !areas) rc = SIGIL_ERR_OOM;
-    char maker[SIGIL_PROFILE_ID_MAX] = "";
-    bool mixed = false;
-    for (size_t i = 0; i < n && rc == SIGIL_OK; i++) {
-        snprintf(members[i].name, sizeof(members[i].name), "%s", files[i].entry);
-        rc = sigil_sync_read_file(x->req, files[i].path, PROFILE_MAX_MEMBER, &members[i].data, &members[i].len);
-        if (rc == SIGIL_ERR_NOT_FOUND) rc = SIGIL_ERR_IO;
-        if (rc != SIGIL_OK) break;
-        snprintf(raw[i].name, sizeof(raw[i].name), "%s", files[i].entry);
-        sigil_md5_of(members[i].data, members[i].len, raw[i].md5);
-        parts[i] = raw[i];
-        identity_md5(files[i].folder, files[i].entry, members[i].data, members[i].len, raw[i].md5, parts[i].md5);
-        note_maker(files[i].folder, files[i].area, members[i].data, members[i].len, maker, &mixed);
-        areas[i] = files[i].area;
-    }
-    if (rc == SIGIL_OK) snprintf(r->maker_profile, sizeof(r->maker_profile), "%s", mixed ? "" : maker);
+    if (!parts || !raw || !areas) rc = SIGIL_ERR_OOM;
+    for (size_t i = 0; i < n && rc == SIGIL_OK; i++) areas[i] = files[i].area;
+    if (rc == SIGIL_OK && n) rc = write_unit(x, files, n, empty, empty_count, raw, parts, r);
     if (rc == SIGIL_OK && n) {
-        rc = sigil_zip_store(members, n, &r->data, &r->len);
         identity_of(parts, areas, n, -1, r->identity_hash);
         content_of(raw, n, r->content_hash);
         r->shape = SIGIL_SAVE_SHAPE_FOLDER;
@@ -150,10 +227,10 @@ int sigil_sync_collect_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *
         identity_of(parts, areas, n, AREAS[a], hash);
         rc = sigil_sync_state_put(&x->state, "synced", s.area_keys[a], hash[0] ? hash : NULL);
     }
-    if (members) sigil_zip_members_free(members, n);
     free(parts);
     free(raw);
     free(areas);
+    free(empty);
     free(files);
     return rc;
 }
@@ -161,22 +238,32 @@ int sigil_sync_collect_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *
 /* ---- restore ------------------------------------------------------------------ */
 
 typedef struct {
-    sigil_zip_member *members;
+    const sigil_io   *unit;                          /* the unit's saves, read member by member */
+    sigil_zip_entry  *members;
     size_t            count;
+    uint8_t         **held;                          /* a member restore rewrites, as it writes it; NULL for one it
+                                                        writes as it came, straight from the unit */
+    size_t           *held_len;
     char            (*paths)[SIGIL_SAVE_PATH_MAX];   /* where each member goes; "" for one restore skips */
     int              *areas;
     const sigil_layout_area **folders;               /* the row's folder each member goes in, or NULL */
     sigil_named_md5  *parts;                         /* under the name collect gives each member */
     char            (*written)[33];                  /* the MD5 of the bytes restore writes for each member */
-    char              content[33];                   /* RomM's hash of the unit as it came */
     char              maker[SIGIL_PROFILE_ID_MAX];   /* the XUID the unit's account headers name, or "" */
     bool              carried[AREA_COUNT];           /* the unit holds files of the area, by AREAS */
     sigil_profile_published published;               /* the save index's new entries for the unit's saves */
+    char            (*empty)[SIGIL_SAVE_PATH_MAX];   /* the unit's folder entries with no member in them, each where it
+                                                        goes, ending in '/' */
+    size_t            empty_count;
 } incoming_unit;
 
 static void incoming_free(incoming_unit *u) {
+    free(u->empty);
     sigil_profile_published_free(&u->published);
-    if (u->members) sigil_zip_members_free(u->members, u->count);
+    for (size_t i = 0; u->held && i < u->count; i++) free(u->held[i]);
+    free(u->held);
+    free(u->held_len);
+    free(u->members);
     free(u->paths);
     free(u->areas);
     free(u->folders);
@@ -208,7 +295,10 @@ static const char *const SWITCH_DEVICE_TITLES[] = {
     "01009AB0034E0000", "01001E9003502000", "0100165003504000", "0100C1800A9B6000",
 };
 
-/* The unit is such an upload: a Switch device-save title with no device/ member. */
+/* The unit is such an upload: a Switch device-save title with no device/
+ * member, in a zip sigil didn't write. Argosy's carries the time it was
+ * zipped (argosy-launcher SaveArchiver zipFolder), sigil's SIGIL_ZIP_DATE,
+ * and sigil's with no device/ member holds an account save alone. */
 static bool argosy_device_unit(const sigil_sync_ctx *x, const profile_sync *s, const incoming_unit *u) {
     if (!x->kind->platform || strcmp(x->kind->platform, "switch") != 0) return false;
     bool listed = false;
@@ -216,7 +306,7 @@ static bool argosy_device_unit(const sigil_sync_ctx *x, const profile_sync *s, c
         listed = strcasecmp(SWITCH_DEVICE_TITLES[i], s->root.save_id) == 0;
     }
     for (size_t i = 0; i < u->count && listed; i++) {
-        if (strncmp(u->members[i].name, "device/", 7) == 0) return false;
+        if (u->members[i].date == SIGIL_ZIP_DATE || strncmp(u->members[i].name, "device/", 7) == 0) return false;
     }
     return listed;
 }
@@ -242,57 +332,122 @@ static int publish_saves(profile_sync *s, incoming_unit *u) {
     return sigil_profile_publish(&s->root, has_account, has_device, &u->published);
 }
 
-/* Member `i` as its folder keeps files: a content header as the folder's
- * form says, under `profile` in an account folder; anything else as it came.
- * Sets what identity counts for it and the MD5 of what restore writes. */
-static int in_folder_form(incoming_unit *u, size_t i, const char *entry, const char *profile) {
-    sigil_zip_member *m = &u->members[i];
-    const sigil_layout_area *folder = u->folders[i];
-    if (folder && folder->header) {
-        char package[SIGIL_SAVE_ENTRY_MAX];
-        uint8_t *data = NULL;
-        size_t len = 0;
-        header_package(entry, package);
-        int rc = sigil_x360_header_to(folder->header, m->data, m->len, package,
-                                      folder->area == SIGIL_SAVE_AREA_ACCOUNT ? profile : NULL, &data, &len);
-        if (rc != SIGIL_OK) return rc;
-        free(m->data);
-        m->data = data;
-        m->len = len;
+/* All of member `i`'s bytes, malloc'd. */
+static int read_member(const incoming_unit *u, size_t i, uint8_t **data, size_t *len) {
+    *data = NULL;
+    *len = 0;
+    const sigil_zip_entry *e = &u->members[i];
+    if (e->size > PROFILE_MAX_MEMBER) return SIGIL_ERR_UNSUPPORTED_FORMAT;
+    sigil_io *io = NULL;
+    int rc = sigil_zip_entry_open(u->unit, e, &io);
+    uint8_t *buf = rc == SIGIL_OK ? (uint8_t *)malloc(e->size ? (size_t)e->size : 1) : NULL;
+    if (rc == SIGIL_OK && !buf) rc = SIGIL_ERR_OOM;
+    if (rc == SIGIL_OK && sigil_io_read_exact(io, 0, buf, (size_t)e->size) != SIGIL_OK) rc = SIGIL_ERR_IO;
+    sigil_io_close(io);
+    if (rc != SIGIL_OK) {
+        free(buf);
+        return rc;
     }
-    char raw[33];
-    sigil_md5_of(m->data, m->len, raw);
-    memcpy(u->written[i], raw, sizeof(raw));
-    identity_md5(folder, entry, m->data, m->len, raw, u->parts[i].md5);
+    *data = buf;
+    *len = (size_t)e->size;
     return SIGIL_OK;
 }
 
-static int read_unit(const sigil_sync_ctx *x, profile_sync *s, const uint8_t *unit, size_t len, incoming_unit *u,
+/* Member `i` as its folder keeps files: a content header as the folder's
+ * form says, under `profile` in an account folder, held to be written; any
+ * other file as it came, left in the unit. Sets what identity counts for it
+ * and the MD5 of what restore writes, and folds an account header's maker
+ * into u->maker unless restore `skip`s the member. On entry u->parts[i].md5
+ * is the member's own MD5. */
+static int in_folder_form(incoming_unit *u, size_t i, const sigil_profile_file *f, bool skip, const char *profile,
+                          bool *mixed) {
+    const sigil_layout_area *folder = u->folders[i];
+    if (!folder || !folder->header) {
+        memcpy(u->written[i], u->parts[i].md5, 33);
+        return SIGIL_OK;
+    }
+    uint8_t *data = NULL;
+    size_t len = 0;
+    int rc = read_member(u, i, &data, &len);
+    if (rc != SIGIL_OK) return rc;
+    if (!skip) note_maker(f->folder, f->area, data, len, u->maker, mixed);
+    char package[SIGIL_SAVE_ENTRY_MAX];
+    header_package(f->entry, package);
+    rc = sigil_x360_header_to(folder->header, data, len, package,
+                              folder->area == SIGIL_SAVE_AREA_ACCOUNT ? profile : NULL, &u->held[i], &u->held_len[i]);
+    free(data);
+    if (rc != SIGIL_OK) return rc;
+    char raw[33];
+    sigil_md5_of(u->held[i], u->held_len[i], raw);
+    memcpy(u->written[i], raw, sizeof(raw));
+    identity_md5(folder, f->entry, u->held[i], u->held_len[i], raw, u->parts[i].md5);
+    return SIGIL_OK;
+}
+
+/* Puts an Argosy device upload's `name` under device/; false when it won't fit. */
+static bool under_device(char name[SIGIL_SAVE_ENTRY_MAX]) {
+    char named[SIGIL_SAVE_ENTRY_MAX];
+    if (snprintf(named, sizeof(named), "device/%s", name) >= (int)sizeof(named)) return false;
+    memcpy(name, named, sizeof(named));
+    return true;
+}
+
+static bool holds_member(const incoming_unit *u, const char *folder) {
+    for (size_t i = 0; i < u->count; i++) {
+        if (strncmp(u->paths[i], folder, strlen(folder)) == 0) return true;
+    }
+    return false;
+}
+
+/* Places the unit's empty folders, once its members are placed. One with a
+ * member in it, or that no folder of the game takes, is passed over: zip
+ * tools write an entry for every folder above a file too. */
+static int read_empty_folders(const sigil_sync_ctx *x, const profile_sync *s, incoming_unit *u, bool device) {
+    sigil_zip_entry *entries = NULL;
+    size_t count = 0;
+    int rc = sigil_zip_index_folders(u->unit, member_cap(x), &entries, &count);
+    if (rc != SIGIL_OK) return rc;
+    u->empty = calloc(count ? count : 1, SIGIL_SAVE_PATH_MAX);
+    if (!u->empty) rc = SIGIL_ERR_OOM;
+    for (size_t i = 0; i < count && rc == SIGIL_OK; i++) {
+        sigil_profile_file f;
+        bool skip = false;
+        if (device && !under_device(entries[i].name)) continue;
+        if (sigil_profile_place(&s->root, entries[i].name, &f, &skip) != SIGIL_OK || skip) continue;
+        if (holds_member(u, f.path)) continue;
+        if (!sigil_sync_path_inside(f.path)) rc = SIGIL_ERR_IO;
+        else snprintf(u->empty[u->empty_count++], SIGIL_SAVE_PATH_MAX, "%s", f.path);
+    }
+    free(entries);
+    return rc;
+}
+
+static int read_unit(const sigil_sync_ctx *x, profile_sync *s, const sigil_io *unit, incoming_unit *u,
                      sigil_sync_result *r) {
     memset(u, 0, sizeof(*u));
+    u->unit = unit;
     bool mixed = false;
-    int rc = sigil_zip_read_mem(unit, len, PROFILE_MAX_MEMBER, &u->members, &u->count);
+    int rc = sigil_zip_index(unit, member_cap(x), &u->members, &u->count);
     if (rc != SIGIL_OK) return rc;
-    if (argosy_device_unit(x, s, u)) {
-        for (size_t i = 0; i < u->count; i++) {
-            char named[sizeof(u->members[i].name)];
-            if (snprintf(named, sizeof(named), "device/%s", u->members[i].name) >= (int)sizeof(named)) {
-                return SIGIL_ERR_UNSUPPORTED_FORMAT;
-            }
-            memcpy(u->members[i].name, named, sizeof(named));
-        }
+    bool device = argosy_device_unit(x, s, u);
+    for (size_t i = 0; i < u->count && device; i++) {
+        if (!under_device(u->members[i].name)) return SIGIL_ERR_UNSUPPORTED_FORMAT;
     }
     u->paths = calloc(u->count ? u->count : 1, SIGIL_SAVE_PATH_MAX);
     u->areas = (int *)calloc(u->count ? u->count : 1, sizeof(*u->areas));
     u->folders = (const sigil_layout_area **)calloc(u->count ? u->count : 1, sizeof(const sigil_layout_area *));
     u->parts = (sigil_named_md5 *)calloc(u->count ? u->count : 1, sizeof(*u->parts));
     u->written = calloc(u->count ? u->count : 1, sizeof(*u->written));
-    if (!u->paths || !u->areas || !u->folders || !u->parts || !u->written) return SIGIL_ERR_OOM;
-    for (size_t i = 0; i < u->count; i++) {
-        snprintf(u->parts[i].name, sizeof(u->parts[i].name), "%s", u->members[i].name);
-        sigil_md5_of(u->members[i].data, u->members[i].len, u->parts[i].md5);
+    u->held = (uint8_t **)calloc(u->count ? u->count : 1, sizeof(*u->held));
+    u->held_len = (size_t *)calloc(u->count ? u->count : 1, sizeof(*u->held_len));
+    if (!u->paths || !u->areas || !u->folders || !u->parts || !u->written || !u->held || !u->held_len) {
+        return SIGIL_ERR_OOM;
     }
-    content_of(u->parts, u->count, u->content);
+    for (size_t i = 0; i < u->count && rc == SIGIL_OK; i++) {
+        snprintf(u->parts[i].name, sizeof(u->parts[i].name), "%s", u->members[i].name);
+        rc = sigil_zip_entry_md5(unit, &u->members[i], u->parts[i].md5);
+    }
+    if (rc != SIGIL_OK) return rc;
     rc = publish_saves(s, u);
     if (rc != SIGIL_OK && rc != SIGIL_ERR_NO_TARGET) return rc;
     for (size_t i = 0; i < u->count; i++) {
@@ -314,12 +469,11 @@ static int read_unit(const sigil_sync_ctx *x, profile_sync *s, const uint8_t *un
         if (!skip) u->carried[area_index(f.area)] = true;
         if (u->paths[i][0] && !sigil_sync_path_inside(u->paths[i])) return SIGIL_ERR_IO;
         if (u->paths[i][0] && placed_twice(u, i)) return SIGIL_ERR_UNSUPPORTED_FORMAT;
-        if (!skip) note_maker(f.folder, f.area, u->members[i].data, u->members[i].len, u->maker, &mixed);
-        rc = in_folder_form(u, i, f.entry, s->root.profile);
+        rc = in_folder_form(u, i, &f, skip, s->root.profile, &mixed);
         if (rc != SIGIL_OK) return rc;
     }
     if (mixed) u->maker[0] = '\0';
-    return SIGIL_OK;
+    return read_empty_folders(x, s, u, device);
 }
 
 typedef struct {
@@ -351,6 +505,27 @@ static bool kept(const incoming_unit *u, const sigil_profile_file *f) {
     return f->folder && f->folder->optional && !carries_folder(u, f->folder);
 }
 
+/* The MD5 of local file `f` into `raw` and the MD5 identity counts for it
+ * into `identity`: a content header read whole, any other file in chunks. */
+static int hash_local(const sigil_sync_ctx *x, const sigil_profile_file *f, char raw[33], char identity[33]) {
+    if (f->folder && f->folder->header) {
+        uint8_t *data = NULL;
+        size_t len = 0;
+        int rc = read_header(x, f->path, &data, &len);
+        if (rc != SIGIL_OK) return rc;
+        sigil_md5_of(data, len, raw);
+        identity_md5(f->folder, f->entry, data, len, raw, identity);
+        free(data);
+        return SIGIL_OK;
+    }
+    sigil_io *io = NULL;
+    int rc = open_file(x, f->path, &io);
+    if (rc == SIGIL_OK) rc = sigil_io_md5(io, member_cap(x), raw, NULL);
+    sigil_io_close(io);
+    if (rc == SIGIL_OK) memcpy(identity, raw, 33);
+    return rc;
+}
+
 static int read_local(const sigil_sync_ctx *x, const profile_sync *s, const incoming_unit *u, local_files *l) {
     memset(l, 0, sizeof(*l));
     int rc = sigil_profile_files(&s->root, s->root.profile, &l->files, &l->count);
@@ -361,14 +536,9 @@ static int read_local(const sigil_sync_ctx *x, const profile_sync *s, const inco
     l->compared = (int *)calloc(l->count ? l->count : 1, sizeof(*l->compared));
     if (!l->raw || !l->parts || !l->areas || !l->compared) return SIGIL_ERR_OOM;
     for (size_t i = 0; i < l->count; i++) {
-        uint8_t *data = NULL;
-        size_t len = 0;
-        rc = sigil_sync_read_file(x->req, l->files[i].path, PROFILE_MAX_MEMBER, &data, &len);
-        if (rc != SIGIL_OK) return rc == SIGIL_ERR_NOT_FOUND ? SIGIL_ERR_IO : rc;
+        rc = hash_local(x, &l->files[i], l->raw[i], l->parts[i].md5);
+        if (rc != SIGIL_OK) return rc;
         snprintf(l->parts[i].name, sizeof(l->parts[i].name), "%s", l->files[i].entry);
-        sigil_md5_of(data, len, l->raw[i]);
-        identity_md5(l->files[i].folder, l->files[i].entry, data, len, l->raw[i], l->parts[i].md5);
-        free(data);
         l->areas[i] = l->files[i].area;
         l->compared[i] = kept(u, &l->files[i]) ? SIGIL_SAVE_AREA_NONE : l->files[i].area;
     }
@@ -417,6 +587,25 @@ static bool holds(const local_files *l, const char *path, const char *md5) {
     return false;
 }
 
+/* Writes member `i` to its file: a held one from memory, any other as a
+ * stream over the unit, never held whole when the request writes from a
+ * stream. */
+static int put_member(const sigil_sync_ctx *x, const incoming_unit *u, size_t i) {
+    if (u->held[i]) {
+        sigil_mem_view view;
+        sigil_io io;
+        sigil_io_over_mem(&io, &view, u->held[i], u->held_len[i]);
+        return sigil_sync_put_from(x->req, u->paths[i], &io, u->held_len[i], u->written[i], member_cap(x));
+    }
+    sigil_io *io = NULL;
+    int rc = sigil_zip_entry_open(u->unit, &u->members[i], &io);
+    if (rc == SIGIL_OK) {
+        rc = sigil_sync_put_from(x->req, u->paths[i], io, u->members[i].size, u->written[i], member_cap(x));
+    }
+    sigil_io_close(io);
+    return rc;
+}
+
 /* The save index's counter goes first and the index last: a counter left
  * past an id nothing uses is harmless, an index naming an id the counter
  * hasn't passed gets that folder wiped when the emulator publishes it again. */
@@ -428,7 +617,7 @@ static int write_areas(const sigil_sync_ctx *x, const incoming_unit *u, const lo
     int rc = pub->index ? sigil_sync_put(x->req, pub->counter_path, pub->counter, sizeof(pub->counter)) : SIGIL_OK;
     for (size_t i = 0; i < u->count && rc == SIGIL_OK; i++) {
         if (!u->paths[i][0] || holds(l, u->paths[i], u->written[i])) continue;
-        rc = sigil_sync_put(x->req, u->paths[i], u->members[i].data, u->members[i].len);
+        rc = put_member(x, u, i);
     }
     for (size_t i = 0; i < l->count && rc == SIGIL_OK; i++) {
         if (goes(u, l, i)) rc = sigil_sync_drop(x->req, l->files[i].path);
@@ -437,7 +626,29 @@ static int write_areas(const sigil_sync_ctx *x, const incoming_unit *u, const lo
     return rc;
 }
 
-int sigil_sync_restore_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *row, const uint8_t *unit, size_t len,
+/* Something listed is folder `path`, which ends in '/', or lies in it. */
+static bool folder_listed(const sigil_sync_ctx *x, const char *path) {
+    for (size_t i = 0; i < x->req->save.listing_count; i++) {
+        const char *listed = x->req->save.listing[i];
+        if (listed && strncmp(listed, path, strlen(path)) == 0) return true;
+    }
+    return false;
+}
+
+/* Makes the unit's empty folders the save root lacks. Neither hash covers
+ * them, so they can be missing where every file already matches. */
+static int make_empty_folders(const sigil_sync_ctx *x, const incoming_unit *u) {
+    int rc = SIGIL_OK;
+    for (size_t i = 0; i < u->empty_count && x->req->make_dir && rc == SIGIL_OK; i++) {
+        if (folder_listed(x, u->empty[i])) continue;
+        char path[SIGIL_SAVE_PATH_MAX];
+        snprintf(path, sizeof(path), "%.*s", (int)strlen(u->empty[i]) - 1, u->empty[i]);
+        rc = sigil_sync_make_dir(x->req, path);
+    }
+    return rc;
+}
+
+int sigil_sync_restore_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *row, const sigil_io *unit,
                                 sigil_sync_result *r, char local_identity[33]) {
     profile_sync s;
     incoming_unit u;
@@ -445,20 +656,19 @@ int sigil_sync_restore_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *
     memset(&u, 0, sizeof(u));
     memset(&l, 0, sizeof(l));
     int rc = open_sync(x, row, &s, r);
-    if (rc == SIGIL_OK) rc = read_unit(x, &s, unit, len, &u, r);
+    if (rc == SIGIL_OK) rc = read_unit(x, &s, unit, &u, r);
     if (rc == SIGIL_OK) rc = read_local(x, &s, &u, &l);
     bool already = false;
     if (rc == SIGIL_OK) {
         r->problem[0] = '\0';
         snprintf(r->maker_profile, sizeof(r->maker_profile), "%s", u.maker);
         identity_of(u.parts, u.areas, u.count, -1, r->identity_hash);
-        memcpy(r->content_hash, u.content, sizeof(r->content_hash));
         identity_of(l.parts, l.areas, l.count, -1, local_identity);
         r->shape = SIGIL_SAVE_SHAPE_FOLDER;
-        artifact_of(&s, r);
         rc = check_areas(x, &s, &u, &l, r, &already);
     }
     if (rc == SIGIL_OK && !already) rc = write_areas(x, &u, &l);
+    if (rc == SIGIL_OK) rc = make_empty_folders(x, &u);
     for (size_t a = 0; a < AREA_COUNT && rc == SIGIL_OK; a++) {
         if (!u.carried[a]) continue;
         char hash[33];

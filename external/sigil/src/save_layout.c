@@ -147,13 +147,16 @@ static const sigil_layout_shared FLYCAST_SHARED[] = {
     FLY_SHARED("C1", VMU_C1), FLY_SHARED("C2", VMU_C2), FLY_SHARED("D1", VMU_D1), FLY_SHARED("D2", VMU_D2),
 };
 
-/* Standalone flycast (core/oslib/oslib.cpp): PerGameVmu (default yes) keeps
- * A1 as {gameId}_vmu_save_A1.bin, or the legacy {stem}_vmu_save_A1.bin; the
- * other ports, and A1 with PerGameVmu off, are vmu_save_{port}.bin, all in
- * the VMU folder. */
+/* Standalone flycast (core/oslib/oslib.cpp getVmuPath at 9f4baa9):
+ * PerGameVmu keeps A1 as {gameId}_vmu_save_A1.bin, or reads the legacy
+ * <content file name>_vmu_save_A1.bin, extension kept, when only that
+ * exists; the other ports, and A1 with PerGameVmu off, are
+ * vmu_save_{port}.bin, all in the VMU folder. PerGameVmu defaults to yes from
+ * v2.7 and to no up to v2.6 (core/cfg/option.cpp at each tag); the row takes
+ * the current release's. */
 static const sigil_layout_member FLYCAST_STANDALONE_MEMBERS[] = {
     M_OPT_DEV("{dc_vmu_id}_vmu_save_A1.bin", PRIMARY, "PerGameVmu", "yes", true, VMU_A1),
-    M_OPT_DEV("{stem}_vmu_save_A1.bin", PRIMARY, "PerGameVmu", "yes", true, VMU_A1),
+    M_OPT_DEV("{content_file}_vmu_save_A1.bin", PRIMARY, "PerGameVmu", "yes", true, VMU_A1),
 };
 static const sigil_layout_shared FLYCAST_STANDALONE_SHARED[] = {
     S_OPT_DEV("vmu_save_A1.bin", "PerGameVmu", "no", false, VMU_A1, 0),
@@ -238,12 +241,16 @@ static const sigil_layout_shared DUCKSTATION_SHARED[] = {
 };
 static const char *const DUCKSTATION_SUBDIRS[] = { "memcards" };
 
-/* ARMSX1 (ARMSX2/ARMSX1 frontend/main.cpp): two 128 KiB cards every game
- * shares, directly in the app's private files folder. */
+/* ARMSX1 (ARMSX2/ARMSX1 at 0.7.0, psxlab/.../CardStorage.java and
+ * Ps1MemoryCards.cardDirectory): two 128 KiB cards every game shares,
+ * card1.mcd and card2.mcd in psxlab/cards under the data root, which is the
+ * folder picked in setup or else the app's external files folder
+ * (MainActivityRuntime.assetCopyRoot). */
 static const sigil_layout_shared ARMSX1_SHARED[] = {
-    S("slot1.mcd"),
-    S("slot2.mcd"),
+    S("psxlab/cards/card1.mcd"),
+    S("psxlab/cards/card2.mcd"),
 };
+static const char *const ARMSX1_SUBDIRS[] = { "psxlab/cards" };
 
 /* PS1 classics on a PSP, and on a Vita through its PSP emulator (official
  * PS1 Classics and Adrenaline): PSP/SAVEDATA/<DISC_ID>/ under ms0:/ or
@@ -338,10 +345,21 @@ static const sigil_layout_member DOSBOX_PURE_MEMBERS[] = {
     M("{stem}.pure.zip", PRIMARY),
 };
 
+/* SAME CDi (src/osd/libretro/libretro-internal/retro_init.cpp at 5c1e80d)
+ * runs cdimono1 and points MAME's NVRAM folder at same_cdi/nvram/{stem}/ with
+ * same_cdi_nvram_saves enabled, the default; MAME writes the timekeeper there
+ * as cdimono1/mk48t08 (src/emu/machine.cpp nvram_filename). */
 static const sigil_layout_member SAME_CDI_MEMBERS[] = {
-    M_OPT("same_cdi/nvram/{stem}/", PRIMARY, "same_cdi_nvram_saves", "enabled", true),
+    M_OPT("same_cdi/nvram/{stem}/cdimono1/mk48t08", PRIMARY, "same_cdi_nvram_saves", "enabled", true),
 };
 static const char *const SAME_CDI_SUBDIRS[] = { "same_cdi/nvram" };
+
+/* OpenCDi (crates/opencdi-libretro/src/lib.rs at 12b4a2b) hands the frontend
+ * the NVRAM as save RAM with opencdi_nvram_mode = per_game, the default, and
+ * none with shared, when the core keeps one file itself. */
+static const sigil_layout_member OPENCDI_MEMBERS[] = {
+    M_OPT("{stem}.srm", PRIMARY, "opencdi_nvram_mode", "per_game", true),
+};
 
 /* Nestopia (libretro/libretro.cpp SAVE_FDS): a disk has no save RAM, so
  * RetroArch writes no .srm; the core writes a patch against the loaded file.
@@ -395,6 +413,21 @@ static const sigil_layout_profiles SKYLINE_PROFILES = {
     "switch", 0, NULL, SKYLINE_AREAS, COUNT(SKYLINE_AREAS), NULL, 0, false, false, "00000000000000000000000000000001",
 };
 static const char *const SKYLINE_SUBDIRS[] = { "switch/nand/user/save/0000000000000000" };
+
+/* Peanuts Native (igawa6/peanuts-native: android AppStorage.save and
+ * Users.saveDir, dm/host/hle_account.c k_uid, dm/host/hle_fs.c): the first
+ * user's save is saves/<TITLEID>/ in the app's files folder and its device save
+ * saves/<TITLEID>_device/. Other users' saves (<TITLEID>_user_<uid>) and a save
+ * transaction's <TITLEID>.work and .new copies are not part of the unit. A unit
+ * names its folders as the yuzu forks' does. */
+static const sigil_layout_area PEANUTS_AREAS[] = {
+    { "saves/{save_id}/", "{save_id}/", SIGIL_SAVE_AREA_ACCOUNT, false, NULL },
+    { "saves/{save_id}_device/", "device/{save_id}/", SIGIL_SAVE_AREA_DEVICE, false, NULL },
+};
+static const sigil_layout_profiles PEANUTS_PROFILES = {
+    "saves", 0, NULL, PEANUTS_AREAS, COUNT(PEANUTS_AREAS), NULL, 0, false, false, "78626c000000000153574e4154495645",
+};
+static const char *const PEANUTS_SUBDIRS[] = { "saves" };
 
 /* Ryujinx and its forks Ryubing and Kenji-NX (LibHac SaveDataIndexer,
  * DirectorySaveDataFileSystem; Ryujinx.HLE Account/Acc): bis/user/save/<id>/
@@ -556,25 +589,31 @@ static const sigil_layout_profiles XENDROID_PROFILES = XENIA_PROFILES(XENIA_AGGR
 static const char *const XENIA_SUBDIRS[] = { "content" };
 
 /* mupen64plus 2.6+, RMG and simple64 (mupen64plus-core src/main/main.c
- * get_save_filename): {goodname[:32]}-{MD5[:8]} from mupen64plus.ini, or the
- * header name for a ROM the database lacks, so the hash suffix is what sigil
- * can match. One .mpk holds all four controller paks. */
+ * get_save_filename at eb40331): {goodname[:32]}-{MD5[:8]} from
+ * mupen64plus.ini, or the header name for a ROM the database lacks, so the
+ * hash suffix is what sigil can match. A new file is named in full when the
+ * request carries the goodname ({m64p_save_name}). One .mpk holds all four
+ * controller paks. */
+#define M_M64P(ext, r) \
+    { .template_ = "*-{n64_md5_8}" ext, .role = SIGIL_SAVE_ROLE_##r, .new_name = "{m64p_save_name}" ext }
 static const sigil_layout_member MUPEN64PLUS_MEMBERS[] = {
-    M("*-{n64_md5_8}.eep", PRIMARY),
-    M("*-{n64_md5_8}.sra", PRIMARY),
-    M("*-{n64_md5_8}.fla", PRIMARY),
-    M("*-{n64_md5_8}.mpk", SIDECAR),
+    M_M64P(".eep", PRIMARY),
+    M_M64P(".sra", PRIMARY),
+    M_M64P(".fla", PRIMARY),
+    M_M64P(".mpk", SIDECAR),
 };
 
-/* M64Plus FZ (mupen64plus-ae GamePrefs.java getGameDataPath, setGameDirs):
- * GameData/{header} {country} {md5}/SramData/, or GameData/{md5}/ where the
- * file system can't hold that name; the files inside carry FZ's database
- * name. The client reaches the copy FZ keeps in the user's chosen folder. */
+/* M64Plus FZ (mupen64plus-ae GamePrefs.java getGameDataPath, setGameDirs;
+ * FileUtil.java computeMd5 at 33bf702): GameData/{header} {country} {md5}/
+ * SramData/, or GameData/{md5}/ where the file system can't hold that name,
+ * {md5} being the big-endian ROM's MD5 in uppercase hex; the files inside
+ * carry FZ's database name. The client reaches the copy FZ keeps in the
+ * user's chosen folder. */
 static const sigil_layout_member M64PLUS_FZ_MEMBERS[] = {
-    M("GameData/*{n64_md5_lower}/SramData/*.eep", PRIMARY),
-    M("GameData/*{n64_md5_lower}/SramData/*.sra", PRIMARY),
-    M("GameData/*{n64_md5_lower}/SramData/*.fla", PRIMARY),
-    M("GameData/*{n64_md5_lower}/SramData/*.mpk", SIDECAR),
+    M("GameData/*{n64_md5}/SramData/*.eep", PRIMARY),
+    M("GameData/*{n64_md5}/SramData/*.sra", PRIMARY),
+    M("GameData/*{n64_md5}/SramData/*.fla", PRIMARY),
+    M("GameData/*{n64_md5}/SramData/*.mpk", SIDECAR),
 };
 static const char *const M64PLUS_FZ_SUBDIRS[] = { "GameData" };
 
@@ -644,7 +683,7 @@ static const sigil_layout LAYOUTS[] = {
     ROW_DIRS("vita_pops", "psx", VITA_POPS_MEMBERS, VITA_POPS_SUBDIRS),
     ROW_SHARED("swanstation", "psx", SWANSTATION_MEMBERS, SWANSTATION_SHARED),
     ROW_FULL("duckstation", "psx", DUCKSTATION_MEMBERS, DUCKSTATION_SHARED, DUCKSTATION_SUBDIRS),
-    { "armsx1", "psx", NULL, 0, ARMSX1_SHARED, COUNT(ARMSX1_SHARED), NULL, 0, NULL },
+    { "armsx1", "psx", NULL, 0, ARMSX1_SHARED, COUNT(ARMSX1_SHARED), ARMSX1_SUBDIRS, COUNT(ARMSX1_SUBDIRS), NULL },
     ROW_SHARED("pcsx2", NULL, LRPS2_MEMBERS, LRPS2_SHARED),
     { "pcsx2_standalone", "ps2", NULL, 0, PCSX2_STANDALONE_SHARED, COUNT(PCSX2_STANDALONE_SHARED),
       PCSX2_STANDALONE_SUBDIRS, COUNT(PCSX2_STANDALONE_SUBDIRS), NULL },
@@ -667,7 +706,8 @@ static const sigil_layout LAYOUTS[] = {
     ROW_FULL("fbneo", NULL, FBNEO_MEMBERS, FBNEO_SHARED, FBNEO_SUBDIRS),
     ROW_DIRS("mame2003_plus", NULL, MAME2003_PLUS_MEMBERS, MAME2003_PLUS_SUBDIRS),
     ROW("dosbox_pure", NULL, DOSBOX_PURE_MEMBERS),
-    ROW_DIRS("same_cdi", NULL, SAME_CDI_MEMBERS, SAME_CDI_SUBDIRS),
+    ROW_DIRS("same_cdi", "cdi", SAME_CDI_MEMBERS, SAME_CDI_SUBDIRS),
+    ROW("opencdi", "cdi", OPENCDI_MEMBERS),
     ROW("nestopia", "fds", NESTOPIA_FDS_MEMBERS),
     /* mupen64plus_next and parallel_n64 (libretro/libretro_memory.h) keep
      * EEPROM, four controller paks, SRAM and flash in one 0x48800-byte .srm. */
@@ -683,6 +723,7 @@ static const sigil_layout LAYOUTS[] = {
     ROW_PROFILES("lemon", "switch", YUZU_SUBDIRS, YUZU_PROFILES),
     ROW_PROFILES("skyline", "switch", SKYLINE_SUBDIRS, SKYLINE_PROFILES),
     ROW_PROFILES("strato", "switch", SKYLINE_SUBDIRS, SKYLINE_PROFILES),
+    ROW_PROFILES("peanuts", "switch", PEANUTS_SUBDIRS, PEANUTS_PROFILES),
     ROW_PROFILES("ryujinx", "switch", RYUJINX_SUBDIRS, RYUJINX_PROFILES),
     ROW_PROFILES("kenjinx", "switch", RYUJINX_SUBDIRS, RYUJINX_PROFILES),
     ROW_PROFILES("dolphin", "wii", WII_SUBDIRS, WII_FOLDERS),
@@ -716,11 +757,16 @@ const char *sigil_layout_platform(const char *slug) {
     if (strcmp(slug, "ps1") == 0 || strcmp(slug, "playstation") == 0) return "psx";
     if (strcmp(slug, "famicom_disk_system") == 0 || strcmp(slug, "fds") == 0) return "fds";
     if (strcmp(slug, "dc") == 0) return "dreamcast";
+    if (strcmp(slug, "switch2") == 0 || strcmp(slug, "nsw") == 0) return "switch";
     if (strcmp(slug, "ngc") == 0 || strcmp(slug, "gc") == 0) return "gamecube";
     if (strcmp(slug, "vita") == 0) return "psvita";
+    if (strcmp(slug, "n3ds") == 0) return "3ds";
+    if (strcmp(slug, "x360") == 0) return "xbox360";
+    if (strcmp(slug, "xbx") == 0) return "xbox";
     if (strcmp(slug, "sega32") == 0) return "32x";
     if (strcmp(slug, "mastersystem") == 0) return "sms";
     if (strcmp(slug, "gg") == 0) return "gamegear";
+    if (strcmp(slug, "philips-cd-i") == 0 || strcmp(slug, "cd-i") == 0) return "cdi";
     return slug;
 }
 

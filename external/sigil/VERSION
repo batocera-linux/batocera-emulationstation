@@ -1,4 +1,4 @@
-argosy-sigil  https://github.com/rommapp/argosy-sigil  8acf4ac849c7cbd1055a6fb343e1141bf729e44b  (2026-12-05)
+argosy-sigil  https://github.com/rommapp/argosy-sigil  4a12eefd25afe5a0fb6c5197592873d193f013cc  (v2.0.0, 2026-12-19)
 libchdr       external/libchdr, shared with libcheevos
 tiny-AES-c    https://github.com/kokke/tiny-AES-c      23856752fbd139da0b8ca6e471a13d5bcc99a08d  (sigil's third_party/tiny-AES-c)
 

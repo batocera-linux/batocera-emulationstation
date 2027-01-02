@@ -44,6 +44,14 @@ const char *sigil_sync_unowned_get(const sigil_sync_state *s, const char *volume
 int sigil_sync_unowned_put(sigil_sync_state *s, const char *volume, const char *name, const char *md5);
 /** Forgets every save with no known owner on `volume`. */
 int sigil_sync_unowned_clear(sigil_sync_state *s, const char *volume);
+/** The state holds a synced or restored record of `game`, or with `areas`
+ *  of one of its profile areas. Owner records don't count: another game's
+ *  collect writes them for its companions. */
+bool sigil_sync_state_has_game(const sigil_sync_state *s, const char *game, bool areas);
+/** Files every synced and restored record of game `from` (with `areas`, of
+ *  its profile areas too) under `to`, and gives `to` every save an owner
+ *  record gives `from`. */
+int sigil_sync_state_rekey(sigil_sync_state *s, const char *from, const char *to, bool areas);
 /** `in` with '%', tab, CR and newline written as %XX, as state fields need. */
 void sigil_sync_escape(const char *in, char *out, size_t cap);
 
@@ -136,24 +144,34 @@ size_t sigil_sync_no_unit_size(int device, const void *source);
 
 /* ---- request and saves (sync_units.c) ---------------------------------------- */
 
+/* Where collect puts the unit. */
+enum {
+    SYNC_UNIT_RESULT,   /* in the result's data, as sigil_collect returns it */
+    SYNC_UNIT_SINK,     /* through the request's sink, as sigil_collect_to writes it */
+    SYNC_UNIT_NONE      /* nowhere: a hash-only collect */
+};
+
 typedef struct {
     const sigil_sync_request *req;
     const sigil_sync_kind    *kind;
     char                      game[SYNC_KEY_MAX];              /* escaped state key of this game */
     char                    (*companion_keys)[SYNC_KEY_MAX];   /* escaped state key of each request companion */
     sigil_sync_state          state;
+    const struct sigil_sync_saves *seeds;  /* restore on a card platform: the carried saves it writes */
+    int                       unit_to;     /* collect: SYNC_UNIT_* */
+    const sigil_unit_sink    *sink;        /* collect, SYNC_UNIT_SINK: the caller's sink */
+    bool                      streaming;   /* the call came through sigil_collect_to or sigil_restore_from, so
+                                              a layout with profiles holds no file whole and caps none */
 } sigil_sync_ctx;
 
 int  sigil_sync_ctx_open(sigil_sync_ctx *x, const sigil_sync_request *req, const sigil_sync_kind *kind);
 void sigil_sync_ctx_close(sigil_sync_ctx *x);
 
 bool sigil_sync_owned_by_game(const sigil_sync_request *req, const char *owner);
-/** The request companion whose ids include `owner`, or SIZE_MAX. */
-size_t sigil_sync_companion_of(const sigil_sync_request *req, const char *owner);
-/** The request companion whose state key is `key`, or SIZE_MAX. */
-size_t sigil_sync_companion_by_key(const sigil_sync_ctx *x, const char *key);
-/** The restore replaces companion `c`'s saves: the request carries its unit. */
-bool sigil_sync_companion_restored(const sigil_sync_ctx *x, size_t c);
+/** `owner` is one of a request companion's ids: collect carries its saves in the game's unit. */
+bool sigil_sync_accepted(const sigil_sync_request *req, const char *owner);
+/** The restore writes the carried saves of `owner`: x->seeds holds one. */
+bool sigil_sync_seeds(const sigil_sync_ctx *x, const char *owner);
 bool sigil_sync_claimed(const sigil_sync_request *req, const char *name);
 /** `path` is in the request's listing. */
 bool sigil_sync_listed(const sigil_sync_request *req, const char *path);
@@ -170,12 +188,27 @@ bool sigil_sync_path_inside(const char *path);
 /** Writes `path` through the request and reads it back; SIGIL_ERR_IO when
  *  either fails or `path` would leave the save root. */
 int sigil_sync_put(const sigil_sync_request *req, const char *path, const uint8_t *data, size_t len);
+/**
+ * Writes `src`, `len` bytes whose MD5 is `md5`, to `path`: through the
+ * request's write_from, else through `write` with `src` read whole, up to
+ * `cap` bytes. Then reads `path` back in chunks. SIGIL_ERR_IO when a write
+ * fails, `path` would leave the save root, or it doesn't hold `len` bytes
+ * with that MD5.
+ */
+int sigil_sync_put_from(const sigil_sync_request *req, const char *path, const sigil_io *src, uint64_t len,
+                        const char md5[33], uint64_t cap);
 /** Removes `path` through the request; SIGIL_ERR_IO when that fails or
  *  `path` would leave the save root. */
 int sigil_sync_drop(const sigil_sync_request *req, const char *path);
-/** The request's callback for writing part of a file, or NULL when it gives
- *  none: a request older than SIGIL_SYNC_REQUEST_V2 has no such field. */
-sigil_save_write_at_fn sigil_sync_write_at(const sigil_sync_request *req);
+/** Makes folder `path`, with no trailing '/', through the request's make_dir;
+ *  SIGIL_ERR_IO when that fails or `path` would leave the save root. */
+int sigil_sync_make_dir(const sigil_sync_request *req, const char *path);
+/**
+ * The name the unit was stored under, with RomM's version tags taken out of
+ * it, so it ends as the name the unit was uploaded under. False, `out`
+ * empty, when the request gives none.
+ */
+bool sigil_sync_unit_name(const sigil_sync_request *req, char out[SIGIL_SAVE_ENTRY_MAX]);
 /**
  * The length of `unit` without the hardcore marker Argosy appended to
  * uploads before it used sigil ({"h":true,...}, the JSON's length as a
@@ -183,6 +216,51 @@ sigil_save_write_at_fn sigil_sync_write_at(const sigil_sync_request *req);
  * true when it had one.
  */
 size_t sigil_sync_unmarked_len(const uint8_t *unit, size_t len, bool *marked);
+/** As sigil_sync_unmarked_len for the `len` bytes of `unit`, reading only its
+ *  last bytes into `*out`; SIGIL_ERR_IO when they won't read. */
+int sigil_sync_unmarked_len_io(const sigil_io *unit, uint64_t len, uint64_t *out, bool *marked);
+
+/* ---- staging a restore's writes (sync_stage.c) ---------------------------------- */
+
+/** `path`'s last segment is a temporary file sigil writes: `.sigil-<...>.tmp`. */
+bool sigil_sync_temp_name(const char *path);
+
+typedef enum { SIGIL_STAGE_WRITE, SIGIL_STAGE_REMOVE, SIGIL_STAGE_MAKE_DIR } sigil_sync_stage_kind;
+
+typedef struct {
+    sigil_sync_stage_kind kind;
+    char path[SIGIL_SAVE_PATH_MAX];
+    char staged[SIGIL_SAVE_PATH_MAX];     /* a write's temporary file */
+} sigil_sync_stage_op;
+
+/*
+ * A restore's writes, removals and new folders. With the caller's rename
+ * callback they are staged: each write goes to a temporary file beside its
+ * target and reads back from there, each removal and folder waits, and commit
+ * renames, removes and makes folders in the order the restore asked. Without
+ * it they go through as they come.
+ */
+typedef struct {
+    const sigil_sync_request *caller;
+    sigil_sync_request        req;       /* the request the restore runs with */
+    bool                      staging;
+    sigil_sync_stage_op      *ops;
+    size_t                    count;
+    size_t                    cap;
+    unsigned                  next_name;
+    size_t                    changed;   /* files changed on disk */
+    char                      failed[SIGIL_SAVE_PATH_MAX];  /* the file a callback failed on */
+    char                      last[SIGIL_SAVE_PATH_MAX];    /* the file written last */
+} sigil_sync_stage;
+
+/** Fills s->req from `caller`, its callbacks routed through `s`. */
+void sigil_sync_stage_begin(sigil_sync_stage *s, const sigil_sync_request *caller);
+/** Renames, removes and makes what was staged; SIGIL_ERR_IO, s->failed naming the
+ *  file, when one fails, having removed the temporary files left. */
+int  sigil_sync_stage_commit(sigil_sync_stage *s);
+/** Removes the temporary files of a restore that won't commit. */
+void sigil_sync_stage_abort(sigil_sync_stage *s);
+void sigil_sync_stage_free(sigil_sync_stage *s);
 
 /* ---- a cartridge's save file (sync_cart.c) ------------------------------------ */
 
@@ -201,30 +279,39 @@ int sigil_sync_cart_file_of(const sigil_sync_request *req, sigil_sync_cart_file 
  */
 int sigil_sync_cart_read(const sigil_sync_request *req, const sigil_sync_cart_file *f, size_t cap, uint8_t **data,
                          size_t *len);
-/** Names the unit `{stem}{ext}` in r->artifact, the stem the content path's. */
-void sigil_sync_cart_artifact(const sigil_sync_request *req, const char *ext, sigil_sync_result *r);
+/**
+ * Whether the `len` bytes of a save chip are all 0xFF, as emulators fill RAM
+ * no game has written: such a chip holds no save, so collect gives no unit
+ * for it and it never blocks a restore. False for no bytes at all.
+ */
+bool sigil_sync_cart_erased(const uint8_t *chip, size_t len);
+/** Writes the unit's name `{stem}{ext}` to `out`, the stem the content path's. */
+void sigil_sync_cart_name(const sigil_sync_request *req, const char *ext, char *out, size_t cap);
 /** Takes one member of a zipped unit into the converter's save; SIGIL_OK, or the refusal. */
 typedef int (*sigil_sync_cart_take_fn)(void *ctx, const sigil_zip_member *m);
 /**
  * The members of a zipped unit, each up to `max_member` bytes, handed to
  * `take` in the zip's order. Stops at the first refusal and names that
- * member in r->problem. On success sets r->content_hash to RomM's hash over
- * every member's name and md5. r->shape is the caller's.
+ * member in r->problem. r->shape is the caller's.
  */
 int sigil_sync_cart_read_zip(const uint8_t *unit, size_t len, size_t max_member, sigil_sync_cart_take_fn take,
                              void *ctx, sigil_sync_result *r);
 
 /* ---- N64 cartridges (sync_n64.c) ---------------------------------------------- */
 
-/** Collect on N64: the neutral zip of the regions the game uses, from whichever emulator's files hold them. */
+/**
+ * Collect on N64: the neutral zip of the regions the game uses, or the one
+ * region's file when it uses one, from whichever emulator's files hold them.
+ */
 int sigil_sync_collect_n64(sigil_sync_ctx *x, sigil_sync_result *r);
 /**
- * Restore on N64: a neutral unit, a zip of an emulator's files, a libretro
- * .srm or a lone EEPROM file, written as the request's emulator keeps it.
- * `received_len` is the unit's length as it came, for RomM's hash.
+ * Restore on N64: a neutral zip, a zip of an emulator's files, or one file
+ * whose bytes say its kind (the request's unit_name only places a lone pak
+ * and picks SRAM's and flash's byte order), written as the request's
+ * emulator keeps it.
  */
-int sigil_sync_restore_n64(sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t received_len,
-                           sigil_sync_result *r, char local_identity[33]);
+int sigil_sync_restore_n64(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
+                           char local_identity[33]);
 
 /* ---- Game Boy and Game Boy Color cartridges (sync_gb.c) ------------------------ */
 
@@ -235,8 +322,8 @@ int sigil_sync_collect_gb(sigil_sync_ctx *x, sigil_sync_result *r);
  * footer, or a zip of an emulator's .srm and .rtc, written as the request's
  * core keeps them.
  */
-int sigil_sync_restore_gb(sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t received_len,
-                          sigil_sync_result *r, char local_identity[33]);
+int sigil_sync_restore_gb(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
+                          char local_identity[33]);
 /** The identity collect and restore give a GB/GBC unit, for a cart with the SIGIL_FEATURE_* bits `features`. */
 int sigil_sync_identity_gb(uint32_t features, const uint8_t *unit, size_t len, char out[33]);
 
@@ -265,8 +352,8 @@ int sigil_sync_collect_nds(sigil_sync_ctx *x, sigil_sync_result *r);
  * Restore on DS: the raw save, or a .dsv with DeSmuME's footer as clients
  * uploaded it before sigil, written as the request's emulator keeps it.
  */
-int sigil_sync_restore_nds(sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t received_len,
-                           sigil_sync_result *r, char local_identity[33]);
+int sigil_sync_restore_nds(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
+                           char local_identity[33]);
 /* ---- Mega Drive, 32X, Master System and Game Gear cartridges (sync_genesis.c) -- */
 
 /** Collect on the Sega carts: the save RAM as the emulator's file holds it. */
@@ -277,8 +364,8 @@ int sigil_sync_collect_genesis(sigil_sync_ctx *x, sigil_sync_result *r);
  * without trailing 0xFF, PicoDrive's padded with 0xFF to its size where
  * sigil knows it).
  */
-int sigil_sync_restore_genesis(sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t received_len,
-                               sigil_sync_result *r, char local_identity[33]);
+int sigil_sync_restore_genesis(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
+                               char local_identity[33]);
 
 /* ---- Game Boy Advance cartridges (sync_gba.c) --------------------------------- */
 
@@ -288,8 +375,19 @@ int sigil_sync_collect_gba(sigil_sync_ctx *x, sigil_sync_result *r);
  * Restore on GBA: sigil's unit, or any emulator's file as clients uploaded
  * it before sigil, written in the form the request's emulator keeps.
  */
-int sigil_sync_restore_gba(sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t received_len,
-                           sigil_sync_result *r, char local_identity[33]);
+int sigil_sync_restore_gba(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
+                           char local_identity[33]);
+
+/* ---- the Philips CD-i's NVRAM (sync_cdi.c) ------------------------------------ */
+
+/** Collect on CD-i: the player's 8 KiB NVRAM, from OpenCDi's or SAME CDi's file. */
+int sigil_sync_collect_cdi(sigil_sync_ctx *x, sigil_sync_result *r);
+/**
+ * Restore on CD-i: the raw NVRAM, or SAME CDi's NVRAM folder zipped as
+ * clients uploaded it before sigil, written to the request's emulator's file.
+ */
+int sigil_sync_restore_cdi(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
+                           char local_identity[33]);
 
 /* ---- the original Xbox's hard drive (sync_xbox.c) ------------------------------ */
 
@@ -304,25 +402,31 @@ int sigil_sync_collect_xbox(sigil_sync_ctx *x, sigil_sync_result *r);
 int sigil_sync_restore_xbox(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
                             char local_identity[33]);
 
-enum { SYNC_OWN_GAME, SYNC_OWN_OTHER, SYNC_OWN_NONE, SYNC_OWN_COMPANION };
+/* Whose a save is. A carried save is another game's that the game's unit
+ * holds beside the game's own: a companion's on collect, any id but the
+ * game's on restore. */
+enum { SYNC_OWN_GAME, SYNC_OWN_OTHER, SYNC_OWN_NONE, SYNC_OWN_CARRIED };
 
-/* Whose saves a unit or card read takes: the game's, the game's and its
- * companions', or one companion's (its index). */
-#define SYNC_WHO_GAME  SIZE_MAX
-#define SYNC_WHO_LOCAL (SIZE_MAX - 1)
+/* Whose saves a unit or card read takes. On a volume platform every save is
+ * taken as the game's, and the caller works out a local volume's owners. */
+enum {
+    SYNC_WHO_GAME,    /* the game's alone */
+    SYNC_WHO_LOCAL,   /* a local card: the game's, and each companion's as carried */
+    SYNC_WHO_UNIT     /* a unit: the game's, and every other id's as carried */
+};
 
 typedef struct {
     char   name[SIGIL_CARD_NAME_MAX];
     int    device;
     void  *save;
-    size_t card;                       /* index into the card or volume set it came from, or goes to */
+    size_t card;                           /* index into the card or volume set it came from, or goes to */
     int    owner;
-    size_t companion;                  /* the request companion when owner is SYNC_OWN_COMPANION */
-    char   other[SYNC_KEY_MAX];        /* the owning game's key when owner is SYNC_OWN_OTHER or _COMPANION */
-    char   path[SIGIL_SAVE_PATH_MAX];  /* the file a save in a save folder came from */
+    char   owner_id[SIGIL_CARD_OWNER_MAX]; /* the id the save carries, on a card platform */
+    char   other[SYNC_KEY_MAX];            /* the owning game's key when owner is SYNC_OWN_OTHER */
+    char   path[SIGIL_SAVE_PATH_MAX];      /* the file a save in a save folder came from */
 } sigil_sync_save;
 
-typedef struct {
+typedef struct sigil_sync_saves {
     const sigil_sync_kind *kind;
     sigil_sync_save       *items;
     size_t                 count;
@@ -334,8 +438,14 @@ void sigil_sync_saves_free(sigil_sync_saves *l);
 bool sigil_sync_saves_has(const sigil_sync_saves *l, const char *name, int device);
 /** A zeroed slot at the end of `l`; count it with l->count++ once filled. NULL when out of memory. */
 sigil_sync_save *sigil_sync_saves_push(sigil_sync_saves *l);
-/** Marks `o` as companion `c`'s. */
-void sigil_sync_set_companion(const sigil_sync_ctx *x, sigil_sync_save *o, size_t c);
+/** The owner `who` gives a save carrying `owner_id` on a card platform, or -1 when `who` doesn't take it. */
+int sigil_sync_owner_for(const sigil_sync_request *req, int who, const char *owner_id);
+/**
+ * Leaves out of `incoming` each carried save whose id `present` finds where the restore writes, so a
+ * carried save is written only where no save carries its id. True when any carried save is left.
+ */
+bool sigil_sync_keep_seeds(sigil_sync_saves *incoming, bool (*present)(const void *ctx, const char *owner_id),
+                           const void *ctx);
 size_t sigil_sync_count_where(const sigil_sync_saves *l, int owner, size_t card);
 
 /**
@@ -346,10 +456,10 @@ size_t sigil_sync_count_where(const sigil_sync_saves *l, int owner, size_t card)
  */
 int sigil_sync_identity_where(const sigil_sync_saves *l, int owner, const char *other, int device, size_t card,
                               char out[33]);
-/** The hash over the game's own saves, companions' left out. */
+/** The hash over the game's own saves, carried ones left out. */
 int sigil_sync_identity_of(const sigil_sync_saves *l, char out[33]);
-/** As sigil_sync_identity_where for `owner` (and companion `key`), or "" when there are none. */
-int sigil_sync_identity_or_empty(const sigil_sync_saves *l, int owner, const char *key, char out[33]);
+/** As sigil_sync_identity_of, or "" when the game has none. */
+int sigil_sync_identity_or_empty(const sigil_sync_saves *l, char out[33]);
 /** RomM's hash of a zip unit: sigil_named_hash over each member's name and the MD5 of its bytes. */
 int sigil_sync_members_hash(const sigil_zip_member *members, size_t n, char out[33]);
 /** RomM's identity of a zip unit of `members`, none of them a clock: sigil_identity_hash over them. */
@@ -360,21 +470,25 @@ const char *sigil_sync_device_name(int device);
 int sigil_sync_load_bytes(const sigil_sync_kind *kind, const uint8_t *data, size_t len, int device, void **card,
                           int *format);
 
-/** Adds the saves on `card` that `who` takes to `out`, each noted with `device` and card `index`. */
+/** Adds the saves on `card` that `who` (SYNC_WHO_*) takes to `out`, each noted with `device` and card `index`. */
 int sigil_sync_add_card_saves(const sigil_sync_ctx *x, const void *card, int format, int device, size_t index,
-                              size_t who, sigil_sync_saves *out);
+                              int who, sigil_sync_saves *out);
 
 typedef struct {
     const void *source[SIGIL_DEVICE_COUNT];   /* the card each device's saves came from, by sigil_device */
 } sigil_sync_sources;
 
-/** The unit for the saves in `saves` with `owner`; *out is NULL when there are none. */
-int sigil_sync_build_unit(const sigil_sync_saves *saves, int owner, const sigil_sync_sources *src, bool holding,
-                          const char *stem, uint8_t **out, size_t *len, int *shape,
-                          char artifact[SIGIL_SAVE_ENTRY_MAX], char content[33]);
 /**
- * The game's unit, then each companion's unit given, into `out`; `sizes` gets each device's volume size.
- * SIGIL_ERR_REGION, naming the save in r->problem, for a companion's save the game can't read.
+ * The game's unit: its saves in `saves` and the carried ones beside them. *out is NULL when the game has
+ * none, whatever is carried.
+ */
+int sigil_sync_build_unit(const sigil_sync_saves *saves, const sigil_sync_sources *src, const char *stem,
+                          uint8_t **out, size_t *len, int *shape, char artifact[SIGIL_SAVE_ENTRY_MAX],
+                          char content[33]);
+/**
+ * The unit's saves into `out`, the game's and the carried ones; `sizes` gets each device's volume size.
+ * SIGIL_ERR_NOT_FOUND when it holds none of the game's; SIGIL_ERR_REGION, naming the save in r->problem,
+ * for a carried save the game can't read.
  */
 int sigil_sync_request_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_saves *out,
                              size_t sizes[SIGIL_DEVICE_COUNT], sigil_sync_result *r);
@@ -403,10 +517,13 @@ typedef struct {
 } sigil_sync_card_file;
 
 typedef struct {
-    const sigil_sync_kind *kind;
-    sigil_sync_card_file   files[SYNC_MAX_CARD_FILES];
+    const sigil_sync_kind    *kind;
+    const sigil_sync_request *req;
+    sigil_sync_card_file      files[SYNC_MAX_CARD_FILES];
     size_t                 count;
     char                   primary_path[SIGIL_SAVE_PATH_MAX];   /* where the game's own card goes */
+    bool                   own_card;                            /* primary_path is a layout member row's card,
+                                                                   not a shared one */
     char                   problem[SIGIL_SAVE_PATH_MAX];        /* the damaged file, with SIGIL_ERR_DAMAGED */
 } sigil_sync_cards;
 
@@ -416,6 +533,10 @@ int sigil_sync_gather_cards(const sigil_sync_ctx *x, sigil_sync_cards *s, char a
 /** The game's and its companions' saves across the cards, the first card holding a name winning.
  * SIGIL_ERR_DAMAGED, naming the card in s->problem, when one of those saves is corrupt there. */
 int sigil_sync_gather_card_saves(const sigil_sync_ctx *x, sigil_sync_cards *s, sigil_sync_saves *out);
+/** A save on one of the cards carries `owner_id`; `cards` is a sigil_sync_cards. */
+bool sigil_sync_cards_hold_id(const void *cards, const char *owner_id);
+/** The ids on the game's own card that are neither the game's nor a companion's, each with its save count. */
+int sigil_sync_other_ids(const sigil_sync_ctx *x, const sigil_sync_cards *cards, sigil_sync_result *r);
 int sigil_sync_place_on_cards(const sigil_sync_ctx *x, sigil_sync_cards *cards, sigil_sync_saves *incoming,
                               sigil_sync_result *r);
 
@@ -427,6 +548,8 @@ bool sigil_sync_is_folder_card(const sigil_sync_request *req, const char *dir);
  * unless the request says to repair; with repair, that folder is packed without its index.
  */
 int sigil_sync_load_folder_card(const sigil_sync_ctx *x, const char *dir, sigil_sync_cards *s);
+/** The listing holds a save folder carrying `owner_id` on folder card `dir`, shown to the game or not. */
+bool sigil_sync_folder_card_holds_id(const sigil_sync_request *req, const char *dir, const char *owner_id);
 /**
  * Checks a restore to folder card `f` can run: `removes` gets the files it would remove, and
  * SIGIL_ERR_DAMAGED, naming the superblock in r->problem, when the card holds saves behind an
@@ -446,7 +569,7 @@ int sigil_sync_folder_zip_card(const sigil_sync_ctx *x, const sigil_zip_member *
 
 /* ---- volumes (sync_volumes.c) ------------------------------------------------- */
 
-/** Collect on a volume platform: the unit, the holding unit and the owners learned. */
+/** Collect on a volume platform: the unit, the unclaimed saves' names and the owners learned. */
 int sigil_sync_collect_volumes(sigil_sync_ctx *x, sigil_sync_result *r);
 int sigil_sync_restore_volumes(sigil_sync_ctx *x, sigil_sync_saves *incoming, const size_t sizes[SIGIL_DEVICE_COUNT],
                                sigil_sync_result *r, char local_identity[33]);
@@ -458,6 +581,8 @@ int sigil_sync_save_folder_of(const sigil_sync_ctx *x, char folder[SIGIL_SAVE_PA
 /** The game's and companions' saves in `folder`; a second file with an identity already seen goes in `stale`. */
 int sigil_sync_folder_saves(const sigil_sync_ctx *x, const char *folder, sigil_sync_saves *out,
                             sigil_sync_paths *stale);
+/** A file in GCI folder `folder` carries `owner_id`; `folder` is the folder's path. */
+bool sigil_sync_folder_holds_id(const sigil_sync_request *req, const char *folder, const char *owner_id);
 /** Writes the incoming saves into `folder` and removes the game's files they replace. SIGIL_ERR_NO_SPACE,
  * writing nothing, when Dolphin wouldn't load one of them; r->problem and r->blocks_short say which. */
 int sigil_sync_place_in_folder(const sigil_sync_ctx *x, const char *folder, const sigil_sync_saves *local,
@@ -465,13 +590,17 @@ int sigil_sync_place_in_folder(const sigil_sync_ctx *x, const char *folder, cons
 
 /* ---- folders per user profile (sync_profiles.c) ------------------------------- */
 
-/** Collect on a layout with profiles: the zip of the game's save folders, without the profile's id. */
+/**
+ * Collect on a layout with profiles: the zip of the game's save folders, without the profile's id, written
+ * file by file where x->unit_to says, and r->unit_size.
+ */
 int sigil_sync_collect_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *row, sigil_sync_result *r);
 /**
- * Restore on a layout with profiles: each area the unit carries replaces the game's files in that area,
- * the account area under the chosen profile. `local_identity` gets the identity of the files it found.
+ * Restore on a layout with profiles from `unit`, the unit's saves with any hardcore marker left out, read
+ * member by member: each area the unit carries replaces the game's files in that area, the account area
+ * under the chosen profile. `local_identity` gets the identity of the files it found.
  */
-int sigil_sync_restore_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *row, const uint8_t *unit, size_t len,
+int sigil_sync_restore_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *row, const sigil_io *unit,
                                 sigil_sync_result *r, char local_identity[33]);
 
 /* ---- collect and restore (sync.c) --------------------------------------------- */
@@ -484,15 +613,15 @@ int sigil_sync_restore_profiles(sigil_sync_ctx *x, const sigil_layout_profiles *
 bool sigil_sync_blocks_restore(const sigil_sync_ctx *x, const char *local, const char *incoming, const char *last,
                                bool *same);
 
-/** The unit and its hashes from the game's saves, and the companions' units. */
+/** The unit from the game's saves and the carried ones, and its hashes, the identity over the game's alone. */
 int sigil_sync_finish_collect(sigil_sync_ctx *x, const sigil_sync_saves *saves, const sigil_sync_sources *src,
                               sigil_sync_result *r);
 /**
- * The conflict rule for the game and for each companion the restore carries a
- * unit for. `local_identity` gets the game's local identity; `already_there`
- * is true when all of them already hold what the restore brings.
+ * The conflict rule for the game's saves; carried saves never conflict.
+ * `local_identity` gets the game's local identity; `already_there` is true
+ * when the game's saves already are what the restore brings.
  */
-int sigil_sync_check_restore(const sigil_sync_ctx *x, const sigil_sync_saves *local, const sigil_sync_saves *incoming,
-                             sigil_sync_result *r, char local_identity[33], bool *already_there);
+int sigil_sync_check_restore(const sigil_sync_ctx *x, const sigil_sync_saves *local, sigil_sync_result *r,
+                             char local_identity[33], bool *already_there);
 
 #endif

@@ -5,7 +5,13 @@
  * of save.sram and, when the emulator kept a clock, clock.rtc in the 48-byte
  * VBA layout. Its identity covers the RAM only, less the scratch ranges of a
  * game that keeps them there, so a clock that ticked or a menu that opened
- * isn't a new save. */
+ * isn't a new save. A RAM with every byte 0xFF holds no save: it is how the
+ * emulators fill RAM no game has written (mGBA src/gb/gb.c GBResizeSram at
+ * e31759b2; gambatte initstate.cpp setInitState at c0d68b55; SameBoy
+ * Core/mbc.c GB_configure_cart at ea667ad7; TGB Dual gb_core/rom.cpp load_rom
+ * at 0392c9c4; Gearboy MBC1MemoryRule and MBC3MemoryRule Reset at c4097072;
+ * VBA-M v2.2.3 src/core/gb/gb.cpp gbInitializeRom, which fills a TAMA5
+ * cart's with 0x00). */
 #include "sync_internal.h"
 #include "clock_gb.h"
 #include "scratch_gb.h"
@@ -222,11 +228,17 @@ static int read_local(const sigil_sync_request *req, const gb_files *f, gb_save 
     return rc == SIGIL_ERR_NOT_FOUND ? SIGIL_ERR_IO : rc;
 }
 
+/* A cart with a clock and no RAM holds one: its clock. */
+static bool holds_save(const gb_save *s) {
+    return s->ram && !sigil_sync_cart_erased(s->ram, s->ram_len);
+}
+
 /* The save's identity: the RAM's md5 with any scratch ranges as zeros
- * (scratch_gb.c), the same for a raw RAM and a clock cart's zip. */
+ * (scratch_gb.c), the same for a raw RAM and a clock cart's zip. Empty for
+ * an erased RAM, so one never blocks a restore. */
 static void identity_of(const sigil_sync_request *req, const gb_save *s, char out[33]) {
     out[0] = '\0';
-    if (s->ram) sigil_gb_ram_identity(features_of(req), s->ram, s->ram_len, out);
+    if (holds_save(s)) sigil_gb_ram_identity(features_of(req), s->ram, s->ram_len, out);
 }
 
 int sigil_sync_collect_gb(sigil_sync_ctx *x, sigil_sync_result *r) {
@@ -235,9 +247,13 @@ int sigil_sync_collect_gb(sigil_sync_ctx *x, sigil_sync_result *r) {
     memset(&s, 0, sizeof(s));
     int rc = files_of(x->req, &f);
     if (rc == SIGIL_OK) rc = read_local(x->req, &f, &s);
-    if (rc == SIGIL_OK && s.ram) {
+    if (rc == SIGIL_OK && holds_save(&s)) {
         identity_of(x->req, &s, r->identity_hash);
-        if (!clock_cart(x->req)) {
+        uint8_t clock[48];
+        bool lossy = false;
+        bool clocked = clock_cart(x->req) && s.has_clock &&
+                       sigil_gb_clock_write(SIGIL_GB_CLOCK_VBA, &s.clock, clock, &lossy) == SIGIL_OK;
+        if (!clocked) {
             r->data = (uint8_t *)malloc(s.ram_len ? s.ram_len : 1);
             if (!r->data) rc = SIGIL_ERR_OOM;
             else memcpy(r->data, s.ram, s.ram_len);
@@ -245,10 +261,8 @@ int sigil_sync_collect_gb(sigil_sync_ctx *x, sigil_sync_result *r) {
             sigil_md5_of(s.ram, s.ram_len, r->content_hash);
             r->shape = SIGIL_SAVE_SHAPE_SINGLE;
         } else {
-            uint8_t clock[48];
-            bool lossy = false;
             sigil_zip_member members[2] = { { GB_SRAM_NAME, s.ram, s.ram_len }, { GB_CLOCK_NAME, clock, sizeof(clock) } };
-            size_t n = s.has_clock && sigil_gb_clock_write(SIGIL_GB_CLOCK_VBA, &s.clock, clock, &lossy) == SIGIL_OK ? 2 : 1;
+            size_t n = 2;
             sigil_named_md5 parts[2];
             for (size_t i = 0; i < n; i++) {
                 snprintf(parts[i].name, sizeof(parts[i].name), "%s", members[i].name);
@@ -258,7 +272,8 @@ int sigil_sync_collect_gb(sigil_sync_ctx *x, sigil_sync_result *r) {
             rc = sigil_zip_store(members, n, &r->data, &r->len);
             r->shape = SIGIL_SAVE_SHAPE_MULTI;
         }
-        sigil_sync_cart_artifact(x->req, r->shape == SIGIL_SAVE_SHAPE_MULTI ? ".zip" : ".srm", r);
+        sigil_sync_cart_name(x->req, r->shape == SIGIL_SAVE_SHAPE_MULTI ? ".zip" : ".srm", r->artifact,
+                             sizeof(r->artifact));
     }
     gb_free(&s);
     return rc;
@@ -280,10 +295,9 @@ static int take_zip_member(void *ctx, const sigil_zip_member *m) {
 
 /* The save a unit carries: the neutral RAM or zip, a raw .srm or .sav
  * (with its clock footer), or a zip of an emulator's .srm and .rtc. */
-static int read_unit(const uint8_t *unit, size_t len, size_t received_len, gb_save *s, sigil_sync_result *r) {
+static int read_unit(const uint8_t *unit, size_t len, gb_save *s, sigil_sync_result *r) {
     memset(s, 0, sizeof(*s));
     if (len < 4 || sigil_read_le32(unit) != 0x04034b50u) {
-        sigil_md5_of(unit, received_len, r->content_hash);
         r->shape = SIGIL_SAVE_SHAPE_SINGLE;
         return len ? take_ram(s, unit, len, SIGIL_GB_CLOCK_VBA) : SIGIL_ERR_NOT_FOUND;
     }
@@ -332,16 +346,15 @@ static int ram_file(const sigil_sync_request *req, const char *path, const gb_sa
                   : SIGIL_OK;
 }
 
-int sigil_sync_restore_gb(sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t received_len,
-                          sigil_sync_result *r, char local_identity[33]) {
+int sigil_sync_restore_gb(sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_result *r,
+                          char local_identity[33]) {
     gb_save in, local;
     gb_files f;
     memset(&local, 0, sizeof(local));
-    int rc = read_unit(unit, len, received_len, &in, r);
+    int rc = read_unit(unit, len, &in, r);
     if (rc == SIGIL_OK) rc = normalize(x->req, &in);
     if (rc == SIGIL_OK) {
         identity_of(x->req, &in, r->identity_hash);
-        sigil_sync_cart_artifact(x->req, r->shape == SIGIL_SAVE_SHAPE_MULTI ? ".zip" : ".srm", r);
         rc = files_of(x->req, &f);
     }
     if (rc == SIGIL_OK) rc = read_local(x->req, &f, &local);
@@ -352,6 +365,9 @@ int sigil_sync_restore_gb(sigil_sync_ctx *x, const uint8_t *unit, size_t len, si
         r->conflict = 1;
         rc = SIGIL_ERR_CONFLICT;
     }
+    /* An erased unit and no file have the same empty identity; the unit's
+     * file is still written. */
+    already = already && holds_save(&in);
     if (rc == SIGIL_OK && !f.ram[0]) {
         snprintf(r->problem, sizeof(r->problem), "%s", GB_SRAM_NAME);
         rc = SIGIL_ERR_NO_TARGET;
@@ -386,7 +402,7 @@ int sigil_sync_identity_gb(uint32_t features, const uint8_t *unit, size_t len, c
     memset(&r, 0, sizeof(r));
     gb_save s;
     out[0] = '\0';
-    int rc = read_unit(unit, len, len, &s, &r);
+    int rc = read_unit(unit, len, &s, &r);
     if (rc == SIGIL_OK) rc = normalize(&req, &s);
     if (rc == SIGIL_OK) identity_of(&req, &s, out);
     gb_free(&s);

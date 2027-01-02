@@ -40,7 +40,17 @@ static bool system_folder(const char *name) {
 static bool game_or_companion(const sigil_sync_request *req, const char *name) {
     char owner[SIGIL_CARD_OWNER_MAX];
     sigil_card_sony_owner(name, owner);
-    return owner[0] && (sigil_sync_owned_by_game(req, owner) || sigil_sync_companion_of(req, owner) != SIZE_MAX);
+    return owner[0] && (sigil_sync_owned_by_game(req, owner) || sigil_sync_accepted(req, owner));
+}
+
+bool sigil_sync_folder_card_holds_id(const sigil_sync_request *req, const char *dir, const char *owner_id) {
+    for (size_t i = 0; i < req->save.listing_count; i++) {
+        char name[SIGIL_CARD_NAME_MAX], owner[SIGIL_CARD_OWNER_MAX];
+        if (!req->save.listing[i] || !save_folder_of_path(dir, req->save.listing[i], name)) continue;
+        sigil_card_sony_owner(name, owner);
+        if (strcmp(owner, owner_id) == 0) return true;
+    }
+    return false;
 }
 
 static bool shown_to_game(const sigil_sync_request *req, const char *name) {
@@ -203,13 +213,12 @@ int sigil_sync_folder_zip_card(const sigil_sync_ctx *x, const sigil_zip_member *
     return rc;
 }
 
-/* The restore rewrites save folder `name`: it is the game's, or a
- * companion's the restore carries a unit for. */
+/* The restore rewrites save folder `name`: it is the game's, or a carried
+ * save the restore writes. */
 static bool rewritten(const sigil_sync_ctx *x, const char *name) {
     char owner[SIGIL_CARD_OWNER_MAX];
     sigil_card_sony_owner(name, owner);
-    return owner[0] && (sigil_sync_owned_by_game(x->req, owner) ||
-                        sigil_sync_companion_restored(x, sigil_sync_companion_of(x->req, owner)));
+    return owner[0] && (sigil_sync_owned_by_game(x->req, owner) || sigil_sync_seeds(x, owner));
 }
 
 static bool unpacked_has(const sigil_ps2_folder_file *files, size_t n, const char *rel) {

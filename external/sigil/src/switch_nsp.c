@@ -23,14 +23,6 @@ int sigil_pfs0_parse_header(const uint8_t hdr[16], sigil_pfs0_layout *out) {
     return SIGIL_OK;
 }
 
-static bool name_has_nca_ext(const char *name, size_t name_len) {
-    if (name_len < 4) return false;
-    return name[name_len - 4] == '.'
-        && (name[name_len - 3] | 0x20) == 'n'
-        && (name[name_len - 2] | 0x20) == 'c'
-        && (name[name_len - 1] | 0x20) == 'a';
-}
-
 /* Iterate PFS0 NCA entries and, for each Meta NCA, run the CNMT path. A dump
  * holding the game beside its update or DLC reads as the game: an
  * application's CNMT wins over the others, whatever their order.
@@ -54,7 +46,7 @@ static int pfs0_try_cnmt(const sigil_io *io, uint64_t data_start,
         while (name_end < string_table_size && string_table[name_end] != 0) name_end++;
         size_t name_len = name_end - name_offset;
         const char *name = (const char *)string_table + name_offset;
-        if (!name_has_nca_ext(name, name_len)) continue;
+        if (!sigil_switch_name_is_nca(name, name_len)) continue;
         if (file_size < SIGIL_NCA_HEADER_SIZE) continue;
 
         uint8_t raw[SIGIL_NCA_HEADER_SIZE];
@@ -114,6 +106,10 @@ int sigil_pfs0_extract_title(const sigil_io *io, uint64_t partition_off,
     if (sup_or_null) {
         rc = pfs0_try_cnmt(io, data_start, entries, lay.file_count, string_table, lay.string_table_size,
                            header_key_or_null, sup_or_null, out);
+        if (rc == SIGIL_OK) {
+            sigil_switch_files files = { data_start, entries, lay.file_count, 24, string_table, lay.string_table_size };
+            out->features = sigil_switch_declared_saves(io, &files, header_key_or_null, sup_or_null, out->application_id);
+        }
         if (rc == SIGIL_OK || rc == SIGIL_ERR_KEYS_INCOMPATIBLE) {
             free(entries);
             free(string_table);
@@ -137,7 +133,7 @@ int sigil_pfs0_extract_title(const sigil_io *io, uint64_t partition_off,
         while (name_end < lay.string_table_size && string_table[name_end] != 0) name_end++;
         size_t name_len = name_end - name_offset;
         const char *name = (const char *)string_table + name_offset;
-        if (!name_has_nca_ext(name, name_len)) continue;
+        if (!sigil_switch_name_is_nca(name, name_len)) continue;
         if (file_size < SIGIL_NCA_HEADER_SIZE) continue;
 
         uint8_t header[SIGIL_NCA_HEADER_SIZE];
@@ -166,6 +162,7 @@ void sigil_apply_switch_title(sigil_result *out, const sigil_switch_title *t) {
     memcpy(out->raw_serial, t->title_id, 17);
     out->switch_content_type = t->content_type;
     out->title_version = t->version;
+    out->features = t->features;
     out->source = SIGIL_SOURCE_BINARY;
 }
 

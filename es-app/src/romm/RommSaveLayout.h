@@ -71,6 +71,8 @@ namespace Romm
 
 		// content: RomM's hash of the save rather than sigil's identity
 		std::string fingerprint(bool content = false) const;
+		std::string savePrint() const; // the save alone
+
 	};
 
 	// Binary safe; writes go through a .tmp file
@@ -92,7 +94,7 @@ namespace Romm
 		static bool packSave(const SaveLayout& layout, const LocalSaveUnit& unit, std::string& bytes);
 
 		// serverFileName gives a single file its extension
-		static bool placeSave(const SaveLayout& layout, const std::string& downloaded, const std::string& shape, const std::string& serverFileName);
+		static bool placeSave(const SaveLayout& layout, const std::string& downloaded, const std::string& shape, const std::string& serverFileName, std::string* error = nullptr);
 
 		// As RomM's compute_content_hash
 		static std::string contentHash(const std::string& path);

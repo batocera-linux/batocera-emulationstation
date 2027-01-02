@@ -6,11 +6,14 @@
  *
  *   sigil-state 1
  *   synced   <game>  <identity>          the game's saves as last collected or restored
- *   restored <game>  <new> <old>         unmanaged: the last restore and what it replaced
+ *   restored <game>  <new> <old>         the last restore and what it replaced
+ *   unfinished <game> <new>              a restore that stopped with some of its files written
  *   owner    <volume> <save name> <game> the game a save on a shared volume belongs to
- *   prepared <volume> <game>             managed: the volume was swapped in for this game
- *   held     <volume> <identity>         the saves with no known owner passed on in a holding unit
  *   seen     <volume> <identity>         every save on the volume at the last collect or restore
+ *   unowned  <volume> <save name> <md5>  a save on a shared volume no rule gave a game
+ *
+ * A game is the key sync_units.c's key_for gives it; on a layout with
+ * profiles, synced also keys `game#area` and `game@profile#area`.
  */
 #include "sync_internal.h"
 
@@ -118,6 +121,57 @@ int sigil_sync_state_put(sigil_sync_state *s, const char *tag, const char *key, 
     char prefix[3 * SYNC_KEY_MAX];
     snprintf(prefix, sizeof(prefix), "%s\t%s\t", tag, key);
     return put_prefixed(s, prefix, value);
+}
+
+/* The offset of the game key in `line` when it is a synced, restored or
+ * unfinished record of game `key`, or with `areas` of one of its profile
+ * areas (`key#area`, `key@profile#area`); 0 otherwise. */
+static size_t game_record_at(const char *line, const char *key, bool areas) {
+    const char *tab = strchr(line, '\t');
+    if (!tab) return 0;
+    size_t tag = (size_t)(tab - line), n = strlen(key);
+    bool kept = (tag == 6 && strncmp(line, "synced", 6) == 0) || (tag == 8 && strncmp(line, "restored", 8) == 0) ||
+                (tag == 10 && strncmp(line, "unfinished", 10) == 0);
+    if (!kept || strncmp(tab + 1, key, n) != 0) return 0;
+    char next = tab[1 + n];
+    return next == '\t' || (areas && (next == '#' || next == '@')) ? tag + 1 : 0;
+}
+
+/* The game an owner record gives its save to, or NULL for another line. */
+static const char *owner_value(const char *line) {
+    return strncmp(line, "owner\t", 6) == 0 ? strrchr(line, '\t') + 1 : NULL;
+}
+
+bool sigil_sync_state_has_game(const sigil_sync_state *s, const char *game, bool areas) {
+    for (size_t i = 0; i < s->count; i++) {
+        if (game_record_at(s->lines[i], game, areas)) return true;
+    }
+    return false;
+}
+
+/* `line` with `len` bytes at `at` replaced by `with`, in place of the old line. */
+static int splice(char **line, size_t at, size_t len, const char *with) {
+    size_t total = strlen(*line), w = strlen(with);
+    char *next = (char *)malloc(total - len + w + 1);
+    if (!next) return SIGIL_ERR_OOM;
+    memcpy(next, *line, at);
+    memcpy(next + at, with, w);
+    memcpy(next + at + w, *line + at + len, total - at - len + 1);
+    free(*line);
+    *line = next;
+    return SIGIL_OK;
+}
+
+int sigil_sync_state_rekey(sigil_sync_state *s, const char *from, const char *to, bool areas) {
+    size_t n = strlen(from);
+    int rc = SIGIL_OK;
+    for (size_t i = 0; i < s->count && rc == SIGIL_OK; i++) {
+        size_t at = game_record_at(s->lines[i], from, areas);
+        const char *owner = owner_value(s->lines[i]);
+        if (at) rc = splice(&s->lines[i], at, n, to);
+        else if (owner && strcmp(owner, from) == 0) rc = splice(&s->lines[i], (size_t)(owner - s->lines[i]), n, to);
+    }
+    return rc;
 }
 
 /* The key of a record about save `name` on `volume`, or with `name` NULL

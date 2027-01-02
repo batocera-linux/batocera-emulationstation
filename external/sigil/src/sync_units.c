@@ -20,23 +20,38 @@ bool sigil_sync_owned_by_game(const sigil_sync_request *req, const char *owner) 
     return in_ids(req->game_ids, req->game_id_count, owner);
 }
 
-size_t sigil_sync_companion_of(const sigil_sync_request *req, const char *owner) {
-    if (!owner[0]) return SIZE_MAX;
+bool sigil_sync_accepted(const sigil_sync_request *req, const char *owner) {
+    if (!owner[0]) return false;
     for (size_t c = 0; c < req->companion_count; c++) {
-        if (in_ids(req->companions[c].game_ids, req->companions[c].game_id_count, owner)) return c;
+        if (in_ids(req->companions[c].game_ids, req->companions[c].game_id_count, owner)) return true;
     }
-    return SIZE_MAX;
+    return false;
 }
 
-size_t sigil_sync_companion_by_key(const sigil_sync_ctx *x, const char *key) {
-    for (size_t c = 0; c < x->req->companion_count; c++) {
-        if (strcmp(x->companion_keys[c], key) == 0) return c;
+bool sigil_sync_seeds(const sigil_sync_ctx *x, const char *owner) {
+    for (size_t i = 0; x->seeds && owner[0] && i < x->seeds->count; i++) {
+        const sigil_sync_save *o = &x->seeds->items[i];
+        if (o->owner == SYNC_OWN_CARRIED && strcmp(o->owner_id, owner) == 0) return true;
     }
-    return SIZE_MAX;
+    return false;
 }
 
-bool sigil_sync_companion_restored(const sigil_sync_ctx *x, size_t c) {
-    return c < x->req->companion_count && x->req->companions[c].unit;
+int sigil_sync_owner_for(const sigil_sync_request *req, int who, const char *owner_id) {
+    if (sigil_sync_owned_by_game(req, owner_id)) return SYNC_OWN_GAME;
+    bool carried = who == SYNC_WHO_UNIT ? owner_id[0] != '\0' : who == SYNC_WHO_LOCAL && sigil_sync_accepted(req, owner_id);
+    return carried ? SYNC_OWN_CARRIED : -1;
+}
+
+bool sigil_sync_keep_seeds(sigil_sync_saves *incoming, bool (*present)(const void *ctx, const char *owner_id),
+                           const void *ctx) {
+    size_t n = 0;
+    for (size_t i = 0; i < incoming->count; i++) {
+        sigil_sync_save *o = &incoming->items[i];
+        if (o->owner == SYNC_OWN_CARRIED && present(ctx, o->owner_id))incoming->kind->free_save(o->save);
+        else incoming->items[n++] = *o;
+    }
+    incoming->count = n;
+    return sigil_sync_count_where(incoming, SYNC_OWN_CARRIED, SIZE_MAX) > 0;
 }
 
 bool sigil_sync_claimed(const sigil_sync_request *req, const char *name) {
@@ -85,8 +100,41 @@ int sigil_sync_put(const sigil_sync_request *req, const char *path, const uint8_
     return SIGIL_OK;
 }
 
+/* `path` holds `len` bytes whose MD5 is `md5`, read back in chunks. */
+static bool file_matches(const sigil_sync_request *req, const char *path, uint64_t len, const char md5[33]) {
+    sigil_io *io = sigil_save_open(req->save.open, req->save.open_ctx, path);
+    if (!io) return false;
+    char have[33];
+    uint64_t have_len = 0;
+    bool same = sigil_io_md5(io, len, have, &have_len) == SIGIL_OK && have_len == len && strcmp(have, md5) == 0;
+    sigil_io_close(io);
+    return same;
+}
+
+int sigil_sync_put_from(const sigil_sync_request *req, const char *path, const sigil_io *src, uint64_t len,
+                        const char md5[33], uint64_t cap) {
+    if (!sigil_sync_path_inside(path)) return SIGIL_ERR_IO;
+    sigil_save_write_from_fn write_from = req->write_from;
+    int rc = SIGIL_OK;
+    if (write_from) {
+        rc = write_from(req->write_ctx, path, src) == 0 ? SIGIL_OK : SIGIL_ERR_IO;
+    } else {
+        uint8_t *data = NULL;
+        size_t got = 0;
+        rc = sigil_bram_read_all(src, cap < SIZE_MAX / 2 ? (size_t)cap : SIZE_MAX / 2, &data, &got);
+        if (rc == SIGIL_OK) rc = req->write(req->write_ctx, path, data, got) == 0 ? SIGIL_OK : SIGIL_ERR_IO;
+        free(data);
+    }
+    if (rc != SIGIL_OK) return rc;
+    return file_matches(req, path, len, md5) ? SIGIL_OK : SIGIL_ERR_IO;
+}
+
 int sigil_sync_drop(const sigil_sync_request *req, const char *path) {
     return sigil_sync_path_inside(path) && req->remove(req->write_ctx, path) == 0 ? SIGIL_OK : SIGIL_ERR_IO;
+}
+
+int sigil_sync_make_dir(const sigil_sync_request *req, const char *path) {
+    return sigil_sync_path_inside(path) && req->make_dir(req->write_ctx, path) == 0 ? SIGIL_OK : SIGIL_ERR_IO;
 }
 
 /* The key the state keeps a game's sync under: the lowest of its ids, so
@@ -100,6 +148,20 @@ static void key_for(const sigil_sync_request *req, const sigil_sync_kind *kind, 
     char raw[SYNC_KEY_MAX];
     snprintf(raw, sizeof(raw), "%s/%s/%s", kind->platform, req->save.layout ? req->save.layout : "", id ? id : fallback);
     sigil_sync_escape(raw, out, SYNC_KEY_MAX);
+}
+
+/* A game keyed by its id that has no records yet takes the ones filed under
+ * its content stem's key, which a request without ids keys it by, so
+ * learned owners and the last sync carry over when the ids appear. The
+ * state this call returns holds them under the id alone. A disc set takes
+ * the running disc's. */
+static int adopt_stem_records(sigil_sync_ctx *x, const char *stem) {
+    if (!stem[0]) return SIGIL_OK;
+    char stem_key[SYNC_KEY_MAX];
+    key_for(x->req, x->kind, NULL, NULL, 0, stem, stem_key);
+    bool areas = sigil_layout_find(x->req->save.layout, x->req->save.platform)->profiles != NULL;
+    if (strcmp(stem_key, x->game) == 0 || sigil_sync_state_has_game(&x->state, x->game, areas)) return SIGIL_OK;
+    return sigil_sync_state_rekey(&x->state, stem_key, x->game, areas);
 }
 
 void sigil_sync_ctx_close(sigil_sync_ctx *x) {
@@ -125,7 +187,8 @@ int sigil_sync_ctx_open(sigil_sync_ctx *x, const sigil_sync_request *req, const 
             key_for(req, kind, NULL, k->game_ids, k->game_id_count, "", x->companion_keys[c]);
         }
     }
-    return sigil_sync_state_parse(&x->state, req->state, req->state_len);
+    int rc = sigil_sync_state_parse(&x->state, req->state, req->state_len);
+    return rc == SIGIL_OK ? adopt_stem_records(x, stem) : rc;
 }
 
 /* ---- saves -------------------------------------------------------------------- */
@@ -161,12 +224,6 @@ sigil_sync_save *sigil_sync_saves_push(sigil_sync_saves *l) {
     sigil_sync_save *o = &l->items[l->count];
     memset(o, 0, sizeof(*o));
     return o;
-}
-
-void sigil_sync_set_companion(const sigil_sync_ctx *x, sigil_sync_save *o, size_t c) {
-    o->owner = SYNC_OWN_COMPANION;
-    o->companion = c;
-    snprintf(o->other, sizeof(o->other), "%s", x->companion_keys[c]);
 }
 
 size_t sigil_sync_count_where(const sigil_sync_saves *l, int owner, size_t card) {
@@ -254,34 +311,16 @@ int sigil_sync_identity_of(const sigil_sync_saves *l, char out[33]) {
     return sigil_sync_identity_where(l, SYNC_OWN_GAME, NULL, -1, SIZE_MAX, out);
 }
 
-int sigil_sync_identity_or_empty(const sigil_sync_saves *l, int owner, const char *key, char out[33]) {
+int sigil_sync_identity_or_empty(const sigil_sync_saves *l, char out[33]) {
     out[0] = '\0';
-    bool any = false;
-    for (size_t i = 0; i < l->count && !any; i++) {
-        any = l->items[i].owner == owner && (!key || strcmp(l->items[i].other, key) == 0);
-    }
-    return any ? sigil_sync_identity_where(l, owner, key, -1, SIZE_MAX, out) : SIGIL_OK;
+    return sigil_sync_count_where(l, SYNC_OWN_GAME, SIZE_MAX) ? sigil_sync_identity_of(l, out) : SIGIL_OK;
 }
-
-typedef struct {
-    const uint8_t *data;
-    size_t         len;
-} mem_view;
-
-static int mem_read(void *ctx, uint64_t off, void *buf, size_t len) {
-    const mem_view *m = (const mem_view *)ctx;
-    if (off >= m->len) return 0;
-    size_t n = m->len - (size_t)off < len ? m->len - (size_t)off : len;
-    memcpy(buf, m->data + off, n);
-    return (int)n;
-}
-
-static int64_t mem_size(void *ctx) { return (int64_t)((const mem_view *)ctx)->len; }
 
 int sigil_sync_load_bytes(const sigil_sync_kind *kind, const uint8_t *data, size_t len, int device, void **card,
                           int *format) {
-    mem_view view = { data, len };
-    sigil_io io = { mem_read, mem_size, NULL, &view };
+    sigil_mem_view view;
+    sigil_io io;
+    sigil_io_over_mem(&io, &view, data, len);
     return kind->load(&io, device, card, format);
 }
 
@@ -290,18 +329,17 @@ int sigil_sync_load_bytes(const sigil_sync_kind *kind, const uint8_t *data, size
 static bool own_save_corrupt(const sigil_sync_ctx *x, const sigil_card_listing *listing) {
     for (size_t i = 0; i < listing->corrupt_entry_count && x->kind->has_ids; i++) {
         const char *owner = listing->corrupt_entries[i].owner_id;
-        if (sigil_sync_owned_by_game(x->req, owner) || sigil_sync_companion_of(x->req, owner) != SIZE_MAX) return true;
+        if (sigil_sync_owned_by_game(x->req, owner) || sigil_sync_accepted(x->req, owner)) return true;
     }
     return false;
 }
 
 /* On a card platform the ids say whose a save is; on a volume platform every
- * save is taken, as the game's or the companion's (the caller works out a
- * local volume's owners). A unit (index SIZE_MAX) holding a corrupt save is
- * refused; a local card that won't list, or whose save of the game or a
+ * save is taken as the game's. A unit (index SIZE_MAX) holding a corrupt save
+ * is refused; a local card that won't list, or whose save of the game or a
  * companion is corrupt or doesn't extract, is SIGIL_ERR_DAMAGED. */
 int sigil_sync_add_card_saves(const sigil_sync_ctx *x, const void *card, int format, int device, size_t index,
-                              size_t who, sigil_sync_saves *out) {
+                              int who, sigil_sync_saves *out) {
     sigil_card_listing *listing = NULL;
     int rc = x->kind->list(card, format, &listing);
     if (rc != SIGIL_OK) return who == SYNC_WHO_LOCAL && rc != SIGIL_ERR_OOM ? SIGIL_ERR_DAMAGED : rc;
@@ -309,17 +347,8 @@ int sigil_sync_add_card_saves(const sigil_sync_ctx *x, const void *card, int for
     if (who == SYNC_WHO_LOCAL && own_save_corrupt(x, listing)) rc = SIGIL_ERR_DAMAGED;
     for (size_t i = 0; i < listing->entry_count && rc == SIGIL_OK; i++) {
         const sigil_card_entry *e = &listing->entries[i];
-        size_t companion = SIZE_MAX;
-        if (x->kind->has_ids) {
-            bool game = sigil_sync_owned_by_game(x->req, e->owner_id);
-            companion = game ? SIZE_MAX : sigil_sync_companion_of(x->req, e->owner_id);
-            bool take = who == SYNC_WHO_GAME    ? game
-                        : who == SYNC_WHO_LOCAL ? game || companion != SIZE_MAX
-                                                : companion == who;
-            if (!take) continue;
-        } else if (who != SYNC_WHO_GAME && who != SYNC_WHO_LOCAL) {
-            companion = who;
-        }
+        int owner = x->kind->has_ids ? sigil_sync_owner_for(x->req, who, e->owner_id) : SYNC_OWN_GAME;
+        if (owner < 0) continue;
         sigil_sync_save *o = sigil_sync_saves_push(out);
         if (!o) { rc = SIGIL_ERR_OOM; break; }
         if (x->kind->extract(card, e, &o->save) != SIGIL_OK) {
@@ -334,9 +363,8 @@ int sigil_sync_add_card_saves(const sigil_sync_ctx *x, const void *card, int for
         }
         o->device = device;
         o->card = index;
-        o->owner = SYNC_OWN_GAME;
-        o->companion = SIZE_MAX;
-        if (companion != SIZE_MAX) sigil_sync_set_companion(x, o, companion);
+        o->owner = owner;
+        snprintf(o->owner_id, sizeof(o->owner_id), "%s", e->owner_id);
         out->count++;
     }
     sigil_card_listing_free(listing);
@@ -345,8 +373,17 @@ int sigil_sync_add_card_saves(const sigil_sync_ctx *x, const void *card, int for
 
 /* ---- building units ------------------------------------------------------------ */
 
-static int build_card_sized(const sigil_sync_saves *saves, int owner, int device, size_t size, uint8_t **out,
-                            size_t *len) {
+/* The saves a unit holds: the game's and the carried ones. */
+static bool in_unit(const sigil_sync_save *o) {
+    return o->owner == SYNC_OWN_GAME || o->owner == SYNC_OWN_CARRIED;
+}
+
+static size_t unit_count(const sigil_sync_saves *saves) {
+    return sigil_sync_count_where(saves, SYNC_OWN_GAME, SIZE_MAX) +
+           sigil_sync_count_where(saves, SYNC_OWN_CARRIED, SIZE_MAX);
+}
+
+static int build_card_sized(const sigil_sync_saves *saves, int device, size_t size, uint8_t **out, size_t *len) {
     const sigil_sync_kind *kind = saves->kind;
     void *card = NULL;
     int format = 0;
@@ -354,7 +391,7 @@ static int build_card_sized(const sigil_sync_saves *saves, int owner, int device
     if (rc != SIGIL_OK) return rc;
     for (size_t i = 0; i < saves->count && rc == SIGIL_OK; i++) {
         const sigil_sync_save *o = &saves->items[i];
-        if ((owner >= 0 && o->owner != owner) || o->device != device) continue;
+        if (!in_unit(o) || o->device != device) continue;
         rc = kind->inject(card, o->save);
     }
     if (rc == SIGIL_OK) rc = kind->image(card, out, len);
@@ -362,19 +399,16 @@ static int build_card_sized(const sigil_sync_saves *saves, int owner, int device
     return rc;
 }
 
-/* One card holding `saves` (those with `owner`, or all when negative) on
- * `device`, sized for the unit. `source` is the card they came from: a
- * holding unit takes its size, and so does a game unit whose saves overflow
- * the platform's standard volume, such as a game's many saves on Yaba
- * Sanshiro's 4 MiB volume. */
-static int build_card(const sigil_sync_saves *saves, int owner, int device, const void *source, bool holding,
-                      uint8_t **out, size_t *len) {
+/* One card holding the unit's saves on `device`, sized for the unit.
+ * `source` is the card they came from: a unit whose saves overflow the
+ * platform's standard volume takes its size, such as a game's many saves on
+ * Yaba Sanshiro's 4 MiB volume. */
+static int build_card(const sigil_sync_saves *saves, int device, const void *source, uint8_t **out, size_t *len) {
     const sigil_sync_kind *kind = saves->kind;
     size_t standard = kind->unit_size(device, source);
     size_t whole = source ? kind->size(source) : 0;
-    if (holding && whole) return build_card_sized(saves, owner, device, whole, out, len);
-    int rc = build_card_sized(saves, owner, device, standard, out, len);
-    if (rc == SIGIL_ERR_NO_SPACE && whole > standard) rc = build_card_sized(saves, owner, device, whole, out, len);
+    int rc = build_card_sized(saves, device, standard, out, len);
+    if (rc == SIGIL_ERR_NO_SPACE && whole > standard) rc = build_card_sized(saves, device, whole, out, len);
     return rc;
 }
 
@@ -423,15 +457,15 @@ static int zip_unit(const sigil_zip_member *members, size_t n, const char *stem,
 
 /* The unit of a kind whose saves travel as files: the one file, or a zip of
  * them. Such kinds keep each save as a sigil_sync_blob. */
-static int build_file_unit(const sigil_sync_saves *saves, int owner, const char *stem, uint8_t **out, size_t *len,
-                           int *shape, char artifact[SIGIL_SAVE_ENTRY_MAX], char content[33]) {
-    size_t n = sigil_sync_count_where(saves, owner, SIZE_MAX);
+static int build_file_unit(const sigil_sync_saves *saves, const char *stem, uint8_t **out, size_t *len, int *shape,
+                           char artifact[SIGIL_SAVE_ENTRY_MAX], char content[33]) {
+    size_t n = unit_count(saves);
     sigil_zip_member *members = (sigil_zip_member *)calloc(n, sizeof(*members));
     if (!members) return SIGIL_ERR_OOM;
     size_t m = 0;
     for (size_t i = 0; i < saves->count; i++) {
         const sigil_sync_save *o = &saves->items[i];
-        if (owner >= 0 && o->owner != owner) continue;
+        if (!in_unit(o)) continue;
         const sigil_sync_blob *b = (const sigil_sync_blob *)o->save;
         saves->kind->file_name(o->save, members[m].name, sizeof(members[m].name));
         members[m].data = b->data;
@@ -453,40 +487,38 @@ static int build_file_unit(const sigil_sync_saves *saves, int owner, const char 
     return rc;
 }
 
-/* A unit holding saves on the platform's main volume alone (internal memory,
- * VMU A1) is that one volume; with saves on another device it is a zip, so
- * the member name says which device a volume is whatever its size. A holding
- * unit is always a zip and keeps each source volume's size. */
-int sigil_sync_build_unit(const sigil_sync_saves *saves, int owner, const sigil_sync_sources *src, bool holding,
-                          const char *stem, uint8_t **out, size_t *len, int *shape,
-                          char artifact[SIGIL_SAVE_ENTRY_MAX], char content[33]) {
+/* A card platform's unit is one card holding the game's saves and the
+ * carried ones. A volume platform's unit holding saves on one device alone
+ * is that one volume, named for its device (backup.ram, cart.ram,
+ * vmu_B1.bin), so the name the unit is stored under (the request's
+ * unit_name) places it on restore; with saves on two or more devices it
+ * is a zip of them under those names. */
+int sigil_sync_build_unit(const sigil_sync_saves *saves, const sigil_sync_sources *src, const char *stem,
+                          uint8_t **out, size_t *len, int *shape, char artifact[SIGIL_SAVE_ENTRY_MAX],
+                          char content[33]) {
     *out = NULL;
     *len = 0;
-    if (sigil_sync_count_where(saves, owner, SIZE_MAX) == 0) return SIGIL_OK;
-    if (saves->kind->save_files) return build_file_unit(saves, owner, stem, out, len, shape, artifact, content);
+    if (sigil_sync_count_where(saves, SYNC_OWN_GAME, SIZE_MAX) == 0) return SIGIL_OK;
+    if (saves->kind->save_files) return build_file_unit(saves, stem, out, len, shape, artifact, content);
     if (saves->kind->has_ids) {
-        int rc = build_card(saves, owner, SIGIL_DEVICE_NONE, NULL, false, out, len);
+        int rc = build_card(saves, SIGIL_DEVICE_NONE, NULL, out, len);
         if (rc != SIGIL_OK) return rc;
         *shape = SIGIL_SAVE_SHAPE_SINGLE;
         sigil_md5_of(*out, *len, content);
         return SIGIL_OK;
     }
     sigil_zip_member members[SIGIL_DEVICE_COUNT];
-    int member_device[SIGIL_DEVICE_COUNT];
     size_t n = 0;
     int rc = SIGIL_OK;
     for (int device = SIGIL_DEVICE_INTERNAL; device < SIGIL_DEVICE_COUNT && rc == SIGIL_OK; device++) {
         bool any = false;
-        for (size_t i = 0; i < saves->count && !any; i++) {
-            any = saves->items[i].device == device && (owner < 0 || saves->items[i].owner == owner);
-        }
+        for (size_t i = 0; i < saves->count && !any; i++) any = saves->items[i].device == device && in_unit(&saves->items[i]);
         if (!any) continue;
         snprintf(members[n].name, sizeof(members[n].name), "%s", sigil_sync_device_name(device));
-        member_device[n] = device;
-        rc = build_card(saves, owner, device, src->source[device], holding, &members[n].data, &members[n].len);
+        rc = build_card(saves, device, src->source[device], &members[n].data, &members[n].len);
         if (rc == SIGIL_OK) n++;
     }
-    if (rc == SIGIL_OK && n == 1 && !holding && member_device[0] == saves->kind->main_device) {
+    if (rc == SIGIL_OK && n == 1) {
         single_unit(members[0].data, members[0].len, members[0].name, out, len, shape, artifact, content);
         return SIGIL_OK;
     }
@@ -509,8 +541,7 @@ static int compare_member_names(const void *a, const void *b) {
  * taken in name order and a later one of an identity already taken is
  * dropped, as Dolphin loads a GCI folder (a zip of one a client made from
  * the folder carries the stale copies Dolphin skips). */
-static int file_unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t who,
-                           sigil_sync_saves *out) {
+static int file_unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_saves *out) {
     sigil_zip_member *members = NULL;
     size_t count = 0;
     bool zip = len >= 4 && sigil_read_le32(unit) == 0x04034b50u;
@@ -539,7 +570,7 @@ static int file_unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t 
         taken++;
         rc = x->kind->inject(card, save);
         if (rc == SIGIL_ERR_NO_SPACE) {
-            rc = sigil_sync_add_card_saves(x, card, format, SIGIL_DEVICE_NONE, SIZE_MAX, who, out);
+            rc = sigil_sync_add_card_saves(x, card, format, SIGIL_DEVICE_NONE, SIZE_MAX, SYNC_WHO_UNIT, out);
             x->kind->free_card(card);
             card = NULL;
             if (rc == SIGIL_OK) rc = x->kind->blank(&card, &format, SIGIL_DEVICE_NONE, 0, SIGIL_FORM_RAW, NULL);
@@ -547,7 +578,7 @@ static int file_unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t 
         }
         x->kind->free_save(save);
     }
-    if (rc == SIGIL_OK) rc = sigil_sync_add_card_saves(x, card, format, SIGIL_DEVICE_NONE, SIZE_MAX, who, out);
+    if (rc == SIGIL_OK) rc = sigil_sync_add_card_saves(x, card, format, SIGIL_DEVICE_NONE, SIZE_MAX, SYNC_WHO_UNIT, out);
     if (card) x->kind->free_card(card);
     free(keys);
     free(order);
@@ -558,8 +589,7 @@ static int file_unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t 
 /* A zip on a card platform, as clients uploaded before they used sigil's
  * units: each member at the top is a card (Beetle PSX's two), and members
  * inside folders are PCSX2 save folders, packed onto one card. */
-static int card_zip_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t who,
-                          sigil_sync_saves *out) {
+static int card_zip_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_saves *out) {
     sigil_zip_member *members = NULL;
     size_t count = 0;
     int rc = sigil_zip_read_mem(unit, len, SYNC_MAX_UNIT_MEMBER, &members, &count);
@@ -573,7 +603,7 @@ static int card_zip_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t l
         int format = 0;
         rc = sigil_sync_load_bytes(x->kind, members[i].data, members[i].len, SIGIL_DEVICE_NONE, &card, &format);
         if (rc != SIGIL_OK) break;
-        rc = sigil_sync_add_card_saves(x, card, format, SIGIL_DEVICE_NONE, SIZE_MAX, who, out);
+        rc = sigil_sync_add_card_saves(x, card, format, SIGIL_DEVICE_NONE, SIZE_MAX, SYNC_WHO_UNIT, out);
         x->kind->free_card(card);
     }
     if (rc == SIGIL_OK && folders) {
@@ -582,7 +612,7 @@ static int card_zip_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t l
         rc = x->kind->folder_cards ? sigil_sync_folder_zip_card(x, members, count, &card, &format)
                                    : SIGIL_ERR_UNSUPPORTED_FORMAT;
         if (rc == SIGIL_OK) {
-            rc = sigil_sync_add_card_saves(x, card, format, SIGIL_DEVICE_NONE, SIZE_MAX, who, out);
+            rc = sigil_sync_add_card_saves(x, card, format, SIGIL_DEVICE_NONE, SIZE_MAX, SYNC_WHO_UNIT, out);
             x->kind->free_card(card);
         }
     }
@@ -590,17 +620,24 @@ static int card_zip_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t l
     return rc;
 }
 
-/* Adds the saves of the unit that `who` takes to `out`, every volume's
- * device noted. Saves of other games in a card platform's unit are left
- * out, since the unit speaks only for its own game. `sizes` receives each
- * device's volume size. SIGIL_ERR_NOT_FOUND when the unit adds none. */
-static int unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, size_t who, sigil_sync_saves *out,
+/* The device a unit of one volume goes to: the one the request's unit_name
+ * places it on, else the platform's main device. The volume's size never
+ * places it: Yaba Sanshiro's 4 MiB internal volume is a Kronos cart's size. */
+static int unit_device(const sigil_sync_ctx *x) {
+    char name[SIGIL_SAVE_ENTRY_MAX];
+    int device = sigil_sync_unit_name(x->req, name) ? device_from_name(x, name) : SIGIL_DEVICE_NONE;
+    return device != SIGIL_DEVICE_NONE ? device : x->kind->main_device;
+}
+
+/* Adds the unit's saves to `out`, every volume's device noted. On a card
+ * platform the unit decides whose each save is: one carrying the game's id
+ * is the game's, any other id is carried, whatever companions the request
+ * lists. `sizes` receives each device's volume size. */
+static int unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_saves *out,
                       size_t sizes[SIGIL_DEVICE_COUNT]) {
-    size_t before = out->count;
     bool is_zip = len >= 4 && sigil_read_le32(unit) == 0x04034b50u;
     if (x->kind->save_files || (x->kind->has_ids && is_zip)) {
-        int rc = x->kind->save_files ? file_unit_saves(x, unit, len, who, out) : card_zip_saves(x, unit, len, who, out);
-        return rc == SIGIL_OK && out->count == before ? SIGIL_ERR_NOT_FOUND : rc;
+        return x->kind->save_files ? file_unit_saves(x, unit, len, out) : card_zip_saves(x, unit, len, out);
     }
     sigil_zip_member *members = NULL;
     size_t count = 0;
@@ -608,12 +645,13 @@ static int unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, 
     int rc = SIGIL_OK;
     if (zip) rc = sigil_zip_read_mem(unit, len, SYNC_MAX_UNIT_MEMBER, &members, &count);
     size_t volumes = zip ? count : 1;
+    int raw_device = x->kind->has_ids || zip ? SIGIL_DEVICE_NONE : unit_device(x);
     for (size_t v = 0; v < volumes && rc == SIGIL_OK; v++) {
         const uint8_t *data = zip ? members[v].data : unit;
         size_t data_len = zip ? members[v].len : len;
         int device = SIGIL_DEVICE_NONE;
         if (!x->kind->has_ids) {
-            device = zip ? device_from_name(x, members[v].name) : x->kind->main_device;
+            device = zip ? device_from_name(x, members[v].name) : raw_device;
             if (device == SIGIL_DEVICE_NONE) { rc = SIGIL_ERR_UNSUPPORTED_FORMAT; break; }
         }
         void *card = NULL;
@@ -621,26 +659,22 @@ static int unit_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, 
         rc = sigil_sync_load_bytes(x->kind, data, data_len, device, &card, &format);
         if (rc != SIGIL_OK) break;
         if (device != SIGIL_DEVICE_NONE && !sizes[device]) sizes[device] = x->kind->size(card);
-        rc = sigil_sync_add_card_saves(x, card, format, device, SIZE_MAX, who, out);
+        rc = sigil_sync_add_card_saves(x, card, format, device, SIZE_MAX, SYNC_WHO_UNIT, out);
         x->kind->free_card(card);
     }
     sigil_zip_members_free(members, count);
-    return rc == SIGIL_OK && out->count == before ? SIGIL_ERR_NOT_FOUND : rc;
+    return rc;
 }
 
 int sigil_sync_request_saves(const sigil_sync_ctx *x, const uint8_t *unit, size_t len, sigil_sync_saves *out,
                              size_t sizes[SIGIL_DEVICE_COUNT], sigil_sync_result *r) {
     sigil_sync_saves_init(out, x->kind);
     memset(sizes, 0, SIGIL_DEVICE_COUNT * sizeof(size_t));
-    int rc = unit_saves(x, unit, len, SYNC_WHO_GAME, out, sizes);
-    for (size_t c = 0; c < x->req->companion_count && rc == SIGIL_OK; c++) {
-        const sigil_sync_companion *k = &x->req->companions[c];
-        bool marked = false;
-        if (k->unit) rc = unit_saves(x, k->unit, sigil_sync_unmarked_len(k->unit, k->unit_len, &marked), c, out, sizes);
-    }
+    int rc = unit_saves(x, unit, len, out, sizes);
+    if (rc == SIGIL_OK && sigil_sync_count_where(out, SYNC_OWN_GAME, SIZE_MAX) == 0) rc = SIGIL_ERR_NOT_FOUND;
     for (size_t i = 0; i < out->count && rc == SIGIL_OK && x->kind->foreign; i++) {
         const sigil_sync_save *o = &out->items[i];
-        if (o->owner != SYNC_OWN_COMPANION || !x->kind->foreign(x->req, o->save)) continue;
+        if (o->owner != SYNC_OWN_CARRIED || !x->kind->foreign(x->req, o->save)) continue;
         snprintf(r->problem, sizeof(r->problem), "%s", o->name);
         rc = SIGIL_ERR_REGION;
     }

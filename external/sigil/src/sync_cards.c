@@ -97,6 +97,7 @@ int sigil_sync_gather_cards(const sigil_sync_ctx *x, sigil_sync_cards *s, char a
     const sigil_sync_request *req = x->req;
     memset(s, 0, sizeof(*s));
     s->kind = x->kind;
+    s->req = req;
     artifact[0] = '\0';
     sigil_save_request resolve = req->save;
     resolve.open = NULL;
@@ -114,6 +115,7 @@ int sigil_sync_gather_cards(const sigil_sync_ctx *x, sigil_sync_cards *s, char a
         snprintf(s->primary_path, SIGIL_SAVE_PATH_MAX, "%s", unit->expected[i].path);
         snprintf(artifact, SIGIL_SAVE_ENTRY_MAX, "%s", unit->expected[i].entry);
     }
+    s->own_card = s->primary_path[0] != '\0';
     char shared[SYNC_MAX_SHARED][SIGIL_SAVE_PATH_MAX];
     int devices[SYNC_MAX_SHARED];
     size_t shared_count = sigil_save_shared_paths(&req->save, shared, devices, SYNC_MAX_SHARED);
@@ -160,9 +162,54 @@ int sigil_sync_gather_card_saves(const sigil_sync_ctx *x, sigil_sync_cards *s, s
     return rc;
 }
 
-/* Removes from card `c` every save of the game and of each companion the
- * restore carries a unit for, and records on which card each name sat so a
- * newer copy goes back to the same card. */
+bool sigil_sync_cards_hold_id(const void *cards, const char *owner_id) {
+    const sigil_sync_cards *s = (const sigil_sync_cards *)cards;
+    bool held = false;
+    for (size_t c = 0; c < s->count && !held; c++) {
+        sigil_card_listing *listing = NULL;
+        if (s->kind->list(s->files[c].card, s->files[c].format, &listing) != SIGIL_OK) continue;
+        for (size_t i = 0; i < listing->entry_count && !held; i++) held = strcmp(listing->entries[i].owner_id, owner_id) == 0;
+        for (size_t i = 0; i < listing->corrupt_entry_count && !held; i++) {
+            held = strcmp(listing->corrupt_entries[i].owner_id, owner_id) == 0;
+        }
+        sigil_card_listing_free(listing);
+        if (!held && s->files[c].folder) held = sigil_sync_folder_card_holds_id(s->req, s->files[c].path, owner_id);
+    }
+    return held;
+}
+
+static int compare_other_ids(const void *a, const void *b) {
+    return strcmp(((const sigil_sync_other_id *)a)->id, ((const sigil_sync_other_id *)b)->id);
+}
+
+/* A save whose name carries no id (the PS2 system saves BADATA-SYSTEM and
+ * BWNETCNF) has none to list. */
+int sigil_sync_other_ids(const sigil_sync_ctx *x, const sigil_sync_cards *cards, sigil_sync_result *r) {
+    const sigil_sync_card_file *own = NULL;
+    for (size_t c = 0; c < cards->count && cards->own_card && !own; c++) {
+        if (cards->files[c].primary) own = &cards->files[c];
+    }
+    if (!own) return SIGIL_OK;
+    sigil_card_listing *listing = NULL;
+    int rc = cards->kind->list(own->card, own->format, &listing);
+    if (rc != SIGIL_OK) return rc;
+    r->other_ids = (sigil_sync_other_id *)calloc(listing->entry_count + 1, sizeof(*r->other_ids));
+    if (!r->other_ids) rc = SIGIL_ERR_OOM;
+    for (size_t i = 0; i < listing->entry_count && rc == SIGIL_OK; i++) {
+        const char *id = listing->entries[i].owner_id;
+        if (!id[0] || sigil_sync_owned_by_game(x->req, id) || sigil_sync_accepted(x->req, id)) continue;
+        size_t k = 0;
+        while (k < r->other_id_count && strcmp(r->other_ids[k].id, id) != 0) k++;
+        if (k == r->other_id_count) snprintf(r->other_ids[r->other_id_count++].id, SIGIL_CARD_OWNER_MAX, "%s", id);
+        r->other_ids[k].saves++;
+    }
+    sigil_card_listing_free(listing);
+    if (rc == SIGIL_OK) qsort(r->other_ids, r->other_id_count, sizeof(*r->other_ids), compare_other_ids);
+    return rc;
+}
+
+/* Removes from card `c` every save of the game, and records on which card
+ * each name sat so a newer copy goes back to the same card. */
 static int clear_game(const sigil_sync_ctx *x, sigil_sync_cards *s, size_t c, sigil_sync_saves *placements) {
     sigil_sync_card_file *f = &s->files[c];
     sigil_card_listing *listing = NULL;
@@ -170,10 +217,7 @@ static int clear_game(const sigil_sync_ctx *x, sigil_sync_cards *s, size_t c, si
     if (rc != SIGIL_OK) return rc;
     for (size_t i = 0; i < listing->entry_count && rc == SIGIL_OK; i++) {
         const sigil_card_entry *e = &listing->entries[i];
-        if (!sigil_sync_owned_by_game(x->req, e->owner_id) &&
-            !sigil_sync_companion_restored(x, sigil_sync_companion_of(x->req, e->owner_id))) {
-            continue;
-        }
+        if (!sigil_sync_owned_by_game(x->req, e->owner_id)) continue;
         rc = s->kind->remove(f->card, e);
         f->changed = true;
         for (size_t k = 0; k < placements->count; k++) {

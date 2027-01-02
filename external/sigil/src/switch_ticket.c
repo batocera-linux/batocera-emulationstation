@@ -18,10 +18,16 @@
  * unchanged (SolidCompressor.py processContainer at 148218f), so an NSZ or
  * XCZ keeps its tickets.
  *
- * Only the signature type, the issuer and the rights id are read: never the
- * title key block, the device id or the account id. */
+ * The id needs the signature type, the issuer and the rights id. With
+ * prod.keys, the title key and its type are read too, to open the game's
+ * Control NCA: a common key is the first 16 bytes of the title key block, a
+ * personalized one fills the block (key_manager.h TicketData, TitleKeyType).
+ * The device id and the account id are never read. */
 
 #define TICKET_ISSUER_SIZE      0x40
+#define TICKET_TITLE_KEY_OFFSET 0x40
+#define TICKET_KEY_TYPE_OFFSET  0x141
+#define TICKET_KEY_COMMON       0
 #define TICKET_RIGHTS_ID_OFFSET 0x160
 #define TICKET_RIGHTS_ID_SIZE   0x10
 
@@ -48,8 +54,10 @@ static bool name_is_ticket(const uint8_t *name, size_t name_len) {
     return name_len >= 4 && memcmp(name + name_len - 4, ".tik", 4) == 0;
 }
 
-/* The title id of the ticket at `off`, `size` bytes long. */
-static int ticket_title_id(const sigil_io *io, uint64_t off, uint64_t size, char out[17]) {
+/* The rights id of the ticket at `off`, `size` bytes long, and where its
+ * ticket data starts. */
+static int ticket_rights_id(const sigil_io *io, uint64_t off, uint64_t size, uint8_t rights_id[TICKET_RIGHTS_ID_SIZE],
+                            uint64_t *data_at) {
     uint8_t type[4];
     if (size < sizeof type || sigil_io_read_exact(io, off, type, sizeof type) != SIGIL_OK) {
         return SIGIL_ERR_NOT_FOUND;
@@ -68,12 +76,39 @@ static int ticket_title_id(const sigil_io *io, uint64_t off, uint64_t size, char
     for (size_t i = 0; i < sizeof issuer; i++) { if (issuer[i] != 0) { named = true; break; } }
     if (!named) return SIGIL_ERR_NOT_FOUND;
 
-    uint8_t rights_id[TICKET_RIGHTS_ID_SIZE];
     if (sigil_io_read_exact(io, off + data + TICKET_RIGHTS_ID_OFFSET, rights_id,
-                            sizeof rights_id) != SIGIL_OK) {
+                            TICKET_RIGHTS_ID_SIZE) != SIGIL_OK) {
         return SIGIL_ERR_NOT_FOUND;
     }
-    return sigil_switch_title_from_rights_id(rights_id, out);
+    *data_at = off + data;
+    return SIGIL_OK;
+}
+
+static int ticket_title_id(const sigil_io *io, uint64_t off, uint64_t size, char out[17]) {
+    uint8_t rights_id[TICKET_RIGHTS_ID_SIZE];
+    uint64_t data_at = 0;
+    int rc = ticket_rights_id(io, off, size, rights_id, &data_at);
+    return rc == SIGIL_OK ? sigil_switch_title_from_rights_id(rights_id, out) : rc;
+}
+
+bool sigil_switch_ticket_key(const sigil_io *io, const sigil_switch_files *files, const uint8_t rights_id[16],
+                             uint8_t out[16]) {
+    static const uint8_t NONE[TICKET_RIGHTS_ID_SIZE] = {0};
+    if (memcmp(rights_id, NONE, sizeof NONE) == 0) return false;
+    for (uint32_t i = 0; i < files->count; i++) {
+        uint64_t off, size, data_at = 0;
+        const char *name;
+        size_t name_len;
+        uint8_t mine[TICKET_RIGHTS_ID_SIZE], type = 0;
+        if (!sigil_switch_file(files, i, &off, &size, &name, &name_len)) continue;
+        if (!name_is_ticket((const uint8_t *)name, name_len)) continue;
+        if (ticket_rights_id(io, off, size, mine, &data_at) != SIGIL_OK) continue;
+        if (memcmp(mine, rights_id, sizeof mine) != 0) continue;
+        if (sigil_io_read_exact(io, data_at + TICKET_KEY_TYPE_OFFSET, &type, 1) != SIGIL_OK) continue;
+        if (type != TICKET_KEY_COMMON) continue;
+        if (sigil_io_read_exact(io, data_at + TICKET_TITLE_KEY_OFFSET, out, 16) == SIGIL_OK) return true;
+    }
+    return false;
 }
 
 int sigil_switch_tickets_title(const sigil_io *io, uint64_t data_start,

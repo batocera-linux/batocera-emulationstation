@@ -39,6 +39,24 @@ static size_t gci_files(const sigil_sync_request *req, const char *folder, const
     return n;
 }
 
+bool sigil_sync_folder_holds_id(const sigil_sync_request *req, const char *folder, const char *owner_id) {
+    const char **files = NULL;
+    size_t n = gci_files(req, folder, &files);
+    bool held = false;
+    for (size_t i = 0; i < n && !held; i++) {
+        sigil_io *io = sigil_save_open(req->save.open, req->save.open_ctx, files[i]);
+        uint8_t code[4];
+        if (io && sigil_io_read_exact(io, 0, code, sizeof(code)) == SIGIL_OK) {
+            char owner[SIGIL_CARD_OWNER_MAX];
+            snprintf(owner, sizeof(owner), "%02X%02X%02X%02X", code[0], code[1], code[2], code[3]);
+            held = strcmp(owner, owner_id) == 0;
+        }
+        if (io) sigil_io_close(io);
+    }
+    free(files);
+    return held;
+}
+
 /* Adds the save in `data`, read from `path`, to `out` when it is the game's
  * or a companion's; a second file with an identity already seen, which
  * Dolphin refuses at load, goes in `stale`. */
@@ -51,9 +69,8 @@ static int add_gci(const sigil_sync_ctx *x, const char *path, const uint8_t *dat
     snprintf(owner, sizeof(owner), "%02X%02X%02X%02X", b->data[0], b->data[1], b->data[2], b->data[3]);
     char key[SIGIL_CARD_NAME_MAX];
     x->kind->save_key(save, key);
-    bool game = sigil_sync_owned_by_game(x->req, owner);
-    size_t companion = game ? SIZE_MAX : sigil_sync_companion_of(x->req, owner);
-    if (!game && companion == SIZE_MAX) {
+    int whose = sigil_sync_owner_for(x->req, SYNC_WHO_LOCAL, owner);
+    if (whose < 0) {
         x->kind->free_save(save);
         return SIGIL_OK;
     }
@@ -68,9 +85,8 @@ static int add_gci(const sigil_sync_ctx *x, const char *path, const uint8_t *dat
     snprintf(o->path, sizeof(o->path), "%s", path);
     o->save = save;
     o->card = SIZE_MAX;
-    o->owner = SYNC_OWN_GAME;
-    o->companion = SIZE_MAX;
-    if (companion != SIZE_MAX) sigil_sync_set_companion(x, o, companion);
+    o->owner = whose;
+    snprintf(o->owner_id, sizeof(o->owner_id), "%s", owner);
     out->count++;
     return SIGIL_OK;
 }
@@ -123,12 +139,10 @@ static bool folder_target(const sigil_sync_ctx *x, const char *folder, const sig
     return !sigil_sync_listed(x->req, out);
 }
 
-/* The restore replaces this local file: it is the game's, or a companion's
- * the request carries a unit for, and the incoming saves lack it. */
-static bool file_goes(const sigil_sync_ctx *x, const sigil_sync_save *o, const sigil_sync_saves *incoming) {
-    bool replaced = o->owner == SYNC_OWN_GAME ||
-                    (o->owner == SYNC_OWN_COMPANION && sigil_sync_companion_restored(x, o->companion));
-    return replaced && !sigil_sync_saves_has(incoming, o->name, SIGIL_DEVICE_NONE);
+/* The restore replaces this local file: it is the game's, and the incoming
+ * saves lack it. */
+static bool file_goes(const sigil_sync_save *o, const sigil_sync_saves *incoming) {
+    return o->owner == SYNC_OWN_GAME && !sigil_sync_saves_has(incoming, o->name, SIGIL_DEVICE_NONE);
 }
 
 /* Dolphin's GCI folder is a card of the size MemoryCardSize sets (EXI.cpp
@@ -204,7 +218,7 @@ static int check_dolphin_loads(const sigil_sync_ctx *x, const char *folder, cons
         bool goes = path_in(p, (const char (*)[SIGIL_SAVE_PATH_MAX])stale->paths, stale->count) ||
                     path_in(p, (const char (*)[SIGIL_SAVE_PATH_MAX])targets, incoming->count);
         for (size_t k = 0; k < local->count && !goes; k++) {
-            goes = strcmp(local->items[k].path, p) == 0 && file_goes(x, &local->items[k], incoming);
+            goes = strcmp(local->items[k].path, p) == 0 && file_goes(&local->items[k], incoming);
         }
         uint8_t *data = NULL;
         size_t len = 0;
@@ -265,7 +279,7 @@ int sigil_sync_place_in_folder(const sigil_sync_ctx *x, const char *folder, cons
                                const sigil_sync_paths *stale, const sigil_sync_saves *incoming, sigil_sync_result *r) {
     const sigil_sync_request *req = x->req;
     size_t removes = stale->count;
-    for (size_t i = 0; i < local->count; i++) removes += file_goes(x, &local->items[i], incoming);
+    for (size_t i = 0; i < local->count; i++) removes += file_goes(&local->items[i], incoming);
     if (removes && !req->remove) return SIGIL_ERR_INVALID_ARG;
 
     char (*targets)[SIGIL_SAVE_PATH_MAX] = calloc(incoming->count + 1, SIGIL_SAVE_PATH_MAX);
@@ -284,7 +298,7 @@ int sigil_sync_place_in_folder(const sigil_sync_ctx *x, const char *folder, cons
     }
     free(targets);
     for (size_t i = 0; i < local->count && rc == SIGIL_OK; i++) {
-        if (file_goes(x, &local->items[i], incoming)) rc = sigil_sync_drop(req, local->items[i].path);
+        if (file_goes(&local->items[i], incoming)) rc = sigil_sync_drop(req, local->items[i].path);
     }
     for (size_t i = 0; i < stale->count && rc == SIGIL_OK; i++) rc = sigil_sync_drop(req, stale->paths[i]);
     return rc;

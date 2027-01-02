@@ -308,12 +308,11 @@ static bool same_place(const char *a, const char *b) {
     return same_start(shorter, longer, n) && (longer[n] == '\0' || longer[n] == '/');
 }
 
-/* The unit's files that are the game's, under the names collect gives them;
- * `content` gets RomM's hash of the unit as it came. Files of another game
- * are left out. A member FATX can't name is SIGIL_ERR_NO_TARGET, naming it;
- * two members for one place are SIGIL_ERR_UNSUPPORTED_FORMAT. */
-static int read_unit(const uint8_t *unit, size_t len, const char *id, file_list *out, char content[33],
-                     sigil_sync_result *r) {
+/* The unit's files that are the game's, under the names collect gives them.
+ * Files of another game are left out. A member FATX can't name is
+ * SIGIL_ERR_NO_TARGET, naming it; two members for one place are
+ * SIGIL_ERR_UNSUPPORTED_FORMAT. */
+static int read_unit(const uint8_t *unit, size_t len, const char *id, file_list *out, sigil_sync_result *r) {
     memset(out, 0, sizeof(*out));
     sigil_zip_member *members = NULL;
     sigil_zip_stamp *stamps = NULL;
@@ -321,8 +320,6 @@ static int read_unit(const uint8_t *unit, size_t len, const char *id, file_list 
     int rc = sigil_zip_read_mem(unit, len, XBOX_MAX_MEMBER, &members, &count);
     if (rc == SIGIL_OK) rc = sigil_zip_get_stamps(unit, len, &stamps, &stamp_count);
     if (rc == SIGIL_OK && stamp_count != count) rc = SIGIL_ERR_UNSUPPORTED_FORMAT;
-    char hash[33] = "";
-    if (rc == SIGIL_OK && count) rc = sigil_sync_members_hash(members, count, hash);
     for (size_t i = 0; rc == SIGIL_OK && i < count; i++) {
         sigil_zip_member *m = &members[i];
         char path[sizeof(m->name)];
@@ -349,10 +346,7 @@ static int read_unit(const uint8_t *unit, size_t len, const char *id, file_list 
             break;
         }
     }
-    if (rc == SIGIL_OK) {
-        memcpy(content, hash, sizeof(hash));
-        if (!out->count) rc = SIGIL_ERR_NOT_FOUND;
-    }
+    if (rc == SIGIL_OK && !out->count) rc = SIGIL_ERR_NOT_FOUND;
     free(stamps);
     if (members) sigil_zip_members_free(members, count);
     if (rc == SIGIL_OK) rc = files_sort(out);
@@ -512,7 +506,7 @@ typedef struct {
 
 static int write_part(void *ctx, uint64_t off, const uint8_t *data, size_t len) {
     part_writer *w = (part_writer *)ctx;
-    return sigil_sync_write_at(w->req)(w->req->write_ctx, w->path, off, data, len) == 0 ? SIGIL_OK : SIGIL_ERR_IO;
+    return w->req->write_at(w->req->write_ctx, w->path, off, data, len) == 0 ? SIGIL_OK : SIGIL_ERR_IO;
 }
 
 static int check_part(void *ctx, uint64_t off, const uint8_t *data, size_t len) {
@@ -544,7 +538,7 @@ static int write_parts(const sigil_sync_ctx *x, drive *v) {
  * or reopen the file it had open. */
 static int write_drive(const sigil_sync_ctx *x, drive *v, const char *id, const char *identity) {
     int rc = sigil_sync_path_inside(v->path) ? SIGIL_OK : SIGIL_ERR_IO;
-    if (rc == SIGIL_OK && sigil_sync_write_at(x->req)) {
+    if (rc == SIGIL_OK && x->req->write_at) {
         sigil_fatx_close(v->fs);
         v->fs = NULL;
         sigil_disk_detach(v->disk);
@@ -584,13 +578,13 @@ int sigil_sync_restore_xbox(sigil_sync_ctx *x, const uint8_t *unit, size_t len, 
         rc = SIGIL_ERR_NO_TARGET;
     }
     if (rc != SIGIL_OK) return rc;
-    rc = read_unit(unit, len, id, &incoming, r->content_hash, r);
+    rc = read_unit(unit, len, id, &incoming, r);
     if (rc != SIGIL_OK) {
         drive_close(&v);
         return rc;
     }
     rc = files_identity(&incoming, r->identity_hash);
-    artifact_of(x, r);
+    r->shape = SIGIL_SAVE_SHAPE_FOLDER;
     if (rc == SIGIL_OK) rc = game_files(v.fs, id, &local);
     if (rc == SIGIL_ERR_DAMAGED) snprintf(r->problem, sizeof(r->problem), "%s", v.path);
     if (rc == SIGIL_OK) rc = files_identity(&local, local_identity);
@@ -604,7 +598,7 @@ int sigil_sync_restore_xbox(sigil_sync_ctx *x, const uint8_t *unit, size_t len, 
     if (rc == SIGIL_OK && !same) {
         /* Written back whole, in one write no stop shows half done, the new
          * saves may take the old ones' clusters; written in parts, they may not. */
-        if (!sigil_sync_write_at(x->req)) sigil_fatx_free_at_once(v.fs);
+        if (!x->req->write_at) sigil_fatx_free_at_once(v.fs);
         rc = stage_game(v.fs, id, &incoming, r);
         if (rc == SIGIL_ERR_DAMAGED) snprintf(r->problem, sizeof(r->problem), "%s", v.path);
         /* What is staged must read back as the unit before any of it is written. */

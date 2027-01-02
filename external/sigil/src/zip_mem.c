@@ -9,10 +9,8 @@
 #define LOCAL_SIZE   30u
 #define CENTRAL_SIZE 46u
 #define END_SIZE     22u
-#define DOS_DATE_1980_01_01 0x0021u
 #define METHOD_STORED  0u
 #define METHOD_DEFLATE 8u
-#define VERSION_20     20u
 
 void sigil_zip_members_free(sigil_zip_member *members, size_t count) {
     for (size_t i = 0; members && i < count; i++) free(members[i].data);
@@ -24,65 +22,39 @@ static uint32_t crc_of(const uint8_t *data, size_t len) {
     return (uint32_t)crc32(crc, data, (uInt)len);
 }
 
+/* Sums the zip's stored length first and refuses one past what a zip
+ * without zip64 holds (SIGIL_ERR_UNSUPPORTED_FORMAT) before it reads
+ * anything; the bytes then go through the streaming writer (zip_stream.c)
+ * into a buffer that grows with them. */
 int sigil_zip_store(const sigil_zip_member *members, size_t count, uint8_t **out, size_t *len) {
     if (!out || !len || (count && !members)) return SIGIL_ERR_INVALID_ARG;
-    size_t total = END_SIZE;
+    uint64_t total = END_SIZE;
     for (size_t i = 0; i < count; i++) {
         size_t name = strlen(members[i].name);
-        if (name == 0 || name > 0xFFFF || members[i].len > 0xFFFFFFFFu) return SIGIL_ERR_INVALID_ARG;
-        total += LOCAL_SIZE + CENTRAL_SIZE + 2 * name + members[i].len;
+        if (name == 0 || name > 0xFFFF || (uint64_t)members[i].len > 0xFFFFFFFFu) return SIGIL_ERR_INVALID_ARG;
+        total += LOCAL_SIZE + CENTRAL_SIZE + 2 * (uint64_t)name + members[i].len;
     }
-    uint8_t *buf = (uint8_t *)calloc(1, total);
-    if (!buf) return SIGIL_ERR_OOM;
-    uint32_t *offsets = (uint32_t *)calloc(count ? count : 1, sizeof(*offsets));
-    if (!offsets) { free(buf); return SIGIL_ERR_OOM; }
-
-    size_t n = 0;
-    for (size_t i = 0; i < count; i++) {
-        const sigil_zip_member *m = &members[i];
-        uint16_t name = (uint16_t)strlen(m->name);
-        uint32_t crc = crc_of(m->data, m->len);
-        offsets[i] = (uint32_t)n;
-        uint8_t *h = buf + n;
-        sigil_write_le32(h, LOCAL_SIG);
-        sigil_write_le16(h + 4, VERSION_20);
-        sigil_write_le16(h + 12, DOS_DATE_1980_01_01);
-        sigil_write_le32(h + 14, crc);
-        sigil_write_le32(h + 18, (uint32_t)m->len);
-        sigil_write_le32(h + 22, (uint32_t)m->len);
-        sigil_write_le16(h + 26, name);
-        memcpy(h + LOCAL_SIZE, m->name, name);
-        if (m->len) memcpy(h + LOCAL_SIZE + name, m->data, m->len);
-        n += LOCAL_SIZE + name + m->len;
+    if (total > SIGIL_ZIP32_MAX || count > SIGIL_ZIP32_FILES) return SIGIL_ERR_UNSUPPORTED_FORMAT;
+    sigil_mem_sink mem;
+    sigil_unit_sink sink;
+    sigil_mem_sink_init(&mem, &sink, NULL, 0);
+    sigil_zip_writer w;
+    int rc = sigil_zip_writer_open(&w, &sink, SIGIL_ZIP32_MAX);
+    for (size_t i = 0; i < count && rc == SIGIL_OK; i++) {
+        sigil_mem_view view;
+        sigil_io io;
+        sigil_io_over_mem(&io, &view, members[i].data, members[i].len);
+        rc = sigil_zip_writer_add(&w, members[i].name, &io, NULL);
     }
-    size_t central = n;
-    for (size_t i = 0; i < count; i++) {
-        const sigil_zip_member *m = &members[i];
-        uint16_t name = (uint16_t)strlen(m->name);
-        uint8_t *h = buf + n;
-        sigil_write_le32(h, CENTRAL_SIG);
-        sigil_write_le16(h + 4, VERSION_20);
-        sigil_write_le16(h + 6, VERSION_20);
-        sigil_write_le16(h + 14, DOS_DATE_1980_01_01);
-        sigil_write_le32(h + 16, crc_of(m->data, m->len));
-        sigil_write_le32(h + 20, (uint32_t)m->len);
-        sigil_write_le32(h + 24, (uint32_t)m->len);
-        sigil_write_le16(h + 28, name);
-        sigil_write_le32(h + 42, offsets[i]);
-        memcpy(h + CENTRAL_SIZE, m->name, name);
-        n += CENTRAL_SIZE + name;
+    if (rc == SIGIL_OK) rc = sigil_zip_writer_finish(&w);
+    sigil_zip_writer_close(&w);
+    if (rc != SIGIL_OK) {
+        free(mem.data);
+        return mem.oom ? SIGIL_ERR_OOM : rc;
     }
-    uint8_t *e = buf + n;
-    sigil_write_le32(e, END_SIG);
-    sigil_write_le16(e + 8, (uint16_t)count);
-    sigil_write_le16(e + 10, (uint16_t)count);
-    sigil_write_le32(e + 12, (uint32_t)(n - central));
-    sigil_write_le32(e + 16, (uint32_t)central);
-    n += END_SIZE;
-    free(offsets);
-    *out = buf;
-    *len = n;
-    return SIGIL_OK;
+    *out = mem.data ? mem.data : (uint8_t *)calloc(1, 1);
+    *len = mem.len;
+    return *out ? SIGIL_OK : SIGIL_ERR_OOM;
 }
 
 static int inflate_member(const uint8_t *in, size_t in_len, uint8_t *out, size_t out_len) {

@@ -95,6 +95,11 @@ namespace Romm
 
 		bool sigilPrint = false;
 		bool localHardcore = false; // mode of the local changes not sent yet
+
+		// The states bank (emulator or core) heldPrint was taken with, and the save alone
+		std::string heldBank;
+		std::string heldSavePrint;
+		std::vector<std::string> inherited; // "slot:hash": states the previous bank left, not this one's
 	};
 
 	void RommSaves::setLedgerPath(const std::string& path)
@@ -150,6 +155,13 @@ namespace Romm
 			e.heldDevice = Json::str(v, "heldDevice");
 			e.sigilPrint = Json::boolean(v, "sigilPrint");
 			e.localHardcore = Json::boolean(v, "localHardcore");
+			e.heldBank = Json::str(v, "heldBank");
+			e.heldSavePrint = Json::str(v, "heldSavePrint");
+			auto inherited = v.FindMember("inherited");
+			if (inherited != v.MemberEnd() && inherited->value.IsArray())
+				for (auto& s : inherited->value.GetArray())
+					if (s.IsString())
+						e.inherited.push_back(s.GetString());
 
 			auto c = v.FindMember("conflict");
 			if (c != v.MemberEnd() && c->value.IsObject())
@@ -196,6 +208,16 @@ namespace Romm
 			w.Key("heldDevice"); w.String(e.heldDevice.c_str());
 			if (e.sigilPrint) { w.Key("sigilPrint"); w.Bool(true); }
 			if (e.localHardcore) { w.Key("localHardcore"); w.Bool(true); }
+			if (!e.heldBank.empty()) { w.Key("heldBank"); w.String(e.heldBank.c_str()); }
+			if (!e.heldSavePrint.empty()) { w.Key("heldSavePrint"); w.String(e.heldSavePrint.c_str()); }
+			if (!e.inherited.empty())
+			{
+				w.Key("inherited");
+				w.StartArray();
+				for (auto& s : e.inherited)
+					w.String(s.c_str());
+				w.EndArray();
+			}
 			if (e.hasConflict)
 			{
 				w.Key("conflict");
@@ -615,7 +637,8 @@ namespace Romm
 	}
 
 	// Places snapshot id (local save backed up) and holds it
-	static bool download(RommClient& client, const SaveJob& job, long long id, LedgerEntry& entry, std::string& error)
+	// saveOnly: the save refilled, the local states left as they are
+	static bool download(RommClient& client, const SaveJob& job, long long id, LedgerEntry& entry, std::string& error, bool saveOnly = false)
 	{
 		const SaveLayout& layout = job.layout;
 
@@ -639,17 +662,18 @@ namespace Romm
 			Utils::FileSystem::createDirectory(layout.saveDir);
 			std::string part = layout.saveDir + "/." + layout.saveStem + ".romm-save";
 			HttpResult d = client.download(s.save.downloadPath, part, nullptr, nullptr);
-			if (!d.ok() || !RommSaveLayout::placeSave(layout, part, s.save.shape, s.save.fileName))
+			std::string why;
+			if (!d.ok() || !RommSaveLayout::placeSave(layout, part, s.save.shape, s.save.fileName, &why))
 			{
 				Utils::FileSystem::removeFile(part);
-				error = "save not downloaded: " + errorDetail(d);
+				error = !d.ok() ? "save not downloaded: " + errorDetail(d) : "save not written: " + (why.empty() ? std::string("see the log") : why);
 				return false;
 			}
 			Utils::FileSystem::removeFile(part);
 		}
 
 		// A hardcore snapshot has no states: local ones kept
-		if (layout.hasStates() && !s.hardcore)
+		if (layout.hasStates() && !s.hardcore && !saveOnly)
 		{
 			Utils::FileSystem::createDirectory(layout.statesDir);
 
@@ -733,7 +757,11 @@ namespace Romm
 		entry.autoHash = autoNow;
 
 		entry.held = s.id;
-		entry.heldPrint = after.fingerprint();
+		if (!saveOnly) // else the states held are still those of the snapshot
+			entry.heldPrint = after.fingerprint();
+		entry.heldBank = layout.bankCore;
+		entry.heldSavePrint = after.savePrint();
+		entry.inherited.clear();
 		entry.sigilPrint = layout.sigil.valid();
 		entry.heldHardcore = s.hardcore;
 		entry.localHardcore = false;
@@ -742,7 +770,7 @@ namespace Romm
 		entry.byChoice = false;
 		entry.dirty = false;
 		entry.hasConflict = false;
-		LOG(LogInfo) << "RomM: save of " << job.path << " downloaded (snapshot " << s.id << ")";
+		LOG(LogInfo) << "RomM: save of " << job.path << " downloaded (snapshot " << s.id << (saveOnly ? ", the save only" : "") << ")";
 		return true;
 	}
 
@@ -752,15 +780,52 @@ namespace Romm
 		RommSigil::keepState(job.layout.sigil, unit.sigilState);
 		entry.sigilPrint = job.layout.sigil.valid();
 		entry.heldHardcore = hardcore;
-		entry.heldSave = unit.hasSave();
+		entry.heldSave = unit.hasSave() || (entry.heldSave && job.layout.hasSave()); // no save sent: RomM carries the parent's
 		entry.heldDevice.clear();
 		entry.held = id;
 		entry.heldPrint = saveRefused ? "" : unit.fingerprint(); // refused: sent again
+		entry.heldBank = job.layout.bankCore;
+		if (unit.hasSave())
+			entry.heldSavePrint = unit.savePrint();
 		entry.byChoice = false;
 		entry.autoHash = autoHashOf(unit);
 		entry.autoFromCloud = false;
 		entry.autoDevice.clear();
 		entry.localHardcore = false;
+	}
+
+	// States another bank left (libretro cores share their state files): not this one's, never sent
+	static void dropInherited(const LedgerEntry& entry, LocalSaveUnit& unit)
+	{
+		for (auto& item : entry.inherited)
+		{
+			size_t colon = item.rfind(':');
+			auto state = unit.states.find(item.substr(0, colon));
+			if (colon != std::string::npos && state != unit.states.end() && state->second.hash == item.substr(colon + 1))
+				unit.states.erase(state);
+		}
+	}
+
+	// Another emulator or core than at the last sync: its files differ, the save may not.
+	// The states found are the previous one's; an unchanged save is not a change.
+	static void followBank(const SaveJob& job, LedgerEntry& entry, LocalSaveUnit& unit)
+	{
+		if (entry.held > 0 && !entry.heldBank.empty() && entry.heldBank != job.layout.bankCore)
+		{
+			LOG(LogInfo) << "RomM: saves of " << job.path << " now with " << job.layout.bankCore << " (was " << entry.heldBank << "), the states found not sent";
+
+			entry.inherited.clear();
+			for (auto& state : unit.states)
+				entry.inherited.push_back(state.first + ":" + state.second.hash);
+			entry.heldBank = job.layout.bankCore;
+
+			dropInherited(entry, unit);
+			if (!entry.dirty && !entry.launched && !entry.heldSavePrint.empty() && unit.savePrint() == entry.heldSavePrint)
+				entry.heldPrint = unit.fingerprint();
+			return;
+		}
+
+		dropInherited(entry, unit);
 	}
 
 	static void adoptSigilPrint(const SaveJob& job, LedgerEntry& entry, const LocalSaveUnit& unit)
@@ -889,6 +954,7 @@ namespace Romm
 		}
 
 		adoptSigilPrint(job, entry, unit);
+		followBank(job, entry, unit);
 
 		if (entry.hasConflict)
 		{
@@ -926,7 +992,11 @@ namespace Romm
 			entry.channel = channel.id;
 
 		const ServerSnapshot& current = channel.current;
-		SaveAction action = decideSave(entry.held, entry.heldPrint, entry.byChoice, current.id, snapshotPrint(current, job.layout), unit.empty(), unit.fingerprint(), unit.fingerprint(true));
+
+		// The save gone, states left: the save comes back, the states stay (a states-only push would keep it gone)
+		bool saveMissing = job.layout.hasSave() && entry.held > 0 && entry.heldSave && !unit.hasSave() && !unit.states.empty();
+		SaveAction action = saveMissing && current.id == entry.held ? SaveAction::Download :
+			decideSave(entry.held, entry.heldPrint, entry.byChoice, current.id, snapshotPrint(current, job.layout), unit.empty() || saveMissing, unit.fingerprint(), unit.fingerprint(true));
 
 		switch (action)
 		{
@@ -940,7 +1010,7 @@ namespace Romm
 			break;
 
 		case SaveAction::Download:
-			if (!download(client, job, current.id, entry, message))
+			if (!download(client, job, current.id, entry, message, saveMissing && current.id == entry.held))
 			{
 				LOG(LogWarning) << "RomM: save of " << job.path << " not downloaded before launch: " << message;
 				entry.launched = true;
@@ -1000,6 +1070,7 @@ namespace Romm
 		LedgerEntry entry = getEntry(job.path);
 		LocalSaveUnit unit = RommSaveLayout::readLocal(job.layout);
 		claimNewSaves(job, unit);
+		dropInherited(entry, unit);
 
 		if (!unit.saveError.empty())
 		{
@@ -1016,7 +1087,7 @@ namespace Romm
 		{
 			if (unit.empty())
 				LOG(LogInfo) << "RomM: no save or state of " << job.path << " found (" << job.layout.emulator << "/" << job.layout.core << ", "
-					<< (job.layout.saveIsFolder ? Utils::FileSystem::combine(job.layout.saveDir, job.layout.saveStem) : job.layout.saveDir)
+					<< (job.layout.sigil.valid() ? job.layout.sigil.root : job.layout.saveIsFolder ? Utils::FileSystem::combine(job.layout.saveDir, job.layout.saveStem) : job.layout.saveDir)
 					<< (job.layout.saveExtras.empty() ? "" : ", " + job.layout.saveExtras[0].second) << ")";
 			else
 				LOG(LogInfo) << "RomM: save of " << job.path << " unchanged, not sent";
@@ -1093,6 +1164,7 @@ namespace Romm
 		}
 
 		adoptSigilPrint(job, entry, unit);
+		dropInherited(entry, unit);
 
 		RommClient client(RommConfig::load());
 		ServerChannel channel;

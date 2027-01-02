@@ -293,6 +293,19 @@ namespace Romm
 		return MD5(text).hexdigest();
 	}
 
+	std::string LocalSaveUnit::savePrint() const
+	{
+		return hasSave() ? MD5("save:" + (saveIdentity.empty() ? saveHash : saveIdentity)).hexdigest() : "";
+	}
+
+	// Standalone emulators named as a libretro core: their states can't go in the core's bank
+	static const char* STANDALONE_BANK_SUFFIX = "_standalone";
+	static bool isCoreName(const std::string& emulator)
+	{
+		static const std::set<std::string> names = { "azahar", "dolphin", "flycast", "mame", "melonds", "pcsx2", "ppsspp" };
+		return names.count(emulator) > 0;
+	}
+
 	SaveLayout RommSaveLayout::forGame(FileData* game)
 	{
 		SaveLayout layout;
@@ -315,6 +328,8 @@ namespace Romm
 		layout.bankCore = layout.emulator == "libretro" && !layout.core.empty() ? libretroCoreName(layout.core) : layout.emulator;
 		if (layout.emulator == "libretro" && layout.bankCore != layout.core)
 			layout.bankAlias = layout.core;
+		else if (layout.emulator != "libretro" && isCoreName(layout.emulator))
+			layout.bankCore += STANDALONE_BANK_SUFFIX;
 		if (layout.bankCore.empty())
 			return layout;
 
@@ -661,18 +676,22 @@ namespace Romm
 		return !name.empty() && name[0] != '/' && name.find("..") == std::string::npos && name.find('\\') == std::string::npos;
 	}
 
-	bool RommSaveLayout::placeSave(const SaveLayout& layout, const std::string& downloaded, const std::string& shape, const std::string& serverFileName)
+	bool RommSaveLayout::placeSave(const SaveLayout& layout, const std::string& downloaded, const std::string& shape, const std::string& serverFileName, std::string* error)
 	{
 		if (!layout.hasSave())
 			return false;
 
 		if (layout.sigil.valid())
 		{
-			std::string error;
-			if (RommSigil::restore(layout.sigil, readBinaryFile(downloaded), error))
+			std::string why;
+			SigilTarget target = layout.sigil;
+			target.unitName = serverFileName;
+			if (RommSigil::restore(target, readBinaryFile(downloaded), why))
 				return true;
 
-			LOG(LogError) << "RomM: save of " << layout.sigil.romPath << " not written (" << layout.sigil.layout << "): " << error;
+			LOG(LogError) << "RomM: save of " << layout.sigil.romPath << " not written (" << layout.sigil.layout << "): " << why;
+			if (error != nullptr)
+				*error = why;
 			return false;
 		}
 

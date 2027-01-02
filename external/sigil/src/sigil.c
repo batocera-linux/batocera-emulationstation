@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "sigil_internal.h"
+#include "save_layout.h"
 #include <stdlib.h>
 #include <stdio.h>
 #ifdef _WIN32
@@ -39,33 +40,17 @@ static const platform_slug PLATFORM_SLUGS[] = {
     { SIGIL_PLATFORM_SNES,     "snes"     },
     { SIGIL_PLATFORM_N64,      "n64"      },
     { SIGIL_PLATFORM_GBA,      "gba"      },
+    { SIGIL_PLATFORM_SATURN,   "saturn"   },
+    { SIGIL_PLATFORM_SEGACD,   "segacd"   },
 };
 static const size_t PLATFORM_SLUG_COUNT = sizeof(PLATFORM_SLUGS) / sizeof(PLATFORM_SLUGS[0]);
 
-/* Aliases consumers may use (argosy uses "vita"/"ngc"/"dc" internally). */
-static const platform_slug PLATFORM_ALIASES[] = {
-    { SIGIL_PLATFORM_PSVITA,   "vita" },
-    { SIGIL_PLATFORM_GAMECUBE, "ngc"  },
-    { SIGIL_PLATFORM_GAMECUBE, "gc"   },
-    { SIGIL_PLATFORM_3DS,      "n3ds" },
-    { SIGIL_PLATFORM_SWITCH,   "nsw"  },
-    { SIGIL_PLATFORM_XBOX360,  "x360" },
-    { SIGIL_PLATFORM_DREAMCAST, "dc"   },
-    { SIGIL_PLATFORM_XBOX,      "xbx"  },
-    { SIGIL_PLATFORM_SNES,      "sfc"  },
-    { SIGIL_PLATFORM_SNES,      "sfam" },
-    { SIGIL_PLATFORM_PSX,       "ps1" },
-    { SIGIL_PLATFORM_PSX,       "playstation" },
-};
-static const size_t PLATFORM_ALIAS_COUNT = sizeof(PLATFORM_ALIASES) / sizeof(PLATFORM_ALIASES[0]);
-
+/* Aliases resolve through sigil_layout_platform, the one table of them. */
 sigil_platform sigil_platform_from_slug(const char *slug) {
     if (!slug) return SIGIL_PLATFORM_AUTO;
+    const char *canonical = sigil_layout_platform(slug);
     for (size_t i = 0; i < PLATFORM_SLUG_COUNT; i++) {
-        if (strcmp(slug, PLATFORM_SLUGS[i].slug) == 0) return PLATFORM_SLUGS[i].p;
-    }
-    for (size_t i = 0; i < PLATFORM_ALIAS_COUNT; i++) {
-        if (strcmp(slug, PLATFORM_ALIASES[i].slug) == 0) return PLATFORM_ALIASES[i].p;
+        if (strcmp(canonical, PLATFORM_SLUGS[i].slug) == 0) return PLATFORM_SLUGS[i].p;
     }
     return SIGIL_PLATFORM_AUTO;
 }
@@ -93,7 +78,7 @@ const char *sigil_strerror(int code) {
     case SIGIL_ERR_CONFLICT:             return "the saves changed locally since the last sync";
     case SIGIL_ERR_EXISTS:               return "a save with that name already exists";
     case SIGIL_ERR_NO_SPACE:             return "not enough free space";
-    case SIGIL_ERR_UNCOLLECTED:          return "the volume holds saves not collected yet";
+    case SIGIL_ERR_UNCOLLECTED:          return "the shared volume changed since the last collect or restore saw it";
     case SIGIL_ERR_DAMAGED:              return "a save structure is damaged";
     case SIGIL_ERR_REGION:               return "the save is from another region";
     case SIGIL_ERR_NO_TARGET:            return "a save in the unit has no file to go in";
@@ -124,6 +109,27 @@ static bool path_is_archive(const char *filename) {
     return strcmp(ext, "zip") == 0 || strcmp(ext, "7z") == 0;
 }
 
+/* PCSX2 picks its gzip reader by the `.gz` extension alone
+ * (pcsx2/CDVD/InputIsoFile.cpp GetFileReader, at edef2c6). */
+static bool path_is_gzip(const char *filename) {
+    char ext[16];
+    sigil_lower_ext(filename, ext);
+    return strcmp(ext, "gz") == 0;
+}
+
+/* Opens the image inside a zip or a gzip file and names it in `inner`. A gzip
+ * file holds one unnamed image, so its name is the file's without `.gz`. */
+static sigil_io *open_container(const char *path, char *inner, size_t cap) {
+    const char *name = path_basename(path);
+    if (path_is_archive(name)) return sigil_io_open_zip(path, inner, cap);
+    if (!path_is_gzip(name)) return NULL;
+    size_t n = strlen(name) - strlen(".gz");
+    if (n >= cap) return NULL;
+    memcpy(inner, name, n);
+    inner[n] = '\0';
+    return sigil_io_open_gz(path);
+}
+
 static sigil_platform sniff_from_extension(const char *filename) {
     char ext[16];
     sigil_lower_ext(filename, ext);
@@ -146,6 +152,9 @@ static sigil_platform sniff_from_extension(const char *filename) {
     if (strcmp(ext, "z3dsx") == 0) return SIGIL_PLATFORM_3DS;
     if (strcmp(ext, "cia") == 0)   return SIGIL_PLATFORM_3DS;
     if (strcmp(ext, "zcia") == 0)  return SIGIL_PLATFORM_3DS;
+    if (strcmp(ext, "bcci") == 0)  return SIGIL_PLATFORM_3DS;
+    if (strcmp(ext, "bcxi") == 0)  return SIGIL_PLATFORM_3DS;
+    if (strcmp(ext, "bcia") == 0)  return SIGIL_PLATFORM_3DS;
     /* GameCube dumps use these same extensions, so for `.rvz`/`.wia`/`.wbfs` this
      * picks the shared reader rather than the console. Which console it is
      * comes from the disc header magic, or from the caller when it named one. */
@@ -179,10 +188,18 @@ static sigil_platform sniff_from_extension(const char *filename) {
      * `.iso` alone would throw away what the name already states. */
     if (sigil_ends_with_nocase(filename, ".xiso.iso")) return SIGIL_PLATFORM_XBOX;
 
-    /* `.iso`/`.bin`/`.chd` are ambiguous between PSP/PSX/PS2/Wii/GC/Dreamcast/Xbox;
-     * refuse to guess without a hint. `.elf`/`.axf` are 3DS homebrew to azahar
+    /* `.iso`/`.bin`/`.chd`/`.cue` are ambiguous between
+     * PSP/PSX/PS2/Wii/GC/Dreamcast/Saturn/Sega CD/Xbox; refuse to guess
+     * without a hint. `.elf`/`.axf` are 3DS homebrew to azahar
      * but generic everywhere else, so they need an explicit platform hint. */
     return SIGIL_PLATFORM_AUTO;
+}
+
+/* A CD-based console whose dumps come as a sheet (.cue, .gdi) naming raw
+ * 2352-byte track files, or as a CHD of those tracks. */
+static bool reads_cd_tracks(sigil_platform p) {
+    return p == SIGIL_PLATFORM_PSX || p == SIGIL_PLATFORM_PS2 || p == SIGIL_PLATFORM_DREAMCAST
+        || p == SIGIL_PLATFORM_SATURN || p == SIGIL_PLATFORM_SEGACD;
 }
 
 static sigil_io *open_io_for_platform(const char *path, sigil_platform p) {
@@ -190,8 +207,7 @@ static sigil_io *open_io_for_platform(const char *path, sigil_platform p) {
     char ext[16];
     sigil_lower_ext(path_basename(path), ext);
 
-    bool can_chd = (p == SIGIL_PLATFORM_PSP || p == SIGIL_PLATFORM_PSX
-                    || p == SIGIL_PLATFORM_PS2 || p == SIGIL_PLATFORM_DREAMCAST);
+    bool can_chd = p == SIGIL_PLATFORM_PSP || reads_cd_tracks(p);
 
     if (can_chd && strcmp(ext, "chd") == 0) {
         sigil_io *io = sigil_io_open_chd(path);
@@ -209,12 +225,10 @@ static sigil_io *open_io_for_platform(const char *path, sigil_platform p) {
         sigil_io *io = sigil_io_open_zar(path, "default.xex");
         if (io) return io;
     }
-    /* A Dreamcast data track dumped alongside a .gdi is raw 2352-byte MODE1,
-     * like a PSX .bin; the raw-CD layer cooks it and passes a plain 2048-byte
-     * image through untouched. */
-    if ((p == SIGIL_PLATFORM_PSX || p == SIGIL_PLATFORM_PS2
-         || p == SIGIL_PLATFORM_DREAMCAST)
-        && strcmp(ext, "bin") == 0) {
+    /* A data track dumped alongside a .cue or .gdi is raw 2352-byte MODE1 or
+     * MODE2; the raw-CD layer cooks it and passes a plain 2048-byte image
+     * through untouched. */
+    if (reads_cd_tracks(p) && strcmp(ext, "bin") == 0) {
         sigil_io *io = sigil_io_open_raw_cd(path);
         if (io) return io;
     }
@@ -361,6 +375,8 @@ static int dispatch(const sigil_io *io, const char *filename_hint,
     case SIGIL_PLATFORM_SNES:     return sigil_extract_snes(io, filename_hint, opts, out);
     case SIGIL_PLATFORM_N64:      return sigil_extract_n64(io, filename_hint, opts, out);
     case SIGIL_PLATFORM_GBA:      return sigil_extract_gba(io, filename_hint, opts, out);
+    case SIGIL_PLATFORM_SATURN:   return sigil_extract_saturn(io, filename_hint, opts, out);
+    case SIGIL_PLATFORM_SEGACD:   return sigil_extract_segacd(io, filename_hint, opts, out);
     default:                       return SIGIL_ERR_UNKNOWN_PLATFORM;
     }
 }
@@ -370,7 +386,7 @@ static int dispatch(const sigil_io *io, const char *filename_hint,
  * and a flat title id is not one, so backfilling would turn "no save
  * location was resolved" into a wrong directory name. There save_id stays
  * empty, which the header documents as unknown. */
-static void default_save_id(sigil_result *out) {
+void sigil_default_save_id(sigil_result *out) {
     if (out->save_id[0] != '\0' || out->usage == SIGIL_USAGE_FOLDER_SPLIT) return;
     size_t len = strlen(out->title_id);
     if (len < sizeof(out->save_id)) {
@@ -389,7 +405,7 @@ static int from_filename(const char *name, sigil_platform p,
     if (!allowed || !name || sigil_filename_fallback(name, p, &fb) != SIGIL_OK) {
         return failed;
     }
-    default_save_id(&fb);
+    sigil_default_save_id(&fb);
     *out = fb;
     return SIGIL_OK;
 }
@@ -409,32 +425,62 @@ int sigil_extract_from_io(const sigil_io *io,
 
     int rc = dispatch(io, filename_hint, hint, named, opts, out);
     if (rc != SIGIL_OK) return from_filename(filename_hint, hint, opts, rc, out);
-    default_save_id(out);
+    sigil_default_save_id(out);
     return rc;
+}
+
+/* A playlist the disc consoles' emulators load: an .m3u, read when nothing
+ * names the platform or the named one reads CD tracks. */
+static bool reads_playlist(const char *path, sigil_platform hint) {
+    char ext[16];
+    sigil_lower_ext(path_basename(path), ext);
+    return strcmp(ext, "m3u") == 0 && (hint == SIGIL_PLATFORM_AUTO || reads_cd_tracks(hint));
+}
+
+/* The disc at `index` of a playlist. An entry that is itself a playlist is
+ * refused: only Beetle follows one (ReadM3U in disc.c,
+ * libretro/beetle-saturn-libretro at 0094b49); the other readers open it as
+ * a disc image and fail. */
+static int playlist_disc(const char *path, size_t index, char *out, size_t cap, size_t *count) {
+    int rc = sigil_playlist_disc(path, index, out, cap, count);
+    if (rc != SIGIL_OK) return rc;
+    char ext[16];
+    sigil_lower_ext(path_basename(out), ext);
+    return strcmp(ext, "m3u") == 0 ? SIGIL_ERR_UNSUPPORTED_FORMAT : SIGIL_OK;
 }
 
 int sigil_extract_from_path(const char *path, sigil_platform hint,
                             const sigil_options *opts, sigil_result *out) {
     if (!path || !out) return SIGIL_ERR_INVALID_ARG;
 
+    /* Every reader boots a playlist's first disc, so that disc is the game. */
+    if (reads_playlist(path, hint)) {
+        char disc[1024];
+        size_t count = 0;
+        int prc = playlist_disc(path, 0, disc, sizeof(disc), &count);
+        if (prc != SIGIL_OK) return prc;
+        return sigil_extract_from_path(disc, hint, opts, out);
+    }
+
     sigil_platform resolved = hint;
     if (resolved == SIGIL_PLATFORM_AUTO) {
         resolved = sniff_from_extension(path_basename(path));
     }
 
-    /* An archive extension names the container, never the console, so the
-     * platform has to be resolved a second time from the member inside it.
+    /* An archive or gzip extension names the container, never the console, so
+     * the platform has to be resolved a second time from the image inside it.
      * That also makes this branch platform-agnostic: a zipped .nsp or .wbfs
-     * takes the same route as a zipped Xbox image.
+     * takes the same route as a zipped Xbox image, and a gzipped PS2 .iso the
+     * same as a zipped one.
      *
      * PS Vita is excluded because its id is in one member, addressed by path
      * below, rather than in the member the container reader picks.
      * Every other failure falls through rather than returning, leaving the
      * filename scanner its chance at an archive sigil cannot read. */
-    if (resolved != SIGIL_PLATFORM_PSVITA && path_is_archive(path_basename(path))) {
+    if (resolved != SIGIL_PLATFORM_PSVITA) {
         char inner[512];
         inner[0] = '\0';
-        sigil_io *aio = sigil_io_open_zip(path, inner, sizeof(inner));
+        sigil_io *aio = open_container(path, inner, sizeof(inner));
         if (aio) {
             sigil_platform inner_p = (hint != SIGIL_PLATFORM_AUTO)
                                    ? hint : sniff_from_extension(inner);
@@ -506,8 +552,7 @@ int sigil_extract_from_path(const char *path, sigil_platform hint,
     sigil_io *io = NULL;
     char sheet_ext[16];
     sigil_lower_ext(path_basename(effective_path), sheet_ext);
-    bool reads_sheet = (resolved == SIGIL_PLATFORM_PSX || resolved == SIGIL_PLATFORM_PS2
-                        || resolved == SIGIL_PLATFORM_DREAMCAST)
+    bool reads_sheet = reads_cd_tracks(resolved)
                        && (strcmp(sheet_ext, "cue") == 0 || strcmp(sheet_ext, "gdi") == 0);
     if (reads_sheet) {
         char track_path[1024];
@@ -526,3 +571,37 @@ int sigil_extract_from_path(const char *path, sigil_platform hint,
     sigil_io_close(io);
     return rc;
 }
+
+int sigil_extract_discs(const char *path, sigil_platform hint, const sigil_options *opts,
+                        sigil_result **out, size_t *count) {
+    if (!path || !out || !count) return SIGIL_ERR_INVALID_ARG;
+    *out = NULL;
+    *count = 0;
+
+    size_t n = 1;
+    if (reads_playlist(path, hint)) {
+        int rc = sigil_playlist_disc(path, 0, NULL, 0, &n);
+        if (rc != SIGIL_OK) return rc;
+    }
+    sigil_result *discs = (sigil_result *)calloc(n, sizeof(*discs));
+    if (!discs) return SIGIL_ERR_OOM;
+
+    int rc = sigil_extract_from_path(path, hint, opts, &discs[0]);
+    for (size_t i = 1; rc == SIGIL_OK && i < n; i++) {
+        char disc[1024];
+        size_t listed = 0;
+        if (playlist_disc(path, i, disc, sizeof(disc), &listed) != SIGIL_OK
+            || sigil_extract_from_path(disc, hint, opts, &discs[i]) != SIGIL_OK) {
+            sigil_result_init(&discs[i]);
+        }
+    }
+    if (rc != SIGIL_OK) {
+        free(discs);
+        return rc;
+    }
+    *out = discs;
+    *count = n;
+    return SIGIL_OK;
+}
+
+void sigil_discs_free(sigil_result *discs) { free(discs); }

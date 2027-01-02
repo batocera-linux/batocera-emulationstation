@@ -7,7 +7,6 @@
 
 #define UNIT_MAX_MEMBERS  64
 #define UNIT_MAX_UNKEYED  16
-#define HASH_IO_BUF       (64u * 1024u)
 
 /* ---- base name ---------------------------------------------------------- */
 
@@ -18,17 +17,26 @@ static const char *last_separator(const char *s) {
     return slash;
 }
 
+/* The content's file name, its extension kept: the archive member after a
+ * '#', else the path's last segment. */
+static const char *content_file_name(const char *content_path) {
+    const char *name = content_path;
+    const char *hash = strrchr(name, '#');
+    if (hash) name = hash + 1;
+    const char *sep = last_separator(name);
+    return sep ? sep + 1 : name;
+}
+
+static void content_file(const char *content_path, char *out, size_t cap) {
+    snprintf(out, cap, "%s", content_path ? content_file_name(content_path) : "");
+}
+
 const char *sigil_content_stem(const char *content_path, char *out, size_t cap) {
     if (!out || cap == 0) return out;
     out[0] = '\0';
     if (!content_path) return out;
 
-    const char *name = content_path;
-    const char *hash = strrchr(name, '#');
-    if (hash) name = hash + 1;
-    const char *sep = last_separator(name);
-    if (sep) name = sep + 1;
-
+    const char *name = content_file_name(content_path);
     size_t len = strlen(name);
     const char *dot = strrchr(name, '.');
     if (dot && dot != name) len = (size_t)(dot - name);
@@ -47,11 +55,27 @@ const char *sigil_save_option_value(const sigil_save_request *req, const char *k
     return NULL;
 }
 
+/* Flycast reads a bool option as true for yes, true, on or 1 in any case,
+ * and false for anything else (core/cfg/ini.cpp IniFile::getBool at 9f4baa9). */
+static bool flycast_true(const char *value) {
+    static const char *const TRUE_VALUES[] = { "yes", "true", "on", "1" };
+    for (size_t i = 0; i < sizeof(TRUE_VALUES) / sizeof(TRUE_VALUES[0]); i++) {
+        const char *t = TRUE_VALUES[i];
+        size_t n = 0;
+        while (t[n] && tolower((unsigned char)value[n]) == t[n]) n++;
+        if (!t[n] && !value[n]) return true;
+    }
+    return false;
+}
+
+/* A row value of yes or no is a flycast bool, read as flycast reads it. */
 static bool condition_holds(const sigil_save_request *req, const char *key,
                             const char *value, bool holds_when_absent) {
     if (!key) return true;
     const char *actual = sigil_save_option_value(req, key);
     if (!actual) return holds_when_absent;
+    if (strcmp(value, "yes") == 0) return flycast_true(actual);
+    if (strcmp(value, "no") == 0) return !flycast_true(actual);
     return strcmp(actual, value) == 0;
 }
 
@@ -186,11 +210,12 @@ static uint32_t new_file_size(const sigil_save_request *req, const char *templat
 typedef struct {
     const sigil_save_request *req;
     char stem[SIGIL_SAVE_ENTRY_MAX];
+    char content_file[SIGIL_SAVE_ENTRY_MAX];
     char dc_vmu_id[sizeof(((sigil_result *)0)->title_id)];
     char disc_id[sizeof(((sigil_result *)0)->title_id)];
     char pcsx_serial[sizeof(((sigil_result *)0)->raw_serial)];
     char n64_md5_8[9];
-    char n64_md5_lower[sizeof(((sigil_result *)0)->n64_md5)];
+    char m64p_save_name[48];
 } expand_ctx;
 
 /* The N64 fields of a result new enough to carry them, else NULL. */
@@ -198,15 +223,38 @@ static const sigil_result *n64_result(const sigil_save_request *req) {
     return req->result && req->result->struct_version >= SIGIL_RESULT_V4 ? req->result : NULL;
 }
 
-/* mupen64plus names a save with the MD5's first eight digits; M64Plus FZ
- * names the game's folder with the whole MD5 in lowercase. */
-static void n64_md5_forms(const sigil_save_request *req, char md5_8[9], char *lower, size_t lower_cap) {
+/* mupen64plus names a save with the MD5's first eight digits. */
+static void n64_md5_8(const sigil_save_request *req, char md5_8[9]) {
     const sigil_result *r = n64_result(req);
     const char *md5 = r ? r->n64_md5 : "";
     snprintf(md5_8, 9, "%s", strlen(md5) >= 8 ? md5 : "");
-    size_t n = 0;
-    for (; md5[n] && n + 1 < lower_cap; n++) lower[n] = (char)tolower((unsigned char)md5[n]);
-    lower[n] = '\0';
+}
+
+/* mupen64plus-core's name for a save under SaveFilenameFormat 1, its default
+ * (src/main/main.c get_save_filename at eb40331): the goodname's first 32
+ * characters and the MD5's first 8, or for a goodname marked "(unknown rom)"
+ * the header name rom.c put in front of the mark; then each of :<>"/\|?*
+ * made '_'. A ROM with no header name falls to "unknown-<md5>", which sigil
+ * can't tell from a header of spaces, so it names neither. */
+static void m64p_save_name(const sigil_save_request *req, const char *md5_8, char *out, size_t cap) {
+    static const char UNKNOWN_MARK[] = " (unknown rom)";
+    out[0] = '\0';
+    const char *goodname = req->n64_goodname;
+    if (!goodname || !*goodname || !md5_8[0]) return;
+    if (!strstr(goodname, "(unknown rom)")) {
+        snprintf(out, cap, "%.32s-%s", goodname, md5_8);
+    } else {
+        size_t n = strlen(goodname), mark = sizeof(UNKNOWN_MARK) - 1;
+        if (n <= mark || strcmp(goodname + n - mark, UNKNOWN_MARK) != 0) return;
+        snprintf(out, cap, "%.*s-%s", (int)(n - mark), goodname, md5_8);
+        if (strlen(out) != n - mark + 1 + strlen(md5_8)) {
+            out[0] = '\0';
+            return;
+        }
+    }
+    for (char *c = out; *c; c++) {
+        if (strchr(":<>\"/\\|?*", *c)) *c = '_';
+    }
 }
 
 #define PCSX_CDROM_ID_MAX 9
@@ -283,16 +331,19 @@ static const char *gc_region(const sigil_save_request *req) {
 static void expand_ctx_init(expand_ctx *ctx, const sigil_save_request *req) {
     ctx->req = req;
     sigil_content_stem(req->content_path, ctx->stem, sizeof(ctx->stem));
+    content_file(req->content_path, ctx->content_file, sizeof(ctx->content_file));
     dc_vmu_id(req, ctx->dc_vmu_id, sizeof(ctx->dc_vmu_id));
     disc_id(req, ctx->disc_id, sizeof(ctx->disc_id));
     pcsx_serial(req, ctx->pcsx_serial, sizeof(ctx->pcsx_serial));
-    n64_md5_forms(req, ctx->n64_md5_8, ctx->n64_md5_lower, sizeof(ctx->n64_md5_lower));
+    n64_md5_8(req, ctx->n64_md5_8);
+    m64p_save_name(req, ctx->n64_md5_8, ctx->m64p_save_name, sizeof(ctx->m64p_save_name));
 }
 
 static const char *variable_value(const expand_ctx *ctx, const char *name, size_t len) {
     const sigil_save_request *req = ctx->req;
     if (len == 4 && strncmp(name, "stem", 4) == 0) return ctx->stem;
     if (len == 6 && strncmp(name, "romset", 6) == 0) return ctx->stem;
+    if (len == 12 && strncmp(name, "content_file", 12) == 0) return ctx->content_file;
     if (len == 8 && strncmp(name, "title_id", 8) == 0) return req->result ? req->result->title_id : NULL;
     if (len == 7 && strncmp(name, "save_id", 7) == 0) return req->result ? req->result->save_id : NULL;
     if (len == 9 && strncmp(name, "dc_vmu_id", 9) == 0) return ctx->dc_vmu_id;
@@ -301,7 +352,8 @@ static const char *variable_value(const expand_ctx *ctx, const char *name, size_
     if (len == 9 && strncmp(name, "gc_region", 9) == 0) return gc_region(req);
     if (len == 10 && strncmp(name, "n64_header", 10) == 0) return n64_result(req) ? req->result->n64_header : NULL;
     if (len == 9 && strncmp(name, "n64_md5_8", 9) == 0) return ctx->n64_md5_8;
-    if (len == 13 && strncmp(name, "n64_md5_lower", 13) == 0) return ctx->n64_md5_lower;
+    if (len == 14 && strncmp(name, "m64p_save_name", 14) == 0) return ctx->m64p_save_name;
+    if (len == 7 && strncmp(name, "n64_md5", 7) == 0) return n64_result(req) ? req->result->n64_md5 : NULL;
     if (len == 11 && strncmp(name, "n64_md5_n64", 11) == 0) return n64_result(req) ? req->result->n64_md5_n64 : NULL;
     if (len == 9 && strncmp(name, "cart_size", 9) == 0) {
         const gpgx_cart *cart = gpgx_cart_for(req);
@@ -336,15 +388,12 @@ static bool expand_template(const expand_ctx *ctx, const char *template_, char *
 /* ---- listing --------------------------------------------------------------- */
 
 bool sigil_save_listed(const sigil_save_request *req, const char *path) {
+    size_t n = strlen(path);
+    if (n && path[n - 1] == '/') return false;
     for (size_t i = 0; i < req->listing_count; i++) {
         if (req->listing[i] && strcmp(req->listing[i], path) == 0) return true;
     }
     return false;
-}
-
-static bool path_has_prefix(const char *path, const char *prefix) {
-    size_t n = strlen(prefix);
-    return strncmp(path, prefix, n) == 0 && path[n] != '\0';
 }
 
 /* ---- unit assembly --------------------------------------------------------- */
@@ -356,7 +405,6 @@ typedef struct {
     size_t            expected_count;
     char              unkeyed[UNIT_MAX_UNKEYED][SIGIL_SAVE_PATH_MAX];
     size_t            unkeyed_count;
-    bool              folder;
 } unit_builder;
 
 static void add_member(unit_builder *b, const char *path, const char *entry, int role, int present) {
@@ -370,22 +418,6 @@ static void add_member(unit_builder *b, const char *path, const char *entry, int
     m->role = role;
     m->present = present;
     (*count)++;
-}
-
-static void add_folder_members(unit_builder *b, const sigil_save_request *req,
-                               const char *folder_path, int role) {
-    size_t prefix_len = strlen(folder_path);
-    const char *parent_end = folder_path + prefix_len - 1;
-    while (parent_end > folder_path && parent_end[-1] != '/') parent_end--;
-    size_t parent_len = (size_t)(parent_end - folder_path);
-
-    for (size_t i = 0; i < req->listing_count; i++) {
-        const char *path = req->listing[i];
-        if (!path || !path_has_prefix(path, folder_path)) continue;
-        if (path[strlen(path) - 1] == '/') continue;
-        add_member(b, path, path + parent_len, role, 1);
-        b->folder = true;
-    }
 }
 
 static void file_entry_name(const char *path, char *out, size_t cap) {
@@ -408,6 +440,24 @@ static bool glob_match(const char *pattern, const char *path) {
     return *path == *pattern && glob_match(pattern + 1, path + 1);
 }
 
+/* The path of the shared file `ls`, when the request's options apply it. */
+static bool applicable_shared_path(const sigil_save_request *req, const expand_ctx *ctx,
+                                   const sigil_layout_shared *ls, char out[SIGIL_SAVE_PATH_MAX]) {
+    return shared_applies(req, ls) && expand_template(ctx, ls->template_, out, SIGIL_SAVE_PATH_MAX);
+}
+
+/* Whether `path` is a file every game shares under the request's options. A
+ * member template can expand to one when the content's stem spells a shared
+ * file's name; that file stays shared. */
+static bool shared_path(const sigil_layout *layout, const sigil_save_request *req, const expand_ctx *ctx,
+                        const char *path) {
+    char shared[SIGIL_SAVE_PATH_MAX];
+    for (size_t i = 0; i < layout->shared_count; i++) {
+        if (applicable_shared_path(req, ctx, &layout->shared[i], shared) && strcmp(shared, path) == 0) return true;
+    }
+    return false;
+}
+
 static bool member_added(const unit_builder *b, const char *path) {
     for (size_t i = 0; i < b->member_count; i++) {
         if (strcmp(b->members[i].path, path) == 0) return true;
@@ -415,16 +465,26 @@ static bool member_added(const unit_builder *b, const char *path) {
     return false;
 }
 
-/* Every listed file a template with '*' names. A name sigil can't spell in
- * full has no file to expect, so nothing is added when none is listed. */
-static void add_matching_members(unit_builder *b, const sigil_save_request *req, const char *pattern, int role) {
+/* Every listed file a template with '*' names. With none listed, the file
+ * `new_name` spells in full is expected; a name sigil can't spell has no
+ * file to expect. */
+static void add_matching_members(unit_builder *b, const sigil_layout *layout, const sigil_save_request *req,
+                                 const expand_ctx *ctx, const char *pattern, const char *new_name, int role) {
     char entry[SIGIL_SAVE_ENTRY_MAX];
+    bool matched = false;
     for (size_t i = 0; i < req->listing_count; i++) {
         const char *path = req->listing[i];
-        if (!path || !glob_match(pattern, path) || member_added(b, path)) continue;
+        if (!path || !glob_match(pattern, path) || shared_path(layout, req, ctx, path)) continue;
+        matched = true;
+        if (member_added(b, path)) continue;
         file_entry_name(path, entry, sizeof(entry));
         add_member(b, path, entry, role, 1);
     }
+    char path[SIGIL_SAVE_PATH_MAX];
+    if (matched || !new_name || !expand_template(ctx, new_name, path, sizeof(path))) return;
+    if (shared_path(layout, req, ctx, path)) return;
+    file_entry_name(path, entry, sizeof(entry));
+    add_member(b, path, entry, role, 0);
 }
 
 static int collect(const sigil_layout *layout, const sigil_save_request *req,
@@ -437,14 +497,11 @@ static int collect(const sigil_layout *layout, const sigil_save_request *req,
         if (!member_applies(req, lm)) continue;
         if (!expand_template(ctx, lm->template_, path, sizeof(path))) continue;
 
-        if (path[strlen(path) - 1] == '/') {
-            add_folder_members(b, req, path, lm->role);
-            continue;
-        }
         if (strchr(path, '*')) {
-            add_matching_members(b, req, path, lm->role);
+            add_matching_members(b, layout, req, ctx, path, lm->new_name, lm->role);
             continue;
         }
+        if (shared_path(layout, req, ctx, path)) continue;
 
         file_entry_name(path, entry, sizeof(entry));
         if (sigil_save_listed(req, path)) {
@@ -457,10 +514,7 @@ static int collect(const sigil_layout *layout, const sigil_save_request *req,
     }
 
     for (size_t i = 0; i < layout->shared_count; i++) {
-        const sigil_layout_shared *ls = &layout->shared[i];
-        if (!shared_applies(req, ls)) continue;
-        if (!expand_template(ctx, ls->template_, path, sizeof(path))) continue;
-        if (!sigil_save_listed(req, path)) continue;
+        if (!applicable_shared_path(req, ctx, &layout->shared[i], path) || !sigil_save_listed(req, path)) continue;
         if (b->unkeyed_count >= UNIT_MAX_UNKEYED) break;
         strncpy(b->unkeyed[b->unkeyed_count], path, SIGIL_SAVE_PATH_MAX - 1);
         b->unkeyed[b->unkeyed_count][SIGIL_SAVE_PATH_MAX - 1] = '\0';
@@ -470,26 +524,6 @@ static int collect(const sigil_layout *layout, const sigil_save_request *req,
 }
 
 /* ---- hashing --------------------------------------------------------------- */
-
-static int md5_stream(const sigil_io *io, char out_hex[33]) {
-    uint8_t *buf = (uint8_t *)malloc(HASH_IO_BUF);
-    if (!buf) return SIGIL_ERR_OOM;
-    sigil_md5 m;
-    sigil_md5_init(&m);
-    uint64_t off = 0;
-    for (;;) {
-        int got = io->read(io->ctx, off, buf, HASH_IO_BUF);
-        if (got < 0) { free(buf); return SIGIL_ERR_IO; }
-        if (got == 0) break;
-        sigil_md5_update(&m, buf, (size_t)got);
-        off += (uint64_t)got;
-    }
-    free(buf);
-    uint8_t digest[16];
-    sigil_md5_final(&m, digest);
-    sigil_md5_hex(digest, out_hex);
-    return SIGIL_OK;
-}
 
 typedef struct {
     sigil_named_md5 *entries;
@@ -516,22 +550,10 @@ static void combined_hash(entry_list *l, char out_hex[33]) {
     sigil_named_hash(l->entries, l->count, out_hex);
 }
 
-static int on_zip_entry(void *ctx, const char *name, const char *md5_hex) {
-    return entry_list_add((entry_list *)ctx, name, md5_hex);
-}
-
 static int hash_single(sigil_save_open_fn open, void *open_ctx, const sigil_save_member *member, char out_hex[33]) {
     sigil_io *io = sigil_save_open(open, open_ctx, member->path);
     if (!io) return SIGIL_ERR_IO;
-    int rc;
-    if (sigil_io_is_zip(io)) {
-        entry_list l = { NULL, 0, 0 };
-        rc = sigil_zip_hash_entries(io, on_zip_entry, &l);
-        if (rc == SIGIL_OK) combined_hash(&l, out_hex);
-        free(l.entries);
-    } else {
-        rc = md5_stream(io, out_hex);
-    }
+    int rc = sigil_content_hash_io(io, out_hex);
     sigil_io_close(io);
     return rc;
 }
@@ -555,7 +577,7 @@ int sigil_save_hash(sigil_save_unit *unit, sigil_save_open_fn open, void *open_c
         sigil_io *io = sigil_save_open(open, open_ctx, unit->members[i].path);
         if (!io) { rc = SIGIL_ERR_IO; break; }
         char hex[33];
-        rc = md5_stream(io, hex);
+        rc = sigil_io_md5(io, UINT64_MAX, hex, NULL);
         sigil_io_close(io);
         if (rc != SIGIL_OK) break;
         rc = entry_list_add(&all, unit->members[i].entry, hex);
@@ -687,7 +709,6 @@ int sigil_save_resolve(const sigil_save_request *req, sigil_save_unit **out) {
     }
 
     if (unit->member_count == 0)      unit->shape = SIGIL_SAVE_SHAPE_NONE;
-    else if (b->folder)               unit->shape = SIGIL_SAVE_SHAPE_FOLDER;
     else if (unit->member_count == 1) unit->shape = SIGIL_SAVE_SHAPE_SINGLE;
     else                              unit->shape = SIGIL_SAVE_SHAPE_MULTI;
     free(b);
@@ -787,10 +808,8 @@ size_t sigil_save_shared_paths(const sigil_save_request *req, char (*out)[SIGIL_
     const sigil_layout *layout = sigil_layout_find(req->layout, req->platform);
     size_t n = 0;
     for (size_t i = 0; i < layout->shared_count && n < cap; i++) {
-        const sigil_layout_shared *ls = &layout->shared[i];
-        if (!shared_applies(req, ls)) continue;
-        if (!expand_template(&ctx, ls->template_, out[n], SIGIL_SAVE_PATH_MAX)) continue;
-        if (devices) devices[n] = ls->device;
+        if (!applicable_shared_path(req, &ctx, &layout->shared[i], out[n])) continue;
+        if (devices) devices[n] = layout->shared[i].device;
         n++;
     }
     return n;
@@ -894,7 +913,7 @@ int sigil_save_volume_targets(const sigil_save_request *req, sigil_volume_target
             if (found && !found_present) continue;
             found = true;
             snprintf(t->path, sizeof(t->path), "%s", path);
-            t->per_game = true;
+            t->per_game = !shared_path(layout, req, &ctx, path);
             t->form = lm->form;
             t->new_size = new_file_size(req, lm->template_, lm->new_size);
         }
@@ -907,8 +926,7 @@ int sigil_save_volume_targets(const sigil_save_request *req, sigil_volume_target
         for (size_t i = 0; i < layout->shared_count && !found; i++) {
             const sigil_layout_shared *ls = &layout->shared[i];
             char path[SIGIL_SAVE_PATH_MAX];
-            if (ls->device != device || !shared_applies(req, ls)) continue;
-            if (!expand_template(&ctx, ls->template_, path, sizeof(path))) continue;
+            if (ls->device != device || !applicable_shared_path(req, &ctx, ls, path)) continue;
             candidates++;
             bool here = sigil_save_listed(req, path);
             if (here) {

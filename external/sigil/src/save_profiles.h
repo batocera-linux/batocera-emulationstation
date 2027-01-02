@@ -60,6 +60,10 @@ int sigil_profile_root_open(const sigil_save_request *req, const sigil_layout_pr
  */
 int sigil_profile_files(const sigil_profile_root *p, const char *profile, sigil_profile_file **out, size_t *count);
 
+/** As sigil_profile_files, the empty folders inside the game's save folders: each path and entry ends in '/'. */
+int sigil_profile_empty_folders(const sigil_profile_root *p, const char *profile, sigil_profile_file **out,
+                                size_t *count);
+
 /** Nothing picks a profile and more than one is listed, one of them holding the game's saves. */
 bool sigil_profile_undecided(const sigil_profile_root *p);
 

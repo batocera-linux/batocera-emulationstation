@@ -46,6 +46,8 @@ typedef struct {
     bool        opt2_default;
     int         form;        /* sigil_volume_form of a file the core creates */
     uint32_t    new_size;    /* collapsed bytes of a file the core creates; 0 for the format's default */
+    const char *new_name;    /* a '*' template's file the core creates when none is listed, spelled in full
+                                from request inputs; NULL when only a file already there names it */
 } sigil_layout_member;
 
 /* One file for every game; reported, never bundled. */
@@ -145,7 +147,8 @@ typedef struct {
                                                  saves are its UDATA and TDATA folders on the image's E: */
 } sigil_layout;
 
-/* The slug layout rows use for `slug`: "scd" and "mega_cd" give "segacd",
+/* The canonical slug for `slug`, which layout rows and
+ * sigil_platform_from_slug both read: "scd" and "mega_cd" give "segacd",
  * "ps1" gives "psx", "sega32" "32x", "mastersystem" "sms", "gg" "gamegear".
  * Other slugs come back as given. */
 const char *sigil_layout_platform(const char *slug);
