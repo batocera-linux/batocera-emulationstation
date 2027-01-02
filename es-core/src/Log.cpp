@@ -5,6 +5,7 @@
 #include "Settings.h"
 #include "Paths.h"
 
+#include <chrono>
 #include <iostream>
 #include <mutex>
 #include <SDL_timer.h>
