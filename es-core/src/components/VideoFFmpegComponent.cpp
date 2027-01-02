@@ -90,6 +90,11 @@ void VideoFFmpegComponent::setMinSize(float width, float height)
 void VideoFFmpegComponent::onVideoStarted()
 {
 	VideoComponent::onVideoStarted();
+
+	// Start the animation once the first decoded frame is ready.
+	if (hasStoryBoard("", true) && mConfig.startDelay > 0)
+		startStoryboard();
+
 	resize();
 }
 
@@ -560,8 +565,6 @@ void VideoFFmpegComponent::startVideo()
 		return;
 	}
 
-	if (hasStoryBoard("", true) && mConfig.startDelay > 0)
-		startStoryboard();
 	mTexture = nullptr;
 	mCurrentLoop = 0;
 	mVideoWidth = mVideoHeight = 0;
