@@ -59,6 +59,9 @@ struct SystemEnvironmentData
 	std::string mGroup;
 	bool mAutoUngroup;
 
+	// Extension of a rom, in lowercase unless CaseSensitiveExtensions is set
+	static std::string getRomExtension(const std::string& path);
+
 	inline bool isValidExtension(const std::string& extension)
 	{
 		return mSearchExtensions.find(extension) != mSearchExtensions.cend();

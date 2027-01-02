@@ -332,6 +332,8 @@ void GuiDeveloperSettings::addDataManagement()
 	addWithLabel(_("IGNORE MULTI-FILE DISK CONTENT (CUE/GDI/CCD/M3U)"), excludeMultiDiskContent);
 	addSaveFunc([excludeMultiDiskContent] { Settings::getInstance()->setBool("RemoveMultiDiskContent", excludeMultiDiskContent->getState()); });
 
+	addSwitch(_("CASE SENSITIVE FILE EXTENSIONS"), _("Only show games whose extension has the same case as in es_systems.cfg. Applies when the games are loaded again."), "CaseSensitiveExtensions", true, nullptr);
+
 	// enable filters (ForceDisableFilters)
 	auto enable_filter = std::make_shared<SwitchComponent>(mWindow);
 	enable_filter->setState(!Settings::getInstance()->getBool("ForceDisableFilters"));
