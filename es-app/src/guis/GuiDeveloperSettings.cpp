@@ -469,6 +469,8 @@ void GuiDeveloperSettings::addUserInterfaceOptions()
 	addWithLabel(_("ENABLE HID JOYSTICK DRIVERS"), hidJoysticks);
 	addSaveFunc([hidJoysticks] { Settings::getInstance()->setBool("HidJoysticks", hidJoysticks->getState()); });
 
+	addSwitch(_("HIDE COMMAND PROMPT OF LAUNCHED GAMES"), _("Starts games and emulators with a hidden window, for games launched with a batch file."), "ShellExecuteHide", true, nullptr);
+
 	// Network Indicator
 	auto networkIndicator = std::make_shared<SwitchComponent>(mWindow);
 	networkIndicator->setState(Settings::getInstance()->getBool("ShowNetworkIndicator"));

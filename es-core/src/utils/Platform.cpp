@@ -25,6 +25,7 @@
 #include "Log.h"
 #include "Scripting.h"
 #include "Paths.h"
+#include "Settings.h"
 #include <fstream>
 #include <string>
 #include "renderers/Renderer.h"
@@ -99,7 +100,8 @@ namespace Utils
 			lpExecInfo.hwnd = NULL;
 			lpExecInfo.lpVerb = L"open"; // to open  program
 			lpExecInfo.lpDirectory = NULL;
-			lpExecInfo.nShow = showWindow ? SW_SHOW : SW_HIDE;  // show command prompt with normal window size
+			// ShellExecuteHide : hide the command prompt of programs started with a batch file
+			lpExecInfo.nShow = showWindow && !Settings::getInstance()->getBool("ShellExecuteHide") ? SW_SHOW : SW_HIDE;
 			lpExecInfo.hInstApp = (HINSTANCE)SE_ERR_DDEFAIL;   //WINSHELLAPI BOOL WINAPI result;
 			lpExecInfo.lpParameters = wargs.c_str(); //  file name as an argument
 
