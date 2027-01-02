@@ -35,6 +35,12 @@ GuiGamesSettings::GuiGamesSettings(Window* window) : GuiSettings(window, _("GAME
 	addTab(_("SETTINGS"));
 	mPages.push_back(Page::SETTINGS);
 
+	if (CustomFeatures::GlobalFeatures.size())
+	{
+		addTab(_("FEATURES"));
+		mPages.push_back(Page::FEATURES);
+	}
+
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
 	{
 		addTab(_("RETROACHIEVEMENTS"));
@@ -75,6 +81,11 @@ void GuiGamesSettings::loadActivePage()
 	case Page::SETTINGS:
 		addSettingsOptions();
 		break;
+	case Page::FEATURES:
+		addCommonFeaturesOptions();
+		addFeaturesOptions();
+		addControllerFeaturesOptions();
+		break;
 	case Page::RETROACHIEVEMENTS:
 		addRetroachievementsOptions();
 		break;
@@ -84,6 +95,11 @@ void GuiGamesSettings::loadActivePage()
 	}
 
 	mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
+}
+
+void GuiGamesSettings::addFeaturesOptions()
+{
+	addFeatures(CustomFeatures::GlobalFeatures, mWindow, this, "global", "", "", "", _("DEFAULT GLOBAL SETTINGS"));
 }
 
 void GuiGamesSettings::addSettingsOptions()
@@ -133,258 +149,11 @@ void GuiGamesSettings::addSettingsOptions()
 	showSaveStates->addRange({ { _("NO"), "auto" },{ _("ALWAYS") , "1" },{ _("IF NOT EMPTY") , "2" } }, SystemConf::getInstance()->get("global.savestates"));
 	addWithDescription(_("SHOW SAVESTATE MANAGER"), _("Display savestate manager before launching a game."), showSaveStates);
 	addSaveFunc([showSaveStates] { SystemConf::getInstance()->set("global.savestates", showSaveStates->getSelected()); });
-
-	addGroup(_("DEFAULT GLOBAL SETTINGS"));
-
-	// Screen ratio choice
-	if (!hasGlobalFeature("ratio"))
+		
+	if (CustomFeatures::GlobalFeatures.size() == 0)
 	{
-		auto ratio_choice = createRatioOptionList(mWindow, SystemConf::getInstance()->get("global.ratio"));
-		addWithDescription(_("GAME ASPECT RATIO"), _("Force the game to render in this aspect ratio."), ratio_choice);
-		addSaveFunc([ratio_choice] { SystemConf::getInstance()->set("global.ratio", ratio_choice->getSelected()); });
-	}
-
-	// video resolution mode
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RESOLUTION) && !hasGlobalFeature("videomode"))
-	{
-		auto videoModeOptionList = createVideoResolutionModeOptionList(mWindow, SystemConf::getInstance()->get("global.videomode"));
-		addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution. Does not affect the rendering resolution."), videoModeOptionList);
-		addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("global.videomode", videoModeOptionList->getSelected()); });
-	}
-
-	// smoothing
-	if (!hasGlobalFeature("smooth"))
-	{
-		auto smoothing_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SMOOTH GAMES (BILINEAR FILTERING)"));
-		smoothing_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.smooth"));
-		addWithLabel(_("SMOOTH GAMES (BILINEAR FILTERING)"), smoothing_enabled);
-		addSaveFunc([smoothing_enabled] { SystemConf::getInstance()->set("global.smooth", smoothing_enabled->getSelected()); });
-	}
-
-	// rewind
-	if (!hasGlobalFeature("rewind"))
-	{
-		auto rewind_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("REWIND"));
-		rewind_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.rewind"));
-		addWithDescription(_("REWIND"), _("Store past states to rewind to in realtime, if the core supports it."), rewind_enabled);
-		addSaveFunc([rewind_enabled] { SystemConf::getInstance()->set("global.rewind", rewind_enabled->getSelected()); });
-	}
-
-	// Integer scale
-	if (!hasGlobalFeature("integerscale"))
-	{
-		auto integerscale_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("INTEGER SCALING (PIXEL PERFECT)"));
-		integerscale_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.integerscale"));
-		addWithLabel(_("INTEGER SCALING (PIXEL PERFECT)"), integerscale_enabled);
-		addSaveFunc([integerscale_enabled] { SystemConf::getInstance()->set("global.integerscale", integerscale_enabled->getSelected()); });
-	}
-
-	// Shaders preset
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SHADERS) && !hasGlobalFeature("shaderset"))
-	{
-		auto installedShaders = ApiSystem::getInstance()->getShaderList("", "", "");
-		if (installedShaders.size() > 0)
-		{
-			std::string currentShader = SystemConf::getInstance()->get("global.shaderset");
-
-			auto shaders_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("SHADER SET"), false);
-			shaders_choices->add(_("AUTO"), "auto", currentShader.empty() || currentShader == "auto");
-			shaders_choices->add(_("NONE"), "none", currentShader == "none");
-
-			for (auto shader : installedShaders)
-				shaders_choices->add(_(Utils::String::toUpper(shader).c_str()), shader, currentShader == shader);
-
-			if (!shaders_choices->hasSelection())
-				shaders_choices->selectFirstItem();
-
-			addWithLabel(_("SHADER SET"), shaders_choices);
-			addSaveFunc([shaders_choices] { SystemConf::getInstance()->set("global.shaderset", shaders_choices->getSelected()); });
-		}
-	}
-
-	// Video Filters
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::VIDEOFILTERS) && !hasGlobalFeature("videofilters"))
-	{
-		auto installedVideofilters = ApiSystem::getInstance()->getVideoFilterList("", "", "");
-		if (installedVideofilters.size() > 0)
-		{
-			std::string currentVideofilter = SystemConf::getInstance()->get("global.videofilters");
-
-			auto videofilters_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("VIDEO FILTER"), false);
-			videofilters_choices->add(_("AUTO"), "auto", currentVideofilter.empty() || currentVideofilter == "auto");
-			videofilters_choices->add(_("NONE"), "none", currentVideofilter == "none");
-
-			for (auto videofilter : installedVideofilters)
-				videofilters_choices->add(_(Utils::String::toUpper(videofilter).c_str()), videofilter, currentVideofilter == videofilter);
-
-			if (!videofilters_choices->hasSelection())
-				videofilters_choices->selectFirstItem();
-
-			addWithLabel(_("VIDEO FILTER"), videofilters_choices);
-			addSaveFunc([videofilters_choices] { SystemConf::getInstance()->set("global.videofilters", videofilters_choices->getSelected()); });
-		}
-	}
-
-	// decorations
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS) && !hasGlobalFeature("bezel"))
-	{
-		auto sets = ApiSystem::getInstance()->getDecorationsSets(ViewController::get()->getSelectedSystem());
-		if (sets.size() > 0)
-		{
-#ifdef BATOCERA
-			addEntry(_("DECORATIONS"), true, [this, sets]
-				{
-					GuiSettings* decorations_window = new GuiSettings(mWindow, _("DECORATIONS").c_str());
-
-					addDecorationSetOptionListComponent(mWindow, decorations_window, sets);
-
-					// stretch bezels
-					auto bezel_stretch_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("STRETCH BEZELS (4K & ULTRAWIDE)"));
-					bezel_stretch_enabled->add(_("AUTO"), "auto", SystemConf::getInstance()->get("global.bezel_stretch") != "0" && SystemConf::getInstance()->get("global.bezel_stretch") != "1");
-					bezel_stretch_enabled->add(_("ON"), "1", SystemConf::getInstance()->get("global.bezel_stretch") == "1");
-					bezel_stretch_enabled->add(_("OFF"), "0", SystemConf::getInstance()->get("global.bezel_stretch") == "0");
-					decorations_window->addWithLabel(_("STRETCH BEZELS (4K & ULTRAWIDE)"), bezel_stretch_enabled);
-					decorations_window->addSaveFunc([bezel_stretch_enabled] {
-						if (bezel_stretch_enabled->changed()) {
-							SystemConf::getInstance()->set("global.bezel_stretch", bezel_stretch_enabled->getSelected());
-							SystemConf::getInstance()->saveSystemConf();
-						}
-						});
-
-					// tattoo and controller overlays
-					auto bezel_tattoo = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SHOW TATTOO OVER BEZEL"));
-					bezel_tattoo->add(_("AUTO"), "auto", SystemConf::getInstance()->get("global.bezel.tattoo") != "0"
-						&& SystemConf::getInstance()->get("global.bezel.tattoo") != "system"
-						&& SystemConf::getInstance()->get("global.bezel.tattoo") != "custom");
-					bezel_tattoo->add(_("NO"), "0", SystemConf::getInstance()->get("global.bezel.tattoo") == "0");
-					bezel_tattoo->add(_("SYSTEM CONTROLLERS"), "system", SystemConf::getInstance()->get("global.bezel.tattoo") == "system");
-					bezel_tattoo->add(_("CUSTOM IMAGE"), "custom", SystemConf::getInstance()->get("global.bezel.tattoo") == "custom");
-					decorations_window->addWithDescription(_("SHOW TATTOO OVER BEZEL"), _("Show an image overlaid on top of the bezel."), bezel_tattoo);
-					decorations_window->addSaveFunc([bezel_tattoo] {
-						if (bezel_tattoo->changed()) {
-							SystemConf::getInstance()->set("global.bezel.tattoo", bezel_tattoo->getSelected());
-							SystemConf::getInstance()->saveSystemConf();
-						}
-						});
-
-					auto bezel_tattoo_corner = std::make_shared<OptionListComponent<std::string>>(mWindow, _("TATTOO CORNER"));
-					bezel_tattoo_corner->add(_("AUTO"), "auto", SystemConf::getInstance()->get("global.bezel.tattoo_corner") != "NW"
-						&& SystemConf::getInstance()->get("global.bezel.tattoo_corner") != "NE"
-						&& SystemConf::getInstance()->get("global.bezel.tattoo_corner") != "SE"
-						&& SystemConf::getInstance()->get("global.bezel.tattoo_corner") != "SW");
-					bezel_tattoo_corner->add(_("NORTH WEST"), "NW", SystemConf::getInstance()->get("global.bezel.tattoo_corner") == "NW");
-					bezel_tattoo_corner->add(_("NORTH EAST"), "NE", SystemConf::getInstance()->get("global.bezel.tattoo_corner") == "NE");
-					bezel_tattoo_corner->add(_("SOUTH EAST"), "SE", SystemConf::getInstance()->get("global.bezel.tattoo_corner") == "SE");
-					bezel_tattoo_corner->add(_("SOUTH WEST"), "SW", SystemConf::getInstance()->get("global.bezel.tattoo_corner") == "SW");
-					decorations_window->addWithLabel(_("TATTOO CORNER"), bezel_tattoo_corner);
-					decorations_window->addSaveFunc([bezel_tattoo_corner] {
-						if (bezel_tattoo_corner->changed()) {
-							SystemConf::getInstance()->set("global.bezel.tattoo_corner", bezel_tattoo_corner->getSelected());
-							SystemConf::getInstance()->saveSystemConf();
-						}
-						});
-					decorations_window->addInputTextConfigRow(_("CUSTOM .PNG IMAGE PATH"), "global.bezel.tattoo_file", false);
-
-					auto bezel_resize_tattoo = std::make_shared<SwitchComponent>(mWindow);
-					bezel_resize_tattoo->setState(SystemConf::getInstance()->getBool("global.bezel.resize_tattoo"));
-					decorations_window->addWithDescription(_("RESIZE TATTOO"), _("Shrink/expand tattoo to fit within the bezel's border."), bezel_resize_tattoo);
-					decorations_window->addSaveFunc([bezel_resize_tattoo]
-						{
-							if (SystemConf::getInstance()->getBool("global.bezel.resize_tattoo") != bezel_resize_tattoo->getState()) {
-								SystemConf::getInstance()->setBool("global.bezel.resize_tattoo", bezel_resize_tattoo->getState());
-							}
-						});
-
-					mWindow->pushGui(decorations_window);
-				});
-#else
-			addDecorationSetOptionListComponent(mWindow, s, sets);
-#endif
-		}
-	}
-
-	// latency reduction
-	if (!hasGlobalFeature("runahead"))
-		addEntry(_("LATENCY REDUCTION"), true, [this] { openLatencyReductionConfiguration(mWindow, "global"); });
-
-	//AI-enabled translations
-	if (!hasGlobalFeature("ai_service_enabled"))
-	{
-		addEntry(_("AI GAME TRANSLATION"), true, [this]
-			{
-				GuiSettings* ai_service = new GuiSettings(mWindow, _("AI GAME TRANSLATION").c_str());
-
-				// AI service enabled?
-				auto ai_service_enabled = std::make_shared<SwitchComponent>(mWindow);
-				ai_service_enabled->setState(
-					SystemConf::getInstance()->get("global.ai_service_enabled") == "1");
-				ai_service->addWithLabel(_("ENABLE AI TRANSLATION SERVICE"), ai_service_enabled);
-
-				// Target language - order is: popular languages in the Batocera community first
-				// then alphabetical order of the 2-char lang code (because the strings are localized)
-				auto lang_choices = std::make_shared<OptionListComponent<std::string> >(mWindow,
-					_("TARGET LANGUAGE"), false);
-				std::string currentLang = SystemConf::getInstance()->get("global.ai_target_lang");
-				if (currentLang.empty())
-					currentLang = std::string("En");
-				lang_choices->add("ENGLISH", "En", currentLang == "En");
-				lang_choices->add("FRANÇAIS", "Fr", currentLang == "Fr");
-				lang_choices->add("PORTUGUÊS", "Pt", currentLang == "Pt");
-				lang_choices->add("DEUTSCH", "De", currentLang == "De");
-				lang_choices->add("ΕΛΛΗΝΙΚΆ", "El", currentLang == "El");
-				lang_choices->add("ESPAÑOL", "Es", currentLang == "Es");
-				lang_choices->add("ČEŠTINA", "Cs", currentLang == "Cs");
-				lang_choices->add("DANSK", "Da", currentLang == "Da");
-				lang_choices->add("HRVATSKI", "Hr", currentLang == "Hr");
-				lang_choices->add("MAGYAR", "Hu", currentLang == "Hu");
-				lang_choices->add("ITALIANO", "It", currentLang == "It");
-				lang_choices->add("日本語", "Ja", currentLang == "Ja");
-				lang_choices->add("한국어", "Ko", currentLang == "Ko");
-				lang_choices->add("NEDERLANDS", "Nl", currentLang == "Nl");
-				lang_choices->add("NORSK", "Nn", currentLang == "Nn");
-				lang_choices->add("POLSKI", "Pl", currentLang == "Pl");
-				lang_choices->add("ROMÂNĂ", "Ro", currentLang == "Ro");
-				lang_choices->add("РУССКИЙ", "Ru", currentLang == "Ru");
-				lang_choices->add("SVENSKA", "Sv", currentLang == "Sv");
-				lang_choices->add("TÜRKÇE", "Tr", currentLang == "Tr");
-				lang_choices->add("简体中文", "Zh", currentLang == "Zh");
-				ai_service->addWithLabel(_("TARGET LANGUAGE"), lang_choices);
-
-				// Service  URL
-				ai_service->addInputTextConfigRow(_("AI TRANSLATION SERVICE URL"), "global.ai_service_url", false);
-
-				// Pause game for translation?
-				auto ai_service_pause = std::make_shared<SwitchComponent>(mWindow);
-				ai_service_pause->setState(
-					SystemConf::getInstance()->get("global.ai_service_pause") == "1");
-				ai_service->addWithLabel(_("PAUSE ON TRANSLATED SCREEN"), ai_service_pause);
-
-				ai_service->addSaveFunc([ai_service_enabled, lang_choices, ai_service_pause] {
-					if (ai_service_enabled->changed())
-						SystemConf::getInstance()->set("global.ai_service_enabled",
-							ai_service_enabled->getState() ? "1" : "0");
-					if (lang_choices->changed())
-						SystemConf::getInstance()->set("global.ai_target_lang",
-							lang_choices->getSelected());
-					if (ai_service_pause->changed())
-						SystemConf::getInstance()->set("global.ai_service_pause",
-							ai_service_pause->getState() ? "1" : "0");
-					SystemConf::getInstance()->saveSystemConf();
-					});
-
-				mWindow->pushGui(ai_service);
-			});
-	}
-
-	// Load global custom features
-	addFeatures(CustomFeatures::GlobalFeatures, window, s, "global", "", "", "", _("DEFAULT GLOBAL SETTINGS"));
-
-	if (!hasGlobalFeature("disableautocontrollers") && SystemData::sSystemVector.any([](auto sys) { return !sys->getCompatibleCoreNames(EmulatorFeatures::autocontrollers).empty(); }))
-	{
-		auto autoControllers = std::make_shared<SwitchComponent>(mWindow);
-		autoControllers->setState(SystemConf::getInstance()->get("global.disableautocontrollers") != "1");
-		addWithLabel(_("AUTOCONFIGURE CONTROLLERS"), autoControllers);
-		addSaveFunc([autoControllers] { SystemConf::getInstance()->set("global.disableautocontrollers", autoControllers->getState() ? "" : "1"); });
+		addCommonFeaturesOptions();
+		addControllerFeaturesOptions();
 	}
 
 	addGroup(_("SYSTEM SETTINGS"));
@@ -1069,6 +838,262 @@ void GuiGamesSettings::addFeatureItem(Window* window, GuiSettings* settings, con
 		settings->addWithLabel(pgettext("game_options", feat.name.c_str()), item);
 
 	settings->addSaveFunc([item, storageName] { GameSettings::getInstance()->set(storageName, item->getSelected()); });
+}
+
+void GuiGamesSettings::addControllerFeaturesOptions()
+{
+	if (!hasGlobalFeature("disableautocontrollers") && SystemData::sSystemVector.any([](auto sys) { return !sys->getCompatibleCoreNames(EmulatorFeatures::autocontrollers).empty(); }))
+	{
+		auto autoControllers = std::make_shared<SwitchComponent>(mWindow);
+		autoControllers->setState(SystemConf::getInstance()->get("global.disableautocontrollers") != "1");
+		addWithLabel(_("AUTOCONFIGURE CONTROLLERS"), autoControllers);
+		addSaveFunc([autoControllers] { SystemConf::getInstance()->set("global.disableautocontrollers", autoControllers->getState() ? "" : "1"); });
+	}
+}
+
+void GuiGamesSettings::addCommonFeaturesOptions()
+{
+	addGroup(_("DEFAULT GLOBAL SETTINGS"));
+
+	// Screen ratio choice
+	if (!hasGlobalFeature("ratio"))
+	{
+		auto ratio_choice = createRatioOptionList(mWindow, SystemConf::getInstance()->get("global.ratio"));
+		addWithDescription(_("GAME ASPECT RATIO"), _("Force the game to render in this aspect ratio."), ratio_choice);
+		addSaveFunc([ratio_choice] { SystemConf::getInstance()->set("global.ratio", ratio_choice->getSelected()); });
+	}
+
+	// video resolution mode
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RESOLUTION) && !hasGlobalFeature("videomode"))
+	{
+		auto videoModeOptionList = createVideoResolutionModeOptionList(mWindow, SystemConf::getInstance()->get("global.videomode"));
+		addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution. Does not affect the rendering resolution."), videoModeOptionList);
+		addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("global.videomode", videoModeOptionList->getSelected()); });
+	}
+
+	// smoothing
+	if (!hasGlobalFeature("smooth"))
+	{
+		auto smoothing_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SMOOTH GAMES (BILINEAR FILTERING)"));
+		smoothing_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.smooth"));
+		addWithLabel(_("SMOOTH GAMES (BILINEAR FILTERING)"), smoothing_enabled);
+		addSaveFunc([smoothing_enabled] { SystemConf::getInstance()->set("global.smooth", smoothing_enabled->getSelected()); });
+	}
+
+	// rewind
+	if (!hasGlobalFeature("rewind"))
+	{
+		auto rewind_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("REWIND"));
+		rewind_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.rewind"));
+		addWithDescription(_("REWIND"), _("Store past states to rewind to in realtime, if the core supports it."), rewind_enabled);
+		addSaveFunc([rewind_enabled] { SystemConf::getInstance()->set("global.rewind", rewind_enabled->getSelected()); });
+	}
+
+	// Integer scale
+	if (!hasGlobalFeature("integerscale"))
+	{
+		auto integerscale_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("INTEGER SCALING (PIXEL PERFECT)"));
+		integerscale_enabled->addRange({ { _("AUTO"), "auto" },{ _("ON") , "1" },{ _("OFF") , "0" } }, SystemConf::getInstance()->get("global.integerscale"));
+		addWithLabel(_("INTEGER SCALING (PIXEL PERFECT)"), integerscale_enabled);
+		addSaveFunc([integerscale_enabled] { SystemConf::getInstance()->set("global.integerscale", integerscale_enabled->getSelected()); });
+	}
+
+	// Shaders preset
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SHADERS) && !hasGlobalFeature("shaderset"))
+	{
+		auto installedShaders = ApiSystem::getInstance()->getShaderList("", "", "");
+		if (installedShaders.size() > 0)
+		{
+			std::string currentShader = SystemConf::getInstance()->get("global.shaderset");
+
+			auto shaders_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("SHADER SET"), false);
+			shaders_choices->add(_("AUTO"), "auto", currentShader.empty() || currentShader == "auto");
+			shaders_choices->add(_("NONE"), "none", currentShader == "none");
+
+			for (auto shader : installedShaders)
+				shaders_choices->add(_(Utils::String::toUpper(shader).c_str()), shader, currentShader == shader);
+
+			if (!shaders_choices->hasSelection())
+				shaders_choices->selectFirstItem();
+
+			addWithLabel(_("SHADER SET"), shaders_choices);
+			addSaveFunc([shaders_choices] { SystemConf::getInstance()->set("global.shaderset", shaders_choices->getSelected()); });
+		}
+	}
+
+	// Video Filters
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::VIDEOFILTERS) && !hasGlobalFeature("videofilters"))
+	{
+		auto installedVideofilters = ApiSystem::getInstance()->getVideoFilterList("", "", "");
+		if (installedVideofilters.size() > 0)
+		{
+			std::string currentVideofilter = SystemConf::getInstance()->get("global.videofilters");
+
+			auto videofilters_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("VIDEO FILTER"), false);
+			videofilters_choices->add(_("AUTO"), "auto", currentVideofilter.empty() || currentVideofilter == "auto");
+			videofilters_choices->add(_("NONE"), "none", currentVideofilter == "none");
+
+			for (auto videofilter : installedVideofilters)
+				videofilters_choices->add(_(Utils::String::toUpper(videofilter).c_str()), videofilter, currentVideofilter == videofilter);
+
+			if (!videofilters_choices->hasSelection())
+				videofilters_choices->selectFirstItem();
+
+			addWithLabel(_("VIDEO FILTER"), videofilters_choices);
+			addSaveFunc([videofilters_choices] { SystemConf::getInstance()->set("global.videofilters", videofilters_choices->getSelected()); });
+		}
+	}
+
+	// decorations
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS) && !hasGlobalFeature("bezel"))
+	{
+		auto sets = ApiSystem::getInstance()->getDecorationsSets(ViewController::get()->getSelectedSystem());
+		if (sets.size() > 0)
+		{
+#ifdef BATOCERA
+			addEntry(_("DECORATIONS"), true, [this, sets]
+				{
+					GuiSettings* decorations_window = new GuiSettings(mWindow, _("DECORATIONS").c_str());
+
+					addDecorationSetOptionListComponent(mWindow, decorations_window, sets);
+
+					// stretch bezels
+					auto bezel_stretch_enabled = std::make_shared<OptionListComponent<std::string>>(mWindow, _("STRETCH BEZELS (4K & ULTRAWIDE)"));
+					bezel_stretch_enabled->add(_("AUTO"), "auto", SystemConf::getInstance()->get("global.bezel_stretch") != "0" && SystemConf::getInstance()->get("global.bezel_stretch") != "1");
+					bezel_stretch_enabled->add(_("ON"), "1", SystemConf::getInstance()->get("global.bezel_stretch") == "1");
+					bezel_stretch_enabled->add(_("OFF"), "0", SystemConf::getInstance()->get("global.bezel_stretch") == "0");
+					decorations_window->addWithLabel(_("STRETCH BEZELS (4K & ULTRAWIDE)"), bezel_stretch_enabled);
+					decorations_window->addSaveFunc([bezel_stretch_enabled] {
+						if (bezel_stretch_enabled->changed()) {
+							SystemConf::getInstance()->set("global.bezel_stretch", bezel_stretch_enabled->getSelected());
+							SystemConf::getInstance()->saveSystemConf();
+						}
+						});
+
+					// tattoo and controller overlays
+					auto bezel_tattoo = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SHOW TATTOO OVER BEZEL"));
+					bezel_tattoo->add(_("AUTO"), "auto", SystemConf::getInstance()->get("global.bezel.tattoo") != "0"
+						&& SystemConf::getInstance()->get("global.bezel.tattoo") != "system"
+						&& SystemConf::getInstance()->get("global.bezel.tattoo") != "custom");
+					bezel_tattoo->add(_("NO"), "0", SystemConf::getInstance()->get("global.bezel.tattoo") == "0");
+					bezel_tattoo->add(_("SYSTEM CONTROLLERS"), "system", SystemConf::getInstance()->get("global.bezel.tattoo") == "system");
+					bezel_tattoo->add(_("CUSTOM IMAGE"), "custom", SystemConf::getInstance()->get("global.bezel.tattoo") == "custom");
+					decorations_window->addWithDescription(_("SHOW TATTOO OVER BEZEL"), _("Show an image overlaid on top of the bezel."), bezel_tattoo);
+					decorations_window->addSaveFunc([bezel_tattoo] {
+						if (bezel_tattoo->changed()) {
+							SystemConf::getInstance()->set("global.bezel.tattoo", bezel_tattoo->getSelected());
+							SystemConf::getInstance()->saveSystemConf();
+						}
+						});
+
+					auto bezel_tattoo_corner = std::make_shared<OptionListComponent<std::string>>(mWindow, _("TATTOO CORNER"));
+					bezel_tattoo_corner->add(_("AUTO"), "auto", SystemConf::getInstance()->get("global.bezel.tattoo_corner") != "NW"
+						&& SystemConf::getInstance()->get("global.bezel.tattoo_corner") != "NE"
+						&& SystemConf::getInstance()->get("global.bezel.tattoo_corner") != "SE"
+						&& SystemConf::getInstance()->get("global.bezel.tattoo_corner") != "SW");
+					bezel_tattoo_corner->add(_("NORTH WEST"), "NW", SystemConf::getInstance()->get("global.bezel.tattoo_corner") == "NW");
+					bezel_tattoo_corner->add(_("NORTH EAST"), "NE", SystemConf::getInstance()->get("global.bezel.tattoo_corner") == "NE");
+					bezel_tattoo_corner->add(_("SOUTH EAST"), "SE", SystemConf::getInstance()->get("global.bezel.tattoo_corner") == "SE");
+					bezel_tattoo_corner->add(_("SOUTH WEST"), "SW", SystemConf::getInstance()->get("global.bezel.tattoo_corner") == "SW");
+					decorations_window->addWithLabel(_("TATTOO CORNER"), bezel_tattoo_corner);
+					decorations_window->addSaveFunc([bezel_tattoo_corner] {
+						if (bezel_tattoo_corner->changed()) {
+							SystemConf::getInstance()->set("global.bezel.tattoo_corner", bezel_tattoo_corner->getSelected());
+							SystemConf::getInstance()->saveSystemConf();
+						}
+						});
+					decorations_window->addInputTextConfigRow(_("CUSTOM .PNG IMAGE PATH"), "global.bezel.tattoo_file", false);
+
+					auto bezel_resize_tattoo = std::make_shared<SwitchComponent>(mWindow);
+					bezel_resize_tattoo->setState(SystemConf::getInstance()->getBool("global.bezel.resize_tattoo"));
+					decorations_window->addWithDescription(_("RESIZE TATTOO"), _("Shrink/expand tattoo to fit within the bezel's border."), bezel_resize_tattoo);
+					decorations_window->addSaveFunc([bezel_resize_tattoo]
+						{
+							if (SystemConf::getInstance()->getBool("global.bezel.resize_tattoo") != bezel_resize_tattoo->getState()) {
+								SystemConf::getInstance()->setBool("global.bezel.resize_tattoo", bezel_resize_tattoo->getState());
+							}
+						});
+
+					mWindow->pushGui(decorations_window);
+				});
+#else
+			addDecorationSetOptionListComponent(mWindow, this, sets);
+#endif
+		}
+	}
+
+	// latency reduction
+	if (!hasGlobalFeature("runahead"))
+		addEntry(_("LATENCY REDUCTION"), true, [this] { openLatencyReductionConfiguration(mWindow, "global"); });
+
+	//AI-enabled translations
+	if (!hasGlobalFeature("ai_service_enabled"))
+	{
+		addEntry(_("AI GAME TRANSLATION"), true, [this]
+			{
+				GuiSettings* ai_service = new GuiSettings(mWindow, _("AI GAME TRANSLATION").c_str());
+
+				// AI service enabled?
+				auto ai_service_enabled = std::make_shared<SwitchComponent>(mWindow);
+				ai_service_enabled->setState(
+					SystemConf::getInstance()->get("global.ai_service_enabled") == "1");
+				ai_service->addWithLabel(_("ENABLE AI TRANSLATION SERVICE"), ai_service_enabled);
+
+				// Target language - order is: popular languages in the Batocera community first
+				// then alphabetical order of the 2-char lang code (because the strings are localized)
+				auto lang_choices = std::make_shared<OptionListComponent<std::string> >(mWindow,
+					_("TARGET LANGUAGE"), false);
+				std::string currentLang = SystemConf::getInstance()->get("global.ai_target_lang");
+				if (currentLang.empty())
+					currentLang = std::string("En");
+				lang_choices->add("ENGLISH", "En", currentLang == "En");
+				lang_choices->add("FRANÇAIS", "Fr", currentLang == "Fr");
+				lang_choices->add("PORTUGUÊS", "Pt", currentLang == "Pt");
+				lang_choices->add("DEUTSCH", "De", currentLang == "De");
+				lang_choices->add("ΕΛΛΗΝΙΚΆ", "El", currentLang == "El");
+				lang_choices->add("ESPAÑOL", "Es", currentLang == "Es");
+				lang_choices->add("ČEŠTINA", "Cs", currentLang == "Cs");
+				lang_choices->add("DANSK", "Da", currentLang == "Da");
+				lang_choices->add("HRVATSKI", "Hr", currentLang == "Hr");
+				lang_choices->add("MAGYAR", "Hu", currentLang == "Hu");
+				lang_choices->add("ITALIANO", "It", currentLang == "It");
+				lang_choices->add("日本語", "Ja", currentLang == "Ja");
+				lang_choices->add("한국어", "Ko", currentLang == "Ko");
+				lang_choices->add("NEDERLANDS", "Nl", currentLang == "Nl");
+				lang_choices->add("NORSK", "Nn", currentLang == "Nn");
+				lang_choices->add("POLSKI", "Pl", currentLang == "Pl");
+				lang_choices->add("ROMÂNĂ", "Ro", currentLang == "Ro");
+				lang_choices->add("РУССКИЙ", "Ru", currentLang == "Ru");
+				lang_choices->add("SVENSKA", "Sv", currentLang == "Sv");
+				lang_choices->add("TÜRKÇE", "Tr", currentLang == "Tr");
+				lang_choices->add("简体中文", "Zh", currentLang == "Zh");
+				ai_service->addWithLabel(_("TARGET LANGUAGE"), lang_choices);
+
+				// Service  URL
+				ai_service->addInputTextConfigRow(_("AI TRANSLATION SERVICE URL"), "global.ai_service_url", false);
+
+				// Pause game for translation?
+				auto ai_service_pause = std::make_shared<SwitchComponent>(mWindow);
+				ai_service_pause->setState(
+					SystemConf::getInstance()->get("global.ai_service_pause") == "1");
+				ai_service->addWithLabel(_("PAUSE ON TRANSLATED SCREEN"), ai_service_pause);
+
+				ai_service->addSaveFunc([ai_service_enabled, lang_choices, ai_service_pause] {
+					if (ai_service_enabled->changed())
+						SystemConf::getInstance()->set("global.ai_service_enabled",
+							ai_service_enabled->getState() ? "1" : "0");
+					if (lang_choices->changed())
+						SystemConf::getInstance()->set("global.ai_target_lang",
+							lang_choices->getSelected());
+					if (ai_service_pause->changed())
+						SystemConf::getInstance()->set("global.ai_service_pause",
+							ai_service_pause->getState() ? "1" : "0");
+					SystemConf::getInstance()->saveSystemConf();
+					});
+
+				mWindow->pushGui(ai_service);
+			});
+	}
 }
 
 void GuiGamesSettings::addFeatures(const VectorEx<CustomFeature>& allFeatures, Window* window, GuiSettings* settings, const std::string& configName, const std::string& system, const std::string& emulator, const std::string& core, const std::string& defaultGroupName, bool addDefaultGroupOnlyIfNotFirst)
