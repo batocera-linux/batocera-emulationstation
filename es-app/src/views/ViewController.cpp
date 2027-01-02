@@ -11,6 +11,7 @@
 #include "animations/LaunchAnimation.h"
 #include "animations/MoveCameraAnimation.h"
 #include "guis/GuiMenu.h"
+#include "guis/GuiGameOptions.h"
 #include "views/gamelist/DetailedGameListView.h"
 #include "views/gamelist/IGameListView.h"
 #include "views/gamelist/GridGameListView.h"
@@ -1177,10 +1178,14 @@ bool ViewController::input(InputConfig* config, Input input)
 	}
 
 	// Next song
-	if (((mState.viewing != GAME_LIST && config->isMappedTo("l3", input)) || config->isMappedTo("r3", input)) && input.value != 0)
-	{		
-		AudioManager::getInstance()->playRandomMusic(false);
-		return true;
+	if (input.value != 0)
+	{
+		const bool isDeleteShortcut = (mState.viewing == GAME_LIST && GuiGameOptions::isDeleteGameShortcut(config, input));
+		if (!isDeleteShortcut && ((mState.viewing != GAME_LIST && config->isMappedTo("l3", input)) || config->isMappedTo("r3", input)))
+		{
+			AudioManager::getInstance()->playRandomMusic(false);
+			return true;
+		}
 	}
 
 	if (Settings::getInstance()->getBool("RightStickVolume"))

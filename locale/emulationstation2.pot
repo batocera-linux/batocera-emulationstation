@@ -4864,3 +4864,27 @@ msgstr ""
 #, c-format
 msgid "%s IS NOT ANSWERING"
 msgstr ""
+
+#: es-app/src/guis/GuiMenu.cpp
+msgid "DELETE GAME SHORTCUT"
+msgstr ""
+
+#: es-app/src/guis/GuiMenu.cpp
+msgid "DELETE KEY (KEYBOARD)"
+msgstr ""
+
+#: es-app/src/guis/GuiMenu.cpp
+msgid "Opens the delete game confirmation dialog directly from the gamelist"
+msgstr ""
+
+#: es-app/src/guis/GuiGameOptions.cpp
+msgid "THIS WILL DELETE THE ACTUAL GAME FILE(S) AND ALL ASSOCIATED MEDIA!"
+msgstr ""
+
+#: es-app/src/guis/GuiGameOptions.cpp
+msgid "HOLD DELETE TO REMOVE GAME"
+msgstr ""
+
+#: es-app/src/guis/GuiGameOptions.cpp
+msgid "HOLD HOTKEY + BACK TO REMOVE GAME"
+msgstr ""

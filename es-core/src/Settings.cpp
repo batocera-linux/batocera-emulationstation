@@ -212,6 +212,8 @@ void Settings::setDefaults()
 	mBoolMap["InvertButtons"] = false;
 
 	mBoolMap["GameOptionsAtNorth"] = false;
+	mStringMap["DeleteGameShortcut"] = "none";
+	mIntMap["DeleteGameHoldTime"] = 2000;
 	mBoolMap["LoadEmptySystems"] = false;
 	mBoolMap["HideUniqueGroups"] = true;
 	mBoolMap["DrawGunCrosshair"] = true;

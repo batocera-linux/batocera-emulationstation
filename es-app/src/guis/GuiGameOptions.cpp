@@ -33,6 +33,9 @@
 #include "guis/GuiRommSaves.h"
 #include "SystemConf.h"
 #include "LangParser.h"
+#include "Settings.h"
+#include <SDL_joystick.h>
+#include <SDL_keyboard.h>
 #include "views/gamelist/GameNameFormatter.h"
 #include "components/MultiLineMenuEntry.h"
 
@@ -347,15 +350,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 		{
 			mMenu.addEntry(isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game]
 			{
-				mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
-					[this, game]
-				{
-					deleteGame(game);
-					close();
-				},
-					_("NO"), nullptr));
-
-
+				confirmDeleteGame(mWindow, game, [this] { close(); });
 			});
 		}
 	}
@@ -644,6 +639,248 @@ void GuiGameOptions::deleteGame(FileData* file)
 		sys->getRootFolder()->removeFromVirtualFolders(sourceFile);
 		delete sourceFile;
 	}
+}
+
+namespace
+{
+	bool isInputCurrentlyPressed(InputConfig* config, const std::string& name)
+	{
+		if (config == nullptr)
+			return false;
+
+		Input mapped;
+		if (!config->getInputByName(name, &mapped))
+			return false;
+
+		if (config->getDeviceId() == DEVICE_KEYBOARD)
+		{
+			const Uint8* keys = SDL_GetKeyboardState(nullptr);
+			SDL_Scancode sc = SDL_GetScancodeFromKey(static_cast<SDL_Keycode>(mapped.id));
+			return sc != SDL_SCANCODE_UNKNOWN && keys != nullptr && keys[sc] != 0;
+		}
+
+		if (mapped.type == TYPE_BUTTON)
+		{
+			SDL_Joystick* joy = SDL_JoystickFromInstanceID(config->getDeviceId());
+			return joy != nullptr && SDL_JoystickGetButton(joy, mapped.id) != 0;
+		}
+
+		if (mapped.type == TYPE_HAT)
+		{
+			SDL_Joystick* joy = SDL_JoystickFromInstanceID(config->getDeviceId());
+			return joy != nullptr && (SDL_JoystickGetHat(joy, mapped.id) & mapped.value) != 0;
+		}
+
+		if (mapped.type == TYPE_AXIS)
+		{
+			SDL_Joystick* joy = SDL_JoystickFromInstanceID(config->getDeviceId());
+			if (joy == nullptr)
+				return false;
+
+			const int val = SDL_JoystickGetAxis(joy, mapped.id);
+			return (mapped.value > 0 && val > 23000) || (mapped.value < 0 && val < -23000);
+		}
+
+		return false;
+	}
+
+	class GuiHoldToDelete : public GuiComponent
+	{
+	public:
+		GuiHoldToDelete(Window* window, FileData* file, InputConfig* comboConfig, int holdDurationMs)
+			: GuiComponent(window), mFile(file), mComboConfig(comboConfig), mBackground(window, ":/frame.png"),
+			  mTitle(window), mFileName(window), mHoldDurationMs(holdDurationMs), mElapsed(0)
+		{
+			auto theme = ThemeData::getMenuTheme();
+			mBackground.setImagePath(theme->Background.path);
+			mBackground.setEdgeColor(theme->Background.color);
+			mBackground.setCenterColor(theme->Background.centerColor);
+			mBackground.setCornerSize(theme->Background.cornerSize);
+
+			mTitle.setFont(theme->Text.font);
+			mTitle.setColor(theme->Text.color);
+			mTitle.setHorizontalAlignment(ALIGN_CENTER);
+			mTitle.setText(mComboConfig != nullptr ? _("HOLD HOTKEY + BACK TO REMOVE GAME") : _("HOLD DELETE TO REMOVE GAME"));
+
+			mFileName.setFont(theme->TextSmall.font);
+			mFileName.setColor(theme->Text.color);
+			mFileName.setHorizontalAlignment(ALIGN_CENTER);
+			mFileName.setText(Utils::FileSystem::getFileName(mFile->getPath()));
+
+			const float w = Math::clamp(Renderer::getScreenWidth() * 0.55f, 360.0f, 820.0f);
+			const float pad = 28.0f;
+			mTitle.setSize(w - pad * 2.0f, 0);
+			mFileName.setSize(w - pad * 2.0f, 0);
+
+			const float barHeight = Math::max(14.0f, Renderer::getScreenHeight() * 0.02f);
+			const float h = pad + mTitle.getSize().y() + 14.0f + mFileName.getSize().y() + 20.0f + barHeight + pad;
+
+			setSize(w, h);
+			mBackground.setSize(w, h);
+			mTitle.setPosition(pad, pad);
+			mFileName.setPosition(pad, pad + mTitle.getSize().y() + 14.0f);
+			mBarPos = Vector2f(pad, h - pad - barHeight);
+			mBarSize = Vector2f(w - pad * 2.0f, barHeight);
+
+			setPosition((Renderer::getScreenWidth() - w) / 2.0f, (Renderer::getScreenHeight() - h) / 2.0f);
+
+			addChild(&mBackground);
+			addChild(&mTitle);
+			addChild(&mFileName);
+		}
+
+		bool input(InputConfig* config, Input input) override
+		{
+			if (mComboConfig == nullptr)
+			{
+				if (config->getDeviceId() == DEVICE_KEYBOARD && input.id == SDLK_DELETE && input.value == 0)
+				{
+					delete this;
+					return true;
+				}
+			}
+			else if (config == mComboConfig && input.value == 0 && (config->isMappedTo("hotkey", input) || config->isMappedTo(BUTTON_BACK, input)))
+			{
+				delete this;
+				return true;
+			}
+
+			if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) ||
+				(config->getDeviceId() == DEVICE_KEYBOARD && input.id == SDLK_ESCAPE)))
+			{
+				delete this;
+				return true;
+			}
+
+			return true;
+		}
+
+		void update(int deltaTime) override
+		{
+			GuiComponent::update(deltaTime);
+
+			bool stillHeld = false;
+			if (mComboConfig != nullptr)
+			{
+				stillHeld = isInputCurrentlyPressed(mComboConfig, "hotkey") && isInputCurrentlyPressed(mComboConfig, BUTTON_BACK);
+			}
+			else
+			{
+				const Uint8* keys = SDL_GetKeyboardState(nullptr);
+				stillHeld = (keys != nullptr && keys[SDL_SCANCODE_DELETE] != 0);
+			}
+
+			if (!stillHeld)
+			{
+				delete this;
+				return;
+			}
+
+			mElapsed += deltaTime;
+			if (mElapsed >= mHoldDurationMs)
+			{
+				Window* window = mWindow;
+				FileData* file = mFile;
+				delete this;
+				GuiGameOptions::confirmDeleteGame(window, file);
+			}
+		}
+
+		void render(const Transform4x4f& parentTrans) override
+		{
+			Transform4x4f trans = parentTrans * getTransform();
+			renderChildren(trans);
+
+			auto theme = ThemeData::getMenuTheme();
+			const float progress = Math::clamp(mElapsed / static_cast<float>(mHoldDurationMs), 0.0f, 1.0f);
+
+			Renderer::setMatrix(trans);
+			Renderer::drawRect(mBarPos.x(), mBarPos.y(), mBarSize.x(), mBarSize.y(), 0x222222CC);
+			Renderer::drawRect(mBarPos.x(), mBarPos.y(), mBarSize.x() * progress, mBarSize.y(), theme->Text.selectorColor);
+		}
+
+	private:
+		FileData* mFile;
+		InputConfig* mComboConfig;
+		NinePatchComponent mBackground;
+		TextComponent mTitle;
+		TextComponent mFileName;
+		Vector2f mBarPos;
+		Vector2f mBarSize;
+		int mHoldDurationMs;
+		int mElapsed;
+	};
+}
+
+void GuiGameOptions::holdToDeleteGame(Window* window, FileData* file, InputConfig* config)
+{
+	if (window == nullptr || file == nullptr || !UIModeController::getInstance()->isUIModeFull())
+		return;
+
+	if (ThreadedScraper::isRunning() || ThreadedHasher::isRunning())
+	{
+		window->pushGui(new GuiMsgBox(window, _("THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING")));
+		return;
+	}
+
+	if (file->hasVersions())
+		file = file->getDefaultVersion();
+
+	if (file->getType() != GAME || file->isRemote())
+		return;
+
+	const int holdDurationMs = Settings::getInstance()->getInt("DeleteGameHoldTime");
+	if (holdDurationMs <= 0)
+	{
+		confirmDeleteGame(window, file);
+		return;
+	}
+
+	window->pushGui(new GuiHoldToDelete(window, file, config, holdDurationMs));
+}
+
+void GuiGameOptions::confirmDeleteGame(Window* window, FileData* file, const std::function<void()>& onConfirm)
+{
+	if (window == nullptr || file == nullptr || !UIModeController::getInstance()->isUIModeFull())
+		return;
+
+	if (ThreadedScraper::isRunning() || ThreadedHasher::isRunning())
+	{
+		window->pushGui(new GuiMsgBox(window, _("THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING")));
+		return;
+	}
+
+	if (file->hasVersions())
+		file = file->getDefaultVersion();
+
+	if (file->getType() != GAME || file->isRemote())
+		return;
+
+	const std::string fileName = Utils::FileSystem::getFileName(file->getPath());
+	const std::string msg = _("THIS WILL DELETE THE ACTUAL GAME FILE(S) AND ALL ASSOCIATED MEDIA!") + "\n" + fileName + "\n" + _("ARE YOU SURE?");
+
+	window->pushGui(new GuiMsgBox(window, msg, _("YES"),
+		[file, onConfirm]
+		{
+			deleteGame(file);
+			if (onConfirm)
+				onConfirm();
+		},
+		_("NO"), nullptr));
+}
+
+bool GuiGameOptions::isDeleteGameShortcut(InputConfig* config, Input input)
+{
+	if (config == nullptr || input.value == 0 || !UIModeController::getInstance()->isUIModeFull())
+		return false;
+
+	const std::string deleteShortcut = Settings::getInstance()->getString("DeleteGameShortcut");
+	if (deleteShortcut == "delete")
+		return config->getDeviceId() == DEVICE_KEYBOARD && input.id == SDLK_DELETE;
+	if (deleteShortcut == "hotkey+back")
+		return config->isMappedTo(BUTTON_BACK, input) && isInputCurrentlyPressed(config, "hotkey");
+
+	return false;
 }
 
 void GuiGameOptions::openMetaDataEd()

@@ -167,6 +167,11 @@ void ISimpleGameListView::toggleFavoritesFilter()
 	ViewController::get()->reloadGameListView(system);
 }
 
+void ISimpleGameListView::promptDeleteSelectedGame()
+{
+	GuiGameOptions::confirmDeleteGame(mWindow, getCursor());
+}
+
 FolderData* ISimpleGameListView::getCurrentFolder()
 {
 	if (mCursorStack.size())
@@ -298,6 +303,13 @@ bool ISimpleGameListView::input(InputConfig* config, Input input)
 
 	if (input.value == 0)
 		return IGameListView::input(config, input);
+
+	if (GuiGameOptions::isDeleteGameShortcut(config, input))
+	{
+		const std::string shortcut = Settings::getInstance()->getString("DeleteGameShortcut");
+		GuiGameOptions::holdToDeleteGame(mWindow, getCursor(), shortcut == "hotkey+back" ? config : nullptr);
+		return true;
+	}
 
 	if (config->isMappedTo("l3", input))
 	{
@@ -837,6 +849,12 @@ bool ISimpleGameListView::onAction(const std::string& action)
 	if (action == "favorite")
 	{
 		toggleFavoritesFilter();
+		return true;
+	}
+
+	if (action == "deletegame")
+	{
+		promptDeleteSelectedGame();
 		return true;
 	}
 
